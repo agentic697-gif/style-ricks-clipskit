@@ -69,7 +69,8 @@ jobs:
           set -euo pipefail
           ARGS=(--project "${{ inputs.project }}" --fps "${{ inputs.fps }}" --width "${{ inputs.width }}" --height "${{ inputs.height }}" --shards "${{ inputs.shards }}")
           if [ -n "$FRAME_SPEC" ]; then ARGS+=(--frame-spec "$FRAME_SPEC"); fi
-          python tools/prepare_render.py "${ARGS[@]}" --gh-output
+          # --gh-output prints key=value lines; they must be appended to $GITHUB_OUTPUT to become step outputs
+          python tools/prepare_render.py "${ARGS[@]}" --gh-output | tee -a "$GITHUB_OUTPUT"
       - name: Show plan
         run: |
           echo "project=${{ steps.plan.outputs.project }} fps=${{ steps.plan.outputs.fps }} frames=${{ steps.plan.outputs.frames }} size=${{ steps.plan.outputs.width }}x${{ steps.plan.outputs.height }}"
