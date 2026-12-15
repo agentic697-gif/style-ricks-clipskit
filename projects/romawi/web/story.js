@@ -71,8 +71,8 @@ const CAMS = {
     { f: 271, pos: [-20.35, 6.9, 1.8], look: [-21.6, 7.58, 0], fov: 39 },
   ],
   city: [
-    { f: 272, pos: [-24.8, 7.8, 1.5], look: [40, 12, -12], fov: 40 },
-    { f: 317, pos: [-25.3, 7.75, 1.35], look: [46, 12.5, -12], fov: 37 },
+    { f: 272, pos: [-24.4, 7.9, 0.35], look: [40, 12, -10], fov: 38 },
+    { f: 317, pos: [-25.0, 7.85, 0.3], look: [46, 12.5, -10], fov: 36 },
   ],
   gate: [
     { f: 318, pos: [-13.0, 7.95, 3.6], look: [-21.5, 6.9, 0], fov: 30 },
@@ -159,10 +159,10 @@ export const actorsAt = (f, T) => {
       guard({ expr: 'squint', look: 0.3, headTilt: q(-4 + 2 * Math.sin(f * 0.2), 1) });
       break;
     case 'sun':
-      guard({ expr: 'squint', look: 0.4, L: 'temple', tilt: q(1.5 * Math.sin(f * 0.1), 1) });
+      guard({ expr: 'squint', look: 0.4, L: 'up', tilt: q(1.5 * Math.sin(f * 0.1), 1) });
       break;
     case 'city':
-      guard({ expr: 'neutral', look: 0.5 }, SOL, { s: 1.02 });
+      // deliberately empty: the city exists only in the distance, the guard is not in this shot
       break;
     case 'gate':
       guard({ expr: 'neutral', look: 0 });
@@ -189,16 +189,16 @@ const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1]
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
   if (S.id === 'rain') {
-    for (let i = 0; i < 9; i++) {
-      const ph = ((f * 0.35 + i * 0.37) % 1);
-      const x = -22.6 + (i % 3) * 0.85, z = -0.7 + ((i * 0.53) % 1.4);
-      out.push(FX('drip' + i, (p) => T.fxDrip(p), [x, DECK + 1.9 - ph * 1.6, z], 0.1 + 0.02 * (i % 3), { alpha: 0.85 * (1 - ph) }));
+    for (let i = 0; i < 16; i++) {
+      const ph = ((f * 0.4 + i * 0.31) % 1);
+      const x = -22.9 + (i % 4) * 0.62, z = -0.95 + ((i * 0.47) % 1.9);
+      out.push(FX('drip' + i, (p) => T.fxDrip(p), [x, DECK + 2.0 - ph * 1.7, z], 0.13 + 0.03 * (i % 3), { alpha: 0.95 }));
     }
   }
   if (S.id === 'dust' || S.id === 'sun') {
-    for (let i = 0; i < 6; i++) {
-      const ph = ((f * 0.09 + i * 0.17) % 1);
-      out.push(FX('dust' + i, (p) => T.fxDust(p, ph), [-23.4 + i * 0.5, DECK + 0.5 + ph * 1.9, -0.8 + (i % 2) * 0.9], 0.16 + 0.05 * (i % 3), { alpha: 0.55 * (1 - Math.abs(ph - 0.5) * 2) }));
+    for (let i = 0; i < 10; i++) {
+      const ph = ((f * 0.1 + i * 0.13) % 1);
+      out.push(FX('dust' + i, (p) => T.fxDust(p, ph), [-23.6 + (i % 5) * 0.55, DECK + 0.4 + ph * 2.1, -1.1 + (i % 3) * 0.75], 0.2 + 0.06 * (i % 3), { alpha: 0.8 * (1 - Math.abs(ph - 0.5) * 1.4) }));
     }
   }
   return out;
