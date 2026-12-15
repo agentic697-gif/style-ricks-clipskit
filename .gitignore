@@ -1,0 +1,14 @@
+.env
+node_modules/
+frames/
+stills/
+out/
+*.wav
+*.mp3
+*.mp4
+__pycache__/
+
+# keep the narration of each project in the repo (the render machine needs it)
+!projects/*/voice.wav
+!projects/*/voice.mp3
+!projects/*/voice_tight.wav

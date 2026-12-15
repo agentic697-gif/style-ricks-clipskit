@@ -1,0 +1,134 @@
+name: Render (3D shorts)
+
+# A reusable render machine: one shard per runner, each shard renders its own
+# frame range and uploads it as an artifact. Nothing is assembled here - the
+# calling machine downloads every shard artifact and joins them with ffmpeg.
+#
+#   gh workflow run render.yml -f project=romawi -f shards=10
+#   gh workflow run render.yml -f project=romawi -f shards=1 -f frame_spec="1,80,200,400"   # stills check
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Project folder under projects/ (contains web/, script.txt, voice.*)'
+        required: true
+        default: 'romawi'
+      fps:
+        description: 'Output fps. Frame count is rescaled so the duration stays the same'
+        required: false
+        default: '30'
+      width:
+        description: 'Frame width in pixels'
+        required: false
+        default: '1080'
+      height:
+        description: 'Frame height in pixels'
+        required: false
+        default: '1920'
+      shards:
+        description: 'How many parallel runners to split the frames across (1 = single machine, same output)'
+        required: false
+        default: '10'
+      frame_spec:
+        description: 'Optional: explicit frame spec for a stills check, e.g. "1,80,200,400" (forces a single shard)'
+        required: false
+        default: ''
+      quality:
+        description: 'JPEG quality 0-1'
+        required: false
+        default: '0.96'
+      build_pipeline:
+        description: 'Rebuild characters/captions from voice+script when they are missing'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      fps: ${{ steps.plan.outputs.fps }}
+      frames: ${{ steps.plan.outputs.frames }}
+      width: ${{ steps.plan.outputs.width }}
+      height: ${{ steps.plan.outputs.height }}
+      project: ${{ steps.plan.outputs.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: plan
+        env:
+          FRAME_SPEC: ${{ inputs.frame_spec }}
+        run: |
+          set -euo pipefail
+          ARGS=(--project "${{ inputs.project }}" --fps "${{ inputs.fps }}" --width "${{ inputs.width }}" --height "${{ inputs.height }}" --shards "${{ inputs.shards }}")
+          if [ -n "$FRAME_SPEC" ]; then ARGS+=(--frame-spec "$FRAME_SPEC"); fi
+          python tools/prepare_render.py "${ARGS[@]}" --gh-output
+      - name: Show plan
+        run: |
+          echo "project=${{ steps.plan.outputs.project }} fps=${{ steps.plan.outputs.fps }} frames=${{ steps.plan.outputs.frames }} size=${{ steps.plan.outputs.width }}x${{ steps.plan.outputs.height }}"
+          echo '${{ steps.plan.outputs.matrix }}' | python3 -c "import json,sys;[print('shard',s['shard'],s['spec']) for s in json.load(sys.stdin)]"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: shard ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install renderer (playwright + chromium)
+        run: |
+          set -euo pipefail
+          cd tools
+          npm install --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: Pipeline (voice, timing, captions, characters)
+        if: ${{ inputs.build_pipeline }}
+        run: |
+          set -euo pipefail
+          P="projects/${{ needs.plan.outputs.project }}"
+          python -m pip install --quiet numpy soundfile
+          [ -f "$P/voice_tight.wav" ] || python tools/tighten_voice.py "$P/voice.wav" "$P/voice_tight.wav"
+          if [ ! -f "$P/work/words.json" ]; then
+            python -m pip install --quiet faster-whisper
+            python tools/timing.py "$P/voice_tight.wav" "$P/script.txt" --out "$P/work"
+          fi
+          [ -f "$P/captions.ass" ] || python tools/captions.py "$P/work/words.json" "$P/captions.ass"
+          python tools/build_toon.py "$P"
+          # build_toon.py leaves engine/web/roman.js out of toon.js; fold it back in (via a temp file:
+          # "cat x y > x" would truncate x before reading it)
+          cat "$P/web/toon.js" engine/web/roman.js > "$P/web/toon.tmp"
+          mv "$P/web/toon.tmp" "$P/web/toon.js"
+
+      - name: Render frames ${{ matrix.spec }}
+        run: |
+          set -euo pipefail
+          P="projects/${{ needs.plan.outputs.project }}"
+          WEB="$P/web" node tools/render.mjs "$P/frames" "${{ matrix.spec }}" 1 "${{ inputs.quality }}"
+
+      - name: Upload shard frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ needs.plan.outputs.project }}-shard${{ matrix.shard }}
+          path: projects/${{ needs.plan.outputs.project }}/frames
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

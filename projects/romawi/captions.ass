@@ -1,0 +1,42 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,Lilita One,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,9,3,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.29,0:00:00.66,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}Bayangin
+Dialogue: 0,0:00:00.66,0:00:01.03,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}kamu
+Dialogue: 0,0:00:01.03,0:00:01.58,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}tentara
+Dialogue: 0,0:00:01.58,0:00:02.23,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}Romawi.
+Dialogue: 0,0:00:02.66,0:00:02.86,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}Dua
+Dialogue: 0,0:00:02.86,0:00:03.25,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}puluh
+Dialogue: 0,0:00:03.25,0:00:03.65,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}lima
+Dialogue: 0,0:00:03.65,0:00:04.04,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}tahun
+Dialogue: 0,0:00:04.04,0:00:04.43,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}jaga
+Dialogue: 0,0:00:04.43,0:00:04.83,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}gerbang
+Dialogue: 0,0:00:04.83,0:00:05.03,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}yang
+Dialogue: 0,0:00:05.03,0:00:05.52,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}sama.
+Dialogue: 0,0:00:06.01,0:00:06.89,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}Hujan,
+Dialogue: 0,0:00:06.89,0:00:07.84,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}debu,
+Dialogue: 0,0:00:07.84,0:00:08.58,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}matahari.
+Dialogue: 0,0:00:09.15,0:00:09.39,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}Kamu
+Dialogue: 0,0:00:09.39,0:00:09.52,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}nggak
+Dialogue: 0,0:00:09.52,0:00:09.77,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}pernah
+Dialogue: 0,0:00:09.77,0:00:10.01,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}lihat
+Dialogue: 0,0:00:10.01,0:00:10.72,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}kotanya,
+Dialogue: 0,0:00:10.72,0:00:11.00,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}cuma
+Dialogue: 0,0:00:11.00,0:00:11.51,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}gerbangnya.
+Dialogue: 0,0:00:12.18,0:00:12.61,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}Sampai
+Dialogue: 0,0:00:12.61,0:00:13.04,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}suatu
+Dialogue: 0,0:00:13.04,0:00:13.71,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}pagi,
+Dialogue: 0,0:00:13.71,0:00:13.96,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}ada
+Dialogue: 0,0:00:13.96,0:00:14.08,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}yang
+Dialogue: 0,0:00:14.08,0:00:14.43,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}bilang:
+Dialogue: 0,0:00:14.97,0:00:15.35,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}kamu
+Dialogue: 0,0:00:15.35,0:00:15.72,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}boleh
+Dialogue: 0,0:00:15.72,0:00:16.19,W,,0,0,0,,{\pos(540,1250)\fscx88\fscy88\t(0,70,\fscx100\fscy100)}pulang.
