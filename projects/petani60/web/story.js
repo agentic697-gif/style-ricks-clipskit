@@ -38,10 +38,10 @@ const ramp = (f, a, b) => clamp((f - a) / (b - a));
 // ---------- lights ----------
 export const LIGHTS = {
   predawn: { az: 305, el: 2, sky: '#3c4a72', ground: '#2a2a26', hemi: 1.0, sun: '#ffb27a', sunI: 0.6, fog: '#4e5570', fogNear: 12, fogFar: 160,
-    skyTop: '#1b2b4c', skyHor: '#8a6a80', sunDisc: '#ff9a5c', sunSize: 0.0022, sat: 1.0, gain: '#e8eefc', waterDeep: '#1f3a2c', waterShal: '#3c6650',
+    skyTop: '#1b2b4c', skyHor: '#8a6a80', sunDisc: '#000000', sunSize: 0, sat: 1.0, gain: '#e8eefc', waterDeep: '#1f3a2c', waterShal: '#3c6650',
     glint: '#ffd9a0', vig: 0.34, shadowExt: 12 },
   dawn: { az: 305, el: 6, sky: '#6a7ba8', ground: '#3a3630', hemi: 1.0, sun: '#ffb884', sunI: 1.7, fog: '#8a7f92', fogNear: 18, fogFar: 230,
-    skyTop: '#2c4270', skyHor: '#e8a07a', sunDisc: '#ffd0a0', sunSize: 0.004, sat: 1.05, waterDeep: '#22402f', waterShal: '#4a7a5e',
+    skyTop: '#2c4270', skyHor: '#e8a07a', sunDisc: '#000000', sunSize: 0, sat: 1.05, waterDeep: '#22402f', waterShal: '#4a7a5e',
     glint: '#ffe6bf', vig: 0.3, shadowExt: 14 },
   sunrise: { az: 305, el: 10, sky: '#8fa8cc', ground: '#5a5040', hemi: 1.12, sun: '#ffd0a0', sunI: 2.3, fog: '#d9b394', fogNear: 30, fogFar: 340,
     skyTop: '#3d6bb0', skyHor: '#ffc89a', sunDisc: '#fff0d0', sunSize: 0.006, sat: 1.1, gain: '#fff4e4', waterDeep: '#2a4a36', waterShal: '#5e8f6e',
