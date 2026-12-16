@@ -10,6 +10,8 @@ export const FARMER = {
   wood: "#8a5f38", iron: "#9aa0a6", ironDark: "#7c8288",
 };
 // the farmer only needs these two faces; register them here so this file stands on its own
+const flerp = (a, b, t) => a + (b - a) * t;
+const fsmooth = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); };
 FACE.stubborn = FACE.stubborn || { eye: ["lid", "lid"], brow: [4, -3], mouth: "frown" };
 FACE.squint = FACE.squint || { eye: ["slit", "slit"], brow: [3, -2], mouth: "dash" };
 
@@ -24,10 +26,11 @@ export const farmerFront = (p, opts = {}) => {
   const thick = thickAngle(light), ow = 5 * u, cx = 300;
   const legCol = FARMER.trouser, armCol = FARMER.shirt;
 
-  // ---- torso: the kit's organic blob, wider at the chest, narrower at the waist ----
-  const T = { a: (0.47 * W) / 1.06, b: 0.5 * ((torsoBot + 0.26 * HH) - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.9, egg: 0.10, asym: 0.04 * facing, rot: 0, noise: 0.006, seed: seed + 7 };
-  const tcx = cx + 3 * u * facing, tcy = (torsoBot + 0.26 * HH) - T.b, tp = blobPts(tcx, tcy, T);
-  const S = (side) => [tcx + side * 0.94 * T.a, chin + 0.16 * HH];
+  // ---- torso: the kit's own torso blob (same numbers the soldier uses), one organic shape ----
+  const T = { a: (0.40 * W) / 1.06, b: 0.5 * ((torsoBot + 0.10 * HH) - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.6, egg: 0.12, asym: 0.04 * facing, rot: 0, noise: 0.006, seed: seed + 7 };
+  const tcx = cx + 3 * u * facing, tcy = (torsoBot + 0.10 * HH) - T.b, tp = blobPts(tcx, tcy, T);
+  const chestW = T.a, waistW = T.a * 0.9;
+  const S = (side) => [tcx + side * 0.85 * T.a, chin + 0.12 * HH];
 
   // ---- arms: shoulder -> elbow -> hand, one tapered curve per segment ----
   const arm = (side, pose) => {
@@ -36,7 +39,7 @@ export const farmerFront = (p, opts = {}) => {
       case "hoe": return { pts: [s, [X(10), s[1] + 0.40 * HH], [X(2), s[1] + 0.02 * HH]], front: true, grip: true };
       case "up": return { pts: [s, [X(14), s[1] - 0.30 * HH], [X(22), s[1] - 0.75 * HH]], front: false };
       case "point": return { pts: [s, [X(28), s[1] - 0.02 * HH], [X(62), s[1] - 0.10 * HH]], front: false, finger: true };
-      case "hip": return { pts: [s, [X(26), s[1] + 0.28 * HH], [tcx + side * T.a * 0.98, torsoBot - 0.16 * HH]], front: true };
+      case "hip": return { pts: [s, [X(22), s[1] + 0.30 * HH], [tcx + side * T.a * 0.95, torsoBot - 0.30 * HH]], front: true };
       case "belly": return { pts: [s, [X(8), s[1] + 0.45 * HH], [tcx + side * 0.25 * T.a, torsoBot - 0.35 * HH]], front: true };
       case "wave": return { pts: [s, [X(16), s[1] - 0.20 * HH], [X(30), s[1] - 0.62 * HH]], front: false };
       case "reach": return { pts: [s, [X(42), s[1] - 0.12 * HH], [X(82), s[1] - 0.50 * HH]], front: false };
@@ -56,13 +59,7 @@ export const farmerFront = (p, opts = {}) => {
     const nx = -dy / L, ny = dx / L;
     p.stroke([[el[0] - nx * 6 * u, el[1] - ny * 6 * u], [el[0] + nx * 6 * u, el[1] + ny * 6 * u]], 5 * u, FARMER.cuff);
     p.stroke([[sh[0] + nx * 6 * u, sh[1] + ny * 6 * u + 4 * u], [sh[0] + nx * 8 * u + 4 * u, sh[1] + ny * 8 * u + 11 * u]], 2 * u, FARMER.shirtShade);
-    p.ell(hd[0], hd[1], 5.8 * u, 6.6 * u, skin, 2.6 * u);
-    const dir = Math.atan2(dy, dx);
-    for (let i = -1; i <= 1; i++) {
-      const ang = dir + i * 0.30;
-      p.stroke([[hd[0], hd[1]], [hd[0] + Math.cos(ang) * 10 * u, hd[1] + Math.sin(ang) * 10 * u]], 2.6 * u, skin);
-    }
-    p.stroke([[hd[0], hd[1]], [hd[0] + Math.cos(dir - 1.2) * 8 * u, hd[1] + Math.sin(dir - 1.2) * 8 * u]], 3 * u, skin);
+    p.ell(hd[0], hd[1], 6.4 * u, 7 * u, skin, 2.8 * u);        // hand: a simple rounded mitt, no fingers
   };
 
   // ---- cangkul (hoe), behind the body: the handle runs up past the right hand ----
