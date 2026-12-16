@@ -9,7 +9,9 @@ export const FARMER = {
   wood: "#8a5f38", iron: "#9aa0a6", ironDark: "#7c8288",
 };
 
-const FARMSHIRT = { shirt: "#7a9b74", shirtShade: "#5f7d5b" };
+// the farmer only needs these two faces; register them here so this file stands on its own
+FACE.stubborn = FACE.stubborn || { eye: ["lid", "lid"], brow: [4, -3], mouth: "frown" };
+FACE.squint = FACE.squint || { eye: ["slit", "slit"], brow: [3, -2], mouth: "dash" };
 
 /** front-facing farmer: caping (conical straw hat), rolled sleeves, rolled trousers, cangkul on the shoulder */
 export const farmerFront = (p, opts = {}) => {
@@ -22,7 +24,6 @@ export const farmerFront = (p, opts = {}) => {
   const hipY = torsoBot - 0.10 * HH;
   const thick = thickAngle(light), ow = 5 * u, cx = 300;
   const sh = FARMER.shirt, shD = FARMER.shirtShade;
-  p.rot = tilt ? tilt * Math.PI / 180 : null;
 
   // ---- cangkul (hoe) behind the body: handle over the right shoulder, blade up ----
   if (R === "hoe") {
@@ -104,23 +105,21 @@ export const farmerFront = (p, opts = {}) => {
   // ---- caping: wide conical straw hat ----
   {
     const ry = hc - 0.30 * H.b, rr = 1.62 * H.a, rr2 = 0.62 * H.a;
-    const ct = capingTilt * Math.PI / 180;
-    p.rot = ct || null;
+    const slide = capingTilt * 0.022 * W;   // a slight tilt of the hat, drawn as a sideways shift
     // underside rim (seen from below at the edges)
-    const under = [...ellPts(cx, ry + 6 * u, rr, rr * 0.30, 180, 360, 0, 40), [cx + rr, ry + 6 * u], [cx - rr, ry + 6 * u]];
+    const hx = cx + (typeof slide === 'number' ? slide : 0);
+    const under = [...ellPts(hx, ry + 6 * u, rr, rr * 0.30, 180, 360, 0, 40), [hx + rr, ry + 6 * u], [hx - rr, ry + 6 * u]];
     p.gradFill(under, FARMER.capingUnder, mul(FARMER.capingUnder, [0.7, 0.72, 0.78]), light);
     p.inkRing(under, ow * 1.1, thick);
     // top cone
-    const top = [...ellPts(cx, ry, rr, rr * 0.30, 180, 360, 0, 40), [cx + rr2, ry - 0.34 * H.b], [cx - rr2, ry - 0.34 * H.b]];
+    const top = [...ellPts(hx, ry, rr, rr * 0.30, 180, 360, 0, 40), [hx + rr2, ry - 0.34 * H.b], [hx - rr2, ry - 0.34 * H.b]];
     p.gradFill(top, FARMER.caping, FARMER.capingUnder, light); p.inkRing(top, ow * 1.1, thick);
     // woven spokes
     p.clip(top, () => {
-      for (let i = -4; i <= 4; i++) p.stroke([[cx + i * 0.16 * rr, ry + 4 * u], [cx + i * 0.10 * rr, ry - 0.32 * H.b]], 1.6 * u, FARMER.capingLine);
-      p.stroke(ellPts(cx, ry - 0.12 * H.b, 0.86 * rr, 0.14 * H.b, 200, 340, 0, 24), 1.6 * u, FARMER.capingLine);
+      for (let i = -4; i <= 4; i++) p.stroke([[hx + i * 0.16 * rr, ry + 4 * u], [hx + i * 0.10 * rr, ry - 0.32 * H.b]], 1.6 * u, FARMER.capingLine);
+      p.stroke(ellPts(hx, ry - 0.12 * H.b, 0.86 * rr, 0.14 * H.b, 200, 340, 0, 24), 1.6 * u, FARMER.capingLine);
     });
     // knob at the peak
-    p.dot(cx, ry - 0.35 * H.b, 5.5 * u, FARMER.capingTop);
-    p.rot = null;
+    p.dot(hx, ry - 0.35 * H.b, 5.5 * u, FARMER.capingTop);
   }
-  p.rot = null;
 };

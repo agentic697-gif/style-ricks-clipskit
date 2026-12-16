@@ -2,21 +2,28 @@
 # Assemble a render from GitHub Actions shard artifacts (runs on the machine that
 # dispatched the workflow - the runners only render frames).
 #
-#   bash tools/assemble.sh <run-id> [project] [out.mp4]
+#   bash tools/assemble.sh <run-id>[,<run-id>...] [project] [out.mp4]
 #
-# 1. downloads every frames-* artifact of that run
+# Pass more than one run id to join frames from several runs (e.g. re-render a shard
+# that failed in its own run). Duplicate frame numbers are still refused.
+#
+# 1. downloads every frames-* artifact of those runs
 # 2. checks the frame numbers are contiguous, then renumbers them 1..N
 # 3. burns the glow + captions and muxes the voice with ffmpeg
 # 4. prints the finished file's duration / size / frame count
 set -euo pipefail
-RUN=${1:?usage: assemble.sh <run-id> [project] [out.mp4]}
+RUNS=${1:?usage: assemble.sh <run-id>[,<run-id>...] [project] [out.mp4]}
 PROJECT=${2:-romawi}
-OUT=${3:-out/${PROJECT}-${RUN}.mp4}
+OUT=${3:-out/${PROJECT}-${RUNS//,/-}.mp4}
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/chunks" "$WORK/frames" "$(dirname "$OUT")"
 
-gh run download "$RUN" -D "$WORK/chunks"
+IFS=',' read -ra IDS <<< "$RUNS"
+for id in "${IDS[@]}"; do
+  echo "downloading run $id"
+  gh run download "$id" -D "$WORK/chunks/$id"
+done
 
 python3 - "$WORK" <<'PY'
 import os, re, shutil, sys
