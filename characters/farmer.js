@@ -18,13 +18,16 @@ FACE.squint = FACE.squint || { eye: ["slit", "slit"], brow: [3, -2], mouth: "das
 /** front-facing farmer. opts: expr, blink, look, facing, seed, L/R arm poses, bob, step, light, capingTilt */
 export const farmerFront = (p, opts = {}) => {
   const { expr = "neutral", blink = 0, look = 0, facing = 0, seed = 5, L = "hang", R = "hoe",
-    bob = 0, step = 0, light = rad(-120), capingTilt = 0, moustache = "#4a3524" } = opts;
-  const lid = lidOf(blink), skin = FARMER.skin;
+    bob = 0, step = 0, light = rad(-120), capingTilt = 0, outfit = {} } = opts;
+  const moustache = outfit.moustache !== undefined ? outfit.moustache : "#4a3524";
+  const lid = lidOf(blink), skin = outfit.skin || FARMER.skin;
+  const SHIRT = outfit.shirt || FARMER.shirt, SHIRT_D = outfit.shirtShade || FARMER.shirtShade;
+  const HAT = outfit.caping !== false;
   const H = headBlob(seed, 118, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const torsoL = 1.06, legsL = 1.24, sole = 975;
   const torsoBot = sole - legsL * HH - bob * HH, chin = torsoBot - torsoL * HH, hc = chin - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u, cx = 300;
-  const legCol = FARMER.trouser, armCol = FARMER.shirt;
+  const legCol = outfit.trouser || FARMER.trouser, armCol = SHIRT;
 
   // ---- torso: the kit's own torso blob (same numbers the soldier uses), one organic shape ----
   const T = { a: (0.40 * W) / 1.06, b: 0.5 * ((torsoBot + 0.10 * HH) - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.6, egg: 0.12, asym: 0.04 * facing, rot: 0, noise: 0.006, seed: seed + 7 };
@@ -58,7 +61,7 @@ export const farmerFront = (p, opts = {}) => {
     const dx = hd[0] - el[0], dy = hd[1] - el[1], L = Math.hypot(dx, dy) || 1;
     const nx = -dy / L, ny = dx / L;
     p.stroke([[el[0] - nx * 6 * u, el[1] - ny * 6 * u], [el[0] + nx * 6 * u, el[1] + ny * 6 * u]], 5 * u, FARMER.cuff);
-    p.stroke([[sh[0] + nx * 6 * u, sh[1] + ny * 6 * u + 4 * u], [sh[0] + nx * 8 * u + 4 * u, sh[1] + ny * 8 * u + 11 * u]], 2 * u, FARMER.shirtShade);
+    p.stroke([[sh[0] + nx * 6 * u, sh[1] + ny * 6 * u + 4 * u], [sh[0] + nx * 8 * u + 4 * u, sh[1] + ny * 8 * u + 11 * u]], 2 * u, SHIRT_D);
     p.ell(hd[0], hd[1], 6.4 * u, 7 * u, skin, 2.8 * u);        // hand: a simple rounded mitt, no fingers
   };
 
@@ -97,10 +100,10 @@ export const farmerFront = (p, opts = {}) => {
 
   // ---- arms behind the body, then the shirt, then the arms in front ----
   for (const a of arms) if (!a.front) drawArm(a);
-  p.gradFill(tp, FARMER.shirt, FARMER.shirtShade, light);
+  p.gradFill(tp, SHIRT, SHIRT_D, light);
   p.clip(tp, () => {
     // soft fold under the chest
-    p.stroke([[tcx - T.a * 0.7, torsoBot - 0.30 * HH], [tcx + T.a * 0.7, torsoBot - 0.26 * HH]], 2.2 * u, FARMER.shirtShade);
+    p.stroke([[tcx - T.a * 0.7, torsoBot - 0.30 * HH], [tcx + T.a * 0.7, torsoBot - 0.26 * HH]], 2.2 * u, SHIRT_D);
   });
   p.poly(tp, null, ow);
   // collar V and buttons, following the body
@@ -125,7 +128,7 @@ export const farmerFront = (p, opts = {}) => {
   }
 
   // ---- caping: wide conical straw hat ----
-  {
+  if (HAT) {
     const ry = hc - 0.30 * H.b, rr = 1.62 * H.a, rr2 = 0.62 * H.a;
     const hx = cx + (typeof capingTilt === "number" ? capingTilt * 0.022 * W : 0);
     const under = [...ellPts(hx, ry + 6 * u, rr, rr * 0.30, 180, 360, 0, 40), [hx + rr, ry + 6 * u], [hx - rr, ry + 6 * u]];

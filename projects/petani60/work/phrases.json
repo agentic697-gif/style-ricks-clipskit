@@ -1,0 +1,295 @@
+{
+ "duration": 61.88,
+ "frames30": 1856,
+ "source": "silence-align (cost 3.41)",
+ "segments": [
+  [
+   0.238333,
+   1.345833
+  ],
+  [
+   1.527375,
+   2.953417
+  ],
+  [
+   3.868875,
+   4.908667
+  ],
+  [
+   5.800583,
+   6.858875
+  ],
+  [
+   7.976583,
+   8.959583
+  ],
+  [
+   9.522167,
+   10.368833
+  ],
+  [
+   10.50825,
+   10.915167
+  ],
+  [
+   11.24625,
+   12.427542
+  ],
+  [
+   13.561917,
+   14.481042
+  ],
+  [
+   15.656958,
+   16.320125
+  ],
+  [
+   16.656,
+   17.547125
+  ],
+  [
+   18.472417,
+   20.357333
+  ],
+  [
+   21.163375,
+   22.135208
+  ],
+  [
+   22.668125,
+   23.479708
+  ],
+  [
+   24.185917,
+   24.800208
+  ],
+  [
+   26.258333,
+   26.935458
+  ],
+  [
+   27.456625,
+   28.949667
+  ],
+  [
+   29.66875,
+   30.517375
+  ],
+  [
+   31.316167,
+   32.864167
+  ],
+  [
+   33.383833,
+   33.968083
+  ],
+  [
+   35.091417,
+   36.37825
+  ],
+  [
+   36.983083,
+   37.870208
+  ],
+  [
+   38.703542,
+   39.52225
+  ],
+  [
+   40.21025,
+   41.208042
+  ],
+  [
+   41.833958,
+   42.876875
+  ],
+  [
+   44.068958,
+   45.330917
+  ],
+  [
+   45.625125,
+   47.16
+  ],
+  [
+   48.050625,
+   49.243042
+  ],
+  [
+   49.596333,
+   50.75325
+  ],
+  [
+   51.922792,
+   52.997625
+  ],
+  [
+   53.390042,
+   54.512083
+  ],
+  [
+   55.325833,
+   57.150625
+  ],
+  [
+   58.217917,
+   59.816042
+  ],
+  [
+   60.338292,
+   61.635042
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Setiap pagi dia datang sebelum matahari.",
+   "s": 0.238,
+   "e": 2.953
+  },
+  {
+   "text": "Bukan karena disuruh.",
+   "s": 3.869,
+   "e": 4.909
+  },
+  {
+   "text": "Bukan karena ada yang melihat.",
+   "s": 5.801,
+   "e": 6.859
+  },
+  {
+   "text": "Dia datang karena kalau dia tidak datang,",
+   "s": 7.977,
+   "e": 10.915
+  },
+  {
+   "text": "yang tumbuh cuma rumput.",
+   "s": 11.246,
+   "e": 12.428
+  },
+  {
+   "text": "Namanya Pak Hasan.",
+   "s": 13.562,
+   "e": 14.481
+  },
+  {
+   "text": "Sawah ini bukan sawah biasa.",
+   "s": 15.657,
+   "e": 17.547
+  },
+  {
+   "text": "Ini sawah yang diwariskan tiga generasi.",
+   "s": 18.472,
+   "e": 20.357
+  },
+  {
+   "text": "Dari kakeknya,",
+   "s": 21.163,
+   "e": 22.135
+  },
+  {
+   "text": "ke bapaknya,",
+   "s": 22.668,
+   "e": 23.48
+  },
+  {
+   "text": "lalu ke dia.",
+   "s": 24.186,
+   "e": 24.8
+  },
+  {
+   "text": "Tahun lalu,",
+   "s": 26.258,
+   "e": 26.935
+  },
+  {
+   "text": "ada yang datang menawar sawah ini.",
+   "s": 27.457,
+   "e": 28.95
+  },
+  {
+   "text": "Harganya besar.",
+   "s": 29.669,
+   "e": 30.517
+  },
+  {
+   "text": "Cukup untuk hidup enak di kota,",
+   "s": 31.316,
+   "e": 32.864
+  },
+  {
+   "text": "kata mereka.",
+   "s": 33.384,
+   "e": 33.968
+  },
+  {
+   "text": "Pak Hasan cuma tersenyum.",
+   "s": 35.091,
+   "e": 36.378
+  },
+  {
+   "text": "Dia tidak bilang tidak.",
+   "s": 36.983,
+   "e": 37.87
+  },
+  {
+   "text": "Dia cuma pergi,",
+   "s": 38.704,
+   "e": 39.522
+  },
+  {
+   "text": "mengambil cangkul,",
+   "s": 40.21,
+   "e": 41.208
+  },
+  {
+   "text": "dan kembali ke pematang.",
+   "s": 41.834,
+   "e": 42.877
+  },
+  {
+   "text": "Sampai hari ini,",
+   "s": 44.069,
+   "e": 45.331
+  },
+  {
+   "text": "orang itu masih datang sesekali.",
+   "s": 45.625,
+   "e": 47.16
+  },
+  {
+   "text": "Dan sampai hari ini,",
+   "s": 48.051,
+   "e": 49.243
+  },
+  {
+   "text": "jawabannya masih sama.",
+   "s": 49.596,
+   "e": 50.753
+  },
+  {
+   "text": "Karena bagi Pak Hasan,",
+   "s": 51.923,
+   "e": 52.998
+  },
+  {
+   "text": "sawah ini bukan tanah.",
+   "s": 53.39,
+   "e": 54.512
+  },
+  {
+   "text": "Ini tempat dia belajar siapa dirinya.",
+   "s": 55.326,
+   "e": 57.151
+  },
+  {
+   "text": "Selama masih ada yang menanam,",
+   "s": 58.218,
+   "e": 59.816
+  },
+  {
+   "text": "masih ada yang menunggu panen.",
+   "s": 60.338,
+   "e": 61.635
+  }
+ ]
+}
