@@ -114,9 +114,12 @@ jobs:
           fi
           [ -f "$P/captions.ass" ] || python tools/captions.py "$P/work/words.json" "$P/captions.ass"
           python tools/build_toon.py "$P"
-          # build_toon.py leaves engine/web/roman.js out of toon.js; fold it back in (via a temp file:
-          # "cat x y > x" would truncate x before reading it)
-          cat "$P/web/toon.js" engine/web/roman.js > "$P/web/toon.tmp"
+          # build_toon.py only bundles toonbase + rick + rick_ext + the project cast; the extra
+          # character modules are appended here (through a temp file: "cat x y > x" truncates x first)
+          cat "$P/web/toon.js" > "$P/web/toon.tmp"
+          for extra in engine/web/roman.js characters/farmer.js; do
+            if [ -f "$extra" ]; then cat "$extra" >> "$P/web/toon.tmp"; fi
+          done
           mv "$P/web/toon.tmp" "$P/web/toon.js"
 
       - name: Render frames ${{ matrix.spec }}

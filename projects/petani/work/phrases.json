@@ -1,0 +1,62 @@
+{
+ "duration": 12.194375,
+ "frames30": 366,
+ "source": "silence-align (cost 1.41)",
+ "segments": [
+  [
+   0.303833,
+   1.264479
+  ],
+  [
+   1.660917,
+   3.259062
+  ],
+  [
+   3.638458,
+   4.585
+  ],
+  [
+   4.956896,
+   6.464688
+  ],
+  [
+   6.860229,
+   8.12125
+  ],
+  [
+   8.599979,
+   9.643042
+  ],
+  [
+   9.978271,
+   11.920729
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Setiap pagi dia datang sebelum matahari.",
+   "s": 0.304,
+   "e": 3.259
+  },
+  {
+   "text": "Bukan karena disuruh.",
+   "s": 3.638,
+   "e": 4.585
+  },
+  {
+   "text": "Karena kalau dia nggak datang,",
+   "s": 4.957,
+   "e": 6.465
+  },
+  {
+   "text": "yang tumbuh cuma rumput.",
+   "s": 6.86,
+   "e": 8.121
+  },
+  {
+   "text": "Dan sawah ini sudah dijaga keluarganya tiga generasi.",
+   "s": 8.6,
+   "e": 11.921
+  }
+ ]
+}
