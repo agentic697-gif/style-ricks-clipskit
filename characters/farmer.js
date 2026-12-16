@@ -1,125 +1,138 @@
 // ---------------- Indonesian farmer (our own character, kit toon style) ----------------
-// Built on the same Pen / blob / face helpers as the rest of the cast: flat fills, one ink
-// outline per shape, light coming from `light`. No kit character is reused or modified.
+// The body is built the same way the kit builds its own cast: an organic blob torso, limbs as
+// tapered curves with a joint at the elbow and the knee, hands as a small dot plus a finger.
+// Only the outfit, the head gear and the face are the farmer's own. No kit character is reused.
 export const FARMER = {
   skin: "#e6b48c", skinShade: "#cf9a72",
-  shirt: "#7a9b74", shirtShade: "#5f7d5b", collar: "#5f7d5b",
-  trouser: "#3e4a58", cuff: "#55647a",
+  shirt: "#7a9b74", shirtShade: "#5f7d5b", collar: "#54704f", button: "#f3ead6",
+  trouser: "#3e4a58", trouserShade: "#333d49", cuff: "#55647a",
   caping: "#d8b878", capingUnder: "#b8944f", capingLine: "#c4a463", capingTop: "#e6c98f",
   wood: "#8a5f38", iron: "#9aa0a6", ironDark: "#7c8288",
 };
-
 // the farmer only needs these two faces; register them here so this file stands on its own
 FACE.stubborn = FACE.stubborn || { eye: ["lid", "lid"], brow: [4, -3], mouth: "frown" };
 FACE.squint = FACE.squint || { eye: ["slit", "slit"], brow: [3, -2], mouth: "dash" };
 
-/** front-facing farmer: caping (conical straw hat), rolled sleeves, rolled trousers, cangkul on the shoulder */
+/** front-facing farmer. opts: expr, blink, look, facing, seed, L/R arm poses, bob, step, light, capingTilt */
 export const farmerFront = (p, opts = {}) => {
   const { expr = "neutral", blink = 0, look = 0, facing = 0, seed = 5, L = "hang", R = "hoe",
-    tilt = 0, headTilt = 0, bob = 0, step = 0, light = rad(-120), capingTilt = 0, moustache = "#4a3524" } = opts;
+    bob = 0, step = 0, light = rad(-120), capingTilt = 0, moustache = "#4a3524" } = opts;
   const lid = lidOf(blink), skin = FARMER.skin;
   const H = headBlob(seed, 118, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
-  const torsoL = 1.02, legsL = 1.28, sole = 975;
-  const torsoBot = sole - legsL * HH - bob * HH, chin = torsoBot - torsoL * HH, hc = chin - H.b;
-  const hipY = torsoBot - 0.10 * HH;
+  const torsoL = 1.08, legsL = 1.38, sole = 975;
+  const torsoBot = sole - legsL * HH - bob * HH, chin = torsoBot - torsoL * HH, hc = chin - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u, cx = 300;
-  const sh = FARMER.shirt, shD = FARMER.shirtShade;
+  const legCol = FARMER.trouser, armCol = FARMER.shirt;
 
-  // ---- cangkul (hoe) behind the body: handle over the right shoulder, blade up ----
-  if (R === "hoe") {
-    const hx = cx + 1.02 * W * 0.5, hy = chin + 0.10 * HH;
-    const top = [hx + 0.55 * W, hy - 1.15 * HH], bot = [hx - 0.16 * W, sole - 0.05 * HH];
-    p.band([bot, top], FARMER.wood, 7.2 * u, 2.2 * u, "round");
-    const bl = [[top[0] - 16 * u, top[1] + 10 * u], [top[0] + 30 * u, top[1] - 26 * u], [top[0] + 46 * u, top[1] + 4 * u], [top[0] + 2 * u, top[1] + 34 * u]];
-    p.poly(bl, FARMER.iron, 3 * u);
-    p.poly([[top[0] + 6 * u, top[1] + 16 * u], [top[0] + 30 * u, top[1] - 6 * u], [top[0] + 36 * u, top[1] + 8 * u]], FARMER.ironDark, 0);
-  }
+  // ---- torso: the kit's organic blob, wider at the chest, narrower at the waist ----
+  const T = { a: (0.46 * W) / 1.06, b: 0.5 * ((torsoBot + 0.14 * HH) - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.6, egg: 0.12, asym: 0.04 * facing, rot: 0, noise: 0.006, seed: seed + 7 };
+  const tcx = cx + 3 * u * facing, tcy = (torsoBot + 0.14 * HH) - T.b, tp = blobPts(tcx, tcy, T);
+  const S = (side) => [tcx + side * 0.94 * T.a, chin + 0.16 * HH];
 
-  // ---- legs: rolled trousers, bare feet ----
-  for (const side of [-1, 1]) {
-    const xa = cx + side * 0.20 * W, xb = cx + side * 0.30 * W;
-    const sw = step * 14 * u * side;
-    const pts = [[xa - 0.13 * W, hipY], [xa + 0.13 * W, hipY],
-      [xb + 0.10 * W + sw, sole - 0.22 * HH], [xb - 0.10 * W + sw, sole - 0.22 * HH]];
-    p.gradFill(pts, FARMER.trouser, mul(FARMER.trouser, [0.72, 0.74, 0.8]), light); p.inkRing(pts, ow * 0.9, thick);
-    // rolled cuff
-    p.band([[xb - 0.11 * W + sw, sole - 0.235 * HH], [xb + 0.11 * W + sw, sole - 0.235 * HH]], FARMER.cuff, 11 * u, 2.4 * u, "butt");
-    // bare foot
-    p.ell(xb + sw + side * 4 * u, sole - 0.055 * HH, 0.13 * W, 0.055 * HH, FARMER.skin, 3 * u);
-  }
-
-  // ---- torso: shirt, collar V, buttons ----
-  {
-    const shW = 0.62 * W;
-    const pts = [[cx - shW * 0.86, torsoBot], [cx - shW, chin + 0.30 * HH], [cx - shW * 0.42, chin + 0.02 * HH],
-      [cx + shW * 0.42, chin + 0.02 * HH], [cx + shW, chin + 0.30 * HH], [cx + shW * 0.86, torsoBot]];
-    p.gradFill(pts, sh, shD, light); p.inkRing(pts, ow, thick);
-    // collar V
-    const cv = [[cx - 0.16 * W, chin + 0.04 * HH], [cx + 0.16 * W, chin + 0.04 * HH], [cx, chin + 0.34 * HH]];
-    p.poly(cv, FARMER.collar, 2.4 * u);
-    p.poly([[cx - 0.12 * W, chin + 0.08 * HH], [cx + 0.12 * W, chin + 0.08 * HH], [cx, chin + 0.30 * HH]], skin, 0);
-    // button placket
-    p.band([[cx, chin + 0.36 * HH], [cx, torsoBot - 6 * u]], mul(sh, [0.86, 0.88, 0.86]), 3.4 * u, 1.4 * u, "butt");
-    for (let i = 0; i < 3; i++) p.dot(cx, chin + 0.5 * HH + i * 0.17 * HH, 2.4 * u, "#f3ead6");
-  }
-
-  // ---- arms (rolled sleeves: short sleeve band, then bare forearm) ----
+  // ---- arms: shoulder -> elbow -> hand, one tapered curve per segment ----
   const arm = (side, pose) => {
-    const s = [cx + side * 0.60 * W, chin + 0.34 * HH];
-    const X = (k) => cx + side * (0.60 * W + k * u);
+    const s = S(side), X = (k) => tcx + side * (T.a * 1.1 + k * u);
     switch (pose) {
-      case "hoe": return { pts: [s, [X(26), s[1] - 0.16 * HH], [cx + 0.98 * W * 0.5, chin + 0.10 * HH]], front: false };
-      case "up": return { pts: [s, [X(20), s[1] - 0.28 * HH], [X(30), s[1] - 0.70 * HH]], front: false };
-      case "point": return { pts: [s, [X(30), s[1] + 0.02 * HH], [X(66), s[1] - 0.06 * HH]], front: false, finger: true };
-      case "hip": return { pts: [s, [X(20), s[1] + 0.26 * HH], [cx + side * 0.42 * W, torsoBot - 0.22 * HH]], front: false };
-      case "belly": return { pts: [s, [X(10), s[1] + 0.34 * HH], [cx + side * 0.22 * W, torsoBot - 0.28 * HH]], front: true };
-      default: return { pts: [s, [X(10), s[1] + 0.42 * HH], [X(8), torsoBot - 0.10 * HH]], front: false };
+      case "hoe": return { pts: [s, [X(10), s[1] + 0.40 * HH], [X(2), s[1] + 0.02 * HH]], front: false, grip: true };
+      case "up": return { pts: [s, [X(14), s[1] - 0.30 * HH], [X(22), s[1] - 0.75 * HH]], front: false };
+      case "point": return { pts: [s, [X(28), s[1] - 0.02 * HH], [X(62), s[1] - 0.10 * HH]], front: false, finger: true };
+      case "hip": return { pts: [s, [X(26), s[1] + 0.28 * HH], [tcx + side * T.a * 0.98, torsoBot - 0.16 * HH]], front: false };
+      case "belly": return { pts: [s, [X(8), s[1] + 0.45 * HH], [tcx + side * 0.25 * T.a, torsoBot - 0.35 * HH]], front: true };
+      case "wave": return { pts: [s, [X(16), s[1] - 0.20 * HH], [X(30), s[1] - 0.62 * HH]], front: false };
+      case "reach": return { pts: [s, [X(42), s[1] - 0.12 * HH], [X(82), s[1] - 0.50 * HH]], front: false };
+      default: return { pts: [s, [X(4), s[1] + 0.48 * HH], [X(3), chin + 1.04 * HH]], front: false };
     }
   };
   const arms = [arm(-1, L), arm(1, R)];
-  for (const a of arms) {
-    const [s, mid, hand] = a.pts;
-    // sleeve: shoulder to elbow, in shirt colour
-    p.stroke([s, mid], 13 * u, sh);
-    p.band([[(s[0] + mid[0]) / 2, (s[1] + mid[1]) / 2], mid], FARMER.cuff, 13 * u, 2.2 * u, "butt");
-    // bare forearm
-    p.stroke([mid, hand], 9 * u, skin);
-    p.dot(hand[0], hand[1], 5.4 * u, skin);
-    if (a.finger) {
-      const dx = hand[0] - mid[0], dy = hand[1] - mid[1], l = Math.hypot(dx, dy);
-      p.stroke([[hand[0], hand[1]], [hand[0] + dx / l * 13 * u, hand[1] + dy / l * 13 * u]], 2.6 * u, skin);
-    }
+  const drawArm = (a) => {
+    const [sh, el, hd] = a.pts;
+    // rolled sleeve down to the elbow, then bare forearm: two tapered curves
+    const mid = [(sh[0] + el[0]) / 2, (sh[1] + el[1]) / 2], mid2 = [(el[0] + hd[0]) / 2, (el[1] + hd[1]) / 2];
+    p.dot(sh[0], sh[1], 7.4 * u, INK); p.dot(sh[0], sh[1], 6.6 * u, armCol);       // sleeve cap at the shoulder
+    p.stroke(curve(sh, mid, el), 8.6 * u + 3, INK); p.stroke(curve(sh, mid, el), 8.6 * u, armCol);
+    p.stroke([el, mid2, hd], 6 * u + 3, INK); p.stroke([el, mid2, hd], 6 * u, skin);
+    p.dot(el[0], el[1], 4.2 * u + 2, INK); p.dot(el[0], el[1], 4.2 * u, FARMER.cuff);   // rolled cuff at the elbow
+    p.dot(hd[0], hd[1], 5.6 * u + 2, INK); p.dot(hd[0], hd[1], 5.6 * u, skin);         // hand
+    if (a.finger) { const dx = hd[0] - el[0], dy = hd[1] - el[1], l = Math.hypot(dx, dy) || 1; p.stroke([hd, [hd[0] + dx / l * 13 * u, hd[1] + dy / l * 13 * u]], 2.4 * u, skin); }
+    if (a.grip) p.stroke([[hd[0] - 6 * u, hd[1] + 5 * u], [hd[0] + 6 * u, hd[1] - 3 * u]], 3 * u, skin);
+  };
+
+  // ---- cangkul (hoe), behind the body: the handle runs up past the right hand ----
+  const RH = arms[1].pts[2];
+  if (R === "hoe") {
+    const top = [RH[0] + 0.30 * W, RH[1] - 1.30 * HH], bot = [RH[0] - 0.10 * W, sole - 6 * u];
+    p.band([bot, top], FARMER.wood, 6.4 * u, 2 * u, "round");
+    const bl = [[top[0] - 15 * u, top[1] + 9 * u], [top[0] + 28 * u, top[1] - 24 * u], [top[0] + 42 * u, top[1] + 5 * u], [top[0] + 1 * u, top[1] + 31 * u]];
+    p.poly(bl, FARMER.iron, 2.8 * u);
+    p.poly([[top[0] + 6 * u, top[1] + 14 * u], [top[0] + 27 * u, top[1] - 5 * u], [top[0] + 33 * u, top[1] + 8 * u]], FARMER.ironDark, 0);
   }
 
-  // ---- head + face ----
+  // ---- legs: hip -> knee -> foot, with a walk cycle (swing, knee bend, heel/toe) ----
+  for (const side of [-1, 1]) {
+    const hx = cx + side * 18 * u;
+    const ph = (step + (side > 0 ? 0.5 : 0)) % 1;
+    const sw = step ? Math.sin(Math.PI * 2 * ph) : 0;                 // +1 forward, -1 back
+    const lift = step ? Math.max(0, Math.sin(Math.PI * 2 * ph)) * 14 * u : 0;
+    const fx = hx + side * 8 * u + sw * 13 * u;
+    const fy = sole - lift;
+    const mx = (hx + fx) / 2 + side * 2 * u;
+    const my = (hipY + fy) / 2;
+    const knee = [mx + sw * 4 * u, my - lift * 0.55];                  // the knee leads the foot
+    const th = curve([hx, hipY], [(hx + knee[0]) / 2, (hipY + knee[1]) / 2], knee);
+    const sh2 = curve(knee, [(knee[0] + fx) / 2, (knee[1] + fy) / 2], [fx, fy]);
+    p.stroke(th, 9 * u + 3, INK); p.stroke(th, 9 * u, legCol);
+    p.stroke(sh2, 7.4 * u + 3, INK); p.stroke(sh2, 7.4 * u, legCol);
+    p.dot(knee[0], knee[1], 4.4 * u + 2, INK); p.dot(knee[0], knee[1], 4.4 * u, legCol);   // knee joint
+    // rolled cuff above the ankle, then the bare foot
+    p.stroke([[fx - 4 * u, fy - 10 * u], [fx + 4 * u, fy - 10 * u]], 9.4 * u + 3, INK);
+    p.stroke([[fx - 4 * u, fy - 10 * u], [fx + 4 * u, fy - 10 * u]], 9.4 * u, FARMER.cuff);
+    p.stroke([[fx - 3 * u, fy], [fx + side * 14 * u, fy + 0.5 * u]], 8 * u + 3, INK);
+    p.stroke([[fx - 3 * u, fy], [fx + side * 14 * u, fy + 0.5 * u]], 8 * u, skin);
+    p.stroke([[fx + side * 9 * u, fy - 2 * u], [fx + side * 11 * u, fy - 1 * u]], 1.6 * u, FARMER.skinShade);
+  }
+
+  // ---- arms behind the body, then the shirt, then the arms in front ----
+  for (const a of arms) if (!a.front) drawArm(a);
+  p.gradFill(tp, FARMER.shirt, FARMER.shirtShade, light);
+  p.clip(tp, () => {
+    // soft fold under the chest
+    p.stroke([[tcx - T.a * 0.7, torsoBot - 0.30 * HH], [tcx + T.a * 0.7, torsoBot - 0.26 * HH]], 2.2 * u, FARMER.shirtShade);
+  });
+  p.poly(tp, null, ow);
+  // collar V and buttons, following the body
   {
+    const vTop = chin + 0.05 * HH, vBot = chin + 0.42 * HH;
+    p.poly([[tcx - 0.15 * W, vTop], [tcx + 0.15 * W, vTop], [tcx, vBot]], skin, 2.4 * u);
+    p.stroke([[tcx - 0.15 * W, vTop], [tcx, vBot], [tcx + 0.15 * W, vTop]], 4.4 * u, FARMER.collar);
+    for (let i = 0; i < 3; i++) p.dot(tcx, vBot + 0.10 * HH + i * 0.15 * HH, 2.3 * u, FARMER.button);
+  }
+  for (const a of arms) if (a.front) drawArm(a);
+  if (R === "hoe") { const hd = arms[1].pts[2]; p.stroke([[hd[0] - 6 * u, hd[1] + 5 * u], [hd[0] + 6 * u, hd[1] - 3 * u]], 3 * u, skin); }
+
+  // ---- neck, head, face ----
+  {
+    const nk = [[cx - 0.11 * W, chin + 0.06 * HH], [cx + 0.11 * W, chin + 0.06 * HH],
+      [cx + 0.09 * W, hc + 0.80 * H.b], [cx - 0.09 * W, hc + 0.80 * H.b]];
+    p.gradFill(nk, skin, FARMER.skinShade, light); p.inkRing(nk, ow * 0.8, thick);
     const hp = blobPts(cx, hc, { a: H.a, b: H.b, nTop: 2.2, nBot: 2.1, egg: 0.12, asym: 0, rot: 0, noise: 0.004, seed: seed + 4 });
     p.gradFill(hp, skin, FARMER.skinShade, light); p.inkRing(hp, ow, thick);
-    // ear
     p.ell(cx - facing * 0.92 * H.a, hc + 0.06 * H.b, 0.10 * H.a, 0.13 * H.b, skin, 2.6 * u);
     faceFront(p, cx, hc, W, expr, facing, look, lid, false, skin, moustache, false);
-    // neck
-    p.poly(rrect(cx - 0.13 * W, hc + 0.72 * H.b, cx + 0.13 * W, chin + 0.06 * HH, 4 * u), skin, 2.6 * u);
   }
 
   // ---- caping: wide conical straw hat ----
   {
     const ry = hc - 0.30 * H.b, rr = 1.62 * H.a, rr2 = 0.62 * H.a;
-    const slide = capingTilt * 0.022 * W;   // a slight tilt of the hat, drawn as a sideways shift
-    // underside rim (seen from below at the edges)
-    const hx = cx + (typeof slide === 'number' ? slide : 0);
+    const hx = cx + (typeof capingTilt === "number" ? capingTilt * 0.022 * W : 0);
     const under = [...ellPts(hx, ry + 6 * u, rr, rr * 0.30, 180, 360, 0, 40), [hx + rr, ry + 6 * u], [hx - rr, ry + 6 * u]];
     p.gradFill(under, FARMER.capingUnder, mul(FARMER.capingUnder, [0.7, 0.72, 0.78]), light);
     p.inkRing(under, ow * 1.1, thick);
-    // top cone
     const top = [...ellPts(hx, ry, rr, rr * 0.30, 180, 360, 0, 40), [hx + rr2, ry - 0.34 * H.b], [hx - rr2, ry - 0.34 * H.b]];
     p.gradFill(top, FARMER.caping, FARMER.capingUnder, light); p.inkRing(top, ow * 1.1, thick);
-    // woven spokes
     p.clip(top, () => {
       for (let i = -4; i <= 4; i++) p.stroke([[hx + i * 0.16 * rr, ry + 4 * u], [hx + i * 0.10 * rr, ry - 0.32 * H.b]], 1.6 * u, FARMER.capingLine);
       p.stroke(ellPts(hx, ry - 0.12 * H.b, 0.86 * rr, 0.14 * H.b, 200, 340, 0, 24), 1.6 * u, FARMER.capingLine);
     });
-    // knob at the peak
     p.dot(hx, ry - 0.35 * H.b, 5.5 * u, FARMER.capingTop);
   }
 };
