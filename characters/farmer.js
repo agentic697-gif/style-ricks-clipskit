@@ -19,24 +19,24 @@ export const farmerFront = (p, opts = {}) => {
     bob = 0, step = 0, light = rad(-120), capingTilt = 0, moustache = "#4a3524" } = opts;
   const lid = lidOf(blink), skin = FARMER.skin;
   const H = headBlob(seed, 118, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
-  const torsoL = 1.08, legsL = 1.38, sole = 975;
+  const torsoL = 1.06, legsL = 1.24, sole = 975;
   const torsoBot = sole - legsL * HH - bob * HH, chin = torsoBot - torsoL * HH, hc = chin - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u, cx = 300;
   const legCol = FARMER.trouser, armCol = FARMER.shirt;
 
   // ---- torso: the kit's organic blob, wider at the chest, narrower at the waist ----
-  const T = { a: (0.46 * W) / 1.06, b: 0.5 * ((torsoBot + 0.14 * HH) - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.6, egg: 0.12, asym: 0.04 * facing, rot: 0, noise: 0.006, seed: seed + 7 };
-  const tcx = cx + 3 * u * facing, tcy = (torsoBot + 0.14 * HH) - T.b, tp = blobPts(tcx, tcy, T);
+  const T = { a: (0.47 * W) / 1.06, b: 0.5 * ((torsoBot + 0.26 * HH) - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.9, egg: 0.10, asym: 0.04 * facing, rot: 0, noise: 0.006, seed: seed + 7 };
+  const tcx = cx + 3 * u * facing, tcy = (torsoBot + 0.26 * HH) - T.b, tp = blobPts(tcx, tcy, T);
   const S = (side) => [tcx + side * 0.94 * T.a, chin + 0.16 * HH];
 
   // ---- arms: shoulder -> elbow -> hand, one tapered curve per segment ----
   const arm = (side, pose) => {
     const s = S(side), X = (k) => tcx + side * (T.a * 1.1 + k * u);
     switch (pose) {
-      case "hoe": return { pts: [s, [X(10), s[1] + 0.40 * HH], [X(2), s[1] + 0.02 * HH]], front: false, grip: true };
+      case "hoe": return { pts: [s, [X(10), s[1] + 0.40 * HH], [X(2), s[1] + 0.02 * HH]], front: true, grip: true };
       case "up": return { pts: [s, [X(14), s[1] - 0.30 * HH], [X(22), s[1] - 0.75 * HH]], front: false };
       case "point": return { pts: [s, [X(28), s[1] - 0.02 * HH], [X(62), s[1] - 0.10 * HH]], front: false, finger: true };
-      case "hip": return { pts: [s, [X(26), s[1] + 0.28 * HH], [tcx + side * T.a * 0.98, torsoBot - 0.16 * HH]], front: false };
+      case "hip": return { pts: [s, [X(26), s[1] + 0.28 * HH], [tcx + side * T.a * 0.98, torsoBot - 0.16 * HH]], front: true };
       case "belly": return { pts: [s, [X(8), s[1] + 0.45 * HH], [tcx + side * 0.25 * T.a, torsoBot - 0.35 * HH]], front: true };
       case "wave": return { pts: [s, [X(16), s[1] - 0.20 * HH], [X(30), s[1] - 0.62 * HH]], front: false };
       case "reach": return { pts: [s, [X(42), s[1] - 0.12 * HH], [X(82), s[1] - 0.50 * HH]], front: false };
@@ -46,15 +46,23 @@ export const farmerFront = (p, opts = {}) => {
   const arms = [arm(-1, L), arm(1, R)];
   const drawArm = (a) => {
     const [sh, el, hd] = a.pts;
-    // rolled sleeve down to the elbow, then bare forearm: two tapered curves
-    const mid = [(sh[0] + el[0]) / 2, (sh[1] + el[1]) / 2], mid2 = [(el[0] + hd[0]) / 2, (el[1] + hd[1]) / 2];
-    p.dot(sh[0], sh[1], 7.4 * u, INK); p.dot(sh[0], sh[1], 6.6 * u, armCol);       // sleeve cap at the shoulder
-    p.stroke(curve(sh, mid, el), 8.6 * u + 3, INK); p.stroke(curve(sh, mid, el), 8.6 * u, armCol);
-    p.stroke([el, mid2, hd], 6 * u + 3, INK); p.stroke([el, mid2, hd], 6 * u, skin);
-    p.dot(el[0], el[1], 4.2 * u + 2, INK); p.dot(el[0], el[1], 4.2 * u, FARMER.cuff);   // rolled cuff at the elbow
-    p.dot(hd[0], hd[1], 5.6 * u + 2, INK); p.dot(hd[0], hd[1], 5.6 * u, skin);         // hand
-    if (a.finger) { const dx = hd[0] - el[0], dy = hd[1] - el[1], l = Math.hypot(dx, dy) || 1; p.stroke([hd, [hd[0] + dx / l * 13 * u, hd[1] + dy / l * 13 * u]], 2.4 * u, skin); }
-    if (a.grip) p.stroke([[hd[0] - 6 * u, hd[1] + 5 * u], [hd[0] + 6 * u, hd[1] - 3 * u]], 3 * u, skin);
+    const eb = [el[0] + (hd[0] - el[0]) * 0.18, el[1] + (hd[1] - el[1]) * 0.18];
+    const seg1 = curve(sh, [(sh[0] + el[0]) / 2, (sh[1] + el[1]) / 2], el);        // shoulder -> elbow
+    const seg2 = curve(el, [(eb[0] + hd[0]) / 2, (eb[1] + hd[1]) / 2], hd);        // elbow -> hand
+    p.stroke(seg1, 12 * u + 3, INK); p.stroke(seg2, 9 * u + 3, INK);
+    p.stroke(seg1, 12 * u, armCol);                                                // rolled sleeve
+    p.stroke(seg2, 9 * u, skin);                                                   // bare forearm
+    const dx = hd[0] - el[0], dy = hd[1] - el[1], L = Math.hypot(dx, dy) || 1;
+    const nx = -dy / L, ny = dx / L;
+    p.stroke([[el[0] - nx * 6 * u, el[1] - ny * 6 * u], [el[0] + nx * 6 * u, el[1] + ny * 6 * u]], 5 * u, FARMER.cuff);
+    p.stroke([[sh[0] + nx * 6 * u, sh[1] + ny * 6 * u + 4 * u], [sh[0] + nx * 8 * u + 4 * u, sh[1] + ny * 8 * u + 11 * u]], 2 * u, FARMER.shirtShade);
+    p.ell(hd[0], hd[1], 5.8 * u, 6.6 * u, skin, 2.6 * u);
+    const dir = Math.atan2(dy, dx);
+    for (let i = -1; i <= 1; i++) {
+      const ang = dir + i * 0.30;
+      p.stroke([[hd[0], hd[1]], [hd[0] + Math.cos(ang) * 10 * u, hd[1] + Math.sin(ang) * 10 * u]], 2.6 * u, skin);
+    }
+    p.stroke([[hd[0], hd[1]], [hd[0] + Math.cos(dir - 1.2) * 8 * u, hd[1] + Math.sin(dir - 1.2) * 8 * u]], 3 * u, skin);
   };
 
   // ---- cangkul (hoe), behind the body: the handle runs up past the right hand ----
@@ -69,23 +77,22 @@ export const farmerFront = (p, opts = {}) => {
 
   // ---- legs: hip -> knee -> foot, with a walk cycle (swing, knee bend, heel/toe) ----
   for (const side of [-1, 1]) {
-    const hx = cx + side * 18 * u;
+    const hx = cx + side * 17 * u;
     const ph = (step + (side > 0 ? 0.5 : 0)) % 1;
     const sw = step ? Math.sin(Math.PI * 2 * ph) : 0;                 // +1 forward, -1 back
     const lift = step ? Math.max(0, Math.sin(Math.PI * 2 * ph)) * 14 * u : 0;
     const fx = hx + side * 8 * u + sw * 13 * u;
     const fy = sole - lift;
-    const mx = (hx + fx) / 2 + side * 2 * u;
+    const mx = (hx + fx) / 2 + side * 1 * u;
     const my = (hipY + fy) / 2;
     const knee = [mx + sw * 4 * u, my - lift * 0.55];                  // the knee leads the foot
-    const th = curve([hx, hipY], [(hx + knee[0]) / 2, (hipY + knee[1]) / 2], knee);
-    const sh2 = curve(knee, [(knee[0] + fx) / 2, (knee[1] + fy) / 2], [fx, fy]);
-    p.stroke(th, 9 * u + 3, INK); p.stroke(th, 9 * u, legCol);
-    p.stroke(sh2, 7.4 * u + 3, INK); p.stroke(sh2, 7.4 * u, legCol);
-    p.dot(knee[0], knee[1], 4.4 * u + 2, INK); p.dot(knee[0], knee[1], 4.4 * u, legCol);   // knee joint
+    const seg1 = curve([hx, hipY], [(hx + knee[0]) / 2, (hipY + knee[1]) / 2], knee);          // thigh
+    const seg2 = curve(knee, [(knee[0] + fx) / 2, (knee[1] + fy) / 2], [fx, fy]);              // calf
+    p.stroke(seg1, 12 * u + 3, INK); p.stroke(seg2, 9 * u + 3, INK);
+    p.stroke(seg1, 12 * u, legCol);
+    p.stroke(seg2, 9 * u, legCol);
     // rolled cuff above the ankle, then the bare foot
-    p.stroke([[fx - 4 * u, fy - 10 * u], [fx + 4 * u, fy - 10 * u]], 9.4 * u + 3, INK);
-    p.stroke([[fx - 4 * u, fy - 10 * u], [fx + 4 * u, fy - 10 * u]], 9.4 * u, FARMER.cuff);
+    p.stroke([[fx - 5 * u, fy - 11 * u], [fx + 5 * u, fy - 11 * u]], 6 * u, FARMER.cuff);
     p.stroke([[fx - 3 * u, fy], [fx + side * 14 * u, fy + 0.5 * u]], 8 * u + 3, INK);
     p.stroke([[fx - 3 * u, fy], [fx + side * 14 * u, fy + 0.5 * u]], 8 * u, skin);
     p.stroke([[fx + side * 9 * u, fy - 2 * u], [fx + side * 11 * u, fy - 1 * u]], 1.6 * u, FARMER.skinShade);
@@ -134,5 +141,12 @@ export const farmerFront = (p, opts = {}) => {
       p.stroke(ellPts(hx, ry - 0.12 * H.b, 0.86 * rr, 0.14 * H.b, 200, 340, 0, 24), 1.6 * u, FARMER.capingLine);
     });
     p.dot(hx, ry - 0.35 * H.b, 5.5 * u, FARMER.capingTop);
+    // caping cord: a small knot and two short tails at the brim edge
+    {
+      const kx = hx + 0.86 * H.a, ky = ry + 2 * u;
+      p.stroke([[kx - 6 * u, ky - 2 * u], [kx + 6 * u, ky + 6 * u]], 2.4 * u, FARMER.capingLine);
+      p.stroke([[kx + 2 * u, ky + 4 * u], [kx + 10 * u, ky + 16 * u]], 2.2 * u, FARMER.capingLine);
+      p.dot(kx + 1 * u, ky + 3 * u, 3.4 * u, FARMER.capingLine);
+    }
   }
 };
