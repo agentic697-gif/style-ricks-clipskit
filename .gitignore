@@ -15,3 +15,7 @@ __pycache__/
 projects/*/voice_tight.wav
 projects/*/bed.wav
 projects/*/mix.wav
+projects/*/voice_tight.wav
+projects/*/mix.wav
+projects/*/bed.wav
+work/
