@@ -105,13 +105,59 @@ def main():
             k = (i - s0) / max(1, (s1 - s0))
             out_buf[i] *= max(0.0, 1.0 - k * 1.6)
 
+
+    # ---------------- SFX layer (synthesised) ----------------
+    if '--sfx' in sys.argv:
+        def noise_burst(t0, dur, gain, lp=0.5, hp=False):
+            s0 = int(t0 * SR); ln = int(dur * SR); st = 0.0
+            for k in range(ln):
+                if s0 + k >= N: break
+                st += lp * (random.uniform(-1, 1) - st)
+                env = math.exp(-6.0 * (k / SR))
+                out_buf[s0 + k] += gain * env * (st if not hp else random.uniform(-1, 1) - st)
+        def ting(t0, f=1850, gain=0.05):
+            s0 = int(t0 * SR); ln = int(0.5 * SR)
+            for k in range(ln):
+                if s0 + k >= N: break
+                t = k / SR
+                out_buf[s0 + k] += gain * math.exp(-9 * t) * (math.sin(2 * math.pi * f * t) + 0.4 * math.sin(2 * math.pi * f * 1.51 * t))
+        def thump(t0, gain=0.5):
+            s0 = int(t0 * SR); ln = int(0.3 * SR); ph = 0.0
+            for k in range(ln):
+                if s0 + k >= N: break
+                t = k / SR; f = 60 * math.exp(-6 * t) + 28; ph += 2 * math.pi * f / SR
+                out_buf[s0 + k] += gain * math.exp(-11 * t) * math.sin(ph)
+        def riser(t0, dur=0.9, gain=0.16):
+            s0 = int(t0 * SR); ln = int(dur * SR); st = 0.0
+            for k in range(ln):
+                if s0 + k >= N: break
+                u = k / ln
+                st += (0.02 + 0.5 * u) * (random.uniform(-1, 1) - st)
+                out_buf[s0 + k] += gain * (u ** 2) * st
+        for t0, t1 in ((0.3, 5.4), (12.2, 13.8), (16.0, 17.2)):
+            t = t0
+            while t < t1:
+                noise_burst(t, 0.14, 0.20, 0.32); t += 0.42
+        for t0 in (1.1, 3.5, 12.9, 23.4, 30.2): noise_burst(t0, 0.26, 0.10, 0.6)
+        for t0 in (4.0, 8.5, 22.0, 25.0, 60.0): noise_burst(t0, 1.6, 0.07, 0.12)
+        for t0 in (6.4, 9.0, 11.5, 14.0, 16.5):
+            noise_burst(t0, 1.2, 0.06, 0.08); noise_burst(t0 + 0.5, 0.7, 0.04, 0.03)
+        for t0 in (47.4, 48.5, 49.1, 50.2): noise_burst(t0, 0.22, 0.11, 0.85, hp=True)
+        for t0 in (39.6, 40.3, 45.9, 52.5): ting(t0)
+        hb = 28.0; step = 0.85
+        while hb < 38.0:
+            thump(hb, 0.42); thump(hb + 0.17, 0.26); hb += step; step = max(0.45, step - 0.06)
+        for t0 in (5.3, 21.6, 60.6): riser(t0)
+        s0 = int(65.25 * SR); s1 = int(65.95 * SR)
+        for i in range(max(0, s0), min(N, s1)): out_buf[i] = 0.0
+
     # --- ducking under the voice (attack ~40 ms, release ~350 ms) ---
     g = 1.0
     atk = math.exp(-win / 0.04); rel = math.exp(-win / 0.35)
     for i in range(N):
         t = i / SR
         e = env[min(len(env) - 1, int(t / win))]
-        target = 1.0 - 0.82 * min(1.0, e * 1.6)
+        target = 1.0 - 0.78 * min(1.0, e * 1.6)
         k = atk if target < g else rel
         g = target + (g - target) * k
         out_buf[i] *= max(0.16, g)
