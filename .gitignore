@@ -12,3 +12,4 @@ __pycache__/
 !projects/*/voice.wav
 !projects/*/voice.mp3
 !projects/*/voice_tight.wav
+projects/*/voice_tight.wav
