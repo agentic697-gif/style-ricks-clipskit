@@ -52,7 +52,9 @@ PY
 
 FPS=$(python3 -c "import re;print(re.search(r'FPS\s*=\s*([\d.]+)', open('projects/${PROJECT}/web/story.js').read()).group(1))")
 
-ffmpeg -y -framerate "$FPS" -i "$WORK/frames/f%04d.jpg" -i "projects/${PROJECT}/voice_tight.wav" \
+AUD="projects/${PROJECT}/voice_tight.wav"
+[ -f "projects/${PROJECT}/mix.wav" ] && AUD="projects/${PROJECT}/mix.wav"   # voice + sound design bed
+ffmpeg -y -framerate "$FPS" -i "$WORK/frames/f%04d.jpg" -i "$AUD" \
   -filter_complex "[0:v]format=gbrp,split[a][b];[b]curves=all='0/0 0.5/0 1/1',gblur=sigma=20[g];[a][g]blend=all_mode=screen:all_opacity=0.4,format=yuv420p,ass=projects/${PROJECT}/captions.ass:fontsdir=tools/fonts[v]" \
   -map "[v]" -map 1:a -c:v libx264 -preset medium -crf 18 -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT"
 
