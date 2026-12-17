@@ -108,7 +108,7 @@ const MT = {
   bushD: toon({ color: '#456e34' }),
   glass: new THREE.MeshBasicMaterial({ color: '#dff0ff' }),
   lamp: new THREE.MeshBasicMaterial({ color: '#ffe6b0' }),
-  road: texM(P.dirt(9), 8, 8, '#6a6a72'),
+  road: Object.assign(texM(P.dirt(9), 8, 8, '#6a6a72'), { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
   wall: texM(P.plaster(18, 34), 2, 2, '#d8c8a8'),
 };
 const signTex = (lines, o = {}) => {
@@ -155,7 +155,7 @@ const lamp = (x, y, z, base = 2.4) => {
 }
 const SX = -44;
 {
-  add(new THREE.PlaneGeometry(60, 40), MT.road, SX, 0.01, 0, world).rotation.x = -Math.PI / 2;
+  add(new THREE.PlaneGeometry(60, 40), MT.road, SX, 0.035, 0, world).rotation.x = -Math.PI / 2;
   for (let i = 0; i < 4; i++) {
     add(tbox(4, 6 + i % 2, 4, 2), MT.plaster, SX - 12 + i * 7, 3 + (i % 2), -10 - (i % 3), world);
     add(tbox(1.0, 1.2, 0.1, 1), MT.glass, SX - 12 + i * 7, 3.4, -7.9 - (i % 3), world).castShadow = false;
@@ -167,7 +167,7 @@ const SX = -44;
 const BX = 44;
 {
   const g = new THREE.Group(); g.position.set(BX, 0, 0); world.add(g);
-  add(tbox(9, 0.2, 7, 2), MT.plank, 0, -0.1, 0, g);
+  add(tbox(9, 0.2, 7, 2), MT.plank, 0, 0.02, 0, g);
   add(tbox(9, 3.2, 0.2, 2), MT.wall, 0, 1.6, -3.5, g);
   for (const sx of [-1, 1]) add(tbox(0.2, 3.2, 7, 2), MT.wall, sx * 4.5, 1.6, 0, g);
   add(tbox(9, 0.2, 7, 2), MT.plank, 0, 3.2, 0, g);
