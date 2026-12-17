@@ -25,7 +25,11 @@ export const farmerFront = (p, opts = {}) => {
   const HAT = outfit.caping !== false;
   const H = headBlob(seed, 118, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const torsoL = 1.06, legsL = 1.24, sole = 975;
-  const torsoBot = sole - legsL * HH - bob * HH, chin = torsoBot - torsoL * HH, hc = chin - H.b, hipY = torsoBot - 0.12 * HH;
+  const walkPh = step ? Math.sin(Math.PI * 2 * step) : 0;          // +1 one leg forward, -1 the other
+  const autoBob = step ? -0.015 * (1 - Math.abs(Math.cos(Math.PI * 2 * step))) : 0;   // the body dips as the legs spread
+  const torsoBot = sole - legsL * HH - (bob + autoBob) * HH, chin = torsoBot - torsoL * HH, hipY = torsoBot - 0.12 * HH;
+  const hc = chin - H.b + walkPh * 1.8 * u;                        // the head nods with the step
+  const hatTilt = capingTilt !== 0 ? capingTilt : (step ? walkPh * 2.6 : 0);   // the caping lags behind the head
   const thick = thickAngle(light), ow = 5 * u, cx = 300;
   const legCol = outfit.trouser || FARMER.trouser, armCol = SHIRT;
 
@@ -39,19 +43,23 @@ export const farmerFront = (p, opts = {}) => {
   const arm = (side, pose) => {
     const s = S(side), X = (k) => tcx + side * (T.a * 1.1 + k * u);
     switch (pose) {
-      case "hoe": return { pts: [s, [X(10), s[1] + 0.40 * HH], [X(2), s[1] + 0.02 * HH]], front: true, grip: true };
-      case "up": return { pts: [s, [X(14), s[1] - 0.30 * HH], [X(22), s[1] - 0.75 * HH]], front: false };
-      case "point": return { pts: [s, [X(28), s[1] - 0.02 * HH], [X(62), s[1] - 0.10 * HH]], front: false, finger: true };
-      case "hip": return { pts: [s, [X(22), s[1] + 0.30 * HH], [tcx + side * T.a * 0.95, torsoBot - 0.30 * HH]], front: true };
-      case "belly": return { pts: [s, [X(8), s[1] + 0.45 * HH], [tcx + side * 0.25 * T.a, torsoBot - 0.35 * HH]], front: true };
-      case "wave": return { pts: [s, [X(16), s[1] - 0.20 * HH], [X(30), s[1] - 0.62 * HH]], front: false };
-      case "reach": return { pts: [s, [X(42), s[1] - 0.12 * HH], [X(82), s[1] - 0.50 * HH]], front: false };
-      default: return { pts: [s, [X(4), s[1] + 0.48 * HH], [X(3), chin + 1.04 * HH]], front: false };
+      case "hoe": return { side, pts: [s, [X(10), s[1] + 0.40 * HH], [X(2), s[1] + 0.02 * HH]], front: true, grip: true };
+      case "up": return { side, pts: [s, [X(14), s[1] - 0.30 * HH], [X(22), s[1] - 0.75 * HH]], front: false };
+      case "point": return { side, pts: [s, [X(28), s[1] - 0.02 * HH], [X(62), s[1] - 0.10 * HH]], front: false, finger: true };
+      case "hip": return { side, pts: [s, [X(22), s[1] + 0.30 * HH], [tcx + side * T.a * 0.95, torsoBot - 0.30 * HH]], front: true };
+      case "belly": return { side, pts: [s, [X(8), s[1] + 0.45 * HH], [tcx + side * 0.25 * T.a, torsoBot - 0.35 * HH]], front: true };
+      case "wave": return { side, pts: [s, [X(16), s[1] - 0.20 * HH], [X(30), s[1] - 0.62 * HH]], front: false };
+      case "reach": return { side, pts: [s, [X(42), s[1] - 0.12 * HH], [X(82), s[1] - 0.50 * HH]], front: false };
+      default: return { side, pts: [s, [X(4), s[1] + 0.48 * HH], [X(3), chin + 1.04 * HH]], front: false };
     }
   };
   const arms = [arm(-1, L), arm(1, R)];
   const drawArm = (a) => {
-    const [sh, el, hd] = a.pts;
+    // opposite arm to leg: the left arm swings with the right leg
+    const so = (a.side < 0 ? 1 : -1) * walkPh * 6.2 * u;
+    const [sh0, el0, hd0] = a.pts;
+    const sh = [sh0[0], sh0[1] + a.side * walkPh * 1.7 * u];       // the shoulder line tips with the stride
+    const el = [el0[0], el0[1] + so], hd = [hd0[0], hd0[1] + so * 1.35];
     const eb = [el[0] + (hd[0] - el[0]) * 0.18, el[1] + (hd[1] - el[1]) * 0.18];
     const seg1 = curve(sh, [(sh[0] + el[0]) / 2, (sh[1] + el[1]) / 2], el);        // shoulder -> elbow
     const seg2 = curve(el, [(eb[0] + hd[0]) / 2, (eb[1] + hd[1]) / 2], hd);        // elbow -> hand
@@ -130,7 +138,7 @@ export const farmerFront = (p, opts = {}) => {
   // ---- caping: wide conical straw hat ----
   if (HAT) {
     const ry = hc - 0.30 * H.b, rr = 1.62 * H.a, rr2 = 0.62 * H.a;
-    const hx = cx + (typeof capingTilt === "number" ? capingTilt * 0.022 * W : 0);
+    const hx = cx + (typeof hatTilt === "number" ? hatTilt * 0.022 * W : 0);
     const under = [...ellPts(hx, ry + 6 * u, rr, rr * 0.30, 180, 360, 0, 40), [hx + rr, ry + 6 * u], [hx - rr, ry + 6 * u]];
     p.gradFill(under, FARMER.capingUnder, mul(FARMER.capingUnder, [0.7, 0.72, 0.78]), light);
     p.inkRing(under, ow * 1.1, thick);
@@ -149,4 +157,11 @@ export const farmerFront = (p, opts = {}) => {
       p.dot(kx + 1 * u, ky + 3 * u, 3.4 * u, FARMER.capingLine);
     }
   }
+};
+
+/** a small bird for the sky: two arcs, wing flap 0..1 */
+export const fxBird = (p, flap = 0) => {
+  const y = 500 + 26 * flap;
+  p.stroke([[180, y + 16], [248, y - 6], [300, y + 4]], 7, "#2b2b33");
+  p.stroke([[300, y + 4], [352, y - 6], [420, y + 16]], 7, "#2b2b33");
 };

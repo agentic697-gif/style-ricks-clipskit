@@ -117,6 +117,11 @@ export const camAt = (f) => {
     const t = smooth((f - K[i].f) / (K[i + 1].f - K[i].f)), a = K[i], b = K[i + 1];
     c = { pos: lerp3(a.pos, b.pos, t), look: lerp3(a.look, b.look, t), fov: lerp(a.fov, b.fov, t), roll: lerp(a.roll || 0, b.roll || 0, t) };
   }
+  // handheld: a slow, tiny wobble so nothing feels locked off
+  const hd = (k, amp, sd) => Math.sin(f * k + sd) * amp;
+  const dx = hd(0.031, 0.014, 1) + hd(0.079, 0.006, 4), dy = hd(0.043, 0.011, 2), dz = hd(0.027, 0.014, 3) + hd(0.061, 0.005, 5);
+  c.pos = [c.pos[0] + dx, c.pos[1] + dy, c.pos[2] + dz];
+  c.look = [c.look[0] + dx * 0.35, c.look[1] + dy * 0.5, c.look[2] + dz * 0.35];
   c.flash = 0;
   if (S.id === 'panen') c.shadowAt = [0, 0.5, 0];
   if (S.id === 'masih' || S.id === 'dirinya') c.shadowAt = [0, 0.5, 0];
@@ -221,6 +226,14 @@ export const actorsAt = (f, T) => {
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
+  // birds crossing the sky in the wide shots
+  if (['biasa', 'generasi', 'dirinya', 'panen'].includes(S.id)) {
+    for (let i = 0; i < 3; i++) {
+      const t0 = (f - S.a) / 30;
+      out.push(FX('bird' + i, (p) => T.fxBird(p, (Math.sin(f * 0.32 + i * 2) + 1) / 2),
+        [-13 + i * 4.5 + t0 * 0.5, 6.2 + i * 0.6 + Math.sin(t0 * 0.6 + i) * 0.25, -18 - i * 4], 0.75 + i * 0.12, { alpha: 0.85 }));
+    }
+  }
   if (S.id === 'subuh' || S.id === 'panen') {
     for (let i = 0; i < 5; i++) {
       const ph = ((f * 0.015 + i * 0.21) % 1);

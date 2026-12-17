@@ -94,7 +94,7 @@ const world = new THREE.Group(); scene.add(world);
 // still paddy water: the kit's water shader, slowed down and darkened for a field at dawn
 const waterU = { t: { value: 0 }, deep: { value: new THREE.Color('#1b3326') }, shal: { value: new THREE.Color('#31553f') }, glint: { value: new THREE.Color('#ffd9a0') } };
 const waterMat = new THREE.ShaderMaterial({
-  uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), ...waterU }, fog: true,
+  uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), ...waterU }, fog: true, transparent: true, depthWrite: false,
   vertexShader: `#include <fog_pars_vertex>
     varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vec4 mvPosition = viewMatrix*w; gl_Position = projectionMatrix*mvPosition;
     #include <fog_vertex>
@@ -108,67 +108,161 @@ const waterMat = new THREE.ShaderMaterial({
       vec3 c = mix(deep, shal, .3 + .5*n);
       float streak = smoothstep(.75, .82, noise(vW.xz*vec2(.9,.05) + vec2(0., -t*.1)));
       c = mix(c, glint, streak*.3);
-      gl_FragColor = vec4(c,1.);
+      gl_FragColor = vec4(c, 0.70);
       #include <fog_fragment>
     }`,
 });
 const water = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), waterMat);
+const bed = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), new THREE.MeshBasicMaterial({ color: '#1a241c' }));
+bed.rotation.x = -Math.PI / 2; bed.position.y = -0.9; bed.userData.ndSkip = true; scene.add(bed);
+water.renderOrder = 3;
 water.rotation.x = -Math.PI / 2; water.position.y = -0.07; water.userData.nd = waterNd; water.receiveShadow = false; scene.add(water);
 
 // field materials (same toon/material recipe as the kit)
+const swayU = { t: { value: 0 } };
+const addSway = (mat, amt) => {
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uTime = swayU.t;
+    sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+      `#include <begin_vertex>\n  float hh = max(0.0, position.y);\n  float ph = uTime * 1.35 - (instanceMatrix[3][0] * 0.34 + instanceMatrix[3][2] * 0.24);\n  float wv = sin(ph) * 0.62 + sin(ph * 1.9 + 1.7) * 0.38;\n  float amp = ${amt} * pow(hh, 1.35);\n  transformed.x += wv * amp;\n  transformed.z += (cos(ph * 0.8 + 0.6) * 0.55 + sin(ph * 2.3) * 0.25) * amp * 0.85;`);
+  };
+};
 const F = {
   soil: texM(P.dirt(31), 3, 3), bundTop: texM(P.grass(33), 5, 5),
-  riceA: toon({ color: '#7fae4e' }), riceB: toon({ color: '#5f8f3c' }), weed: toon({ color: '#93a04c' }),
+  riceA: toon({ color: '#ffffff', vertexColors: true, side: THREE.DoubleSide }), riceB: toon({ color: '#ffffff', vertexColors: true, side: THREE.DoubleSide }), weed: toon({ color: '#ffffff', vertexColors: true, side: THREE.DoubleSide }),
   trunk: toon({ color: '#6a4a32' }), leafA: toon({ color: '#4f7a38' }), leafB: toon({ color: '#3f6b32' }),
   hillNear: toon({ color: '#6f8f6a' }), hillFar: toon({ color: '#7d8fa0' }),
   thatch: texM(P.roof(34), 2, 2), post: toon({ color: '#6b4a2f' }),
 };
+addSway(F.riceA, '0.075'); addSway(F.riceB, '0.062'); addSway(F.weed, '0.045');
 
-// pematang: the raised dirt paths that divide the plots; the farmer walks the main one
-const BUND_H = 0.35, BUND_W = 1.0;
-const bund = (x, z, w, d) => {
-  add(tbox(w, BUND_H, d, 2), F.soil, x, BUND_H / 2 - 0.02, z, world);
-  add(tbox(w, 0.05, d * 0.96, 3), F.bundTop, x, BUND_H, z, world, { cast: false });
-};
-bund(0, 0, 40, BUND_W);
-for (const z of [-6.5, 6.5]) bund(0, z, 40, BUND_W * 0.8);
-for (const x of [-11, 11]) bund(x, 0, BUND_W * 0.7, 13.6);
-for (const x of [-20, 20]) bund(x, 0, BUND_W * 0.7, 13.6);
 
-// rice: instanced stalks in rows, two greens; no ink outline, no shadow casting (they are thin)
-{
-  const geo = new THREE.ConeGeometry(0.055, 0.95, 4);
-  const a = new THREE.InstancedMesh(geo, F.riceA, 1500), b = new THREE.InstancedMesh(geo, F.riceB, 1500);
-  const mtx = new THREE.Matrix4(), qt = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), eu = new THREE.Euler();
-  const r = P.rng(17);
-  let ia = 0, ib = 0;
-  for (let i = 0; i < 3600; i++) {
-    const z = (r() - 0.5) * 27, x = (r() - 0.5) * 44;
-    if (Math.abs(z) < 0.85 || Math.abs(Math.abs(z) - 6.5) < 0.7 || Math.abs(Math.abs(x) - 11) < 0.6 || Math.abs(Math.abs(x) - 20) < 0.6) continue;
-    const h = 0.7 + r() * 0.55;
-    pos.set(x, h / 2, z);
-    eu.set((r() - 0.5) * 0.14, r() * 6.28, (r() - 0.5) * 0.14);
-    qt.setFromEuler(eu); sc.set(1, h / 0.95, 1); mtx.compose(pos, qt, sc);
-    if (i % 2 === 0) { if (ia < 1500) a.setMatrixAt(ia++, mtx); } else if (ib < 1500) b.setMatrixAt(ib++, mtx);
+// ---------- rice: a clump is a fan of long thin curved leaves plus drooping panicles ----------
+function bladeFan(seed, nBlades, nPan, o = {}) {
+  const r = P.rng(seed), pos = [], col = [], idx = [];
+  const cBase = new THREE.Color(o.base || '#3d6a2c'), cTip = new THREE.Color(o.tip || '#b4d271'), cGrain = new THREE.Color(o.grain || '#cdbc78');
+  const strip = (pts, w0, w1, c0, c1) => {
+    const start = pos.length / 3;
+    for (let i = 0; i < pts.length; i++) {
+      const t = i / (pts.length - 1), p = pts[i];
+      const q = pts[Math.min(i + 1, pts.length - 1)], op = pts[Math.max(i - 1, 0)];
+      let dx = q[0] - op[0], dz = q[2] - op[2];
+      let l = Math.hypot(dx, dz);
+      if (l < 1e-5) { dx = 1; dz = 0; l = 1; }
+      dx /= l; dz /= l;
+      const sx = -dz, sz = dx, w = (w0 * (1 - t) + w1 * t) * 0.5;
+      pos.push(p[0] + sx * w, p[1], p[2] + sz * w, p[0] - sx * w, p[1], p[2] - sz * w);
+      const c = c0.clone().lerp(c1, Math.pow(t, 0.8));
+      col.push(c.r, c.g, c.b, c.r, c.g, c.b);
+      if (i > 0) { const a = start + (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
+  };
+  for (let b = 0; b < nBlades; b++) {
+    const az = (b / nBlades) * Math.PI * 2 + r() * 0.9;
+    const lean = 0.22 + r() * 0.52, h = (o.hMin || 0.6) + r() * (o.hVar || 0.5), segs = 3;
+    const pts = [];
+    for (let j = 0; j <= segs; j++) {
+      const t = j / segs, out = lean * Math.pow(t, 1.7);
+      pts.push([Math.cos(az) * out, h * t - 0.18 * lean * Math.pow(t, 3), Math.sin(az) * out]);
+    }
+    const k = 0.8 + r() * 0.35;
+    strip(pts, 0.028 + r() * 0.014, 0.004, cBase.clone().multiplyScalar(k), cTip.clone().multiplyScalar(0.88 + r() * 0.26));
   }
-  a.count = ia; b.count = ib;
-  for (const m of [a, b]) { m.castShadow = false; m.receiveShadow = false; m.userData.ndSkip = true; world.add(m); }
+  for (let k = 0; k < nPan; k++) {
+    const az = r() * Math.PI * 2, lean = 0.10 + r() * 0.18, h = (o.hMin || 0.6) + 0.22 + r() * 0.3;
+    const stem = [];
+    for (let j = 0; j <= 3; j++) { const t = j / 3; stem.push([Math.cos(az) * lean * t * t, h * t, Math.sin(az) * lean * t * t]); }
+    strip(stem, 0.012, 0.009, cBase.clone().multiplyScalar(0.95), cTip.clone().multiplyScalar(0.9));
+    const tip = stem[3], head = [];
+    for (let j = 0; j <= 3; j++) {
+      const t = j / 3;
+      head.push([tip[0] + Math.cos(az) * (0.03 + 0.13 * t), tip[1] - 0.02 - 0.19 * t * t, tip[2] + Math.sin(az) * (0.03 + 0.13 * t)]);
+    }
+    strip(head, 0.019, 0.009, cGrain, cGrain.clone().multiplyScalar(0.8));
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
 }
 
-// weeds along the bund edges ("yang tumbuh cuma rumput")
+// pematang: raised dirt paths with a lumpy, slightly sloped top
+const BUND_H = 0.35, BUND_W = 1.0;
+const bundTopGeo = (w, d, seed) => {
+  const g = new THREE.PlaneGeometry(w, d, Math.max(6, Math.round(w / 0.6)), Math.max(2, Math.round(d / 0.35)));
+  const p = g.attributes.position, r = P.rng(seed);
+  for (let i = 0; i < p.count; i++) {
+    const px = p.getX(i), py = p.getY(i);
+    p.setZ(i, Math.sin(px * 2.3 + seed) * 0.013 + Math.cos(py * 3.7 + seed * 0.7) * 0.011 + (r() - 0.5) * 0.016 + py * 0.012);
+  }
+  g.rotateX(-Math.PI / 2); g.computeVertexNormals(); return g;
+};
+const bund = (x, z, w, d, seed = 1) => {
+  add(tbox(w, BUND_H, d, 2), F.soil, x, BUND_H / 2 - 0.02, z, world);
+  add(bundTopGeo(w, d * 0.98, seed), F.bundTop, x, BUND_H - 0.004, z, world, { cast: false });
+};
+bund(0, 0, 40, BUND_W, 3);
+for (const z of [-6.5, 6.5]) bund(0, z, 40, BUND_W * 0.8, 5 + z);
+for (const x of [-11, 11]) bund(x, 0, BUND_W * 0.7, 13.6, 9 + x);
+for (const x of [-20, 20]) bund(x, 0, BUND_W * 0.7, 13.6, 13 + x);
+
+// the paddy: clumps of leaves, per-clump colour, swayed by a travelling wind wave
+const riceRefl = new THREE.Group(); riceRefl.scale.set(1, -1, 1); riceRefl.position.y = -0.14; world.add(riceRefl);
+{
+  const geoA = bladeFan(11, 10, 2), geoB = bladeFan(29, 11, 2);
+  const mtx = new THREE.Matrix4(), qt = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), eu = new THREE.Euler(), cc = new THREE.Color();
+  const r = P.rng(17), MAX = 1500;
+  const a = new THREE.InstancedMesh(geoA, F.riceA, MAX), b = new THREE.InstancedMesh(geoB, F.riceB, MAX);
+  let ia = 0, ib = 0;
+  const inPlot = (x, z) => !(Math.abs(z) < 0.95 || Math.abs(Math.abs(z) - 6.5) < 0.8 || Math.abs(Math.abs(x) - 11) < 0.7 || Math.abs(Math.abs(x) - 20) < 0.7);
+  for (let z = -13.6; z <= 13.6; z += 0.62) for (let x = -22; x <= 22; x += 0.6) {
+    const px = x + (r() - 0.5) * 0.3, pz = z + (r() - 0.5) * 0.3;
+    if (!inPlot(px, pz)) continue;
+    const s = 0.85 + r() * 0.4;
+    pos.set(px, -0.06, pz); eu.set(0, r() * 6.283, 0); qt.setFromEuler(eu); sc.set(s, s * (0.9 + r() * 0.3), s);
+    mtx.compose(pos, qt, sc);
+    const yellow = r() < 0.22;
+    if (r() < 0.5) {
+      if (ia >= MAX) continue;
+      a.setMatrixAt(ia, mtx);
+      cc.setHSL(yellow ? 0.15 : 0.235 + (r() - 0.5) * 0.045, yellow ? 0.42 : 0.4 + r() * 0.22, (yellow ? 0.55 : 0.5) + r() * 0.14);
+      a.setColorAt(ia, cc); ia++;
+    } else {
+      if (ib >= MAX) continue;
+      b.setMatrixAt(ib, mtx);
+      cc.setHSL(yellow ? 0.16 : 0.21 + (r() - 0.5) * 0.05, yellow ? 0.45 : 0.45 + r() * 0.2, (yellow ? 0.58 : 0.46) + r() * 0.16);
+      b.setColorAt(ib, cc); ib++;
+    }
+  }
+  a.count = ia; b.count = ib;
+  for (const m of [a, b]) {
+    m.castShadow = false; m.receiveShadow = false; m.userData.ndSkip = true; world.add(m);
+    const rf = new THREE.InstancedMesh(m.geometry, m.material, m.count);
+    rf.instanceMatrix = m.instanceMatrix; if (m.instanceColor) rf.instanceColor = m.instanceColor;
+    rf.castShadow = rf.receiveShadow = false; rf.userData.ndSkip = true; riceRefl.add(rf);
+  }
+  window.__rice = { ia, ib };
+}
+
+// short grass tufts and clods along the bund edges
 {
   const r = P.rng(23);
-  const g = new THREE.ConeGeometry(0.09, 0.42, 5);
-  const inst = new THREE.InstancedMesh(g, F.weed, 220);
+  const tuft = bladeFan(41, 5, 0, { hMin: 0.16, hVar: 0.22, base: '#4a7333', tip: '#a8c46a' });
+  const inst = new THREE.InstancedMesh(tuft, F.weed, 420);
+  const clod = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.06, 0), F.soil, 240);
   const mtx = new THREE.Matrix4(), qt = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), eu = new THREE.Euler();
-  for (let i = 0; i < 220; i++) {
-    const x = -2.5 + r() * 8.5, z = (r() < 0.5 ? -1 : 1) * (0.62 + r() * 0.28);
-    const h = 0.55 + r() * 0.7;
-    pos.set(x, BUND_H * 0.4 + h * 0.21, z);
-    eu.set((r() - 0.5) * 0.5, r() * 6.28, (r() - 0.5) * 0.5); qt.setFromEuler(eu); sc.set(1, h, 1);
-    mtx.compose(pos, qt, sc); inst.setMatrixAt(i, mtx);
+  for (let i = 0; i < 420; i++) {
+    const x = -3 + r() * 12, z = (r() < 0.5 ? -1 : 1) * (0.56 + r() * 0.3);
+    eu.set(0, r() * 6.283, 0); qt.setFromEuler(eu); sc.setScalar(0.7 + r() * 0.7);
+    pos.set(x, BUND_H - 0.01, z); mtx.compose(pos, qt, sc); inst.setMatrixAt(i, mtx);
   }
-  inst.castShadow = false; inst.userData.ndSkip = true; world.add(inst);
+  for (let i = 0; i < 240; i++) {
+    const x = -4 + r() * 14, z = (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.42);
+    eu.set(r() * 3, r() * 6.283, r() * 3); qt.setFromEuler(eu); sc.set(1 + r() * 1.4, 0.6 + r() * 0.7, 1 + r() * 1.4);
+    pos.set(x, BUND_H - 0.015, z); mtx.compose(pos, qt, sc); clod.setMatrixAt(i, mtx);
+  }
+  for (const m of [inst, clod]) { m.castShadow = false; m.userData.ndSkip = true; world.add(m); }
 }
 
 // one tree on the far bund, a saung (field hut) behind it, hills on the horizon
@@ -219,7 +313,7 @@ const clouds = [];
     const c = document.createElement('canvas'); c.width = 600; c.height = 400; const pen = new T.Pen(c.getContext('2d')); pen.ol = 0;
     pen.g.translate(300, 200); pen.g.scale(1.4, 1.2); pen.g.translate(-300, -200); T.fxCloud(pen, i + 1);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.667), new THREE.MeshBasicMaterial({ map: P.tex(c), transparent: true, fog: false, depthWrite: false }));
-    const a = r() * Math.PI * 2, d = 650 + r() * 250; m.position.set(Math.cos(a) * d, 90 + r() * 120, Math.sin(a) * d); m.scale.setScalar(150 + r() * 130);
+    const a = r() * Math.PI * 2, d = 650 + r() * 250; m.position.set(Math.cos(a) * d, 90 + r() * 120, Math.sin(a) * d); m.scale.setScalar(150 + r() * 130); m.userData.x0 = m.position.x;
     m.userData.ndSkip = true; m.renderOrder = -1; scene.add(m); clouds.push(m);
   } }
 
@@ -330,6 +424,8 @@ function placeSun(L, focus) {
 function worldState(S, f) {
   const t = f / 30;
   waterU.t.value = t;
+  swayU.t.value = t;
+  clouds.forEach((c, i) => { c.position.x = (c.userData.x0 || 0) + t * 0.85; });
   // mist banks drift and breathe over the water
   mists.forEach((m, i) => {
     m.position.x = m.userData.x0 + Math.sin(t * 0.22 + i * 1.7) * 1.5;
