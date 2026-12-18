@@ -46,11 +46,11 @@ const SHOT_CAM = {
   lying: [[0.0, 0.75, 0.2], 4.2, 4, 1.5, 44],
   masks: [[0.0, 0.4, 0.4], 2.2, 6, 1.2, 40],
   notebook: [[0.0, 0.35, 0.1], 1.9, 8, 1.3, 38],
-  page: [[2.6, 1.2, -1.6], 3.2, 14, 0.2, 40],
+  page: [[3.9, 1.35, -2.9], 6.0, 8, 0.2, 42],
   nocaps: [[0.6, 0.6, 1.6], 3.4, 20, 0.9, 42],
   autopsy: [[BX - 0.2, 1.3, -1.2], 4.4, 16, 0.3, 40],
-  cause: [[0.0, 1.4, 3.4], 8.5, 18, 0.5, 44],
-  open: [[0.0, 1.5, 5.0], 10.0, 12, 0.6, 44],
+  cause: [[0.0, 1.3, 2.4], 8.5, 14, 1.5, 44],
+  open: [[0.0, 1.35, 2.6], 10.0, 10, 1.6, 44],
 };
 export const camAt = (f) => {
   const S = shotAt(f), K = SHOT_CAM[S.id], u = smooth(ramp(f, S.a, S.b));
@@ -127,7 +127,7 @@ export const actorsAt = (f, T) => {
       break;
     }
     case 'page': {
-      A('doctor', { expr: 'stern', L: 'hold', R: 'point', look: 0.4 }, [1.4, 0, -0.4], { order: 4 });
+      A('doctor', { expr: 'stern', L: 'hold', R: 'point', look: 0.4 }, [2.2, 0, -0.6], { order: 4 });
       break;
     }
     case 'nocaps': {
@@ -140,8 +140,8 @@ export const actorsAt = (f, T) => {
       break;
     }
     case 'cause': case 'open': {
-      A('doctor', { expr: 'bored', L: 'cross', R: 'cross', look: 0.2 }, [0.6, 0, 3.0], { order: 3 });
-      A('boy', { expr: 'neutral', L: 'hang', R: 'hang', look: 0.1 }, [-1.4, 0, 3.6], { order: 2 });
+      A('doctor', { expr: 'bored', L: 'cross', R: 'cross', look: 0.2 }, [0.7, 0, 2.0], { order: 3 });
+      A('boy', { expr: 'neutral', L: 'hang', R: 'hang', look: 0.1 }, [-1.3, 0, 2.4], { order: 2 });
       break;
     }
   }

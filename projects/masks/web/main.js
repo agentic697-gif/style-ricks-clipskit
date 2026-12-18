@@ -180,7 +180,7 @@ const BX = 44;
   lamp(-0.6, 2.3, -1.0, 2.2);
 }
 sign(['LEAD MASKS', '1966'], 4.6, 1.35, 4.0, 1.4, -0.4, { size: 72 });
-sign(['NO CAPSULES', 'NO CONTAINER'], 2.6, 1.2, -1.6, 1.5, 0.2, { size: 58, bg: '#e2d4b4' });
+sign(['NO CAPSULES', 'NO CONTAINER'], 3.9, 1.35, -2.9, 1.25, 0.18, { size: 54, bg: '#e2d4b4' });
 sign(['CAUSE OF DEATH', 'UNDETERMINED'], 40.0, 1.3, 3.2, 1.5, 0.3, { size: 52, bg: '#cfc0a0' });
 {
   const r = P.rng(83);
