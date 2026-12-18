@@ -32,15 +32,21 @@ const brush = (g, x1, y1, x2, y2, w, col = INK_HEX, op = 0.4) => {
 
 // ---------- painted textures: bright, a few colours, brush marks ----------
 const floorTex = cv(512, 512, (g, w, h) => {
-  g.fillStyle = '#d8a878'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 7; i++) { const y = i * h / 7; g.fillStyle = i % 2 ? '#cf9d6c' : '#e0b183'; g.fillRect(0, y, w, h / 7 - 3); brush(g, 0, y + h / 7 - 2, w, y + h / 7 - 2, 3, '#9a6a42', 0.35); }
-  for (let i = 0; i < 30; i++) { const x = rnd() * w, y = rnd() * h; brush(g, x, y, x + 40 + rnd() * 80, y + (rnd() - 0.5) * 3, 1.5, '#a97a4e', 0.2); }
+  g.fillStyle = '#d7d2c4'; g.fillRect(0, 0, w, h);
+  const n = 4, t = w / n;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    g.fillStyle = ['#dcd7ca', '#d4cfc1', '#d9d4c6', '#dedacd'][(i * 3 + j) % 4];
+    g.fillRect(i * t + 2, j * t + 2, t - 4, t - 4);
+    for (let k = 0; k < 3; k++) brush(g, i * t + 6 + rnd() * (t - 20), j * t + 6 + rnd() * (t - 20), i * t + 20 + rnd() * (t - 20), j * t + 10 + rnd() * (t - 20), 1.4, '#c6c0b1', 0.18);
+  }
+  g.strokeStyle = '#b3ada0'; g.lineWidth = 4;
+  for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * t, 0); g.lineTo(i * t, h); g.moveTo(0, i * t); g.lineTo(w, i * t); g.stroke(); }
 });
-floorTex.repeat.set(3, 3);
+floorTex.repeat.set(4, 4);
 const wallTex = cv(512, 512, (g, w, h) => {
-  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#fbf0d8'); gr.addColorStop(1, '#f0e0c2');
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#f5f1e6'); gr.addColorStop(1, '#eae4d4');
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 34; i++) { const x = rnd() * w, y = rnd() * h; brush(g, x, y, x + 26 + rnd() * 60, y + (rnd() - 0.5) * 20, 1.3, '#d8c29a', 0.16); }
+  for (let i = 0; i < 34; i++) { const x = rnd() * w, y = rnd() * h; brush(g, x, y, x + 26 + rnd() * 60, y + (rnd() - 0.5) * 20, 1.3, '#d5cfbd', 0.13); }
 });
 const posterTex = cv(384, 512, (g, w, h) => {
   g.fillStyle = '#fdf7e8'; g.fillRect(0, 0, w, h);
@@ -77,7 +83,7 @@ const add = (geo, mat, x, y, z, opts = {}) => { const m = new THREE.Mesh(geo, ma
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 add(new THREE.PlaneGeometry(16, 16), M.floor, 0, 0, 0, { rot: [-Math.PI / 2, 0, 0] });
 add(new THREE.PlaneGeometry(16, 8), M.wall, 0, 4, -3.6);
-add(new THREE.PlaneGeometry(4.6, 2.9), M.rug, 0.1, 0.012, -0.9, { rot: [-Math.PI / 2, 0, 0] });
+add(new THREE.PlaneGeometry(16, 0.18), toon({ color: '#d9a441' }), 0, 1.15, -3.58, { cast: false });  // ochre wall band, as in the kit
 
 // window with a real frame, mullions and a sill
 const WX = -2.0, WY = 2.05, WW = 1.9, WH = 1.5, WZ = -3.55;
@@ -124,12 +130,12 @@ add(new THREE.ConeGeometry(0.32, 0.3, 20, 1, true), M.metal, 0.05, 2.55, -1.7);
 const bulb = add(new THREE.SphereGeometry(0.09, 12, 10), M.bulb, 0.05, 2.45, -1.7, { cast: false });
 
 // ---------- light ----------
-const hemi = new THREE.HemisphereLight('#dfe8ff', '#b08a5e', 1.5); scene.add(hemi);
-const sun = new THREE.DirectionalLight('#fff0d4', 2.1); sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.02; sun.shadow.radius = 2;
-sun.position.set(-4.2, 4.6, 1.8); sun.target.position.set(-0.4, 1.0, -1.6); scene.add(sun, sun.target);
-const lamp = new THREE.PointLight('#ffd79a', 2.4, 6, 2); lamp.position.set(0.05, 2.4, -1.7); scene.add(lamp);
-scene.fog = new THREE.FogExp2('#f6e7cc', 0.02);
+const hemi = new THREE.HemisphereLight('#eef4ff', '#cfc7b6', 1.35); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#ffffff', 2.8); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0007; sun.shadow.normalBias = 0.015; sun.shadow.radius = 1;
+sun.position.set(-3.6, 5.2, 2.4); sun.target.position.set(-0.4, 1.0, -1.6); scene.add(sun, sun.target);
+const lamp = new THREE.PointLight('#fff2d6', 1.1, 6, 2); lamp.position.set(0.05, 2.4, -1.7); scene.add(lamp);
+scene.fog = new THREE.FogExp2('#eef2f6', 0.012);
 
 // ---------- characters: cut-outs drawn by rick.js, unlit so the set light cannot tint them ----------
 const CW = 700, CH = 1400, FEET_PX = 1360;       // feet 40 px above the canvas bottom
@@ -146,8 +152,9 @@ const thinCtx = (g, k) => new Proxy(g, {
 const makeActor = (looks, pose, height) => {
   const c = document.createElement('canvas'); c.width = CW; c.height = CH;
   const g = c.getContext('2d');
-  g.translate(CW / 2, FEET_PX); g.scale(1.95, 1.95);
-  T.rick(thinCtx(g, 0.8), looks, pose);   // one hand: same ink as the set, a touch thinner
+  const originRow = (pose && pose.pose === 'sit') ? FEET_PX - 168 * 1.95 : FEET_PX;   // a seated body hangs 168 units below the seat
+  g.translate(CW / 2, originRow); g.scale(1.95, 1.95);
+  T.rick(thinCtx(g, 1.0), looks, pose);   // native rick.js weight: same ink and same thickness as the set
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const h = height, w = h * CW / CH;
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5 }));
@@ -155,7 +162,7 @@ const makeActor = (looks, pose, height) => {
   const blob = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.62, w * 0.3), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
   blob.rotation.x = -Math.PI / 2; blob.userData.ndSkip = true;
   const grp = new THREE.Group(); grp.add(mesh); grp.add(blob);
-  mesh.position.y = h / 2 - h * (40 / CH);
+  mesh.position.y = h * (originRow / CH) - h / 2;
   blob.position.set(0, 0.012, 0.06);
   scene.add(grp);
   return { grp, mesh, blob, h };
@@ -167,10 +174,10 @@ const blobTex = cv(128, 128, (g, w, h) => {
 });
 
 const HOST = { outfit: 'hoodie', top: '#2ec4b6', pants: '#26343c', shoes: '#1b2228', hair: '#2b211c', hairStyle: 'hair', skin: '#f0cfae' };
-const FRIEND = { outfit: 'tee', top: '#f4efe4', pants: '#3a4a5a', shoes: '#241d1a', hair: '#4a3020', hairStyle: 'spiky', skin: '#e8c4a2' };
+const FRIEND = { outfit: 'tee', top: '#e8a13a', pants: '#3a4a5a', shoes: '#241d1a', hair: '#3b2a1c', hairStyle: 'hair', skin: '#f0cfae' };
 const host = makeActor(HOST, { expr: 'smile', look: -0.2, L: 'hip', R: 'point', weight: 0.9, blink: 0 }, 1.62);
 host.grp.position.set(0.85, 0, 0.45);
-const friend = makeActor(FRIEND, { expr: 'nervous', look: 0.3, L: 'hang', R: 'chin', pose: 'sit', weight: 0.9, blink: 0 }, 1.56);
+const friend = makeActor(FRIEND, { expr: 'nervous', look: 0.3, L: 'hip', R: 'hang', pose: 'sit', weight: 0.9, blink: 0 }, 1.56);
 friend.grp.position.set(CX, 0.52, CZ + 0.02);     // seated on the chair: the pose origin is the seat
 friend.blob.position.set(0, 0.012 - 0.52, 0.06);
 
@@ -191,8 +198,8 @@ const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const fsScene = (mat) => { const s = new THREE.Scene(); const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); q.frustumCulled = false; s.add(q); return s; };
 const vsQuad = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
 
-const inkU = { col: { value: rtColor.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, px: { value: 3.6 },
-  ink: { value: INK_V3 }, exposure: { value: 1.06 }, sat: { value: 1.1 }, vig: { value: 0.16 }, haze: { value: new THREE.Color('#f6e7cc') }, dbg: { value: 0 } };
+const inkU = { col: { value: rtColor.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, px: { value: 4.8 },
+  ink: { value: INK_V3 }, exposure: { value: 1.02 }, sat: { value: 1.04 }, vig: { value: 0.05 }, haze: { value: new THREE.Color('#eef2f6') }, dbg: { value: 0 } };
 const inkScene = fsScene(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader: vsQuad,
   fragmentShader: `uniform sampler2D col, nd; uniform vec2 res; uniform float px, sat, vig, exposure, dbg; uniform vec3 ink, haze; varying vec2 vUv;
   float edgeAt(vec2 uv, float r){
@@ -218,7 +225,7 @@ const inkScene = fsScene(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader
       c = mix(c, ink, clamp(e * 1.5, 0., 1.));
       float l = dot(c, vec3(.299,.587,.114)); c = mix(vec3(l), c, sat);
       float d = texture2D(nd, vUv).a; float hz = 1. - exp(-0.02 * 0.02 * d * d * 7.0);
-      c = mix(c, haze, clamp(hz, 0., 0.16));
+      c = mix(c, haze, clamp(hz, 0., 0.08));
       vec2 q = vUv-.5; c *= 1. - vig*dot(q*vec2(1.,.75), q*vec2(1.,.75))*2.2;
       c *= exposure;
     }
