@@ -278,16 +278,16 @@ const CAM = {
     camera.lookAt(0.35, 1.06, 0.55); camera.position.x += drift(t, a * 1.9) * 0.6; },
   stall(k, t = 0, a = 1) { camera.position.set(...mix([-0.72, 1.34, 1.95], [-0.66, 1.33, 1.80], smooth(k)));
     camera.lookAt(-0.95, 1.10, -0.45); camera.position.y += drift(t, a * 2.1) * 0.4; },
-  sit(k, t = 0, a = 1) { camera.position.set(...mix([-1.18, 0.98, 2.62], [-1.24, 0.97, 2.46], smooth(k)));
-    camera.lookAt(-1.30, 0.62, 1.15); camera.position.y += drift(t, a * 1.9) * 0.4; },
+  sit(k, t = 0, a = 1) { camera.position.set(...mix([-1.30, 1.25, 3.70], [-1.36, 1.24, 3.52], smooth(k)));
+    camera.lookAt(-1.30, 0.72, 1.15); camera.position.y += drift(t, a * 1.9) * 0.4; },
   seller(k, t = 0, a = 1) { camera.position.set(...mix([-0.50, 1.18, 1.95], [-0.56, 1.17, 1.80], smooth(k)));
     camera.lookAt(-0.95, 0.98, -0.55); camera.position.y += drift(t, a * 1.8); },
   pregnant(k, t = 0, a = 1) { camera.position.set(...mix([0.05, 1.18, 2.55], [0.11, 1.17, 2.40], smooth(k)));
     camera.lookAt(0.20, 1.02, -0.20); camera.position.x += drift(t, a * 1.9) * 0.5; },
-  handsPour(k, t = 0, a = 1) { camera.position.set(...mix([-0.52, 1.52, 1.82], [-0.46, 1.51, 1.68], smooth(k)));
-    camera.lookAt(-0.90, 1.12, -0.30); camera.position.y += drift(t, a * 2.4) * 0.3; },
-  handsHandoff(k, t = 0, a = 1) { camera.position.set(...mix([-0.18, 1.32, 2.10], [-0.10, 1.31, 1.96], smooth(k)));
-    camera.lookAt(0.10, 1.04, 0.30); camera.position.y += drift(t, a * 2.2) * 0.3; },
+  handsPour(k, t = 0, a = 1) { camera.position.set(...mix([-0.40, 1.85, 3.05], [-0.34, 1.84, 2.90], smooth(k)));
+    camera.lookAt(-0.95, 1.05, -0.35); camera.position.y += drift(t, a * 2.4) * 0.3; },
+  handsHandoff(k, t = 0, a = 1) { camera.position.set(...mix([-0.10, 1.55, 4.05], [0.00, 1.54, 3.88], smooth(k)));
+    camera.lookAt(0.18, 1.05, 0.35); camera.position.y += drift(t, a * 2.2) * 0.3; },
   organ(k, t = 0, a = 1) { camera.position.set(...mix([0.86, 1.40, 1.12], [0.90, 1.39, 1.02], smooth(k)));
     camera.lookAt(0.98, 1.36, 0.12); camera.position.y += drift(t, a * 2.2) * 0.3; },
 };
