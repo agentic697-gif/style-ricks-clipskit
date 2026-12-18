@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+import { pathToFileURL } from 'url';
+const b = await chromium.launch({ args: ['--use-gl=swiftshader'] });
+const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+pg.on('console', m => console.log('CONSOLE', m.text()));
+pg.on('pageerror', e => console.log('PAGEERROR', e.message));
+await pg.goto(pathToFileURL('/home/sandbox/work/repo/projects/masks/web/hostcard.html').href + '#v=1&p=neutral');
+await pg.waitForTimeout(4000);
+console.log('ready =', await pg.evaluate('window.ready'));
+await b.close();
