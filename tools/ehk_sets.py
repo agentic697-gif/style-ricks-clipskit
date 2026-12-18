@@ -39,7 +39,7 @@ def floor_tex(color, pattern):
         body = ("const n = 4, t = w / n;\n"
                 "  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = shade((i + j) % 2 ? '#ffffff' : '#e8e8e8', (rnd() - 0.5) * 0.05); g.fillRect(i * t, j * t, t, t); }\n"
                 "  for (let i = 0; i <= n; i++) { line(g, i * t, 0, i * t, h, 5); line(g, 0, i * t, w, i * t, 5); }")
-    return (f"const floorTexX = tex(1024, 1024, (g, w, h) => {{\n  g.fillStyle = '{color}'; g.fillRect(0, 0, w, h);\n  {body}\n}}, {5 if pattern=='tile' else 3}, {1});")
+    return (f"const floorTexX = tex(1024, 1024, (g, w, h) => {{\n  g.fillStyle = '{color}'; g.fillRect(0, 0, w, h);\n  {body}\n}}, [{5 if pattern=='tile' else 3}, 1]);")
 
 def em(items):
     out = []

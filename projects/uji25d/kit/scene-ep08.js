@@ -87,7 +87,7 @@ const floorTexX = tex(1024, 1024, (g, w, h) => {
   g.fillStyle = '#a9793f'; g.fillRect(0, 0, w, h);
   brush(g, w, h, 'rgba(255,255,255,0.12)', 60, 90, 0.25); brush(g, w, h, 'rgba(0,0,0,0.14)', 40, 70, 0.2);
   for (let i = 0; i <= 8; i++) line(g, 0, i * h / 8, w, i * h / 8 + (rnd() - 0.5) * 8, 5);
-}, 3, 1);
+}, [3, 1]);
 M.wall.map = wallTexX; M.wall.needsUpdate = true;
 M.floor.map = floorTexX; M.floor.needsUpdate = true;
 add(new THREE.PlaneGeometry(9, 12), M.floor, [0, 0, -2], [-Math.PI / 2, 0, 0], false);
