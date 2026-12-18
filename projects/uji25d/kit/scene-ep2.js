@@ -154,7 +154,10 @@ const friendLook = face => ({seed: 31, hat: false, hair: '#3b2a1c', top: '#e2a53
                              apron: null, buttons: false, zip: true, face, holding: 'none'});
 const friendTex = {};
 for (const f of ['smirk', 'tired', 'shock', 'happy', 'down', 'angry']) friendTex[f] = L.texture(seatedCanvas(friendLook(f)));
+let curFriendFace = null;
 const friendFace = f => {
+  if (f === curFriendFace) return;
+  curFriendFace = f;
   const t = friendTex[f];
   friend.material.map = t; friend.material.emissiveMap = t; friend.material.needsUpdate = true;
   friend.userData.tex = t; friend.userData.depthMat.uniforms.map.value = t;
@@ -203,18 +206,18 @@ L.play({
   captions: [
     [0.00, 1.05, 'Eh, kok bisa?'], [1.60, 2.58, 'Satu kaleng'], [2.58, 4.28, 'soda 330 ml'],
     [4.80, 6.96, '35 gram gula'], [7.44, 8.70, '1 sendok teh'], [8.74, 9.58, '= 4 gram'],
-    [9.82, 11.66, 'hampir 9 sendok teh'], [12.06, 13.76, 'habis 4 menit'],
-    [14.20, 16.04, 'badan punya batas'], [16.34, 17.78, 'kata WHO'], [18.14, 19.42, 'gula tambahan'],
-    [19.44, 21.04, 'maksimal 10% energi'], [21.42, 22.40, '2000 kalori'], [22.44, 23.42, '= 50 gram'],
-    [23.74, 24.66, '4 sendok makan'], [25.18, 26.78, 'Kemenkes: sama'], [27.32, 28.94, '1 kaleng 35 gram'],
-    [28.96, 31.18, '70% dari batas'], [31.56, 33.16, '2 kaleng 70 gram'], [33.18, 34.88, 'lewat 40%'],
-    [34.90, 36.46, 'belum makan'], [36.94, 39.30, 'paling nggak enak'], [39.76, 40.84, 'batas idealnya'],
+    [9.82, 10.60, 'hampir 9'], [10.60, 11.66, 'sendok teh'], [12.06, 13.76, 'habis 4 menit'],
+    [14.20, 15.12, 'badan kamu'], [15.12, 16.04, 'punya batas'], [16.34, 17.78, 'kata WHO'], [18.14, 19.42, 'gula tambahan'],
+    [19.44, 21.04, 'maks 10% energi'], [21.42, 22.40, '2000 kalori'], [22.44, 23.42, '= 50 gram'],
+    [23.74, 24.66, '4 sendok makan'], [25.18, 26.78, 'Kemenkes: sama'], [27.32, 27.98, '1 kaleng'], [27.98, 28.96, '35 gram'],
+    [28.96, 31.18, '70% dari batas'], [31.56, 32.08, '2 kaleng'], [32.08, 33.16, '70 gram'], [33.18, 34.88, 'lewat 40%'],
+    [34.90, 36.46, 'belum makan'], [36.94, 38.06, 'bagian paling'], [38.06, 39.30, 'nggak enak'], [39.76, 40.84, 'batas idealnya'],
     [40.86, 41.30, 'bukan 50.'], [41.92, 43.54, 'WHO: 5%'], [43.56, 44.92, '= 25 gram'],
-    [45.16, 46.46, '1 kaleng sudah 35'], [47.10, 49.62, '1 kaleng pun lewat'], [50.02, 51.60, 'kalau jadi kebiasaan'],
-    [51.88, 53.86, 'berat badan naik'], [53.88, 54.84, 'gigi bolong'], [54.86, 56.26, 'bukan sekali minum'],
+    [45.16, 45.84, '1 kaleng'], [45.84, 46.46, 'sudah 35'], [47.10, 48.32, '1 kaleng pun'], [48.32, 49.62, 'sudah lewat'], [50.02, 51.00, 'kalau jadi'], [51.00, 51.60, 'kebiasaan'],
+    [51.88, 52.78, 'berat badan'], [52.78, 53.86, 'naik'], [53.88, 54.84, 'gigi bolong'], [54.86, 55.88, 'bukan sekali'], [55.88, 56.26, 'minum'],
     [56.46, 58.82, 'tapi tiap hari'], [59.02, 60.66, 'sebelum buka'], [60.68, 61.34, 'kaleng kedua'],
-    [61.78, 63.84, 'haus, atau bosan?'], [64.40, 65.16, 'Eh, kok bisa?'], [65.54, 65.96, 'Ya bisa.'],
-    [66.30, 67.44, 'Tubuh kamu memang aneh.'],
+    [61.78, 63.00, 'haus, atau'], [63.00, 63.84, 'cuma bosan?'], [64.40, 65.16, 'Eh, kok bisa?'], [65.54, 65.96, 'Ya bisa.'],
+    [66.30, 66.90, 'Tubuh kamu'], [66.90, 67.44, 'memang aneh.'],
   ],
   shots: [
     // 1. the room, both of them, the can between them
