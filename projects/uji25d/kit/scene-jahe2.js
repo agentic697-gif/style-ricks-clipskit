@@ -271,8 +271,8 @@ const CAM = {
     camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
   face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
-  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.26, 1.72, 3.20], [GX + 0.32, 1.71, 3.02], smooth(k)));
-    camera.lookAt(GX - 0.04, 1.30, GZ); camera.position.y += drift(t, a * 2.2) * 0.4; },
+  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.30, 1.90, 4.10], [GX + 0.36, 1.89, 3.90], smooth(k)));
+    camera.lookAt(GX - 0.06, 1.10, GZ); camera.position.y += drift(t, a * 2.2) * 0.4; },
   hand(k, t = 0, a = 1) { camera.position.set(...mix([1.60, 1.60, 4.90], [1.66, 1.59, 4.70], smooth(k)));
     camera.lookAt(1.60, 1.24, 0.55); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 1.05, 1.22, 3.60], [SX + 1.10, 1.21, 3.42], smooth(k)));
@@ -293,7 +293,7 @@ L.play({
      camera(t, k) { CAM.pour(k, t, 1);
        lastriFace('smirk');
        const pour = Math.min(1, Math.max(0, (t - 3.4) / 1.2));
-       lastri.position.set(-1.00, 0.94, -0.45);
+       lastri.position.set(-1.00, 0.94, -0.30);
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [880, 1080]}));
        glass.position.set(-0.60, 1.01, -0.34);
        const ang = 0.7 + 0.5 * pour;
