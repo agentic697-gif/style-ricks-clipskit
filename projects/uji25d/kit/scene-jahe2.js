@@ -131,9 +131,9 @@ for (const sx of [-1, 1]) for (const sz of [-1, 1])
   box(0.05, SEAT - 0.06, 0.05, M.wood, [SX + sx * 0.18, (SEAT - 0.06) / 2, SZ - 0.12 + sz * 0.16], 0.008);
 
 // foreground layer: sacks near the lens, so the frame has a front
-add(new THREE.CylinderGeometry(0.26, 0.24, 0.5, 20), M.sack, [1.55, 0.25, 1.85]);
+add(new THREE.CylinderGeometry(0.26, 0.24, 0.5, 20), M.sack, [0.10, 0.25, 2.05]);
 add(new THREE.CylinderGeometry(0.22, 0.2, 0.42, 20), M.sack, [-1.75, 0.21, 1.95]);
-for (const [sx, sz] of [[1.55, 1.85], [-1.75, 1.95]]) box(0.14, 0.06, 0.14, paint({color: '#b8a582', roughness: 0.9}), [sx, 0.5, sz], 0.006);
+for (const [sx, sz] of [[0.10, 2.05], [-1.75, 1.95]]) box(0.14, 0.06, 0.14, paint({color: '#b8a582', roughness: 0.9}), [sx, 0.5, sz], 0.006);
 
 // ---------- light: ep2's rig, unchanged ----------
 scene.add(new THREE.HemisphereLight('#fff2dc', '#8b7a63', 0.95));
@@ -288,7 +288,7 @@ L.play({
        lastri.position.set(1.15, 0.872, 0.55);
        sari.position.set(2.05, 0.872, 0.55);
        rina.position.set(2.95, 0.851, -0.20);
-       const gx = 1.32 + 0.56 * p, gy = 1.10, gz = 0.70;
+       const gx = 1.34 + 0.26 * p, gy = 1.10, gz = 0.72;
        glass.position.set(gx, gy, gz);
        L.act(lastri, {face: 'smirk', reach: [gx - 0.06, gy, gz], lean: 2});
        L.act(sari, {face: 'smirk', reachL: [gx + 0.06, gy, gz], lean: 2});
