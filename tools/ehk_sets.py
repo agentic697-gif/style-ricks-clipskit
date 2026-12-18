@@ -69,7 +69,7 @@ def em(items):
 SETS = {
  'ep05': dict(plate=False, name='kamar tidur', wall='#2f3d5c', wallPattern='plaster', rep='[2, 1]',
    floor='#6d5140', floorPattern='carpet', sky='night',
-   hemi=('#c9d8ff', '#2a2333', 0.70), sun=('#cfd8ff', 0.45), warm=('#ffc98a', 1.5),
+   hemi=('#c9d8ff', '#3a3348', 1.00), sun=('#cfd8ff', 0.62), warm=('#ffc98a', 1.95), fill=('#a8c0e8', 1.5, (1.05, 1.55, 1.85)),
    surface=('nightstand', '#7a5a3c'),
    objs=[('box', 1.5, 0.22, 0.95, '#4a3a52', '[-1.45, 0.24, -1.30]', '[0, 0.06, 0]'),
          ('box', 1.4, 0.10, 0.85, '#8d7ba8', '[-1.45, 0.39, -1.30]', '[0, 0.06, 0]'),
@@ -238,6 +238,11 @@ add(new THREE.PlaneGeometry(9, 12), M.floor, [0, 0, -2], [-Math.PI / 2, 0, 0], f
     else:
         surface = ("box(1.00, 0.07, 0.56, M.wood, [-0.05, TT - 0.035, 0.3], 0.015);\n"
                    "for (const dx of [-0.44, 0.44]) for (const dz of [-0.22, 0.22]) box(0.06, TT - 0.07, 0.06, M.navy, [-0.05 + dx, (TT - 0.07) / 2, 0.3 + dz], 0.012);")
+    fill = ''
+    if s.get('fill'):
+        fc, fi, fp = s['fill']
+        fill = (f"const fill = new THREE.PointLight('{fc}', {fi}, 4.5, 2.0); "
+                f"fill.position.set({fp[0]}, {fp[1]}, {fp[2]}); scene.add(fill);")
     lights = f"""scene.add(new THREE.HemisphereLight('{hc}', '{gcl}', {hi}));
 const sun = new THREE.DirectionalLight('{sc}', {si}); sun.position.set(2.0, 3.4, 2.4); sun.target.position.set(0.2, 0.9, 0);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -245,5 +250,6 @@ sun.shadow.camera.left = -3; sun.shadow.camera.right = 3; sun.shadow.camera.top 
 scene.add(sun, sun.target);
 const win = new THREE.PointLight('#ffeecb', 1.6, 5, 1.7); win.position.set(0.9, 1.9, -1.3); scene.add(win);
 const warm = new THREE.PointLight('{wc}', {wi}, 3.2, 1.8); warm.position.set(-0.05, 2.45, 0.35); scene.add(warm);
+{fill}
 """
     return room, surface, lights

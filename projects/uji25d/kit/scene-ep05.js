@@ -131,13 +131,14 @@ add(new THREE.CylinderGeometry(0.018, 0.018, 0.6, 8), M.chrome, [-0.05, 2.9, 0.3
 const lampShade = add(new THREE.ConeGeometry(0.2, 0.18, 24, 1, true), M.mustard, [-0.05, 2.56, 0.3], [Math.PI, 0, 0], false);
 const bulb = add(new THREE.SphereGeometry(0.05, 20, 14), M.lamp, [-0.05, 2.52, 0.3], [0, 0, 0], false);
 
-scene.add(new THREE.HemisphereLight('#c9d8ff', '#2a2333', 0.7));
-const sun = new THREE.DirectionalLight('#cfd8ff', 0.45); sun.position.set(2.0, 3.4, 2.4); sun.target.position.set(0.2, 0.9, 0);
+scene.add(new THREE.HemisphereLight('#c9d8ff', '#3a3348', 1.0));
+const sun = new THREE.DirectionalLight('#cfd8ff', 0.62); sun.position.set(2.0, 3.4, 2.4); sun.target.position.set(0.2, 0.9, 0);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 sun.shadow.camera.left = -3; sun.shadow.camera.right = 3; sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -2; sun.shadow.bias = -0.0015; sun.shadow.radius = 5;
 scene.add(sun, sun.target);
 const win = new THREE.PointLight('#ffeecb', 1.6, 5, 1.7); win.position.set(0.9, 1.9, -1.3); scene.add(win);
-const warm = new THREE.PointLight('#ffc98a', 1.5, 3.2, 1.8); warm.position.set(-0.05, 2.45, 0.35); scene.add(warm);
+const warm = new THREE.PointLight('#ffc98a', 1.95, 3.2, 1.8); warm.position.set(-0.05, 2.45, 0.35); scene.add(warm);
+const fill = new THREE.PointLight('#a8c0e8', 1.5, 4.5, 2.0); fill.position.set(1.05, 1.55, 1.85); scene.add(fill);
 
 // ---------- the host ----------
 const host = L.person({seed: 12, hat: false, hair: '#4a3126', top: '#2ec4b6', topShade: '#1e8e86', apron: null, buttons: false,
