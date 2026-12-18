@@ -462,22 +462,22 @@ L.play({
        L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, false); lastri.position.set(-0.95, 0, -0.62); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.2)}); }},
     {from: 60.23, to: 62.24, zoom: {start: 1.04, punches: [[60.23, 0.09]]}, focusOn: () => lastri.position.toArray(),
      camera(t, k) { CAM.sit(k, t, 1.0);
-       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0, 1.15); sari.position.set(0.10, 0, 0.75); /* diag: no seated texture */ L.act(sari, {face: 'smirk', lean: 2, tilt: 2 * Math.sin(t * 2)}); }},
+       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0.814, 1.15); sari.position.set(0.10, 0.872, 0.75); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); L.act(sari, {face: 'smirk', lean: 2, tilt: 2 * Math.sin(t * 2)}); }},
     {from: 62.24, to: 64.25, zoom: {start: 1.06, punches: [[62.24, 0.010]]}, focusOn: () => lastri.position.toArray(),
      camera(t, k) { CAM.sit(k, t, 1.2);
-       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0, 1.15); /* diag: no seated texture */ sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.4)}); }},
+       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0.814, 1.15); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0.872, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.4)}); }},
     {from: 64.25, to: 66.26, zoom: {start: 1.00, punches: [[64.25, 0.07]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.4);
-       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0, 1.15); /* diag: no seated texture */ sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.1)}); }},
+       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0.814, 1.15); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0.872, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.1)}); }},
     {from: 66.26, to: 68.26, zoom: {start: 1.02, punches: [[66.26, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.0);
-       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0, 1.15); /* diag: no seated texture */ sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.2)}); }},
+       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0.814, 1.15); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0.872, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.2)}); }},
     {from: 68.26, to: 70.27, zoom: {start: 1.04, punches: [[68.26, 0.09]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.wide(k, t, 1.2);
-       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0, 1.15); /* diag: no seated texture */ sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.3)}); }},
+       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0.814, 1.15); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0.872, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.3)}); }},
     {from: 70.27, to: 72.28, zoom: {start: 1.06, punches: [[70.27, 0.010]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.4);
-       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0, 1.15); /* diag: no seated texture */ sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.4)}); }},
+       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0.814, 1.15); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0.872, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.4)}); }},
   ],
   world(t) {
     organ.visible = (t > 14.0 && t < 20.2) || (t > 48.0 && t < 52.4);
