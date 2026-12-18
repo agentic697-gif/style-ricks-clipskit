@@ -197,7 +197,7 @@ const lastriDeco = {skin: '#d9a878', scarf: '#e2a53c'};
 const rinaDeco = {skin: '#e8b98c', bun: '#2b1f18', bump: '#c9a227'};
 
 const sari = L.person(cast(sariLook, sariDeco), [0.55, 0.87, 0.75], 1.66, 0.28);
-const lastri = L.person(cast(lastriLook, lastriDeco), [GX - 0.05, 0.851, GZ - 0.30], 1.62, 0.24);
+const lastri = L.person(cast(lastriLook, lastriDeco), [GX - 0.05, 0.872, GZ - 0.12], 1.66, 0.24);
 const rina = L.person(cast(rinaLook, rinaDeco), [1.05, 0.851, 0.10], 1.62, 0.24);
 
 const faceCache = new Map();
@@ -253,8 +253,8 @@ const CAM = {
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
   pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.22, 1.46, 2.25], [GX + 0.28, 1.45, 2.10], smooth(k)));
     camera.lookAt(GX - 0.08, 1.10, GZ); camera.position.y += drift(t, a * 2.2) * 0.4; },
-  hand(k, t = 0, a = 1) { camera.position.set(...mix([GX + 1.45, 1.56, 3.85], [GX + 1.52, 1.55, 3.66], smooth(k)));
-    camera.lookAt(GX + 0.34, 1.02, GZ + 0.50); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  hand(k, t = 0, a = 1) { camera.position.set(...mix([GX + 2.05, 1.44, 2.30], [GX + 2.12, 1.43, 2.14], smooth(k)));
+    camera.lookAt(GX + 0.34, 1.06, GZ + 0.62); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 1.05, 1.22, 3.60], [SX + 1.10, 1.21, 3.42], smooth(k)));
     camera.lookAt(SX + 0.05, 0.70, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
 };
@@ -285,18 +285,15 @@ L.play({
        sariFace('smirk'); lastriFace('smirk');
        const p = Math.min(1, Math.max(0, (t - 6.2) / 1.4));
        sari.position.set(GX + 0.62, 0.872, GZ + 0.72);
-       const gx = GX + 0.14 + p * 0.60, gy = TOP + 0.34, gz = GZ + 0.95;
+       const gx = GX + 0.16 + p * 0.56, gy = TOP + 0.36, gz = GZ + 0.72;
        glass.position.set(gx, gy, gz);
        L.act(lastri, {face: 'smirk', reach: [gx - 0.10, gy, gz], lean: 2});
        L.act(sari, {face: 'smirk', reachL: [gx + 0.10, gy, gz], lean: 2});
        palmA.visible = true; palmA.position.set(gx - 0.10, gy, gz);
        palmB.visible = true; palmB.position.set(gx + 0.10, gy, gz); }},
-    {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => lastri.position.toArray(),
-     camera(t, k) { CAM.sit(k, t, 1);
-       lastriFace('tired');
-       lastri.position.set(SX, 0.814, SZ);
-       setSit(true);
-       setTex(lastri, sitTex('lastri', lastriLook, lastriDeco, 'tired'));
+    {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
+     camera(t, k) { CAM.medium(k, t, 1);
+       sariFace('smirk'); lastriFace('smirk');
        L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 * Math.sin(t * 2)}); }},
   ],
   world(t) {
