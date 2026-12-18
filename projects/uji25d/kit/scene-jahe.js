@@ -1,0 +1,290 @@
+// Pilot: "Jahe, wedang yang bukan obat segala" for Eh Kok Bisa.
+// Set: pasar pagi (gerobak jamu, kain tenda, keranjang jahe, botol jamu, latar los lain).
+// Cast: Sari (host, kacamata, sanggul, celemek), Bu Lastri (penjual jamu, kerudung), Rina (ibu hamil).
+// Layer organ: kartu "JALUR MUAL" (lambung + panah) yang muncul di beat mual.
+//   node tools/kit_render.mjs projects/uji25d/kit/scene-jahe.js /tmp/pj 0-3
+import {makeLook} from '/cartoon/look.js';
+import {drawPerson} from '/cartoon/person.js';
+
+const L = makeLook({bg: '#f3e3c4', fog: '#f6e6c8', fogDensity: 0.016, exposure: 0.95, focus: 2.0, blur: 6.0,
+                    bloom: [0.26, 0.46, 0.92], lineWidth: 2.4, seed: 47});
+const {THREE, scene, camera, rnd, tex, line, brush, shade, paint, add, box, at, mix, smooth} = L;
+const F = '"Arial Rounded MT Bold", "Nunito", "Arial Black", "Segoe UI Black", "DejaVu Sans", sans-serif';
+
+// ---------- painted textures ----------
+const groundTex = tex(1024, 1024, (g, w, h) => {
+  g.fillStyle = '#b7a084'; g.fillRect(0, 0, w, h);
+  brush(g, w, h, '#c9b295', 120, 90, 0.3); brush(g, w, h, '#9c8770', 80, 70, 0.22);
+  for (let i = 0; i < 240; i++) { g.fillStyle = `rgba(90,74,58,${0.05 + rnd() * 0.08})`; g.fillRect(rnd() * w, rnd() * h, 8, 5); }
+}, [4, 4]);
+const skyTex = tex(1024, 512, (g, w, h) => {
+  const grd = g.createLinearGradient(0, 0, 0, h);
+  grd.addColorStop(0, '#f7d9a0'); grd.addColorStop(0.45, '#fbe9c8'); grd.addColorStop(1, '#e8dcc4');
+  g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(255,247,220,0.85)'; g.beginPath(); g.arc(w * 0.72, h * 0.22, w * 0.07, 0, 7); g.fill();
+});
+const clothTex = tex(512, 512, (g, w, h) => {          // striped awning cloth
+  g.fillStyle = '#f2ece0'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#d4553f';
+  for (let i = 0; i < 4; i++) g.fillRect(i * w / 4 + w / 8, 0, w / 8, h);
+  brush(g, w, h, 'rgba(0,0,0,0.06)', 60, 40, 0.2);
+});
+const bottleTex = tex(256, 512, (g, w, h) => {         // jamu bottle label
+  g.fillStyle = '#8a5a2b'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#f4e6c8'; g.fillRect(w * 0.12, h * 0.3, w * 0.76, h * 0.34);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#8a5a2b';
+  g.font = `900 52px ${F}`; g.fillText('JAMU', w / 2, h * 0.47);
+});
+const organTex = tex(512, 640, (g, w, h) => {          // the organ / flow card
+  g.fillStyle = '#1f2340'; g.fillRect(0, 0, w, h);
+  brush(g, w, h, '#2a3055', 30, 80, 0.3);
+  g.strokeStyle = '#2ec4b6'; g.lineWidth = 6; g.strokeRect(12, 12, w - 24, h - 24);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#f7f1e6'; g.font = `900 44px ${F}`; g.fillText('JALUR MUAL', w / 2, 54);
+  // oesophagus
+  g.strokeStyle = '#e8c9a0'; g.lineWidth = 34; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(w * 0.5, 100); g.lineTo(w * 0.5, 210); g.stroke();
+  // stomach: a J-shaped blob
+  g.fillStyle = '#e8c9a0';
+  g.beginPath();
+  g.moveTo(w * 0.5, 205);
+  g.bezierCurveTo(w * 0.18, 240, w * 0.12, 400, w * 0.34, 450);
+  g.bezierCurveTo(w * 0.55, 490, w * 0.74, 430, w * 0.70, 330);
+  g.bezierCurveTo(w * 0.68, 265, w * 0.58, 225, w * 0.5, 205);
+  g.closePath(); g.fill();
+  g.strokeStyle = '#8a5a2b'; g.lineWidth = 7; g.stroke();
+  // arrows: ginger in, stomach, signal up to the brain
+  const arrow = (x0, y0, x1, y1, col) => {
+    g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 9; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    const a = Math.atan2(y1 - y0, x1 - x0), s = 20;
+    g.beginPath(); g.moveTo(x1, y1);
+    g.lineTo(x1 - s * Math.cos(a - 0.5), y1 - s * Math.sin(a - 0.5));
+    g.lineTo(x1 - s * Math.cos(a + 0.5), y1 - s * Math.sin(a + 0.5)); g.closePath(); g.fill();
+  };
+  arrow(w * 0.24, 150, w * 0.44, 165, '#ecad40');
+  arrow(w * 0.5, 330, w * 0.5, 120, '#2ec4b6');
+  g.fillStyle = '#ecad40'; g.font = `900 30px ${F}`; g.fillText('jahe', w * 0.2, 122);
+  g.fillStyle = '#2ec4b6'; g.font = `900 26px ${F}`; g.fillText('sinyal mual', w * 0.72, 150);
+  g.fillStyle = '#f7f1e6'; g.font = `900 30px ${F}`; g.fillText('lambung', w * 0.5, 530);
+  g.fillStyle = '#9aa3ab'; g.font = `700 22px ${F}`; g.fillText('bukan angin', w * 0.5, 580);
+});
+
+// ---------- materials ----------
+const M = {
+  ground: paint({map: groundTex, roughness: 0.85}), wood: paint({color: '#a9743f', roughness: 0.7}),
+  woodDark: paint({color: '#7d5228', roughness: 0.75}), navy: paint({color: '#1f2340', roughness: 0.75}),
+  cream: paint({color: '#f2ece0', roughness: 0.85}), cloth: paint({map: clothTex, roughness: 0.9}),
+  glass: new THREE.MeshBasicMaterial({map: skyTex, toneMapped: false}),
+  bottle: paint({map: bottleTex, roughness: 0.5}),
+  amber: paint({color: '#c8862f', roughness: 0.35}), ginger: paint({color: '#d9a55f', roughness: 0.7}),
+  leaf: paint({color: '#4d8a4a', roughness: 0.9}), mustard: paint({color: '#ecad40', roughness: 0.8}),
+  card: new THREE.MeshBasicMaterial({map: organTex, toneMapped: false}),
+};
+
+// ---------- the set: pasar pagi ----------
+add(new THREE.PlaneGeometry(9, 12), M.ground, [0, 0, -2], [-Math.PI / 2, 0, 0], false);
+add(new THREE.PlaneGeometry(9, 4.2), M.glass, [0, 1.9, -3.6], [0, 0, 0], false);          // morning sky
+// the los behind: three stalls with awnings
+for (const [x, w, col] of [[-2.4, 1.5, '#c9c0a8'], [-0.4, 1.6, '#bfb49c'], [1.9, 1.5, '#cfc6ae']]) {
+  box(w, 1.9, 0.5, paint({color: col, roughness: 0.85}), [x, 0.95, -2.9], 0.01);
+  box(w + 0.25, 0.06, 0.85, M.cloth, [x, 2.05, -2.65], 0.008, [-0.18, 0, 0]);
+  for (const dx of [-w / 2, w / 2]) box(0.05, 2.05, 0.05, M.woodDark, [x + dx, 1.02, -2.6], 0.006);
+}
+// the jamu counter
+box(1.7, 0.08, 0.62, M.wood, [-0.95, 0.86, -0.30], 0.012);
+box(1.6, 0.80, 0.55, M.woodDark, [-0.95, 0.42, -0.30], 0.01);
+for (const dx of [-0.7, 0.7]) box(0.08, 0.86, 0.08, M.woodDark, [-0.95 + dx, 0.43, -0.55], 0.008);
+// awning over the counter
+box(2.0, 0.05, 1.1, M.cloth, [-0.95, 2.42, -0.15], 0.008, [-0.12, 0, 0]);
+for (const dx of [-0.9, 0.9]) box(0.06, 2.45, 0.06, M.woodDark, [-0.95 + dx, 1.22, 0.30], 0.006);
+// jamu bottles on the counter
+for (let i = 0; i < 5; i++) {
+  const x = -1.65 + i * 0.19;
+  add(new THREE.CylinderGeometry(0.045, 0.05, 0.20, 18), M.bottle, [x, 1.00, -0.20]);
+  add(new THREE.CylinderGeometry(0.022, 0.022, 0.05, 12), M.navy, [x, 1.12, -0.20]);
+}
+// baskets of ginger
+for (const [bx, bz] of [[-0.35, -0.12], [-0.15, 0.05]]) {
+  add(new THREE.CylinderGeometry(0.15, 0.12, 0.11, 20), paint({color: '#c9a06a', roughness: 0.85}), [bx, 0.96, bz]);
+  for (let i = 0; i < 7; i++) {
+    add(new THREE.CapsuleGeometry(0.018, 0.045, 6, 10), M.ginger,
+        [bx + (rnd() - 0.5) * 0.18, 1.02 + rnd() * 0.03, bz + (rnd() - 0.5) * 0.14], [0, rnd() * 3, 1.2 + rnd() * 0.6]);
+  }
+}
+// a hanging bunch of plastic bags
+for (let i = 0; i < 3; i++) add(new THREE.PlaneGeometry(0.10, 0.14), paint({color: '#e9e2d4', roughness: 0.6}), [0.10 + i * 0.03, 1.85 - i * 0.02, 0.28], [0, 0.2, 0], false);
+// a plant and a stool for depth
+add(new THREE.CylinderGeometry(0.13, 0.1, 0.24, 20), paint({color: '#c0703f', roughness: 0.8}), [1.95, 0.12, -1.35]);
+for (const [dx, dy, dz, r, col] of [[0, 0.42, 0, 0.16, '#4d8a4a'], [-0.1, 0.34, 0.06, 0.12, '#5f9c58'], [0.1, 0.36, -0.05, 0.12, '#427a40']])
+  add(new THREE.SphereGeometry(r, 16, 12), paint({color: col, roughness: 0.9}), [1.95 + dx, dy + 0.1, -1.35 + dz]);
+box(0.34, 0.05, 0.34, M.wood, [1.45, 0.42, 0.10], 0.01);
+for (const dx of [-0.13, 0.13]) for (const dz of [-0.13, 0.13]) box(0.04, 0.42, 0.04, M.woodDark, [1.45 + dx, 0.21, 0.10 + dz], 0.006);
+
+// ---------- the organ / flow card ----------
+const organ = add(new THREE.PlaneGeometry(0.62, 0.775), M.card, [1.05, 1.42, 0.05], [0, -0.35, 0], false);
+organ.visible = false;
+
+// ---------- light: morning sun from the right, soft bounce ----------
+scene.add(new THREE.HemisphereLight('#fff4dc', '#8a7a66', 1.05));
+const sun = new THREE.DirectionalLight('#ffe3b0', 1.35); sun.position.set(3.2, 3.2, 2.2); sun.target.position.set(-0.4, 0.9, -0.4);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -4; sun.shadow.camera.right = 4; sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -2; sun.shadow.bias = -0.0015; sun.shadow.radius = 5;
+scene.add(sun, sun.target);
+const bounce = new THREE.PointLight('#ffd9a0', 1.1, 4.5, 2.0); bounce.position.set(0.2, 1.2, 1.6); scene.add(bounce);
+
+// ---------- characters: the kit draws them, then this pass adds the differences ----------
+const decorate = (canvas, o = {}) => {
+  const g = canvas.getContext('2d');
+  if (o.skin) {                                     // warmer skin: multiply over the head oval only
+    g.save(); g.beginPath(); g.ellipse(700, 860, 252, 224, 0, 0, 7); g.clip();
+    g.globalCompositeOperation = 'multiply'; g.globalAlpha = o.skinA ?? 0.42; g.fillStyle = o.skin;
+    g.fillRect(440, 620, 520, 480); g.restore();
+  }
+  if (o.bun) {                                      // a hair bun on top
+    g.fillStyle = o.bun; g.beginPath(); g.arc(700, 618, 76, 0, 7); g.fill();
+    g.strokeStyle = '#43291c'; g.lineWidth = 9; g.stroke();
+  }
+  if (o.scarf) {                                    // headscarf: a ring that leaves the face open
+    g.beginPath();
+    g.ellipse(700, 858, 296, 272, 0, 0, 7);
+    g.ellipse(700, 872, 252, 226, 0, 0, 7);
+    g.fillStyle = o.scarf; g.fill('evenodd');
+    g.beginPath(); g.moveTo(404, 900); g.lineTo(404, 1180); g.lineTo(996, 1180); g.lineTo(996, 900);
+    g.lineTo(880, 1000); g.lineTo(700, 1070); g.lineTo(520, 1000); g.closePath();
+    g.fillStyle = o.scarf; g.fill();
+    g.strokeStyle = 'rgba(67,41,28,0.55)'; g.lineWidth = 8; g.stroke();
+  }
+  if (o.glasses) {                                  // round glasses over the eyes
+    g.strokeStyle = '#2b2118'; g.lineWidth = 11;
+    for (const s of [-1, 1]) { g.beginPath(); g.ellipse(700 + s * 70, 892, 58, 46, 0, 0, 7); g.stroke(); }
+    g.beginPath(); g.moveTo(642, 888); g.lineTo(758, 888); g.stroke();
+    g.beginPath(); g.moveTo(582, 880); g.lineTo(536, 872); g.stroke();
+    g.beginPath(); g.moveTo(818, 880); g.lineTo(864, 872); g.stroke();
+  }
+  if (o.bump) {                                     // a pregnant belly over the body
+    g.beginPath(); g.ellipse(700, 1330, 200, 215, 0, 0, 7);
+    g.fillStyle = o.bump; g.fill();
+    g.strokeStyle = 'rgba(67,41,28,0.5)'; g.lineWidth = 8; g.stroke();
+  }
+  return canvas;
+};
+const cast = (looks, deco) => decorate(drawPerson(Object.assign({into: document.createElement('canvas')}, looks)), deco);
+
+const sari = L.person(cast({seed: 71, hat: false, hair: '#3a2a20', top: '#8e3b5a', topShade: '#6d2c45',
+                            apron: '#e9d6b4', buttons: false, zip: false, collar: null, face: 'smirk', holding: 'none'},
+                           {skin: '#e8b98c', bun: '#3a2a20', glasses: true}),
+                      [0.35, 0, 0.55], 1.66, 0.28);
+const lastri = L.person(cast({seed: 83, hat: false, hair: '#2f231b', top: '#3f6b4a', topShade: '#2e5038',
+                              apron: '#d9c9a8', buttons: false, zip: false, collar: null, face: 'smirk', holding: 'none'},
+                             {skin: '#d9a878', scarf: '#e2a53c'}),
+                        [-1.35, 0, -0.55], 1.55, 0.24);
+const rina = L.person(cast({seed: 97, hat: false, hair: '#2b1f18', top: '#c9a227', topShade: '#a8851d',
+                            apron: null, buttons: false, zip: false, collar: null, face: 'tired', holding: 'none'},
+                           {skin: '#e8b98c', bun: '#2b1f18', bump: '#c9a227'}),
+                      [1.55, 0, -0.35], 1.62, 0.24);
+
+// face swaps for the three of them, drawn the same way (never act(): it redraws the whole body)
+const faceCache = new Map();
+const faceOf = (who, looks, deco, face) => {
+  const key = `${who}-${face}`;
+  if (!faceCache.has(key)) faceCache.set(key, L.texture(cast(Object.assign({}, looks, {face}), deco)));
+  return faceCache.get(key);
+};
+const setFace = (mesh, t) => { mesh.material.map = t; mesh.material.emissiveMap = t; mesh.material.needsUpdate = true;
+  mesh.userData.tex = t; mesh.userData.depthMat.uniforms.map.value = t; };
+
+const sariLook = {seed: 71, hat: false, hair: '#3a2a20', top: '#8e3b5a', topShade: '#6d2c45', apron: '#e9d6b4', buttons: false, zip: false, collar: null, holding: 'none'};
+const lastriLook = {seed: 83, hat: false, hair: '#2f231b', top: '#3f6b4a', topShade: '#2e5038', apron: '#d9c9a8', buttons: false, zip: false, collar: null, holding: 'none'};
+const rinaLook = {seed: 97, hat: false, hair: '#2b1f18', top: '#c9a227', topShade: '#a8851d', apron: null, buttons: false, zip: false, collar: null, holding: 'none'};
+let curSari = null, curLastri = null, curRina = null;
+const sariFace = f => { if (f !== curSari) { curSari = f; setFace(sari, faceOf('sari', sariLook, {skin: '#e8b98c', bun: '#3a2a20', glasses: true}, f)); } };
+const lastriFace = f => { if (f !== curLastri) { curLastri = f; setFace(lastri, faceOf('lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, f)); } };
+const rinaFace = f => { if (f !== curRina) { curRina = f; setFace(rina, faceOf('rina', rinaLook, {skin: '#e8b98c', bun: '#2b1f18', bump: '#c9a227'}, f)); } };
+
+const air = L.dust(30, [-1.8, 0.4, -1.6], [1.8, 2.6, 1.0], '#fff3d8', 0.02, 0.5);
+
+// ---------- the camera ----------
+const drift = (t, a) => Math.sin(t * a) * 0.006;
+const CAM = {
+  wideLow(k, t = 0, a = 1) { camera.position.set(...mix([0.45, 1.02, 3.30], [0.40, 1.03, 3.05], smooth(k)));
+    camera.lookAt(...mix([0.05, 1.00, 0.10], [0.00, 0.99, 0.06], smooth(k))); camera.position.y += drift(t, a * 1.5); },
+  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.10, 1.20, 2.85], [0.02, 1.19, 2.62], smooth(k)));
+    camera.lookAt(0.10, 1.02, 0.05); camera.position.y += drift(t, a * 1.4); },
+  medium(k, t = 0, a = 1) { camera.position.set(...mix([0.35, 1.24, 2.10], [0.32, 1.23, 1.95], smooth(k)));
+    camera.lookAt(0.35, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
+  face(k, t = 0, a = 1) { camera.position.set(...mix([0.35, 1.33, 1.76], [0.35, 1.32, 1.64], smooth(k)));
+    camera.lookAt(0.35, 1.06, 0.55); camera.position.x += drift(t, a * 1.9) * 0.6; },
+  stall(k, t = 0, a = 1) { camera.position.set(...mix([-0.42, 1.06, 1.28], [-0.38, 1.05, 1.16], smooth(k)));
+    camera.lookAt(-0.80, 0.92, -0.22); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  seller(k, t = 0, a = 1) { camera.position.set(...mix([0.10, 1.18, 1.75], [0.16, 1.17, 1.60], smooth(k)));
+    camera.lookAt(-1.30, 1.06, -0.55); camera.position.y += drift(t, a * 1.8); },
+  pregnant(k, t = 0, a = 1) { camera.position.set(...mix([1.22, 1.20, 1.62], [1.28, 1.19, 1.50], smooth(k)));
+    camera.lookAt(1.55, 1.04, -0.35); camera.position.x += drift(t, a * 1.9) * 0.5; },
+  organ(k, t = 0, a = 1) { camera.position.set(...mix([0.70, 1.46, 1.28], [0.74, 1.45, 1.16], smooth(k)));
+    camera.lookAt(1.05, 1.42, 0.05); camera.position.y += drift(t, a * 2.2) * 0.4; },
+};
+
+// ---------- the Short: preview timing (captions and shots are retimed once the VO lands) ----------
+L.play({
+  seconds: 65.0,
+  fps: 24,
+  captions: [],
+  shots: [
+    {from: 0.00, to: 2.20, zoom: {start: 1.02, punches: [[0, 0.10]]}, focusOn: () => sari.position.toArray(),
+     camera(t, k) { CAM.wideLow(k, t, 1); L.face(sari); L.face(lastri); L.face(rina);
+       sariFace('shock'); lastriFace('smirk'); rinaFace('tired');
+       L.act(sari, {face: 'shock', lean: 1 + 3 * k, tilt: -2 + 3 * Math.sin(t * 2.6)}); }},
+    {from: 2.20, to: 4.60, zoom: {start: 1.04, punches: [[2.2, 0.10]]}, focusOn: () => sari.position.toArray(),
+     camera(t, k) { CAM.medium(k, t, 1); L.face(sari); L.face(lastri); L.face(rina);
+       sariFace('smirk'); L.act(sari, {face: 'smirk', lean: 2, tilt: 2 * Math.sin(t * 2.2)}); }},
+    {from: 4.60, to: 8.00, zoom: {start: 1.05, punches: [[4.6, 0.12]]}, focusOn: () => [-0.80, 0.92, -0.22],
+     camera(t, k) { CAM.stall(k, t, 1); L.face(sari); L.face(lastri);
+       L.act(sari, {face: 'tired', lean: 2 + 2 * k, tilt: 3 - 4 * Math.sin(t * 2.1)}); }},
+    {from: 8.00, to: 11.00, zoom: {start: 1.03, punches: [[8.0, 0.10]]}, focusOn: () => lastri.position.toArray(),
+     camera(t, k) { CAM.seller(k, t, 1); L.face(sari); L.face(lastri); lastriFace('smirk');
+       L.act(sari, {face: 'down', tilt: 3 * Math.sin(t * 2.3)}); }},
+    {from: 11.00, to: 14.00, zoom: {start: 1.02, punches: [[11.0, 0.09]]}, focusOn: () => sari.position.toArray(),
+     camera(t, k) { CAM.face(k, t, 1); L.face(sari); L.face(lastri); sariFace('tired');
+       L.act(sari, {face: 'tired', lean: 1, tilt: 2 * Math.sin(t * 1.9)}); }},
+    {from: 14.00, to: 18.00, zoom: {start: 1.02, punches: [[14.0, 0.10]]}, focusOn: () => [1.05, 1.42, 0.05],
+     camera(t, k) { CAM.organ(k, t, 1); L.face(sari); L.face(lastri); sariFace('shock');
+       L.act(sari, {face: 'shock', lean: 2, tilt: -2 + 3 * Math.sin(t * 2.2)}); }},
+    {from: 18.00, to: 21.50, zoom: {start: 1.03, punches: [[18.0, 0.10]]}, focusOn: () => sari.position.toArray(),
+     camera(t, k) { CAM.medium(k, t, 1.2); L.face(sari); L.face(lastri); sariFace('smirk');
+       L.act(sari, {face: 'smirk', lean: 2, tilt: 2 + 3 * Math.sin(t * 2.1), armL: -10}); }},
+    {from: 21.50, to: 25.00, zoom: {start: 1.02, punches: [[21.5, 0.09]]}, focusOn: () => rina.position.toArray(),
+     camera(t, k) { CAM.pregnant(k, t, 1); L.face(sari); L.face(rina); rinaFace('tired');
+       L.act(sari, {face: 'down', tilt: 2 * Math.sin(t * 2.0)}); }},
+    {from: 25.00, to: 28.50, zoom: {start: 1.03, punches: [[25.0, 0.10]]}, focusOn: () => sari.position.toArray(),
+     camera(t, k) { CAM.face(k, t, 1); L.face(sari); L.face(lastri); sariFace('tired');
+       L.act(sari, {face: 'tired', lean: 1, tilt: 2 * Math.sin(t * 2.1)}); }},
+    {from: 28.50, to: 31.50, zoom: {start: 1.02, punches: [[28.5, 0.08]]}, focusOn: () => [1.05, 1.42, 0.05],
+     camera(t, k) { CAM.organ(k, t, 1.3); L.face(sari); L.face(lastri);
+       L.act(sari, {face: 'down', tilt: 2 * Math.sin(t * 2.2)}); }},
+    {from: 31.50, to: 35.00, zoom: {start: 1.04, punches: [[31.5, 0.10]]}, focusOn: () => sari.position.toArray(),
+     camera(t, k) { CAM.wide(k, t, 1); L.face(sari); L.face(lastri); lastriFace('tired');
+       L.act(sari, {face: 'tired', lean: 2 + 2 * k, tilt: 3 * Math.sin(t * 1.9)}); }},
+    {from: 35.00, to: 38.50, zoom: {start: 1.03, punches: [[35.0, 0.10]]}, focusOn: () => lastri.position.toArray(),
+     camera(t, k) { CAM.seller(k, t, 1.2); L.face(sari); L.face(lastri); lastriFace('happy');
+       L.act(sari, {face: 'smirk', lean: 1, tilt: 2 * Math.sin(t * 2.0)}); }},
+    {from: 38.50, to: 42.00, zoom: {start: 1.03, punches: [[38.5, 0.10]]}, focusOn: () => sari.position.toArray(),
+     camera(t, k) { CAM.face(k, t, 1); L.face(sari); L.face(lastri); sariFace('tired');
+       L.act(sari, {face: 'tired', lean: 1, tilt: 2 * Math.sin(t * 1.8), armL: -8}); }},
+    {from: 42.00, to: 45.50, zoom: {start: 1.02, punches: [[42.0, 0.09]]}, focusOn: () => sari.position.toArray(),
+     camera(t, k) { CAM.medium(k, t, 1); L.face(sari); L.face(lastri); sariFace('angry');
+       L.act(sari, {face: 'angry', lean: 2, tilt: 2 + 3 * Math.sin(t * 2.2)}); }},
+    {from: 45.50, to: 49.00, zoom: {start: 1.02, punches: [[45.5, 0.08]]}, focusOn: () => sari.position.toArray(),
+     camera(t, k) { CAM.wide(k, t, 1.1); L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk');
+       L.act(sari, {face: 'smirk', lean: 2, tilt: 2 + 3 * Math.sin(t * 2.1)}); }},
+    {from: 49.00, to: 65.00, zoom: {start: 1.00, creep: 0, punches: []}, focusOn: () => sari.position.toArray(),
+     camera(t, k) { camera.position.set(0.35, 1.26, 2.45);
+       camera.lookAt(0.35, 1.10, 0.55);
+       L.face(sari);
+       L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.1)}); }},
+  ],
+  world(t) {
+    organ.visible = t > 13.6 && t < 33.2;
+    air.position.y = t * 0.02; air.rotation.y = t * 0.015;
+  },
+});
