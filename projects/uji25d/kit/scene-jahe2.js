@@ -309,7 +309,7 @@ L.play({
        rina.position.set(2.95, 0.92, -0.20);
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1000, 1150]}));
        setTex(sari, poseTex('sari', sariLook, sariDeco, 'smirk', {reachL: [400, 1150]}));
-       const gx = 1.50 + 0.20 * p, gy = 0.90, gz = 0.70;
+       const gx = 1.52 + 0.18 * p, gy = 0.92, gz = 0.95;
        glass.position.set(gx, gy, gz);
 }},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
