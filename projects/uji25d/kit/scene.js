@@ -2,6 +2,7 @@
 // The engine, the look parameters and the person drawing are the kit's own; nothing here imitates them.
 //   node cartoon/make.mjs projects/uji25d/kit/scene.js out/still.png --at 0.4
 import {makeLook} from '/cartoon/look.js';
+import {drawPerson} from '/cartoon/person.js';
 
 const L = makeLook({bg: '#e9dcc4', fog: '#eadbc0', fogDensity: 0.012, exposure: 0.92, focus: 2.25, blur: 6.0,
                     bloom: [0.28, 0.45, 0.95], seed: 23});
@@ -43,7 +44,7 @@ const benchTex = tex(1024, 256, (g, w, h) => {                        // the low
 });
 const dayTex = tex(512, 384, (g, w, h) => {                           // the daylight in the window: bright cream, green low down
   const grd = g.createLinearGradient(0, 0, 0, h);
-  grd.addColorStop(0, '#fffdf4'); grd.addColorStop(0.45, '#fffefb'); grd.addColorStop(0.80, '#eef2dc'); grd.addColorStop(1, '#dfe8c8');
+  grd.addColorStop(0, '#f7f3e3'); grd.addColorStop(0.45, '#fdfaee'); grd.addColorStop(0.80, '#e9efd6'); grd.addColorStop(1, '#dbe4c4');
   g.fillStyle = grd; g.fillRect(0, 0, w, h);
   g.fillStyle = 'rgba(206,186,146,0.26)'; g.fillRect(w * 0.08, h * 0.24, w * 0.26, h * 0.58);
   g.fillStyle = 'rgba(196,206,170,0.22)'; g.fillRect(w * 0.56, h * 0.20, w * 0.34, h * 0.60);
@@ -76,16 +77,15 @@ const M = {
   day: new THREE.MeshBasicMaterial({map: dayTex, toneMapped: false}),
   sign: paint({map: signTex, emissive: '#ffffff', emissiveMap: signTex, emissiveIntensity: 0.10}),
   can: paint({map: canTex, roughness: 0.5, metalness: 0.1}), chrome: paint({color: '#b9bec4', metalness: 0.4, roughness: 0.35}),
-  sugar: paint({color: '#ece7da', roughness: 0.85}),
+  sugar: paint({color: '#f8f5ec', roughness: 0.9}),
 };
-M.day.color.setScalar(0.92);
+M.day.color.setScalar(0.78);
 
 // ---------- the room ----------
 const WALL_Z = -3.5, SIDE_X = -3.7, LIS_Y = 1.16;
 add(new THREE.PlaneGeometry(12, 12), M.floor, [0, 0, -1], [-Math.PI / 2, 0, 0], false);
-box(9, 3.0, 0.2, M.wall, [0, 1.5, WALL_Z - 0.1], 0.01);
-box(0.2, 3.0, 12, M.wall, [SIDE_X - 0.1, 1.5, -1], 0.01);
-add(new THREE.PlaneGeometry(12, 12), M.ceil, [0, 3.0, -1], [Math.PI / 2, 0, 0], false);
+box(9, 7.0, 0.2, M.wall, [0, 3.5, WALL_Z - 0.1], 0.01);      // no ceiling: the wall runs past the top of every framing
+box(0.2, 7.0, 12, M.wall, [SIDE_X - 0.1, 3.5, -1], 0.01);
 box(9, 0.16, 0.05, M.lis, [0, LIS_Y, WALL_Z + 0.02], 0.008);
 box(0.05, 0.16, 12, M.lis, [SIDE_X + 0.02, LIS_Y, -1], 0.008);
 
@@ -101,7 +101,7 @@ box(0.07, WH, 0.08, M.frame, [WX, WY, WZ + 0.02], 0.01);
 box(WW, 0.07, 0.08, M.frame, [WX, WY, WZ + 0.02], 0.01);
 
 // the bench: one low wooden bench, planks on top, apron, four legs
-const BX = 0.65, BZ = -2.6, BW = 2.9, BD = 0.72, BH = 0.74;
+const BX = 0.65, BZ = -2.6, BW = 2.9, BD = 0.72, BH = 0.56;
 box(BW, 0.10, BD, M.bench, [BX, BH, BZ], 0.01);
 box(BW - 0.1, 0.16, BD - 0.1, M.woodD, [BX, BH - 0.13, BZ], 0.01);
 for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(0.10, BH - 0.10, 0.10, M.woodD, [BX + sx * (BW / 2 - 0.12), (BH - 0.10) / 2, BZ + sz * (BD / 2 - 0.12)], 0.01);
@@ -110,7 +110,7 @@ for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(0.10, BH - 0.10, 0.10, M
 const canX = BX - 1.20, canZ = BZ + 0.08, TOP = BH + 0.05;
 add(new THREE.CylinderGeometry(0.085, 0.085, 0.24, 24), M.can, [canX, TOP + 0.12, canZ]);
 add(new THREE.CylinderGeometry(0.085, 0.085, 0.02, 24), M.chrome, [canX, TOP + 0.25, canZ], [0, 0, 0], false);
-const CUBE = 0.135, CUBE_Y = TOP + CUBE / 2, SX0 = BX - 0.65, SZ = BZ + 0.22;
+const CUBE = 0.135, CUBE_Y = TOP + CUBE / 2, SX0 = BX - 0.62, SZ = BZ + 0.06;
 for (let i = 0; i < 3; i++) box(CUBE, CUBE, CUBE, M.sugar, [SX0 + i * (CUBE + 0.012), CUBE_Y, SZ], 0.012);
 for (let i = 0; i < 2; i++) box(CUBE, CUBE, CUBE, M.sugar, [SX0 + 0.07 + i * (CUBE + 0.012), CUBE_Y + CUBE + 0.006, SZ], 0.012);
 box(CUBE, CUBE, CUBE, M.sugar, [SX0 + 0.14, CUBE_Y + 2 * (CUBE + 0.006), SZ], 0.012);
@@ -136,10 +136,25 @@ fill.position.set(0.7, 2.5, -1.2); scene.add(fill);
 
 // ---------- the people: the kit's own person, teal top on the host ----------
 const host = L.person({seed: 5, hat: false, hair: '#2b211c', top: '#2ec4b6', topShade: '#1f9a8e', apron: null,
-                       buttons: false, zip: true, face: 'happy', holding: 'none'}, [0.75, 0, -1.25], 1.70, 0.26);
-const friend = L.person({seed: 12, hat: false, hair: '#3b2a1c', top: '#e8a13a', topShade: '#c4832a', apron: null,
-                         buttons: false, face: 'smirk', holding: 'none'}, [-1.02, 0, -2.32], 1.62, 0.24);
-friend.position.y += 0.15;          // the kit person is drawn standing: ride the cut-out up so the hips sit on the seat and the feet dangle
+                       buttons: false, zip: true, face: 'happy', holding: 'none'}, [0.55, 0, -1.25], 1.70, 0.26);
+// the kit person is only drawn standing: for the friend the straight legs are wiped off the same canvas and
+// bent ones drawn back on with the kit's own brush line, so the knees bend without touching person.js
+const seatedCanvas = (looks) => {
+  const c = document.createElement('canvas');
+  drawPerson(Object.assign({}, looks, {into: c}));
+  const g = c.getContext('2d');
+  g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(500, 1770, 400, 330); g.restore();
+  const leg = (hx, kx, ax) => {
+    line(g, hx, 1760, kx, 1905, 17, L.INK);          // thigh, seen end-on as the friend faces the lens
+    line(g, kx, 1905, ax, 2005, 17, L.INK);          // shin, hanging
+    line(g, ax, 2005, ax + 42, 2016, 15, L.INK);     // foot
+  };
+  leg(645, 622, 638); leg(755, 780, 772);
+  return c;
+};
+const friend = L.person(seatedCanvas({seed: 12, hat: false, hair: '#3b2a1c', top: '#e8a13a', topShade: '#c4832a', apron: null,
+                                      buttons: false, face: 'smirk', holding: 'none'}), [CX, 0, CZ + 0.03], 1.62, 0.24);
+friend.position.y += 0.225;          // the kit person is drawn standing: ride the cut-out up so the hips sit on the seat and the feet dangle
 const air = L.dust(24, [-2.2, 0.5, -3.4], [1.6, 2.4, 0.6], '#fff4dc', 0.02, 0.5);
 
 // ---------- the clip: a wide that creeps in, then a medium on the host ----------
@@ -149,20 +164,18 @@ L.play({
     {from: 0, to: 2, zoom: {start: 1.0, punches: [[0, 0.05]]}, focusOn: () => [0.0, 1.2, -2.4],
      camera(t, k) {
        k = smooth(k);
-       camera.position.set(...mix([-0.12, 1.28, 3.45], [-0.09, 1.30, 3.24], k));
-       camera.lookAt(0.0, 1.42, -2.40);
-       L.face(host); L.face(friend);
+       camera.position.set(...mix([-0.10, 1.12, 3.60], [-0.07, 1.14, 3.42], k));
+       camera.lookAt(0.02, 1.50, -2.40);
+       L.face(host);
        L.act(host, {blink: t > 1.10 && t < 1.18});
-       L.act(friend, {blink: t > 1.58 && t < 1.66});
      }},
     {from: 2, to: 4, zoom: {start: 1.02, punches: [[2.0, 0.07]]}, focusOn: () => host.position.toArray(),
      camera(t, k) {
        k = smooth(k);
-       camera.position.set(...mix([0.30, 1.28, 2.10], [0.34, 1.29, 1.95], k));
-       camera.lookAt(0.58, 1.20, -1.25);
+       camera.position.set(...mix([0.22, 1.14, 1.55], [0.26, 1.15, 1.42], k));
+       camera.lookAt(0.50, 1.06, -1.25);
        L.face(host);
        L.act(host, {tilt: 3 * Math.sin(t * 4)});
-       L.act(friend, {});
      }},
   ],
   world(t) { air.position.y = t * 0.02; air.rotation.y = t * 0.02; },
