@@ -196,10 +196,20 @@ const sariDeco = {skin: '#e8b98c', bun: '#3a2a20', glasses: true};
 const lastriDeco = {skin: '#d9a878', scarf: '#e2a53c'};
 const rinaDeco = {skin: '#e8b98c', bun: '#2b1f18', bump: '#c9a227'};
 
-const sari = L.person(cast(sariLook, sariDeco), [0.55, 0.94, 0.75], 2.06, 0.28);
-const lastri = L.person(cast(lastriLook, lastriDeco), [GX - 0.05, 0.94, GZ - 0.12], 2.06, 0.24);
-const rina = L.person(cast(rinaLook, rinaDeco), [1.05, 0.92, 0.10], 2.02, 0.24);
+const sari = L.person(Object.assign({}, sariLook), [0.55, 0.94, 0.75], 2.06, 0.28);
+const lastri = L.person(Object.assign({}, lastriLook), [GX - 0.05, 0.94, GZ - 0.12], 2.06, 0.24);
+const rina = L.person(Object.assign({}, rinaLook), [1.05, 0.92, 0.10], 2.02, 0.24);
 
+// the rig redraws the canvas every time act() is called; paint the decorations back on afterwards
+const paintDeco = (mesh, deco) => {
+  const t = mesh.material.map;
+  if (!t || !t.image || !t.image.getContext) return;
+  decorate(t.image, deco);
+  t.needsUpdate = true;
+  if (mesh.userData.depthMat) mesh.userData.depthMat.uniforms.map.value = t;
+};
+const DECO = new Map();
+const actD = (mesh, pose) => { L.act(mesh, pose); paintDeco(mesh, DECO.get(mesh) || {}); };
 const faceCache = new Map();
 const faceOf = (who, looks, deco, face) => {
   const key = `${who}-${face}`;
@@ -209,6 +219,8 @@ const faceOf = (who, looks, deco, face) => {
 const setTex = (mesh, t) => { mesh.material.map = t; mesh.material.emissiveMap = t; mesh.material.needsUpdate = true;
   mesh.userData.tex = t; mesh.userData.depthMat.uniforms.map.value = t; };
 let curSari = null, curLastri = null, curRina = null;
+DECO.set(sari, sariDeco); DECO.set(lastri, lastriDeco); DECO.set(rina, rinaDeco);
+paintDeco(sari, sariDeco); paintDeco(lastri, lastriDeco); paintDeco(rina, rinaDeco);
 const sariFace = f => { if (f !== curSari) { curSari = f; setTex(sari, faceOf('sari', sariLook, sariDeco, f)); } };
 const lastriFace = f => { if (f !== curLastri) { curLastri = f; setTex(lastri, faceOf('lastri', lastriLook, lastriDeco, f)); } };
 const rinaFace = f => { if (f !== curRina) { curRina = f; setTex(rina, faceOf('rina', rinaLook, rinaDeco, f)); } };
@@ -269,7 +281,7 @@ L.play({
     {from: 0.0, to: 3.0, zoom: {start: 1.02, punches: [[0, 0.10]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.wide(k, t, 1);
        sariFace('shock'); lastriFace('smirk'); rinaFace('tired');
-       L.act(sari, {face: 'shock', lean: 1 + 2 * k, tilt: -2 + 3 * Math.sin(t * 2.6)}); }},
+       actD(sari, {face: 'shock', lean: 1 + 2 * k, tilt: -2 + 3 * Math.sin(t * 2.6)}); }},
     {from: 3.0, to: 6.0, zoom: {start: 1.05, punches: [[3.0, 0.10]]}, focusOn: () => [GX - 0.2, 1.1, GZ],
      camera(t, k) { CAM.pour(k, t, 1);
        lastriFace('smirk');
@@ -279,7 +291,7 @@ L.play({
        ladle.rotation.z = ang;
        ladle.position.set(hand[0] + Math.sin(ang) * 0.10, hand[1] - Math.cos(ang) * 0.10, hand[2]);
        ladleBowl.position.set(hand[0] + Math.sin(ang) * 0.24, hand[1] - Math.cos(ang) * 0.24, hand[2]);
-       L.act(lastri, {face: 'smirk', reach: hand, lean: 2});
+       actD(lastri, {face: 'smirk', reach: hand, lean: 2});
        }},
     {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [1.60, 1.05, 0.62],
      camera(t, k) { CAM.hand(k, t, 1);
@@ -290,13 +302,13 @@ L.play({
        rina.position.set(2.95, 0.92, -0.20);
        const gx = 1.34 + 0.26 * p, gy = 1.28, gz = 1.05;
        glass.position.set(gx, gy, gz);
-       L.act(lastri, {face: 'smirk', reach: [gx - 0.06, gy, gz], lean: 2});
-       L.act(sari, {face: 'smirk', reachL: [gx + 0.06, gy, gz], lean: 2});
+       actD(lastri, {face: 'smirk', reach: [gx - 0.06, gy, gz], lean: 2});
+       actD(sari, {face: 'smirk', reachL: [gx + 0.06, gy, gz], lean: 2});
 }},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1);
        sariFace('smirk'); lastriFace('smirk');
-       L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 * Math.sin(t * 2)}); }},
+       actD(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 * Math.sin(t * 2)}); }},
   ],
   world(t) {
     organ.visible = t > 0.5 && t < 1.2;
