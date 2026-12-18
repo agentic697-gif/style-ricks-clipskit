@@ -99,7 +99,7 @@ box(3.4, 0.08, 0.02, M.mustard, [0.4, 2.35, -5.08], 0.004);      // a painted ba
 box(0.58, 0.29, 0.03, M.poster, [-1.55, 2.55, -5.08], 0.012);    // the channel poster, far wall
 
 // the gerobak: counter with a painted front, awning over it, posts
-const GX = -0.95, GZ = -0.45, TOP = 0.92;
+const GX = -0.95, GZ = -0.45, TOP = 0.78;
 box(2.0, 0.10, 0.70, M.wood, [GX, TOP - 0.05, GZ], 0.014);
 box(1.9, 0.82, 0.62, M.wood, [GX, (TOP - 0.10) / 2, GZ], 0.012);
 box(2.1, 0.06, 1.5, M.cloth, [GX, 2.55, GZ + 0.25], 0.008, [-0.1, 0, 0]);
@@ -155,11 +155,17 @@ const decorate = (canvas, o = {}) => {
   }
   if (o.bun) { g.fillStyle = o.bun; g.beginPath(); g.arc(700, 618, 76, 0, 7); g.fill(); g.strokeStyle = '#43291c'; g.lineWidth = 9; g.stroke(); }
   if (o.scarf) {
-    g.save(); g.globalCompositeOperation = 'destination-over';
-    g.beginPath(); g.ellipse(700, 852, 330, 306, 0, 0, 7); g.fillStyle = o.scarf; g.fill();
-    g.beginPath(); g.moveTo(410, 1010); g.quadraticCurveTo(700, 960, 990, 1010);
-    g.lineTo(960, 1290); g.quadraticCurveTo(700, 1360, 440, 1290); g.closePath(); g.fill();
-    g.restore();
+    const t = document.createElement('canvas'); t.width = 1400; t.height = 2100;
+    const q = t.getContext('2d');
+    q.fillStyle = o.scarf;
+    q.beginPath(); q.ellipse(700, 846, 294, 270, 0, 0, 7); q.fill();                       // the head cover
+    q.beginPath(); q.moveTo(432, 1012); q.quadraticCurveTo(700, 946, 968, 1012);
+    q.lineTo(1006, 1330); q.quadraticCurveTo(700, 1396, 394, 1330); q.closePath(); q.fill();  // the drape on the chest
+    q.globalCompositeOperation = 'destination-out';
+    q.beginPath(); q.ellipse(700, 884, 214, 190, 0, 0, 7); q.fill();                       // the face opening
+    g.drawImage(t, 0, 0);
+    g.strokeStyle = 'rgba(67,41,28,0.5)'; g.lineWidth = 9;
+    g.beginPath(); g.ellipse(700, 884, 214, 190, 0, 0, 7); g.stroke();
   }
   if (o.glasses) {
     g.strokeStyle = '#2b2118'; g.lineWidth = 11;
@@ -187,7 +193,7 @@ const lastriDeco = {skin: '#d9a878', scarf: '#e2a53c'};
 const rinaDeco = {skin: '#e8b98c', bun: '#2b1f18', bump: '#c9a227'};
 
 const sari = L.person(cast(sariLook, sariDeco), [0.55, 0.87, 0.75], 1.66, 0.28);
-const lastri = L.person(cast(lastriLook, lastriDeco), [GX - 0.05, 0.814, GZ - 0.30], 1.55, 0.24);
+const lastri = L.person(cast(lastriLook, lastriDeco), [GX - 0.05, 0.851, GZ - 0.30], 1.62, 0.24);
 const rina = L.person(cast(rinaLook, rinaDeco), [1.05, 0.851, 0.10], 1.62, 0.24);
 
 const faceCache = new Map();
@@ -205,14 +211,14 @@ const rinaFace = f => { if (f !== curRina) { curRina = f; setTex(rina, faceOf('r
 
 // seated Bu Lastri: wipe the straight legs off the canvas and draw bent ones with the kit's own brush line
 const seatedCanvas = (looks, deco) => {
-  const c = cast(looks, deco), g = c.getContext('2d');
-  g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(590, 1580, 230, 520); g.restore();
+  const c = cast(Object.assign({}, looks, {lean: 9}), deco), g = c.getContext('2d');
+  g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(560, 1580, 300, 520); g.restore();
   const leg = (hx, kx, ax) => {
     line(g, hx, 1660, kx, 1800, 17, L.INK);
     line(g, kx, 1800, ax, 2040, 17, L.INK);
     line(g, ax, 2040, ax + 46, 2052, 15, L.INK);
   };
-  leg(645, 600, 604); leg(760, 800, 796);
+  leg(690, 640, 648); leg(760, 812, 806);
   return c;
 };
 const sitCache = new Map();
@@ -225,6 +231,10 @@ let sitting = false;
 const setSit = (on) => { if (on !== sitting) { sitting = on; } };
 
 const air = L.dust(30, [-1.8, 0.4, -2.0], [1.8, 2.6, 1.2], '#fff3d8', 0.02, 0.5);
+const palmMat = paint({color: '#e0ae83', roughness: 0.9});
+const palmA = add(new THREE.SphereGeometry(0.042, 16, 12), palmMat, [0, -9, 0]);
+const palmB = add(new THREE.SphereGeometry(0.042, 16, 12), palmMat, [0, -9, 0]);
+palmA.visible = palmB.visible = false;
 const organ = add(new THREE.PlaneGeometry(0.46, 0.575), M.card, [1.15, 1.42, 0.15], [0, -0.32, 0], false);
 organ.visible = false;
 
@@ -237,9 +247,9 @@ const CAM = {
     camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
   face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
-  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.24, 1.40, 1.90], [GX + 0.30, 1.39, 1.76], smooth(k)));
+  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.22, 1.46, 2.25], [GX + 0.28, 1.45, 2.10], smooth(k)));
     camera.lookAt(GX - 0.08, 1.10, GZ); camera.position.y += drift(t, a * 2.2) * 0.4; },
-  hand(k, t = 0, a = 1) { camera.position.set(...mix([GX + 1.05, 1.44, 2.95], [GX + 1.12, 1.43, 2.78], smooth(k)));
+  hand(k, t = 0, a = 1) { camera.position.set(...mix([GX + 1.05, 1.52, 3.35], [GX + 1.12, 1.51, 3.16], smooth(k)));
     camera.lookAt(GX + 0.30, 1.05, GZ + 0.35); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 0.85, 1.10, 2.75], [SX + 0.90, 1.09, 2.58], smooth(k)));
     camera.lookAt(SX, 0.66, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
@@ -264,7 +274,8 @@ L.play({
        ladle.rotation.z = ang;
        ladle.position.set(hand[0] + Math.sin(ang) * 0.10, hand[1] - Math.cos(ang) * 0.10, hand[2]);
        ladleBowl.position.set(hand[0] + Math.sin(ang) * 0.24, hand[1] - Math.cos(ang) * 0.24, hand[2]);
-       L.act(lastri, {face: 'smirk', reach: hand, lean: 2}); }},
+       L.act(lastri, {face: 'smirk', reach: hand, lean: 2});
+       palmA.visible = true; palmA.position.set(hand[0], hand[1], hand[2]); }},
     {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [GX + 0.5, 1.05, GZ + 0.4],
      camera(t, k) { CAM.hand(k, t, 1);
        sariFace('smirk'); lastriFace('smirk');
@@ -273,7 +284,9 @@ L.play({
        const gx = GX + 0.12 + p * 0.62, gy = TOP + 0.26, gz = GZ + 0.34;
        glass.position.set(gx, gy, gz);
        L.act(lastri, {face: 'smirk', reach: [gx - 0.10, gy, gz], lean: 2});
-       L.act(sari, {face: 'smirk', reachL: [gx + 0.10, gy, gz], lean: 2}); }},
+       L.act(sari, {face: 'smirk', reachL: [gx + 0.10, gy, gz], lean: 2});
+       palmA.visible = true; palmA.position.set(gx - 0.10, gy, gz);
+       palmB.visible = true; palmB.position.set(gx + 0.10, gy, gz); }},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => lastri.position.toArray(),
      camera(t, k) { CAM.sit(k, t, 1);
        lastriFace('tired');
@@ -285,6 +298,7 @@ L.play({
   world(t) {
     organ.visible = t > 0.5 && t < 1.2;
     ladle.visible = t > 3.0 && t < 6.05; ladleBowl.visible = ladle.visible;
+    if (t < 3.0 || t > 9.0) palmA.visible = palmB.visible = false;
     glass.visible = t > 2.5;
     air.position.y = t * 0.02; air.rotation.y = t * 0.015;
   },
