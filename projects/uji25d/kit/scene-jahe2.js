@@ -174,7 +174,6 @@ for (const sx of [-1, 1]) for (const sz of [-1, 1])
   box(0.05, SEAT - 0.06, 0.05, M.wood, [SX + sx * 0.18, (SEAT - 0.06) / 2, SZ - 0.12 + sz * 0.16], 0.008);
 
 // foreground layer: sacks near the lens, so the frame has a front
-for (const [sx, sz] of [[0.10, 2.05], [-1.75, 1.95]]) box(0.14, 0.06, 0.14, paint({color: '#b8a582', roughness: 0.9}), [sx, 0.5, sz], 0.006);
 
 // ---------- light: ep2's rig, unchanged ----------
 scene.add(new THREE.HemisphereLight('#fff2dc', '#8b7a63', 0.95));
