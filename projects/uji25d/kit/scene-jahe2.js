@@ -23,14 +23,22 @@ const losTex = tex(1024, 512, (g, w, h) => {             // the far row of stall
   const grd = g.createLinearGradient(0, 0, 0, h);
   grd.addColorStop(0, '#f6e7c4'); grd.addColorStop(1, '#d9c3a0');
   g.fillStyle = grd; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 5; i++) {                          // stall fronts with awnings
-    const x = i * w / 5;
-    g.fillStyle = '#e8d7b6'; g.fillRect(x + 8, h * 0.34, w / 5 - 16, h * 0.66);
-    g.fillStyle = i % 2 ? '#c9543f' : '#3f6b4a'; g.fillRect(x + 4, h * 0.30, w / 5 - 8, h * 0.09);
-    g.fillStyle = 'rgba(0,0,0,0.14)'; g.fillRect(x + 8, h * 0.39, w / 5 - 16, 8);
-    for (let k = 0; k < 3; k++) { g.fillStyle = '#a9855c'; g.fillRect(x + 26 + k * 60, h * 0.58, 40, 30); }
+  // a timber back wall: plank courses, uprights, and goods hung on it. No colour bands.
+  for (let y = h * 0.06; y < h; y += h * 0.085) {          // plank courses
+    g.fillStyle = 'rgba(120,92,58,0.16)'; g.fillRect(0, y, w, 3);
+    g.fillStyle = 'rgba(255,246,214,0.10)'; g.fillRect(0, y + 3, w, 2);
   }
-  g.fillStyle = 'rgba(255,246,214,0.35)'; g.fillRect(0, 0, w, h * 0.3);
+  for (let i = 0; i <= 6; i++) {                           // uprights that hold the wall up
+    const x = i * w / 6;
+    g.fillStyle = 'rgba(96,72,44,0.42)'; g.fillRect(x - 6, 0, 12, h);
+    g.fillStyle = 'rgba(255,246,214,0.12)'; g.fillRect(x + 6, 0, 3, h);
+  }
+  for (let i = 0; i < 14; i++) {                           // bundles and baskets hung on the wall
+    const x = (i + 0.5) * w / 14, y = h * (0.42 + (i % 3) * 0.13), r = 13 + (i % 4) * 4;
+    g.fillStyle = 'rgba(88,66,40,0.30)'; g.beginPath(); g.ellipse(x, y, r, r * 1.35, 0, 0, 7); g.fill();
+    g.fillStyle = 'rgba(70,52,32,0.30)'; g.fillRect(x - 1, y - r * 2.1, 2, r);
+  }
+  g.fillStyle = 'rgba(255,246,214,0.22)'; g.fillRect(0, 0, w, h * 0.3);
 }, [1, 1]);
 const skyTex = tex(512, 512, (g, w, h) => {
   const grd = g.createLinearGradient(0, 0, 0, h);
