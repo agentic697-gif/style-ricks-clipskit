@@ -95,7 +95,6 @@ const M = {
 add(new THREE.PlaneGeometry(14, 16), M.floor, [0, 0, -3], [-Math.PI / 2, 0, 0], false);
 box(11, 3.4, 0.2, M.los, [0, 1.7, -5.2], 0.01);                 // the far row of stalls
 add(new THREE.PlaneGeometry(11, 2.2), M.sky, [0, 4.3, -5.4], [0, 0, 0], false);   // morning sky above it
-box(3.4, 0.08, 0.02, M.mustard, [0.4, 2.35, -5.08], 0.004);      // a painted band along the los
 box(0.58, 0.29, 0.03, M.poster, [-1.55, 2.55, -5.08], 0.012);    // the channel poster, far wall
 
 // the gerobak: counter with a painted front, awning over it, posts
@@ -124,6 +123,50 @@ const glass = add(new THREE.CylinderGeometry(0.045, 0.035, 0.12, 18), paint({col
 const ladle = add(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, 0.5]);
 const ladleBowl = add(new THREE.SphereGeometry(0.078, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
 ladleBowl.scale.set(1, 0.72, 1);
+
+
+// ---------- set dressing: every wall surface earns its place ----------
+// a dark back row behind the los, so the wall is not a flat plane
+box(13, 4.2, 0.2, paint({color: '#6d6250', roughness: 0.95}), [0, 2.1, -6.6], 0.01);
+for (const [bx, bw, bh] of [[-3.4, 1.5, 1.5], [3.9, 1.7, 1.9], [-1.2, 1.1, 1.2]])
+  box(bw, bh, 0.5, paint({color: '#5d5343', roughness: 0.95}), [bx, bh / 2, -6.2], 0.01);
+// a hand-written price board, small and tilted
+const chalkTex = tex(256, 180, (g, w, h) => {
+  g.fillStyle = '#2f4034'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#d9c9a8'; g.lineWidth = 6; g.strokeRect(8, 8, w - 16, h - 16);
+  g.strokeStyle = '#f2ece0'; g.lineWidth = 5;
+  for (const [y, a, b] of [[52, 40, 150], [92, 40, 190], [132, 40, 130]]) { g.beginPath(); g.moveTo(a, y); g.lineTo(b, y); g.stroke(); }
+  g.fillStyle = '#ecad40'; g.beginPath(); g.arc(206, 132, 16, 0, 7); g.fill();
+});
+const boardTex = chalkTex;
+box(0.44, 0.32, 0.03, paint({map: boardTex, roughness: 0.9}), [-2.42, 1.42, -4.88], 0.006, [0.06, 0.22, -0.04]);
+// wooden shelves on the far wall, stocked with jars and bottles that have labels and caps
+for (const sy of [1.46, 1.90]) {
+  box(3.6, 0.05, 0.26, M.wood, [1.05, sy, -4.94], 0.006);
+  for (const ex of [-1.78, 1.78]) box(0.05, 0.30, 0.22, M.wood, [1.05 + ex, sy - 0.16, -4.94], 0.006);
+}
+for (let i = 0; i < 9; i++) {
+  const x = -0.60 + i * 0.40, sy = i % 2 ? 1.90 : 1.46;
+  const tall = i % 3 === 0;
+  add(new THREE.CylinderGeometry(0.055, 0.058, tall ? 0.20 : 0.15, 16), M.bottle, [x, sy + (tall ? 0.13 : 0.10), -4.94]);
+  add(new THREE.CylinderGeometry(0.030, 0.030, 0.035, 12), M.navy, [x, sy + (tall ? 0.245 : 0.19), -4.94]);
+  box(0.07, 0.055, 0.012, M.cream, [x, sy + (tall ? 0.13 : 0.10), -4.885], 0.002);
+}
+// ginger piled in baskets on the floor, shape readable
+for (const [bx, bz, n] of [[-2.05, -4.35, 9], [-1.62, -4.28, 8], [2.35, -4.32, 9]]) {
+  add(new THREE.CylinderGeometry(0.20, 0.16, 0.15, 20), paint({color: '#c9a06a', roughness: 0.85}), [bx, 0.08, bz]);
+  for (let i = 0; i < n; i++) add(new THREE.CapsuleGeometry(0.020, 0.055, 6, 10), M.ginger,
+    [bx + (rnd() - 0.5) * 0.26, 0.16 + rnd() * 0.05, bz + (rnd() - 0.5) * 0.22], [rnd(), rnd() * 3, 1.1 + rnd() * 0.7]);
+}
+// a hanging burlap divider, so the wall is broken into depth
+box(1.05, 1.55, 0.03, M.sack, [2.62, 1.35, -4.80], 0.008, [0, 0.12, 0.02]);
+box(0.06, 2.6, 0.06, M.wood, [3.18, 1.30, -4.80], 0.005);
+// two warm lamps over the gerobak
+for (const lx of [GX - 0.55, GX + 0.55]) {
+  add(new THREE.CylinderGeometry(0.10, 0.17, 0.14, 18, 1, true), M.mustard, [lx, 2.34, GZ + 0.30]);
+  add(new THREE.SphereGeometry(0.055, 12, 10), new THREE.MeshBasicMaterial({color: '#ffe9b8'}), [lx, 2.26, GZ + 0.30]);
+  const gl = new THREE.PointLight('#ffd9a0', 6.5, 3.2, 2); gl.position.set(lx, 2.24, GZ + 0.30); scene.add(gl);
+}
 
 // the stool for the seller, in the open at the left of the gerobak
 const SX = -2.45, SZ = 0.95, SEAT = 0.34;
