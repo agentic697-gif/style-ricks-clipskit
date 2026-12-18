@@ -125,7 +125,7 @@ const ladle = add(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 12), M.chrome, 
 const ladleBowl = add(new THREE.SphereGeometry(0.045, 18, 12), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
 
 // the stool for the seller, in the open at the left of the gerobak
-const SX = -2.05, SZ = 0.35, SEAT = 0.39;
+const SX = -2.45, SZ = 0.95, SEAT = 0.39;
 box(0.44, 0.06, 0.40, M.wood, [SX, SEAT - 0.03, SZ], 0.01);
 for (const sx of [-1, 1]) for (const sz of [-1, 1])
   box(0.05, SEAT - 0.06, 0.05, M.wood, [SX + sx * 0.18, (SEAT - 0.06) / 2, SZ + sz * 0.16], 0.008);
@@ -231,18 +231,18 @@ organ.visible = false;
 // ---------- cameras ----------
 const drift = (t, a) => Math.sin(t * a) * 0.006;
 const CAM = {
-  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.75, 1.16, 3.45], [0.66, 1.14, 3.20], smooth(k)));
-    camera.lookAt(...mix([-0.35, 1.00, -0.20], [0.30, 0.96, -0.10], smooth(k))); camera.position.y += drift(t, a * 1.6); },
+  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.30, 1.34, 4.30], [0.22, 1.33, 4.05], smooth(k)));
+    camera.lookAt(...mix([-0.30, 0.92, -0.25], [0.10, 0.90, -0.15], smooth(k))); camera.position.y += drift(t, a * 1.6); },
   medium(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.26, 2.25], [0.50, 1.25, 2.10], smooth(k)));
     camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
   face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
-  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.55, 1.42, 1.95], [GX + 0.62, 1.41, 1.82], smooth(k)));
-    camera.lookAt(GX - 0.10, 1.14, GZ + 0.05); camera.position.y += drift(t, a * 2.2) * 0.4; },
-  hand(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.95, 1.34, 1.75], [GX + 1.02, 1.33, 1.62], smooth(k)));
-    camera.lookAt(GX + 0.30, 1.10, GZ + 0.30); camera.position.y += drift(t, a * 2.1) * 0.4; },
-  sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 0.75, 1.18, 2.60], [SX + 0.80, 1.17, 2.44], smooth(k)));
-    camera.lookAt(SX, 0.72, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
+  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.30, 1.30, 1.30], [GX + 0.36, 1.29, 1.18], smooth(k)));
+    camera.lookAt(GX - 0.14, 1.12, GZ + 0.02); camera.position.y += drift(t, a * 2.2) * 0.4; },
+  hand(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.85, 1.36, 1.95], [GX + 0.92, 1.35, 1.80], smooth(k)));
+    camera.lookAt(GX + 0.22, 1.08, GZ + 0.25); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 0.85, 1.10, 2.75], [SX + 0.90, 1.09, 2.58], smooth(k)));
+    camera.lookAt(SX, 0.66, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
 };
 
 // ---------- the Short: preview timing, retimed to the VO once it lands ----------
@@ -268,7 +268,8 @@ L.play({
      camera(t, k) { CAM.hand(k, t, 1);
        sariFace('smirk'); lastriFace('smirk');
        const p = Math.min(1, Math.max(0, (t - 6.2) / 1.4));
-       const gx = GX + 0.10 + p * 0.60, gy = TOP + 0.22, gz = GZ + 0.28;
+       sari.position.set(GX + 0.62, 0.872, GZ + 0.72);
+       const gx = GX + 0.12 + p * 0.62, gy = TOP + 0.26, gz = GZ + 0.34;
        glass.position.set(gx, gy, gz);
        L.act(lastri, {face: 'smirk', reach: [gx - 0.10, gy, gz], lean: 2});
        L.act(sari, {face: 'smirk', reachL: [gx + 0.10, gy, gz], lean: 2}); }},
