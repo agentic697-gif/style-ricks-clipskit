@@ -259,11 +259,11 @@ glass.visible = false;
 const ladle = add(new THREE.CylinderGeometry(0.012, 0.012, 0.24, 12), paint({color: '#c3c8cc', metalness: 0.3, roughness: 0.4}), [-1.15, 1.10, -0.16], [0, 0, 0.5]);
 const ladleBowl = add(new THREE.SphereGeometry(0.045, 18, 12), paint({color: '#c3c8cc', metalness: 0.3, roughness: 0.4}), [-1.22, 0.99, -0.16]);
 ladle.visible = false; ladleBowl.visible = false;
-const kettle = add(new THREE.CylinderGeometry(0.10, 0.11, 0.20, 20), paint({color: '#8f9aa3', metalness: 0.3, roughness: 0.45}), [-1.20, 1.00, -0.20]);
-add(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 10), paint({color: '#8f9aa3', roughness: 0.45}), [-1.34, 1.02, -0.20], [0, 0, 0.7]);
-const steam = L.dust(16, [-1.24, 1.10, -0.22], [-1.06, 1.52, -0.12], '#fff6e0', 0.05, 0.3);
-const stool = box(0.34, 0.05, 0.34, M.wood, [-1.62, 0.40, 0.62], 0.01);
-for (const dx of [-0.13, 0.13]) for (const dz of [-0.13, 0.13]) box(0.04, 0.40, 0.04, M.woodDark, [-1.62 + dx, 0.20, 0.62 + dz], 0.006);
+const kettle = add(new THREE.CylinderGeometry(0.10, 0.11, 0.20, 20), paint({color: '#8f9aa3', metalness: 0.3, roughness: 0.45}), [-1.70, 1.00, -0.30]);
+add(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 10), paint({color: '#8f9aa3', roughness: 0.45}), [-1.84, 1.02, -0.30], [0, 0, 0.7]);
+const steam = L.dust(16, [-1.74, 1.10, -0.32], [-1.56, 1.52, -0.22], '#fff6e0', 0.05, 0.3);
+const stool = box(0.34, 0.05, 0.34, M.wood, [-1.30, 0.40, 1.15], 0.01);
+for (const dx of [-0.13, 0.13]) for (const dz of [-0.13, 0.13]) box(0.04, 0.40, 0.04, M.woodDark, [-1.30 + dx, 0.20, 1.15 + dz], 0.006);
 
 // ---------- the camera ----------
 const drift = (t, a) => Math.sin(t * a) * 0.006;
@@ -278,14 +278,14 @@ const CAM = {
     camera.lookAt(0.35, 1.06, 0.55); camera.position.x += drift(t, a * 1.9) * 0.6; },
   stall(k, t = 0, a = 1) { camera.position.set(...mix([-0.72, 1.34, 1.95], [-0.66, 1.33, 1.80], smooth(k)));
     camera.lookAt(-0.95, 1.10, -0.45); camera.position.y += drift(t, a * 2.1) * 0.4; },
-  sit(k, t = 0, a = 1) { camera.position.set(...mix([-1.14, 1.32, 2.78], [-1.20, 1.31, 2.62], smooth(k)));
-    camera.lookAt(-1.58, 0.82, 0.60); camera.position.y += drift(t, a * 1.9) * 0.4; },
+  sit(k, t = 0, a = 1) { camera.position.set(...mix([-1.18, 0.98, 2.62], [-1.24, 0.97, 2.46], smooth(k)));
+    camera.lookAt(-1.30, 0.62, 1.15); camera.position.y += drift(t, a * 1.9) * 0.4; },
   seller(k, t = 0, a = 1) { camera.position.set(...mix([-0.50, 1.18, 1.95], [-0.56, 1.17, 1.80], smooth(k)));
     camera.lookAt(-0.95, 0.98, -0.55); camera.position.y += drift(t, a * 1.8); },
   pregnant(k, t = 0, a = 1) { camera.position.set(...mix([0.05, 1.18, 2.55], [0.11, 1.17, 2.40], smooth(k)));
     camera.lookAt(0.20, 1.02, -0.20); camera.position.x += drift(t, a * 1.9) * 0.5; },
-  handsPour(k, t = 0, a = 1) { camera.position.set(...mix([-0.60, 1.44, 1.36], [-0.55, 1.43, 1.24], smooth(k)));
-    camera.lookAt(-0.95, 1.10, -0.30); camera.position.y += drift(t, a * 2.4) * 0.3; },
+  handsPour(k, t = 0, a = 1) { camera.position.set(...mix([-0.52, 1.52, 1.82], [-0.46, 1.51, 1.68], smooth(k)));
+    camera.lookAt(-0.90, 1.12, -0.30); camera.position.y += drift(t, a * 2.4) * 0.3; },
   handsHandoff(k, t = 0, a = 1) { camera.position.set(...mix([-0.18, 1.32, 2.10], [-0.10, 1.31, 1.96], smooth(k)));
     camera.lookAt(0.10, 1.04, 0.30); camera.position.y += drift(t, a * 2.2) * 0.3; },
   organ(k, t = 0, a = 1) { camera.position.set(...mix([0.86, 1.40, 1.12], [0.90, 1.39, 1.02], smooth(k)));
@@ -462,22 +462,22 @@ L.play({
        L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, false); lastri.position.set(-0.95, 0, -0.62); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.2)}); }},
     {from: 60.23, to: 62.24, zoom: {start: 1.04, punches: [[60.23, 0.09]]}, focusOn: () => lastri.position.toArray(),
      camera(t, k) { CAM.sit(k, t, 1.0);
-       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.62, 0, 0.62); sari.position.set(0.10, 0, 0.75); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); L.act(sari, {face: 'smirk', lean: 2, tilt: 2 * Math.sin(t * 2)}); }},
+       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0, 1.15); sari.position.set(0.10, 0, 0.75); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); L.act(sari, {face: 'smirk', lean: 2, tilt: 2 * Math.sin(t * 2)}); }},
     {from: 62.24, to: 64.25, zoom: {start: 1.06, punches: [[62.24, 0.010]]}, focusOn: () => lastri.position.toArray(),
      camera(t, k) { CAM.sit(k, t, 1.2);
-       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.62, 0, 0.62); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.4)}); }},
+       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0, 1.15); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.4)}); }},
     {from: 64.25, to: 66.26, zoom: {start: 1.00, punches: [[64.25, 0.07]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.4);
-       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.62, 0, 0.62); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.1)}); }},
+       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0, 1.15); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.1)}); }},
     {from: 66.26, to: 68.26, zoom: {start: 1.02, punches: [[66.26, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.0);
-       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.62, 0, 0.62); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.2)}); }},
+       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0, 1.15); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.2)}); }},
     {from: 68.26, to: 70.27, zoom: {start: 1.04, punches: [[68.26, 0.09]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.wide(k, t, 1.2);
-       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.62, 0, 0.62); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.3)}); }},
+       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0, 1.15); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.3)}); }},
     {from: 70.27, to: 72.28, zoom: {start: 1.06, punches: [[70.27, 0.010]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.4);
-       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.62, 0, 0.62); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.4)}); }},
+       L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk'); lastriFace('tired'); rinaFace('tired'); lastri.position.set(-1.30, 0, 1.15); setSit(lastri, 'lastri', lastriLook, {skin: '#d9a878', scarf: '#e2a53c'}, true); sari.position.set(0.10, 0, 0.75); L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.4)}); }},
   ],
   world(t) {
     organ.visible = (t > 14.0 && t < 20.2) || (t > 48.0 && t < 52.4);
