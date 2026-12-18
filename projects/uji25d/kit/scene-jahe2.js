@@ -237,6 +237,13 @@ const seatedCanvas = (looks, deco) => {
   leg(672, 640); leg(762, 800);
   return c;
 };
+// a pose canvas drawn straight by the rig, so the arm really goes where we say
+const poseCache = new Map();
+const poseTex = (who, looks, deco, face, pose) => {
+  const key = `${who}-${face}-${JSON.stringify(pose)}`;
+  if (!poseCache.has(key)) poseCache.set(key, L.texture(cast(Object.assign({}, looks, {face}, pose), deco)));
+  return poseCache.get(key);
+};
 const sitCache = new Map();
 const sitTex = (who, looks, deco, face) => {
   const key = `${who}-sit-${face}`;
@@ -300,10 +307,10 @@ L.play({
        lastri.position.set(1.15, 0.94, 0.55);
        sari.position.set(2.05, 0.94, 0.55);
        rina.position.set(2.95, 0.92, -0.20);
-       const gx = 1.34 + 0.26 * p, gy = 1.28, gz = 1.05;
+       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1000, 1150]}));
+       setTex(sari, poseTex('sari', sariLook, sariDeco, 'smirk', {reachL: [400, 1150]}));
+       const gx = 1.42 + 0.22 * p, gy = 1.30, gz = 0.95;
        glass.position.set(gx, gy, gz);
-       actD(lastri, {face: 'smirk', reach: [gx - 0.06, gy, gz], lean: 2});
-       actD(sari, {face: 'smirk', reachL: [gx + 0.06, gy, gz], lean: 2});
 }},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1);
