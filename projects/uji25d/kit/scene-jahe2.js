@@ -217,12 +217,12 @@ const rinaFace = f => { if (f !== curRina) { curRina = f; setTex(rina, faceOf('r
 const seatedCanvas = (looks, deco) => {
   const c = cast(Object.assign({}, looks, {lean: 9}), Object.assign({}, deco, {lean: 9})), g = c.getContext('2d');
   g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(560, 1580, 300, 520); g.restore();
-  const leg = (hx, kx, ax) => {
-    line(g, hx, 1660, kx, 1800, 17, L.INK);
-    line(g, kx, 1800, ax, 2052, 17, L.INK);
-    line(g, ax, 2052, ax + 46, 2062, 15, L.INK);
+  g.lineCap = 'round'; g.strokeStyle = '#3b4a5a'; g.lineWidth = 34;
+  const leg = (hx, ax) => {
+    g.beginPath(); g.moveTo(hx, 1660); g.lineTo(hx + (ax - hx) * 0.5, 1800); g.lineTo(ax, 2032); g.stroke();
+    g.beginPath(); g.ellipse(ax + 22, 2046, 44, 16, 0, 0, 7); g.fillStyle = '#5b3a24'; g.fill();
   };
-  leg(692, 672, 676); leg(760, 792, 788);
+  leg(672, 640); leg(762, 800);
   return c;
 };
 const sitCache = new Map();
@@ -253,8 +253,8 @@ const CAM = {
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
   pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.22, 1.46, 2.25], [GX + 0.28, 1.45, 2.10], smooth(k)));
     camera.lookAt(GX - 0.08, 1.10, GZ); camera.position.y += drift(t, a * 2.2) * 0.4; },
-  hand(k, t = 0, a = 1) { camera.position.set(...mix([GX + 1.05, 1.52, 3.35], [GX + 1.12, 1.51, 3.16], smooth(k)));
-    camera.lookAt(GX + 0.30, 1.05, GZ + 0.35); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  hand(k, t = 0, a = 1) { camera.position.set(...mix([GX + 1.45, 1.56, 3.85], [GX + 1.52, 1.55, 3.66], smooth(k)));
+    camera.lookAt(GX + 0.34, 1.02, GZ + 0.50); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 0.85, 1.10, 2.75], [SX + 0.90, 1.09, 2.58], smooth(k)));
     camera.lookAt(SX, 0.66, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
 };
@@ -285,7 +285,7 @@ L.play({
        sariFace('smirk'); lastriFace('smirk');
        const p = Math.min(1, Math.max(0, (t - 6.2) / 1.4));
        sari.position.set(GX + 0.62, 0.872, GZ + 0.72);
-       const gx = GX + 0.12 + p * 0.62, gy = TOP + 0.26, gz = GZ + 0.34;
+       const gx = GX + 0.12 + p * 0.62, gy = TOP + 0.30, gz = GZ + 0.56;
        glass.position.set(gx, gy, gz);
        L.act(lastri, {face: 'smirk', reach: [gx - 0.10, gy, gz], lean: 2});
        L.act(sari, {face: 'smirk', reachL: [gx + 0.10, gy, gz], lean: 2});
