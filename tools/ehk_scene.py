@@ -9,6 +9,8 @@ camera framings, the captions (from work/captions.js, timed to the delivered VO)
 (built from the sentence ends in work/aligned.json).
 """
 import json, re, sys, glob
+sys.path.insert(0, 'tools')
+import ehk_sets
 
 BASE = open('projects/uji25d/kit/scene-ep3.js').read()
 
@@ -164,6 +166,15 @@ def main(eps):
                                               f'projects/uji25d/{ep}/voice.wav'], capture_output=True, text=True).stdout.strip()), 2)
         shots, close_from = build_shots(caps['captions'], caps['sentences'], spec['cam1'], spec['cam2'], seconds)
         s = tpl
+        room, surface, lights = ehk_sets.set_block(ep)
+        def repl(txt, a_mark, b_mark, new):
+            a = txt.index(a_mark); b = txt.index(b_mark, a)
+            return txt[:a] + new + txt[b:]
+        s = repl(s, '// ---------- the room ----------', '// ---------- the side table ----------',
+                 room + '\nconst poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);\n\n')
+        s = repl(s, '// ---------- the side table ----------', '/*PROPS*/',
+                 '// ---------- the surface ----------\nconst TT = 0.6;\n' + surface + '\n\n')
+        s = repl(s, '// ---------- light ----------', '// ---------- the host ----------', lights + '\n')
         s = s.replace('const woodTex', LABEL_TEX.strip() + '\nconst woodTex', 1)
         s = s.replace('/*PROPS*/', js_props(spec['props']))
         s = s.replace('/*CAM*/', cam_extra(spec['cam1'], spec['cam2']))

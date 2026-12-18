@@ -76,25 +76,51 @@ const M = {
 };
 M.glass.color.setScalar(0.98); M.lamp.color.multiplyScalar(1.15);
 
-// ---------- the room ----------
+// ---------- the set: teras ----------
+const wallTexX = tex(1024, 1024, (g, w, h) => {
+  g.fillStyle = '#cfd8dd'; g.fillRect(0, 0, w, h);
+  brush(g, w, h, 'rgba(0,0,0,0.10)', 90, 70, 0.3); brush(g, w, h, 'rgba(255,255,255,0.10)', 60, 50, 0.2);
+}, [1, 1]);
+const floorTexX = tex(1024, 1024, (g, w, h) => {
+  g.fillStyle = '#9c968c'; g.fillRect(0, 0, w, h);
+  brush(g, w, h, 'rgba(0,0,0,0.10)', 120, 90, 0.3); brush(g, w, h, 'rgba(255,255,255,0.08)', 80, 60, 0.2);
+}, 3, 1);
+M.wall.map = wallTexX; M.wall.needsUpdate = true;
+M.floor.map = floorTexX; M.floor.needsUpdate = true;
 add(new THREE.PlaneGeometry(9, 12), M.floor, [0, 0, -2], [-Math.PI / 2, 0, 0], false);
-box(7, 3.2, 0.2, M.wall, [0, 1.6, -1.9], 0.01);
-box(0.2, 3.2, 5, M.wall, [-3.4, 1.6, -0.6], 0.01);
-box(4.2, 0.1, 0.02, M.mustard, [0.1, 1.06, -1.79], 0.004);        // a mustard stripe on the wall
 
-// window, high on the back wall right
-add(new THREE.PlaneGeometry(1.05, 0.86), M.glass, [0.95, 1.92, -1.78], [0, 0, 0], false);
-for (const dx of [-0.55, 0, 0.55]) box(0.06, 0.94, 0.1, M.frame, [0.95 + dx, 1.92, -1.76], 0.012);
-box(1.2, 0.06, 0.1, M.frame, [0.95, 2.4, -1.76], 0.012); box(1.2, 0.08, 0.14, M.frame, [0.95, 1.44, -1.74], 0.012);
-box(1.2, 0.05, 0.1, M.frame, [0.95, 1.92, -1.76], 0.012);
+const cityTex = tex(1024, 512, (g, w, h) => {
+const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, '#f5b47a'); grd.addColorStop(0.55, '#f7d9a8'); grd.addColorStop(1, '#c9d6d8');
+  g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  for (const [x, ww, hh, col] of [[0.02,0.16,0.42,'#8f8f96'],[0.20,0.12,0.30,'#a3a3aa'],[0.34,0.18,0.50,'#83838c'],[0.55,0.13,0.34,'#9a9aa2'],[0.70,0.20,0.46,'#8a8a93'],[0.92,0.12,0.36,'#9d9da5']]) {
+    g.fillStyle = col; g.fillRect(w * x, h * (1 - hh), w * ww, h * hh);
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) { g.fillStyle = 'rgba(255,240,200,0.55)'; if ((i + j) % 3) g.fillRect(w * x + 10 + i * (w * ww / 6), h * (1 - hh) + 14 + j * (h * hh / 7), w * ww / 12, h * hh / 14); }
+  }
+  g.fillStyle = '#6f7a6a'; g.fillRect(0, h * 0.93, w, h * 0.07);
+});
+add(new THREE.PlaneGeometry(6.4, 3.2), new THREE.MeshBasicMaterial({map: cityTex, toneMapped: false}), [0.1, 1.55, -2.55], [0, 0, 0], false);
+box(2.6, 1.3, 0.09, paint({color: '#8a6236', roughness: 0.7}), [0.10, 2.05, -1.86], 0.008, [0, 0, 0]);
+box(0.1, 2.7, 0.1, paint({color: '#6f4c28', roughness: 0.7}), [-1.10, 1.35, -1.88], 0.008, [0, 0, 0]);
+box(0.1, 2.7, 0.1, paint({color: '#6f4c28', roughness: 0.7}), [1.30, 1.35, -1.88], 0.008, [0, 0, 0]);
+box(3.6, 0.1, 0.1, paint({color: '#4a4f55', roughness: 0.7}), [0, 1.02, -1.72], 0.008, [0, 0, 0]);
+box(3.6, 0.08, 0.08, paint({color: '#4a4f55', roughness: 0.7}), [0, 0.66, -1.72], 0.008, [0, 0, 0]);
+box(0.1, 1.05, 0.1, paint({color: '#4a4f55', roughness: 0.7}), [-1.70, 0.52, -1.72], 0.008, [0, 0, 0]);
+box(0.1, 1.05, 0.1, paint({color: '#4a4f55', roughness: 0.7}), [1.70, 0.52, -1.72], 0.008, [0, 0, 0]);
+add(new THREE.CylinderGeometry(0.06, 0.05, 2.4, 30), paint({color: '#3f444a', roughness: 0.6}), [1.95, 1.20, -1.40], [0, 0, 0]);
+add(new THREE.SphereGeometry(0.09, 18, 12), new THREE.MeshBasicMaterial({color: '#ffe9b0', toneMapped: false}), [1.95, 2.42, -1.40], [0, 0, 0], false);
+box(0.44, 0.06, 0.4, paint({color: '#8a6236', roughness: 0.7}), [-0.20, 0.44, -1.20], 0.008, [0, 0, 0]);
+box(0.44, 0.42, 0.05, paint({color: '#8a6236', roughness: 0.7}), [-0.20, 0.66, -1.40], 0.008, [0, 0, 0]);
+box(0.06, 0.42, 0.06, paint({color: '#6f4c28', roughness: 0.7}), [-0.40, 0.21, -1.32], 0.008, [0, 0, 0]);
+box(0.06, 0.42, 0.06, paint({color: '#6f4c28', roughness: 0.7}), [0.00, 0.21, -1.32], 0.008, [0, 0, 0]);
+// the poster stays the channel marker on every set
+poster.position.set(-0.42, 2.16, -1.78);
 
-// the poster, left of the window
 const poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);
 
-// ---------- the side table ----------
-const TT = 0.6;                                                    // the table top
-box(1.0, 0.07, 0.56, M.wood, [-0.05, TT - 0.035, 0.3], 0.015);
-for (const dx of [-0.44, 0.44]) for (const dz of [-0.22, 0.22]) box(0.06, TT - 0.07, 0.06, M.navy, [-0.05 + dx, (TT - 0.07) / 2, 0.3 + dz], 0.012);
+// ---------- the surface ----------
+const TT = 0.6;
+box(0.95, 0.08, 0.52, paint({color: '#8a6236', roughness: 0.7}), [-0.05, TT - 0.04, 0.30], 0.012);
+for (const dx of [-0.40, 0.40]) for (const dz of [-0.20, 0.20]) box(0.07, TT - 0.08, 0.07, paint({color: '#4a4f55', roughness: 0.6}), [-0.05 + dx, (TT - 0.08) / 2, 0.30 + dz], 0.01);
 
 add(new THREE.CylinderGeometry(0.012, 0.012, 0.17, 32), paint({color: '#f6f1e6', roughness: 0.55}), [-0.12, TT + 0.012, 0.30], [0, 0.25, Math.PI / 2]);
 add(new THREE.SphereGeometry(0.014, 20, 14), paint({color: '#c0402e', roughness: 0.6}), [-0.035, TT + 0.012, 0.258]);
@@ -111,14 +137,13 @@ add(new THREE.CylinderGeometry(0.018, 0.018, 0.6, 8), M.chrome, [-0.05, 2.9, 0.3
 const lampShade = add(new THREE.ConeGeometry(0.2, 0.18, 24, 1, true), M.mustard, [-0.05, 2.56, 0.3], [Math.PI, 0, 0], false);
 const bulb = add(new THREE.SphereGeometry(0.05, 20, 14), M.lamp, [-0.05, 2.52, 0.3], [0, 0, 0], false);
 
-// ---------- light ----------
-scene.add(new THREE.HemisphereLight('#fff2dc', '#8b7a63', 0.95));
-const sun = new THREE.DirectionalLight('#ffe6bd', 1.2); sun.position.set(2.0, 3.4, 2.4); sun.target.position.set(0.2, 0.9, 0);
+scene.add(new THREE.HemisphereLight('#ffe9cc', '#5a5148', 1.05));
+const sun = new THREE.DirectionalLight('#ffc98a', 1.35); sun.position.set(2.0, 3.4, 2.4); sun.target.position.set(0.2, 0.9, 0);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 sun.shadow.camera.left = -3; sun.shadow.camera.right = 3; sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -2; sun.shadow.bias = -0.0015; sun.shadow.radius = 5;
 scene.add(sun, sun.target);
-const win = new THREE.PointLight('#ffeecb', 2.0, 5, 1.7); win.position.set(0.9, 1.9, -1.3); scene.add(win);
-const warm = new THREE.PointLight('#ffd9a0', 1.6, 3.0, 1.8); warm.position.set(-0.05, 2.45, 0.35); scene.add(warm);
+const win = new THREE.PointLight('#ffeecb', 1.6, 5, 1.7); win.position.set(0.9, 1.9, -1.3); scene.add(win);
+const warm = new THREE.PointLight('#ffb877', 0.8, 3.2, 1.8); warm.position.set(-0.05, 2.45, 0.35); scene.add(warm);
 
 // ---------- the host ----------
 const host = L.person({seed: 12, hat: false, hair: '#4a3126', top: '#2ec4b6', topShade: '#1e8e86', apron: null, buttons: false,
