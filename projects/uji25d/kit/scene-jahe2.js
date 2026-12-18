@@ -125,10 +125,10 @@ const ladle = add(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 12), M.chrome, 
 const ladleBowl = add(new THREE.SphereGeometry(0.045, 18, 12), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
 
 // the stool for the seller, in the open at the left of the gerobak
-const SX = -2.45, SZ = 0.95, SEAT = 0.39;
-box(0.44, 0.06, 0.40, M.wood, [SX, SEAT - 0.03, SZ], 0.01);
+const SX = -2.45, SZ = 0.95, SEAT = 0.34;
+box(0.44, 0.06, 0.40, M.wood, [SX, SEAT - 0.03, SZ - 0.12], 0.01);
 for (const sx of [-1, 1]) for (const sz of [-1, 1])
-  box(0.05, SEAT - 0.06, 0.05, M.wood, [SX + sx * 0.18, (SEAT - 0.06) / 2, SZ + sz * 0.16], 0.008);
+  box(0.05, SEAT - 0.06, 0.05, M.wood, [SX + sx * 0.18, (SEAT - 0.06) / 2, SZ - 0.12 + sz * 0.16], 0.008);
 
 // foreground layer: sacks near the lens, so the frame has a front
 add(new THREE.CylinderGeometry(0.26, 0.24, 0.5, 20), M.sack, [1.55, 0.25, 1.85]);
@@ -158,14 +158,15 @@ const decorate = (canvas, o = {}) => {
     const t = document.createElement('canvas'); t.width = 1400; t.height = 2100;
     const q = t.getContext('2d');
     q.fillStyle = o.scarf;
-    q.beginPath(); q.ellipse(700, 846, 294, 270, 0, 0, 7); q.fill();                       // the head cover
-    q.beginPath(); q.moveTo(432, 1012); q.quadraticCurveTo(700, 946, 968, 1012);
-    q.lineTo(1006, 1330); q.quadraticCurveTo(700, 1396, 394, 1330); q.closePath(); q.fill();  // the drape on the chest
+    q.beginPath(); q.ellipse(700, 860, 288, 264, 0, 0, 7); q.fill();                       // the head cover
+    q.beginPath(); q.moveTo(486, 980); q.quadraticCurveTo(700, 930, 914, 980);
+    q.quadraticCurveTo(956, 1180, 930, 1330); q.quadraticCurveTo(700, 1378, 470, 1330);
+    q.quadraticCurveTo(444, 1180, 486, 980); q.closePath(); q.fill();                       // the drape on the chest
     q.globalCompositeOperation = 'destination-out';
-    q.beginPath(); q.ellipse(700, 884, 214, 190, 0, 0, 7); q.fill();                       // the face opening
+    q.beginPath(); q.ellipse(700, 878, 240, 214, 0, 0, 7); q.fill();                       // the face opening
     g.drawImage(t, 0, 0);
-    g.strokeStyle = 'rgba(67,41,28,0.5)'; g.lineWidth = 9;
-    g.beginPath(); g.ellipse(700, 884, 214, 190, 0, 0, 7); g.stroke();
+    g.strokeStyle = 'rgba(67,41,28,0.45)'; g.lineWidth = 9;
+    g.beginPath(); g.ellipse(700, 878, 240, 214, 0, 0, 7); g.stroke();
   }
   if (o.glasses) {
     g.strokeStyle = '#2b2118'; g.lineWidth = 11;
@@ -218,7 +219,7 @@ const seatedCanvas = (looks, deco) => {
     line(g, kx, 1800, ax, 2040, 17, L.INK);
     line(g, ax, 2040, ax + 46, 2052, 15, L.INK);
   };
-  leg(690, 640, 648); leg(760, 812, 806);
+  leg(690, 660, 664); leg(760, 800, 796);
   return c;
 };
 const sitCache = new Map();
