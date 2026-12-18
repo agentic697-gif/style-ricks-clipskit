@@ -1,0 +1,90 @@
+name: Kit render (2.5D cartoon)
+
+# Renders a Sen Yapardin 2.5D kit scene in shards. Each shard renders its own frame range and
+# uploads it as an artifact; nothing is assembled here. Download the artifacts and join them with
+# ffmpeg on the calling machine (tools/kit_assemble.sh).
+#
+#   gh workflow run kit-render.yml -f scene=projects/uji25d/kit/scene-ep2.js -f frames=1626 -f shards=20
+on:
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: 'Scene file (kit format) to render'
+        required: true
+        default: 'projects/uji25d/kit/scene-ep2.js'
+      frames:
+        description: 'Total frames (seconds x fps)'
+        required: true
+        default: '1626'
+      shards:
+        description: 'How many parallel runners to split the frames across'
+        required: true
+        default: '20'
+      quality:
+        description: 'JPEG quality 0-1'
+        required: false
+        default: '0.95'
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          frames = int(os.environ['FRAMES']); shards = int(os.environ['SHARDS'])
+          per = -(-frames // shards)
+          rows = []
+          for i in range(shards):
+              a = i * per
+              b = min(frames - 1, a + per - 1)
+              if a <= b:
+                  rows.append({'shard': i, 'spec': f'{a}-{b}'})
+          print('matrix=' + json.dumps({'include': rows}))
+          PY
+        env:
+          FRAMES: ${{ inputs.frames }}
+          SHARDS: ${{ inputs.shards }}
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: shard ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install renderer (playwright + chromium + three)
+        run: |
+          set -euo pipefail
+          cd tools
+          npm install --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+          cd ..
+          npm --prefix vendor/sen-yapardin-2.5d/web install --no-audit --no-fund three@0.187.0
+
+      - name: Render frames ${{ matrix.spec }}
+        run: |
+          set -euo pipefail
+          node tools/kit_render.mjs "${{ inputs.scene }}" "out/shard-${{ matrix.shard }}" "${{ matrix.spec }}" "${{ inputs.quality }}"
+
+      - name: Upload shard frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: kit-frames-shard${{ matrix.shard }}
+          path: out/shard-${{ matrix.shard }}
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
