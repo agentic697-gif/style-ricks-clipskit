@@ -148,6 +148,9 @@ const warm = new THREE.PointLight('#ffd9a0', 1.6, 3.4, 1.8); warm.position.set(G
 const decorate = (canvas, o = {}) => {
   const g = canvas.getContext('2d');
   g.setTransform(1, 0, 0, 1, 0, 0);
+  if (o.lean) {                                   // draw in the same rotation the body was drawn in
+    g.translate(200, 100); g.translate(500, 1965); g.rotate(o.lean * Math.PI / 180); g.translate(-500, -1965); g.translate(-200, -100);
+  }
   if (o.skin) {
     g.save(); g.beginPath(); g.ellipse(700, 860, 252, 224, 0, 0, 7); g.clip();
     g.globalCompositeOperation = 'multiply'; g.globalAlpha = o.skinA ?? 0.42; g.fillStyle = o.skin;
@@ -159,9 +162,9 @@ const decorate = (canvas, o = {}) => {
     const q = t.getContext('2d');
     q.fillStyle = o.scarf;
     q.beginPath(); q.ellipse(700, 860, 288, 264, 0, 0, 7); q.fill();                       // the head cover
-    q.beginPath(); q.moveTo(486, 980); q.quadraticCurveTo(700, 930, 914, 980);
-    q.quadraticCurveTo(956, 1180, 930, 1330); q.quadraticCurveTo(700, 1378, 470, 1330);
-    q.quadraticCurveTo(444, 1180, 486, 980); q.closePath(); q.fill();                       // the drape on the chest
+    q.beginPath(); q.moveTo(508, 1042); q.quadraticCurveTo(700, 1000, 892, 1042);
+    q.quadraticCurveTo(930, 1200, 908, 1330); q.quadraticCurveTo(700, 1372, 492, 1330);
+    q.quadraticCurveTo(470, 1200, 508, 1042); q.closePath(); q.fill();                       // the drape on the chest
     q.globalCompositeOperation = 'destination-out';
     q.beginPath(); q.ellipse(700, 878, 240, 214, 0, 0, 7); q.fill();                       // the face opening
     g.drawImage(t, 0, 0);
@@ -212,14 +215,14 @@ const rinaFace = f => { if (f !== curRina) { curRina = f; setTex(rina, faceOf('r
 
 // seated Bu Lastri: wipe the straight legs off the canvas and draw bent ones with the kit's own brush line
 const seatedCanvas = (looks, deco) => {
-  const c = cast(Object.assign({}, looks, {lean: 9}), deco), g = c.getContext('2d');
+  const c = cast(Object.assign({}, looks, {lean: 9}), Object.assign({}, deco, {lean: 9})), g = c.getContext('2d');
   g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(560, 1580, 300, 520); g.restore();
   const leg = (hx, kx, ax) => {
     line(g, hx, 1660, kx, 1800, 17, L.INK);
-    line(g, kx, 1800, ax, 2040, 17, L.INK);
-    line(g, ax, 2040, ax + 46, 2052, 15, L.INK);
+    line(g, kx, 1800, ax, 2052, 17, L.INK);
+    line(g, ax, 2052, ax + 46, 2062, 15, L.INK);
   };
-  leg(690, 660, 664); leg(760, 800, 796);
+  leg(692, 672, 676); leg(760, 792, 788);
   return c;
 };
 const sitCache = new Map();
