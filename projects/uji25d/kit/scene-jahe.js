@@ -100,7 +100,7 @@ box(2.0, 0.05, 1.1, M.cloth, [-0.95, 2.42, -0.15], 0.008, [-0.12, 0, 0]);
 for (const dx of [-0.9, 0.9]) box(0.06, 2.45, 0.06, M.woodDark, [-0.95 + dx, 1.22, 0.30], 0.006);
 // jamu bottles on the counter
 for (let i = 0; i < 5; i++) {
-  const x = -1.65 + i * 0.19;
+  const x = -1.74 + i * 0.155;
   add(new THREE.CylinderGeometry(0.045, 0.05, 0.20, 18), M.bottle, [x, 1.00, -0.20]);
   add(new THREE.CylinderGeometry(0.022, 0.022, 0.05, 12), M.navy, [x, 1.12, -0.20]);
 }
@@ -162,8 +162,8 @@ const decorate = (canvas, o = {}) => {
   }
   if (o.scarf) {                                    // headscarf: a ring that leaves the face open
     g.beginPath();
-    g.ellipse(700, 858, 296, 272, 0, 0, 7);
-    g.ellipse(700, 872, 252, 226, 0, 0, 7);
+    g.ellipse(700, 852, 352, 328, 0, 0, 7);
+    g.ellipse(700, 872, 250, 224, 0, 0, 7);
     g.fillStyle = o.scarf; g.fill('evenodd');
     g.beginPath(); g.moveTo(404, 900); g.lineTo(404, 1180); g.lineTo(996, 1180); g.lineTo(996, 900);
     g.lineTo(880, 1000); g.lineTo(700, 1070); g.lineTo(520, 1000); g.closePath();
