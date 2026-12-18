@@ -77,6 +77,7 @@ const M = {
 M.glass.color.setScalar(0.98); M.lamp.color.multiplyScalar(1.15);
 
 const poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);
+poster.visible = false;            // this set does not carry the channel plate
 // ---------- the set: dapur ----------
 const wallTexX = tex(1024, 1024, (g, w, h) => {
   g.fillStyle = '#dfe9df'; g.fillRect(0, 0, w, h);
@@ -369,7 +370,7 @@ L.play({
   ],
   world(t) {
     friend.visible = t < 64.74;
-    poster.position.set(t < 64.74 ? -0.42 : 0.62, t < 64.74 ? 2.16 : 2.42, -1.78);
+    
     air.position.y = t * 0.02; air.rotation.y = t * 0.015;
     lampShade.rotation.z = Math.sin(t * 1.1) * 0.012;
     bulb.position.y = 2.52 + Math.sin(t * 1.1) * 0.006;
