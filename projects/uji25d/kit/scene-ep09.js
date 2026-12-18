@@ -76,6 +76,7 @@ const M = {
 };
 M.glass.color.setScalar(0.98); M.lamp.color.multiplyScalar(1.15);
 
+const poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);
 // ---------- the set: pojok musik ----------
 const wallTexX = tex(1024, 1024, (g, w, h) => {
   g.fillStyle = '#5d6b7a'; g.fillRect(0, 0, w, h);
@@ -103,10 +104,6 @@ add(new THREE.CylinderGeometry(0.075, 0.075, 0.05, 30), paint({color: '#22262b',
 add(new THREE.CylinderGeometry(0.075, 0.075, 0.05, 30), paint({color: '#22262b', roughness: 0.6}), [1.10, 0.40, -1.30], [0, 0, Math.PI / 2]);
 box(0.6, 0.4, 0.03, paint({color: '#1f2340', roughness: 0.7}), [-1.90, 1.75, -1.78], 0.008, [0, 0, 0]);
 box(0.55, 0.05, 0.24, paint({color: '#8a6236', roughness: 0.7}), [1.42, 1.30, -1.78], 0.008, [0, 0, 0]);
-// the poster stays the channel marker on every set
-poster.position.set(-0.42, 2.16, -1.78);
-
-const poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);
 
 // ---------- the surface ----------
 const TT = 0.6;

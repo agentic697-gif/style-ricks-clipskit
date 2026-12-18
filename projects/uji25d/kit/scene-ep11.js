@@ -76,6 +76,7 @@ const M = {
 };
 M.glass.color.setScalar(0.98); M.lamp.color.multiplyScalar(1.15);
 
+const poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);
 // ---------- the set: meja obat ----------
 const wallTexX = tex(1024, 1024, (g, w, h) => {
   g.fillStyle = '#f2f5f2'; g.fillRect(0, 0, w, h);
@@ -105,10 +106,6 @@ add(new THREE.CylinderGeometry(0.05, 0.05, 0.14, 30), paint({color: '#f2ece0', r
 box(0.6, 0.06, 0.42, paint({color: '#dfe4e0', roughness: 0.7}), [1.30, 0.90, -1.50], 0.008, [0, 0, 0]);
 box(0.06, 0.88, 0.06, paint({color: '#c3c8cc', roughness: 0.7}), [1.05, 0.44, -1.60], 0.008, [0, 0, 0]);
 box(0.06, 0.88, 0.06, paint({color: '#c3c8cc', roughness: 0.7}), [1.55, 0.44, -1.60], 0.008, [0, 0, 0]);
-// the poster stays the channel marker on every set
-poster.position.set(-0.42, 2.16, -1.78);
-
-const poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);
 
 // ---------- the surface ----------
 const TT = 0.6;

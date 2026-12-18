@@ -221,8 +221,6 @@ M.floor.map = floorTexX; M.floor.needsUpdate = true;
 add(new THREE.PlaneGeometry(9, 12), M.floor, [0, 0, -2], [-Math.PI / 2, 0, 0], false);
 {walls}
 {win}{city}{em(s['objs'])}
-// the poster stays the channel marker on every set
-poster.position.set(-0.42, 2.16, -1.78);
 """
     surf = s['surface'][0]
     if surf == 'nightstand':

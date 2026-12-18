@@ -171,7 +171,7 @@ def main(eps):
             a = txt.index(a_mark); b = txt.index(b_mark, a)
             return txt[:a] + new + txt[b:]
         s = repl(s, '// ---------- the room ----------', '// ---------- the side table ----------',
-                 room + '\nconst poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);\n\n')
+                 'const poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);\n' + room + '\n')
         s = repl(s, '// ---------- the side table ----------', '/*PROPS*/',
                  '// ---------- the surface ----------\nconst TT = 0.6;\n' + surface + '\n\n')
         s = repl(s, '// ---------- light ----------', '// ---------- the host ----------', lights + '\n')
