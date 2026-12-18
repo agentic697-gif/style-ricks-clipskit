@@ -30,112 +30,96 @@ const brush = (g, x1, y1, x2, y2, w, col = INK_HEX, op = 0.4) => {
   g.moveTo(...a[0]); for (const p of a.slice(1)) g.lineTo(...p); for (const p of b.reverse()) g.lineTo(...p); g.closePath(); g.fill(); g.restore();
 };
 
-// ---------- painted textures: bright, a few colours, brush marks ----------
+// ---------- painted textures: flat fills, solid colours, no gradients (the kit's drawing style) ----------
 const floorTex = cv(512, 512, (g, w, h) => {
-  g.fillStyle = '#d7d2c4'; g.fillRect(0, 0, w, h);
   const n = 4, t = w / n;
+  g.fillStyle = '#c9c4b4'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-    g.fillStyle = ['#dcd7ca', '#d4cfc1', '#d9d4c6', '#dedacd'][(i * 3 + j) % 4];
-    g.fillRect(i * t + 2, j * t + 2, t - 4, t - 4);
-    for (let k = 0; k < 3; k++) brush(g, i * t + 6 + rnd() * (t - 20), j * t + 6 + rnd() * (t - 20), i * t + 20 + rnd() * (t - 20), j * t + 10 + rnd() * (t - 20), 1.4, '#c6c0b1', 0.18);
+    g.fillStyle = ['#ded9cb', '#d9d4c5', '#dcd7c8', '#e1dccf'][(i + j * 3) % 4];
+    g.fillRect(i * t + 3, j * t + 3, t - 6, t - 6);
+    g.fillStyle = 'rgba(255,255,255,0.30)'; g.fillRect(i * t + 3, j * t + 3, t - 6, 5);
   }
-  g.strokeStyle = '#b3ada0'; g.lineWidth = 4;
-  for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * t, 0); g.lineTo(i * t, h); g.moveTo(0, i * t); g.lineTo(w, i * t); g.stroke(); }
 });
-floorTex.repeat.set(4, 4);
-const wallTex = cv(512, 512, (g, w, h) => {
-  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#f5f1e6'); gr.addColorStop(1, '#eae4d4');
-  g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 34; i++) { const x = rnd() * w, y = rnd() * h; brush(g, x, y, x + 26 + rnd() * 60, y + (rnd() - 0.5) * 20, 1.3, '#d5cfbd', 0.13); }
+floorTex.repeat.set(6, 6);
+const wallTex = cv(256, 256, (g, w, h) => {
+  g.fillStyle = '#ded2b4'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 16; i++) { const x = rnd() * w, y = rnd() * h; g.fillStyle = 'rgba(255,250,235,0.10)'; g.fillRect(x, y, 30 + rnd() * 50, 6); }
 });
-const posterTex = cv(384, 512, (g, w, h) => {
-  g.fillStyle = '#fdf7e8'; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#2ec4b6'; g.fillRect(0, 0, w, 86);
-  g.fillStyle = '#1F2340'; g.font = '900 44px "Noto Sans", sans-serif'; g.textAlign = 'center'; g.fillText('OTOT', w / 2, 60);
-  // a simple muscle diagram: two bellies with tendon ends
-  for (const cx of [w * 0.32, w * 0.68]) {
-    g.fillStyle = '#e2585f'; g.beginPath(); g.ellipse(cx, 250, 54, 120, 0, 0, 6.283); g.fill();
-    g.strokeStyle = '#c9484f'; g.lineWidth = 6;
-    for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(cx - 44, 250 + i * 30); g.lineTo(cx + 44, 250 + i * 30); g.stroke(); }
-    g.fillStyle = '#f2e6c8'; g.fillRect(cx - 16, 96, 32, 40); g.fillRect(cx - 16, 366, 32, 40);
-  }
-  g.fillStyle = '#1F2340'; g.font = '700 30px "Noto Sans", sans-serif'; g.fillText('serat otot', w / 2, 450);
+const benchTex = cv(512, 256, (g, w, h) => {
+  g.fillStyle = '#c98f52'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 4; i++) { const y = i * h / 4; g.fillStyle = i % 2 ? '#c68b4d' : '#cd9457'; g.fillRect(0, y + 2, w, h / 4 - 4); g.fillStyle = 'rgba(120,74,32,0.45)'; g.fillRect(0, y, w, 2); }
+  for (let i = 0; i < 12; i++) { const x = rnd() * w; g.fillStyle = 'rgba(150,100,52,0.22)'; g.fillRect(x, rnd() * h, 40 + rnd() * 90, 2); }
 });
-const rugTex = cv(256, 256, (g, w, h) => {
-  g.fillStyle = '#2ec4b6'; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#1f9e93'; g.lineWidth = 14; g.strokeRect(18, 18, w - 36, h - 36);
-  g.strokeStyle = '#8fe0d8'; g.lineWidth = 6; g.strokeRect(44, 44, w - 88, h - 88);
+const signTex = cv(512, 320, (g, w, h) => {
+  g.fillStyle = '#1F2340'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#2ec4b6'; g.fillRect(0, h - 46, w, 46);
+  g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '900 96px "Noto Sans", sans-serif'; g.fillText('EH KOK', w / 2, 120);
+  g.font = '900 96px "Noto Sans", sans-serif'; g.fillText('BISA', w / 2, 226);
+});
+const canTex = cv(256, 256, (g, w, h) => {
+  g.fillStyle = '#c0272d'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#f4efe4'; g.fillRect(28, 74, w - 56, 108);
+  g.fillStyle = '#c0272d'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '900 40px "Noto Sans", sans-serif'; g.fillText('SODA', w / 2, 112);
+  g.font = '700 22px "Noto Sans", sans-serif'; g.fillText('330 ml', w / 2, 156);
 });
 
 // ---------- materials ----------
 const M = {
-  floor: toon({ map: floorTex }), wall: toon({ map: wallTex }),
-  wood: toon({ color: '#c98f52' }), woodD: toon({ color: '#a5713c' }), woodL: toon({ color: '#e0ad72' }),
-  white: toon({ color: '#f7f2e6' }), teal: toon({ color: '#2ec4b6' }), navy: toon({ color: '#26324a' }),
-  metal: toon({ color: '#9aa7ad' }), glass: new THREE.MeshBasicMaterial({ color: '#d6ecff' }),
-  bulb: new THREE.MeshBasicMaterial({ color: '#ffe9b8' }), leaf: toon({ color: '#4f9c58' }),
-  pot: toon({ color: '#d4703f' }), rug: toon({ map: rugTex }),
-  bottle: toon({ color: '#7fd3ea' }), foam: toon({ color: '#e2585f' }), clay: toon({ color: '#d4703f' }),
+  floor: toon({ map: floorTex }), wall: toon({ map: wallTex }), bench: toon({ map: benchTex }),
+  wood: toon({ color: '#c98f52' }), woodD: toon({ color: '#9c6a37' }), lis: toon({ color: '#cf9a3f' }),
+  white: toon({ color: '#f7f4ec' }), glass: new THREE.MeshBasicMaterial({ color: '#cfe4f2' }),
+  sign: toon({ map: signTex }), can: toon({ map: canTex }), canTop: toon({ color: '#b9bec4' }),
+  sugar: toon({ color: '#e9e4d6' }),
 };
 
-// ---------- the room ----------
+// ---------- the room: cream wall with a wood lis, pale window, light grey tiles, one low wooden bench ----------
 const add = (geo, mat, x, y, z, opts = {}) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (opts.rot) m.rotation.set(...opts.rot); m.castShadow = opts.cast ?? true; m.receiveShadow = true; scene.add(m); return m; };
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
-add(new THREE.PlaneGeometry(16, 16), M.floor, 0, 0, 0, { rot: [-Math.PI / 2, 0, 0] });
-add(new THREE.PlaneGeometry(16, 8), M.wall, 0, 4, -3.6);
-add(new THREE.PlaneGeometry(16, 0.18), toon({ color: '#d9a441' }), 0, 1.15, -3.58, { cast: false });  // ochre wall band, as in the kit
+const WALL_Z = -3.4, WALL_X = -3.6, LIS_Y = 1.16;
+add(new THREE.PlaneGeometry(18, 18), M.floor, 0, 0, 0, { rot: [-Math.PI / 2, 0, 0], cast: false });
+add(new THREE.PlaneGeometry(18, 7), M.wall, 0, 3.5, WALL_Z, { cast: false });
+add(new THREE.PlaneGeometry(18, 7), M.wall, WALL_X, 3.5, 0, { rot: [0, Math.PI / 2, 0], cast: false });
+add(box(18, 0.17, 0.05), M.lis, 0, LIS_Y, WALL_Z + 0.03, { cast: false });
+add(box(0.05, 0.17, 18), M.lis, WALL_X + 0.03, LIS_Y, 0, { cast: false });
 
-// window with a real frame, mullions and a sill
-const WX = -2.0, WY = 2.05, WW = 1.9, WH = 1.5, WZ = -3.55;
-add(box(WW, WH, 0.06), M.glass, WX, WY, WZ - 0.02, { cast: false });
-add(box(WW + 0.18, 0.12, 0.18), M.white, WX, WY + WH / 2 + 0.06, WZ);          // head
-add(box(WW + 0.18, 0.12, 0.18), M.white, WX, WY - WH / 2 - 0.06, WZ);          // sill base
-add(box(WW + 0.26, 0.07, 0.3), M.woodL, WX, WY - WH / 2 - 0.15, WZ + 0.06);    // sill
-add(box(0.12, WH + 0.12, 0.18), M.white, WX - WW / 2 - 0.06, WY, WZ);          // jambs
-add(box(0.12, WH + 0.12, 0.18), M.white, WX + WW / 2 + 0.06, WY, WZ);
-add(box(0.07, WH, 0.08), M.white, WX, WY, WZ, { cast: false });                // mullions
-add(box(WW, 0.07, 0.08), M.white, WX, WY, WZ, { cast: false });
+const WX = -1.75, WY = 2.0, WW = 1.7, WH = 1.35, WZ = WALL_Z + 0.02;
+add(new THREE.PlaneGeometry(WW, WH), M.glass, WX, WY, WZ + 0.01, { cast: false });
+add(box(WW + 0.2, 0.11, 0.14), M.white, WX, WY + WH / 2 + 0.05, WZ);
+add(box(WW + 0.2, 0.11, 0.14), M.white, WX, WY - WH / 2 - 0.05, WZ);
+add(box(WW + 0.34, 0.08, 0.24), M.white, WX, WY - WH / 2 - 0.14, WZ + 0.06);
+add(box(0.11, WH + 0.1, 0.14), M.white, WX - WW / 2 - 0.05, WY, WZ);
+add(box(0.11, WH + 0.1, 0.14), M.white, WX + WW / 2 + 0.05, WY, WZ);
+add(box(0.06, WH, 0.07), M.white, WX, WY, WZ + 0.02, { cast: false });
+add(box(WW, 0.06, 0.07), M.white, WX, WY, WZ + 0.02, { cast: false });
 
-// table with legs and an apron
-const TX = 0.5, TZ = -1.45, TW = 2.5, TD = 1.1, TH = 0.95;
-add(box(TW, 0.09, TD), M.wood, TX, TH, TZ);
-add(box(TW - 0.3, 0.16, TD - 0.3), M.woodD, TX, TH - 0.13, TZ);
-for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.1, TH - 0.1, 0.1), M.woodD, TX + sx * (TW / 2 - 0.14), (TH - 0.1) / 2, TZ + sz * (TD / 2 - 0.14));
+const BX = 0.75, BZ = -2.55, BW = 2.9, BD = 0.72, BH = 0.74;
+add(box(BW, 0.1, BD), M.bench, BX, BH, BZ);
+add(box(BW - 0.1, 0.16, BD - 0.1), M.woodD, BX, BH - 0.13, BZ);
+for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.1, BH - 0.1, 0.1), M.woodD, BX + sx * (BW / 2 - 0.12), (BH - 0.1) / 2, BZ + sz * (BD / 2 - 0.12));
 
-// chair (seat, back, four legs)
-const CX = -1.15, CZ = 0.1;
-add(box(0.62, 0.09, 0.62), M.teal, CX, 0.52, CZ);
-add(box(0.62, 0.62, 0.08), M.teal, CX, 0.83, CZ - 0.27);
-for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.07, 0.5, 0.07), M.woodD, CX + sx * 0.24, 0.25, CZ + sz * 0.24);
+add(new THREE.CylinderGeometry(0.085, 0.085, 0.24, 20), M.can, BX - 1.05, BH + 0.17, BZ + 0.04);
+add(new THREE.CylinderGeometry(0.085, 0.085, 0.02, 20), M.canTop, BX - 1.05, BH + 0.3, BZ + 0.04, { cast: false });
+const CUBE = 0.135;
+const cube = (x, y, z) => add(box(CUBE, CUBE, CUBE), M.sugar, x, y, z);
+for (let i = 0; i < 3; i++) cube(BX + 0.55 + i * (CUBE + 0.012), BH + 0.07, BZ + 0.02);
+for (let i = 0; i < 2; i++) cube(BX + 0.62 + i * (CUBE + 0.012), BH + 0.07 + CUBE + 0.006, BZ + 0.02);
+cube(BX + 0.69, BH + 0.07 + 2 * (CUBE + 0.006), BZ + 0.02);
+add(box(0.7, 0.42, 0.03), M.sign, -2.0, 3.0, WALL_Z + 0.03);   // the small wall sign, upper left as in the reference
 
-// props on the table: bottle, foam roller, mug
-add(new THREE.CylinderGeometry(0.075, 0.075, 0.34, 14), M.bottle, TX - 0.55, TH + 0.21, TZ + 0.1);
-add(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 12), M.navy, TX - 0.55, TH + 0.4, TZ + 0.1);
-add(new THREE.CylinderGeometry(0.13, 0.13, 0.62, 16), M.foam, TX + 0.1, TH + 0.18, TZ - 0.05, { rot: [0, 0, Math.PI / 2] });
-add(new THREE.CylinderGeometry(0.1, 0.09, 0.17, 14), M.clay, TX - 0.95, TH + 0.13, TZ + 0.3);
+const CX = -1.35, CZ = -0.55, CH_ = 0.5;
+add(box(0.54, 0.07, 0.5), M.wood, CX, CH_, CZ);
+add(box(0.54, 0.52, 0.07), M.wood, CX, CH_ + 0.3, CZ - 0.22);
+for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.07, CH_ - 0.05, 0.07), M.woodD, CX + sx * 0.21, (CH_ - 0.05) / 2, CZ + sz * 0.19);
 
-// plant in the corner: pot + leaves, the cheap way to add a second colour to a room
-add(new THREE.CylinderGeometry(0.24, 0.19, 0.42, 14), M.pot, 1.95, 0.21, -2.75);
-const leafGeo = new THREE.SphereGeometry(0.17, 10, 8); leafGeo.scale(0.55, 1.9, 0.4);
-for (let i = 0; i < 6; i++) {
-  const a = i / 6 * 6.283 + 0.4, lean = 0.34 + (i % 2) * 0.1;
-  const L = add(leafGeo, M.leaf, 1.95 + Math.cos(a) * 0.12, 0.78 + (i % 3) * 0.09, -2.75 + Math.sin(a) * 0.12, { cast: false });
-  L.rotation.set(Math.sin(a) * lean, a, -Math.cos(a) * lean);
-}
-
-// wall poster and hanging lamp
-add(new THREE.PlaneGeometry(0.9, 1.2), toon({ map: posterTex }), 1.55, 2.35, -3.52);
-add(box(0.03, 1.15, 0.03), M.metal, 0.05, 3.15, -1.7, { cast: false });
-add(new THREE.ConeGeometry(0.32, 0.3, 20, 1, true), M.metal, 0.05, 2.55, -1.7);
-const bulb = add(new THREE.SphereGeometry(0.09, 12, 10), M.bulb, 0.05, 2.45, -1.7, { cast: false });
-
-// ---------- light ----------
-const hemi = new THREE.HemisphereLight('#eef4ff', '#cfc7b6', 1.35); scene.add(hemi);
-const sun = new THREE.DirectionalLight('#ffffff', 2.8); sun.castShadow = true;
+// ---------- light: bright, white, hard shadow through the window ----------
+const hemi = new THREE.HemisphereLight('#f2f6ff', '#cfc7b6', 1.25); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#ffffff', 2.6); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0007; sun.shadow.normalBias = 0.015; sun.shadow.radius = 1;
-sun.position.set(-3.6, 5.2, 2.4); sun.target.position.set(-0.4, 1.0, -1.6); scene.add(sun, sun.target);
-const lamp = new THREE.PointLight('#fff2d6', 1.1, 6, 2); lamp.position.set(0.05, 2.4, -1.7); scene.add(lamp);
-scene.fog = new THREE.FogExp2('#eef2f6', 0.012);
+sun.position.set(-3.2, 4.8, 2.6); sun.target.position.set(0.2, 0.9, -1.8); scene.add(sun, sun.target);
+const win = new THREE.PointLight('#eaf4ff', 1.6, 7, 2); win.position.set(WX, WY, WZ + 0.6); scene.add(win);
+scene.fog = null;
 
 // ---------- characters: cut-outs drawn by rick.js, unlit so the set light cannot tint them ----------
 const CW = 700, CH = 1400, FEET_PX = 1360;       // feet 40 px above the canvas bottom
@@ -176,10 +160,10 @@ const blobTex = cv(128, 128, (g, w, h) => {
 const HOST = { outfit: 'hoodie', top: '#2ec4b6', pants: '#26343c', shoes: '#1b2228', hair: '#2b211c', hairStyle: 'hair', skin: '#f0cfae' };
 const FRIEND = { outfit: 'tee', top: '#e8a13a', pants: '#3a4a5a', shoes: '#241d1a', hair: '#3b2a1c', hairStyle: 'hair', skin: '#f0cfae' };
 const host = makeActor(HOST, { expr: 'smile', look: -0.2, L: 'hip', R: 'point', weight: 0.9, blink: 0 }, 1.62);
-host.grp.position.set(0.85, 0, 0.45);
+host.grp.position.set(0.75, 0, -1.15);
 const friend = makeActor(FRIEND, { expr: 'nervous', look: 0.3, L: 'hip', R: 'hang', pose: 'sit', weight: 0.9, blink: 0 }, 1.56);
-friend.grp.position.set(CX, 0.52, CZ + 0.02);     // seated on the chair: the pose origin is the seat
-friend.blob.position.set(0, 0.012 - 0.52, 0.06);
+friend.grp.position.set(CX, CH_ + 0.035, CZ + 0.01);     // seated on the chair: the pose origin is the seat
+friend.blob.position.set(0, 0.012 - (CH_ + 0.035), 0.06);
 
 // ---------- ink pass: set only, in the same brown rick.js draws with ----------
 const ndMat = new THREE.ShaderMaterial({
@@ -198,8 +182,8 @@ const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const fsScene = (mat) => { const s = new THREE.Scene(); const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); q.frustumCulled = false; s.add(q); return s; };
 const vsQuad = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
 
-const inkU = { col: { value: rtColor.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, px: { value: 4.8 },
-  ink: { value: INK_V3 }, exposure: { value: 1.02 }, sat: { value: 1.04 }, vig: { value: 0.05 }, haze: { value: new THREE.Color('#eef2f6') }, dbg: { value: 0 } };
+const inkU = { col: { value: rtColor.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, px: { value: 4.4 },
+  ink: { value: INK_V3 }, exposure: { value: 1.0 }, sat: { value: 1.0 }, vig: { value: 0.0 }, haze: { value: new THREE.Color('#f4f1e6') }, dbg: { value: 0 } };
 const inkScene = fsScene(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader: vsQuad,
   fragmentShader: `uniform sampler2D col, nd; uniform vec2 res; uniform float px, sat, vig, exposure, dbg; uniform vec3 ink, haze; varying vec2 vUv;
   float edgeAt(vec2 uv, float r){
@@ -225,7 +209,7 @@ const inkScene = fsScene(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader
       c = mix(c, ink, clamp(e * 1.5, 0., 1.));
       float l = dot(c, vec3(.299,.587,.114)); c = mix(vec3(l), c, sat);
       float d = texture2D(nd, vUv).a; float hz = 1. - exp(-0.02 * 0.02 * d * d * 7.0);
-      c = mix(c, haze, clamp(hz, 0., 0.08));
+      c = mix(c, haze, 0.0);
       vec2 q = vUv-.5; c *= 1. - vig*dot(q*vec2(1.,.75), q*vec2(1.,.75))*2.2;
       c *= exposure;
     }
@@ -243,7 +227,7 @@ const blurScene = fsScene(new THREE.ShaderMaterial({ uniforms: blurU, vertexShad
       a += texture2D(src, vUv + dir*fi/res).rgb * w; ws += w; }
     gl_FragColor = vec4(a/ws, 1.); }` }));
 const dofU = { src: { value: rtInk.texture }, nd: { value: rtNd.texture }, bloom: { value: rtB1.texture }, res: { value: new THREE.Vector2(W, H) },
-  focus: { value: 4.4 }, cinf: { value: 2.2 }, near: { value: 1 }, bstr: { value: 0.26 } };
+  focus: { value: 4.4 }, cinf: { value: 1.1 }, near: { value: 1 }, bstr: { value: 0.0 } };
 const dofScene = fsScene(new THREE.ShaderMaterial({ uniforms: dofU, vertexShader: vsQuad,
   fragmentShader: `uniform sampler2D src, nd, bloom; uniform vec2 res; uniform float focus, cinf, near, bstr; varying vec2 vUv;
   float coc(vec2 uv){ float d = texture2D(nd, uv).a; if (d <= 0.) d = 2000.; float k = 1. - focus/d; return k > 0. ? cinf*k : min(-k*cinf*near, cinf*1.4); }
@@ -281,9 +265,9 @@ const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[1];
 const camAt = (f) => {
   const S = shotAt(f), u = ease((f - S.a) / Math.max(1, S.b - S.a));
   if (S.a === 0) {   // wide: see the whole room, then creep toward the host
-    return { pos: [-0.35 + 0.08 * u, 1.6 + 0.05 * u, 5.6 - 0.45 * u], look: [-0.15 + 0.08 * u, 1.16, -0.5], fov: 52 - 1 * u };
+    return { pos: [-0.25 + 0.05 * u, 1.36 + 0.03 * u, 4.9 - 0.4 * u], look: [-0.25 + 0.05 * u, 1.06, -1.6], fov: 50 - 1 * u };
   }
-  return { pos: [0.55 + 0.15 * u, 1.5 + 0.02 * u, 4.6 - 0.3 * u], look: [0.8 + 0.08 * u, 1.25, -0.2], fov: 40 - 2 * u };  // medium on the host
+  return { pos: [0.35 + 0.12 * u, 1.34 + 0.02 * u, 1.9 - 0.2 * u], look: [0.55 + 0.1 * u, 1.22, -1.3], fov: 40 - 2 * u };  // medium on the host
 };
 
 window.renderFrame = (f) => {
@@ -291,7 +275,7 @@ window.renderFrame = (f) => {
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look);
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   for (const a of [host, friend]) a.mesh.lookAt(camera.position.x, a.mesh.getWorldPosition(new THREE.Vector3()).y, camera.position.z);
-  dofU.focus.value = Math.hypot(C.pos[0] - (f >= 48 ? 0.85 : 0.2), C.pos[2] - 0.1);
+  dofU.focus.value = Math.hypot(C.pos[0] - (f >= 48 ? 0.75 : -0.2), C.pos[2] + 1.15);
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
   const fog = scene.fog; scene.fog = null; const sm = renderer.shadowMap.enabled;
   renderer.shadowMap.enabled = false; renderer.shadowMap.autoUpdate = false;
