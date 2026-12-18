@@ -238,6 +238,8 @@ const air = L.dust(30, [-1.8, 0.4, -2.0], [1.8, 2.6, 1.2], '#fff3d8', 0.02, 0.5)
 const palmMat = paint({color: '#e0ae83', roughness: 0.9});
 const palmA = add(new THREE.SphereGeometry(0.042, 16, 12), palmMat, [0, -9, 0]);
 const palmB = add(new THREE.SphereGeometry(0.042, 16, 12), palmMat, [0, -9, 0]);
+const marker = add(new THREE.SphereGeometry(0.02, 12, 10), paint({color: '#ff0000', roughness: 1}), [0, -9, 0]);
+marker.visible = false;
 const organ = add(new THREE.PlaneGeometry(0.46, 0.575), M.card, [1.15, 1.42, 0.15], [0, -0.32, 0], false);
 organ.visible = false;
 
@@ -252,8 +254,8 @@ const CAM = {
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
   pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.22, 1.50, 2.75], [GX + 0.28, 1.49, 2.58], smooth(k)));
     camera.lookAt(GX - 0.06, 1.14, GZ); camera.position.y += drift(t, a * 2.2) * 0.4; },
-  hand(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.60, 1.38, 1.95], [GX + 0.66, 1.37, 1.82], smooth(k)));
-    camera.lookAt(GX + 0.06, 1.12, GZ + 0.16); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  hand(k, t = 0, a = 1) { camera.position.set(...mix([2.20, 1.40, 1.20], [2.26, 1.39, 1.06], smooth(k)));
+    camera.lookAt(-0.60, 1.05, -0.10); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 1.05, 1.22, 3.60], [SX + 1.10, 1.21, 3.42], smooth(k)));
     camera.lookAt(SX + 0.05, 0.70, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
 };
