@@ -206,13 +206,13 @@ const rinaFace = f => { if (f !== curRina) { curRina = f; setTex(rina, faceOf('r
 // seated Bu Lastri: wipe the straight legs off the canvas and draw bent ones with the kit's own brush line
 const seatedCanvas = (looks, deco) => {
   const c = cast(looks, deco), g = c.getContext('2d');
-  g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(470, 1690, 460, 410); g.restore();
+  g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(590, 1580, 230, 520); g.restore();
   const leg = (hx, kx, ax) => {
-    line(g, hx, 1700, kx, 1830, 17, L.INK);
-    line(g, kx, 1830, ax, 2030, 17, L.INK);
-    line(g, ax, 2030, ax + 44, 2044, 15, L.INK);
+    line(g, hx, 1660, kx, 1800, 17, L.INK);
+    line(g, kx, 1800, ax, 2040, 17, L.INK);
+    line(g, ax, 2040, ax + 46, 2052, 15, L.INK);
   };
-  leg(645, 618, 622); leg(757, 784, 780);
+  leg(645, 600, 604); leg(760, 800, 796);
   return c;
 };
 const sitCache = new Map();
@@ -237,10 +237,10 @@ const CAM = {
     camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
   face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
-  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.30, 1.30, 1.30], [GX + 0.36, 1.29, 1.18], smooth(k)));
-    camera.lookAt(GX - 0.14, 1.12, GZ + 0.02); camera.position.y += drift(t, a * 2.2) * 0.4; },
-  hand(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.85, 1.36, 1.95], [GX + 0.92, 1.35, 1.80], smooth(k)));
-    camera.lookAt(GX + 0.22, 1.08, GZ + 0.25); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.24, 1.40, 1.90], [GX + 0.30, 1.39, 1.76], smooth(k)));
+    camera.lookAt(GX - 0.08, 1.10, GZ); camera.position.y += drift(t, a * 2.2) * 0.4; },
+  hand(k, t = 0, a = 1) { camera.position.set(...mix([GX + 1.05, 1.44, 2.95], [GX + 1.12, 1.43, 2.78], smooth(k)));
+    camera.lookAt(GX + 0.30, 1.05, GZ + 0.35); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 0.85, 1.10, 2.75], [SX + 0.90, 1.09, 2.58], smooth(k)));
     camera.lookAt(SX, 0.66, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
 };
@@ -260,9 +260,10 @@ L.play({
        lastriFace('smirk');
        const pour = Math.min(1, Math.max(0, (t - 3.4) / 1.2));
        const hand = [GX - 0.16, TOP + 0.30 - 0.05 * pour, GZ + 0.05];
-       ladle.position.set(hand[0], hand[1], hand[2]);
-       ladleBowl.position.set(hand[0] - 0.06, hand[1] - 0.10, hand[2]);
-       ladle.rotation.z = 0.45 + 0.55 * pour;
+       const ang = 0.45 + 0.55 * pour;
+       ladle.rotation.z = ang;
+       ladle.position.set(hand[0] + Math.sin(ang) * 0.10, hand[1] - Math.cos(ang) * 0.10, hand[2]);
+       ladleBowl.position.set(hand[0] + Math.sin(ang) * 0.24, hand[1] - Math.cos(ang) * 0.24, hand[2]);
        L.act(lastri, {face: 'smirk', reach: hand, lean: 2}); }},
     {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [GX + 0.5, 1.05, GZ + 0.4],
      camera(t, k) { CAM.hand(k, t, 1);
