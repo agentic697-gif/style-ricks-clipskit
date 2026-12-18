@@ -284,6 +284,10 @@ const CAM = {
     camera.lookAt(-0.95, 0.98, -0.55); camera.position.y += drift(t, a * 1.8); },
   pregnant(k, t = 0, a = 1) { camera.position.set(...mix([0.05, 1.18, 2.55], [0.11, 1.17, 2.40], smooth(k)));
     camera.lookAt(0.20, 1.02, -0.20); camera.position.x += drift(t, a * 1.9) * 0.5; },
+  handsPour(k, t = 0, a = 1) { camera.position.set(...mix([-0.80, 1.30, 0.78], [-0.74, 1.29, 0.66], smooth(k)));
+    camera.lookAt(-1.08, 1.10, -0.22); camera.position.y += drift(t, a * 2.4) * 0.3; },
+  handsHandoff(k, t = 0, a = 1) { camera.position.set(...mix([-0.05, 1.22, 1.15], [0.06, 1.21, 1.02], smooth(k)));
+    camera.lookAt(0.02, 1.04, 0.14); camera.position.y += drift(t, a * 2.2) * 0.3; },
   organ(k, t = 0, a = 1) { camera.position.set(...mix([0.86, 1.40, 1.12], [0.90, 1.39, 1.02], smooth(k)));
     camera.lookAt(0.98, 1.36, 0.12); camera.position.y += drift(t, a * 2.2) * 0.3; },
 };
