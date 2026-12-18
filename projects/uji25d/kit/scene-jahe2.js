@@ -122,7 +122,8 @@ add(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 10), M.chrome, [GX - 0.44, TOP 
 const steam = L.dust(18, [GX - 0.34, TOP + 0.20, GZ], [GX - 0.16, TOP + 0.62, GZ + 0.1], '#fff6e0', 0.05, 0.3);
 const glass = add(new THREE.CylinderGeometry(0.045, 0.035, 0.12, 18), paint({color: '#dfeef2', roughness: 0.2}), [GX + 0.02, TOP + 0.05, GZ + 0.10]);
 const ladle = add(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, 0.5]);
-const ladleBowl = add(new THREE.SphereGeometry(0.045, 18, 12), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
+const ladleBowl = add(new THREE.SphereGeometry(0.078, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
+ladleBowl.scale.set(1, 0.72, 1);
 
 // the stool for the seller, in the open at the left of the gerobak
 const SX = -2.45, SZ = 0.95, SEAT = 0.34;
@@ -131,8 +132,6 @@ for (const sx of [-1, 1]) for (const sz of [-1, 1])
   box(0.05, SEAT - 0.06, 0.05, M.wood, [SX + sx * 0.18, (SEAT - 0.06) / 2, SZ - 0.12 + sz * 0.16], 0.008);
 
 // foreground layer: sacks near the lens, so the frame has a front
-add(new THREE.CylinderGeometry(0.26, 0.24, 0.5, 20), M.sack, [0.10, 0.25, 2.05]);
-add(new THREE.CylinderGeometry(0.22, 0.2, 0.42, 20), M.sack, [-1.75, 0.21, 1.95]);
 for (const [sx, sz] of [[0.10, 2.05], [-1.75, 1.95]]) box(0.14, 0.06, 0.14, paint({color: '#b8a582', roughness: 0.9}), [sx, 0.5, sz], 0.006);
 
 // ---------- light: ep2's rig, unchanged ----------
@@ -273,8 +272,8 @@ const CAM = {
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
   pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.55, 1.52, 4.55], [GX + 0.61, 1.51, 4.38], smooth(k)));
     camera.lookAt(GX + 0.05, 1.08, 0.20); camera.position.y += drift(t, a * 2.2) * 0.4; },
-  hand(k, t = 0, a = 1) { camera.position.set(...mix([0.72, 1.50, 4.45], [0.76, 1.49, 4.28], smooth(k)));
-    camera.lookAt(0.86, 1.10, 0.58); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  hand(k, t = 0, a = 1) { camera.position.set(...mix([0.80, 1.46, 4.45], [0.84, 1.45, 4.28], smooth(k)));
+    camera.lookAt(0.80, 1.06, 1.05); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 1.05, 1.22, 3.60], [SX + 1.10, 1.21, 3.42], smooth(k)));
     camera.lookAt(SX + 0.05, 0.70, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
 };
@@ -287,6 +286,7 @@ L.play({
   shots: [
     {from: 0.0, to: 3.0, zoom: {start: 1.02, punches: [[0, 0.10]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.wide(k, t, 1);
+       sari.visible = true; rina.visible = true;
        sariFace('shock'); lastriFace('smirk'); rinaFace('tired');
        actD(sari, {face: 'shock', lean: 1 + 2 * k, tilt: -2 + 3 * Math.sin(t * 2.6)}); }},
     {from: 3.0, to: 6.0, zoom: {start: 1.05, punches: [[3.0, 0.10]]}, focusOn: () => [GX - 0.2, 1.1, GZ],
@@ -297,25 +297,24 @@ L.play({
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1206, 1068], reachL: [1022, 1231]}));
        glass.position.set(-0.74, 0.86, 0.52);
        glass.scale.set(1.35, 1.35, 1.35);
-       const ang = 0.9 + 0.7 * pour;
-       ladle.rotation.z = ang;
-       ladle.position.set(-0.56, 1.02, 0.52);
-       ladleBowl.position.set(-0.54, 0.99, 0.52);
+       ladle.rotation.z = -1.14 - 0.22 * pour;
+       ladle.position.set(-0.648, 0.982, 0.52);
+       ladleBowl.position.set(-0.735, 0.955, 0.52);
+       ladleBowl.rotation.z = -1.15 - 0.5 * pour;
        }},
     {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [1.60, 1.05, 0.62],
      camera(t, k) { CAM.hand(k, t, 1);
        sariFace('smirk'); lastriFace('smirk');
        const p = Math.min(1, Math.max(0, (t - 6.2) / 1.4));
        lastri.position.set(0.62, 0.94, 1.02);
-       sari.position.set(1.86, 0.94, 0.42);
-       rina.position.set(2.80, 0.92, -0.20);
-       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1206, 1038]}));
-       setTex(sari, poseTex('sari', sariLook, sariDeco, 'smirk', {reachL: [400, 1000]}));
+       sari.visible = false; rina.visible = false;
+       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1043, 1170]}));
        glass.scale.set(1.5, 1.5, 1.5);
-       glass.position.set(0.92 + 0.02 * p, 1.05 + 0.02 * p, 1.44 + 0.06 * p);
+       glass.position.set(0.76 + 0.02 * p, 0.92 + 0.02 * p, 1.50 + 0.07 * p);
 }},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1);
+       sari.visible = true; rina.visible = true;
        sariFace('smirk'); lastriFace('smirk');
        actD(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 * Math.sin(t * 2)}); }},
   ],
