@@ -174,6 +174,11 @@ def main(eps):
                  'const poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);\n' + room + '\n')
         s = repl(s, '// ---------- the side table ----------', '/*PROPS*/',
                  '// ---------- the surface ----------\nconst TT = 0.6;\n' + surface + '\n\n')
+        if not ehk_sets.SETS[ep].get('plate', True):
+            s = s.replace('const poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);',
+                          'const poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);\n'
+                          'poster.visible = false;            // this set does not carry the channel plate')
+            s = re.sub(r'\n    poster\.position\.set\([^\n]*\);', '', s)
         s = repl(s, '// ---------- light ----------', '// ---------- the host ----------', lights + '\n')
         s = s.replace('const woodTex', LABEL_TEX.strip() + '\nconst woodTex', 1)
         s = s.replace('/*PROPS*/', js_props(spec['props']))

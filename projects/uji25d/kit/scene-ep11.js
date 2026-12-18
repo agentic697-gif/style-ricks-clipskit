@@ -77,6 +77,7 @@ const M = {
 M.glass.color.setScalar(0.98); M.lamp.color.multiplyScalar(1.15);
 
 const poster = box(0.58, 0.29, 0.03, M.poster, [-0.42, 2.16, -1.78], 0.012);
+poster.visible = false;            // this set does not carry the channel plate
 // ---------- the set: meja obat ----------
 const wallTexX = tex(1024, 1024, (g, w, h) => {
   g.fillStyle = '#f2f5f2'; g.fillRect(0, 0, w, h);
