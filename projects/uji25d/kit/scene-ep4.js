@@ -361,16 +361,15 @@ L.play({
      camera(t, k) { CAM.medium(k, t, 1.1); L.face(host); L.face(friend); friendFace('tired');
        L.act(host, {face: 'smirk', lean: 2, tilt: 2 + 3 * Math.sin(t * 2.1)}); }},
     // the closing: the host alone, centred, the plate above, the tagline in beats
-    {from: 73.30, to: 77.16, zoom: {start: 1.00, creep: 0.06, punches: []}, focusOn: () => host.position.toArray(),
-     camera(t, k) { camera.position.set(...mix([0.62, 1.27, 2.40], [0.62, 1.26, 2.18], smooth(k)));
-       camera.lookAt(0.62, 1.15, 0.5);
-       camera.position.y += drift(t, 1.4);
+    {from: 73.30, to: 77.16, zoom: {start: 1.00, creep: 0, punches: []}, focusOn: () => host.position.toArray(),
+     camera(t, k) { camera.position.set(0.62, 1.24, 2.62);          // static: the plate stays in frame to the last frame
+       camera.lookAt(0.62, 1.12, 0.5);
        L.face(host);
        L.act(host, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.1)}); }},
   ],
   world(t) {
     friend.visible = t < 73.30;
-    poster.position.set(t < 73.30 ? -0.42 : 0.62, t < 73.30 ? 2.16 : 2.55, -1.78);
+    poster.position.set(t < 73.30 ? -0.42 : 0.62, t < 73.30 ? 2.16 : 2.42, -1.78);
     air.position.y = t * 0.02; air.rotation.y = t * 0.015;
     lampShade.rotation.z = Math.sin(t * 1.1) * 0.012;
     bulb.position.y = 2.52 + Math.sin(t * 1.1) * 0.006;

@@ -373,16 +373,15 @@ L.play({
      camera(t, k) { CAM.face(k, t, 1); L.face(host); L.face(friend);
        L.act(host, {face: 'smirk', lean: 1, tilt: 2 * Math.sin(t * 2.0)}); }},
     // the closing: the host alone, centred, the plate above, the tagline in beats
-    {from: 69.00, to: 72.68, zoom: {start: 1.00, creep: 0.06, punches: []}, focusOn: () => host.position.toArray(),
-     camera(t, k) { camera.position.set(...mix([0.62, 1.27, 2.40], [0.62, 1.26, 2.18], smooth(k)));
-       camera.lookAt(0.62, 1.15, 0.5);
-       camera.position.y += drift(t, 1.4);
+    {from: 69.00, to: 72.68, zoom: {start: 1.00, creep: 0, punches: []}, focusOn: () => host.position.toArray(),
+     camera(t, k) { camera.position.set(0.62, 1.24, 2.62);          // static: the plate stays in frame to the last frame
+       camera.lookAt(0.62, 1.12, 0.5);
        L.face(host);
        L.act(host, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.1)}); }},
   ],
   world(t) {
     friend.visible = t < 69.00;
-    poster.position.set(t < 69.00 ? -0.42 : 0.62, t < 69.00 ? 2.16 : 2.55, -1.78);
+    poster.position.set(t < 69.00 ? -0.42 : 0.62, t < 69.00 ? 2.16 : 2.42, -1.78);
     air.position.y = t * 0.02; air.rotation.y = t * 0.015;
     lampShade.rotation.z = Math.sin(t * 1.1) * 0.012;
     bulb.position.y = 2.52 + Math.sin(t * 1.1) * 0.006;
