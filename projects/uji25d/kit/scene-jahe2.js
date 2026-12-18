@@ -293,12 +293,13 @@ L.play({
      camera(t, k) { CAM.pour(k, t, 1);
        lastriFace('smirk');
        const pour = Math.min(1, Math.max(0, (t - 3.4) / 1.2));
-       const hand = [GX - 0.16, TOP + 0.30 - 0.05 * pour, GZ + 0.05];
-       const ang = 0.45 + 0.55 * pour;
+       lastri.position.set(-1.00, 0.94, -0.45);
+       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [880, 1080]}));
+       glass.position.set(-0.60, 1.01, -0.34);
+       const ang = 0.7 + 0.5 * pour;
        ladle.rotation.z = ang;
-       ladle.position.set(hand[0] + Math.sin(ang) * 0.10, hand[1] - Math.cos(ang) * 0.10, hand[2]);
-       ladleBowl.position.set(hand[0] + Math.sin(ang) * 0.24, hand[1] - Math.cos(ang) * 0.24, hand[2]);
-       actD(lastri, {face: 'smirk', reach: hand, lean: 2});
+       ladle.position.set(-0.68, 1.05, -0.40);
+       ladleBowl.position.set(-0.58, 1.00, -0.34);
        }},
     {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [1.60, 1.05, 0.62],
      camera(t, k) { CAM.hand(k, t, 1);
