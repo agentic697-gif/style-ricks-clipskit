@@ -138,7 +138,9 @@ sun.shadow.camera.left = -3; sun.shadow.camera.right = 3; sun.shadow.camera.top 
 scene.add(sun, sun.target);
 const win = new THREE.PointLight('#ffeecb', 1.6, 5, 1.7); win.position.set(0.9, 1.9, -1.3); scene.add(win);
 const warm = new THREE.PointLight('#ffc98a', 1.95, 3.2, 1.8); warm.position.set(-0.05, 2.45, 0.35); scene.add(warm);
-const fill = new THREE.PointLight('#a8c0e8', 1.5, 4.5, 2.0); fill.position.set(1.05, 1.55, 1.85); scene.add(fill);
+const fill = new THREE.PointLight('#a8c0e8', 2.3, 4.5, 2.0); fill.position.set(0.95, 1.3, 2.0); scene.add(fill);
+const fill2 = new THREE.PointLight('#ffd9a8', 0.95, 4.5, 2.0); fill2.position.set(-0.05, 1.15, 1.3); scene.add(fill2);
+
 
 // ---------- the host ----------
 const host = L.person({seed: 12, hat: false, hair: '#4a3126', top: '#2ec4b6', topShade: '#1e8e86', apron: null, buttons: false,
