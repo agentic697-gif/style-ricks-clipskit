@@ -1,0 +1,289 @@
+// Pilot "Jahe" built on the ep2 rig: same look, same light, same depth layers.
+// Pasar pagi: floor in perspective, back los + morning sky, midground gerobak, foreground sacks and steam.
+// Cast: Sari (host), Bu Lastri (penjual jamu), Rina (ibu hamil).
+//   node tools/kit_render.mjs projects/uji25d/kit/scene-jahe2.js /tmp/pj 0-3
+import {makeLook} from '/cartoon/look.js';
+import {drawPerson} from '/cartoon/person.js';
+
+const L = makeLook({bg: '#e6d9c0', fog: '#e8d8bc', fogDensity: 0.021, exposure: 0.91, focus: 2.0, blur: 6.5,
+                    bloom: [0.24, 0.45, 0.95], lineWidth: 2.4, seed: 41});
+const {THREE, scene, camera, rnd, tex, line, brush, shade, paint, add, box, at, mix, smooth} = L;
+const F = '"Arial Rounded MT Bold", "Nunito", "Arial Black", "Segoe UI Black", "DejaVu Sans", sans-serif';
+
+// ---------- painted textures ----------
+const floorTex = tex(1024, 1024, (g, w, h) => {          // warm market paving, big tiles
+  const n = 4, t = w / n;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    g.fillStyle = shade((i + j) % 2 ? '#d8c8ac' : '#c2b096', (rnd() - 0.5) * 0.06); g.fillRect(i * t, j * t, t, t);
+  }
+  brush(g, w, h, '#ffffff', 40, 60, 0.06);
+  for (let i = 0; i <= n; i++) { line(g, i * t, 0, i * t, h, 5); line(g, 0, i * t, w, i * t, 5); }
+}, [6, 6]);
+const losTex = tex(1024, 512, (g, w, h) => {             // the far row of stalls, painted flat for depth
+  const grd = g.createLinearGradient(0, 0, 0, h);
+  grd.addColorStop(0, '#f6e7c4'); grd.addColorStop(1, '#d9c3a0');
+  g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 5; i++) {                          // stall fronts with awnings
+    const x = i * w / 5;
+    g.fillStyle = '#e8d7b6'; g.fillRect(x + 8, h * 0.34, w / 5 - 16, h * 0.66);
+    g.fillStyle = i % 2 ? '#c9543f' : '#3f6b4a'; g.fillRect(x + 4, h * 0.30, w / 5 - 8, h * 0.09);
+    g.fillStyle = 'rgba(0,0,0,0.14)'; g.fillRect(x + 8, h * 0.39, w / 5 - 16, 8);
+    for (let k = 0; k < 3; k++) { g.fillStyle = '#a9855c'; g.fillRect(x + 26 + k * 60, h * 0.58, 40, 30); }
+  }
+  g.fillStyle = 'rgba(255,246,214,0.35)'; g.fillRect(0, 0, w, h * 0.3);
+}, [1, 1]);
+const skyTex = tex(512, 512, (g, w, h) => {
+  const grd = g.createLinearGradient(0, 0, 0, h);
+  grd.addColorStop(0, '#bfe0f2'); grd.addColorStop(0.55, '#f7e6bf'); grd.addColorStop(1, '#f3d9a6');
+  g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(255,250,225,0.9)'; g.beginPath(); g.arc(w * 0.7, h * 0.2, w * 0.07, 0, 7); g.fill();
+});
+const woodTex = tex(1024, 512, (g, w, h) => {
+  g.fillStyle = '#c08a52'; g.fillRect(0, 0, w, h);
+  brush(g, w, h, '#d39c60', 60, 90, 0.25); brush(g, w, h, '#a9743f', 40, 70, 0.2);
+  for (let i = 0; i <= 4; i++) line(g, 0, i * h / 4, w, i * h / 4 + (rnd() - 0.5) * 8, 5);
+}, [3, 1]);
+const clothTex = tex(512, 512, (g, w, h) => {
+  g.fillStyle = '#f2ece0'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#c9543f';
+  for (let i = 0; i < 4; i++) g.fillRect(i * w / 4 + w / 8, 0, w / 8, h);
+  brush(g, w, h, 'rgba(0,0,0,0.06)', 60, 40, 0.2);
+});
+const bottleTex = tex(256, 512, (g, w, h) => {
+  g.fillStyle = '#8a5a2b'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#f4e6c8'; g.fillRect(w * 0.12, h * 0.3, w * 0.76, h * 0.34);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#8a5a2b';
+  g.font = `900 52px ${F}`; g.fillText('JAMU', w / 2, h * 0.47);
+});
+const posterTex = tex(512, 256, (g, w, h) => {
+  g.fillStyle = '#1f2340'; g.fillRect(0, 0, w, h);
+  brush(g, w, h, '#2a3055', 30, 80, 0.35);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `900 74px ${F}`; g.fillStyle = '#ffffff'; g.fillText('EH KOK', w / 2, h * 0.38);
+  g.fillStyle = '#2ec4b6'; g.fillText('BISA', w / 2, h * 0.68);
+  g.fillStyle = '#ecad40'; g.fillRect(w * 0.2, h * 0.82, w * 0.6, 10);
+  line(g, 6, 6, w - 6, 6, 10); line(g, w - 6, 6, w - 6, h - 6, 12); line(g, w - 6, h - 6, 6, h - 6, 12); line(g, 6, h - 6, 6, 6, 10);
+});
+const organTex = tex(512, 640, (g, w, h) => {
+  g.fillStyle = '#1f2340'; g.fillRect(0, 0, w, h);
+  brush(g, w, h, '#2a3055', 30, 80, 0.3);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#7ee0ff'; g.font = `900 58px ${F}`; g.fillText('JALUR MUAL', w / 2, h * 0.14);
+  g.fillStyle = '#e9d6b4'; g.beginPath(); g.ellipse(w * 0.52, h * 0.52, w * 0.26, h * 0.22, 0, 0, 7); g.fill();
+  line(g, w * 0.2, h * 0.3, w * 0.44, h * 0.44, 9, '#ecad40');
+  line(g, w * 0.52, h * 0.3, w * 0.52, h * 0.44, 9, '#7ee0ff');
+  g.fillStyle = '#ecad40'; g.font = `900 34px ${F}`; g.fillText('jahe', w * 0.18, h * 0.25);
+  g.fillStyle = '#7ee0ff'; g.fillText('sinyal mual', w * 0.78, h * 0.25);
+  g.fillStyle = '#f2ece0'; g.font = `900 40px ${F}`; g.fillText('lambung', w * 0.52, h * 0.84);
+});
+
+// ---------- materials ----------
+const M = {
+  floor: paint({map: floorTex, roughness: 0.6}), los: paint({map: losTex, roughness: 0.9}),
+  sky: new THREE.MeshBasicMaterial({map: skyTex, toneMapped: false}),
+  wood: paint({map: woodTex, roughness: 0.65}), cloth: paint({map: clothTex, roughness: 0.9}),
+  bottle: paint({map: bottleTex, roughness: 0.5}), poster: paint({map: posterTex, roughness: 0.8}),
+  card: new THREE.MeshBasicMaterial({map: organTex, toneMapped: false}),
+  navy: paint({color: '#1f2340', roughness: 0.75}), cream: paint({color: '#f2ece0', roughness: 0.85}),
+  chrome: paint({color: '#c3c8cc', metalness: 0.45, roughness: 0.3}),
+  mustard: paint({color: '#ecad40', roughness: 0.8}),
+  ginger: paint({color: '#d8a15c', roughness: 0.8}),
+  sack: paint({color: '#d9c9a8', roughness: 0.95}),
+};
+
+// ---------- the market: floor, far los, sky, midground gerobak ----------
+add(new THREE.PlaneGeometry(14, 16), M.floor, [0, 0, -3], [-Math.PI / 2, 0, 0], false);
+box(11, 3.4, 0.2, M.los, [0, 1.7, -5.2], 0.01);                 // the far row of stalls
+add(new THREE.PlaneGeometry(11, 2.2), M.sky, [0, 4.3, -5.4], [0, 0, 0], false);   // morning sky above it
+box(3.4, 0.08, 0.02, M.mustard, [0.4, 2.35, -5.08], 0.004);      // a painted band along the los
+box(0.58, 0.29, 0.03, M.poster, [-1.55, 2.55, -5.08], 0.012);    // the channel poster, far wall
+
+// the gerobak: counter with a painted front, awning over it, posts
+const GX = -0.95, GZ = -0.45, TOP = 0.92;
+box(2.0, 0.10, 0.70, M.wood, [GX, TOP - 0.05, GZ], 0.014);
+box(1.9, 0.82, 0.62, M.wood, [GX, (TOP - 0.10) / 2, GZ], 0.012);
+box(2.1, 0.06, 1.5, M.cloth, [GX, 2.55, GZ + 0.25], 0.008, [-0.1, 0, 0]);
+for (const dx of [-0.95, 0.95]) box(0.07, 2.5, 0.07, M.wood, [GX + dx, 1.25, GZ + 0.85], 0.006);
+// jamu bottles on the counter
+for (let i = 0; i < 5; i++) {
+  const x = GX - 0.72 + i * 0.16;
+  add(new THREE.CylinderGeometry(0.045, 0.05, 0.20, 18), M.bottle, [x, TOP + 0.10, GZ + 0.05]);
+  add(new THREE.CylinderGeometry(0.022, 0.022, 0.05, 12), M.navy, [x, TOP + 0.23, GZ + 0.05]);
+}
+// baskets of ginger
+for (const [bx, bz] of [[GX + 0.45, GZ + 0.12], [GX + 0.78, GZ - 0.06]]) {
+  add(new THREE.CylinderGeometry(0.15, 0.12, 0.11, 20), paint({color: '#c9a06a', roughness: 0.85}), [bx, TOP + 0.05, bz]);
+  for (let i = 0; i < 7; i++) add(new THREE.CapsuleGeometry(0.018, 0.045, 6, 10), M.ginger,
+    [bx + (rnd() - 0.5) * 0.18, TOP + 0.11 + rnd() * 0.03, bz + (rnd() - 0.5) * 0.14], [0, rnd() * 3, 1.2 + rnd() * 0.6]);
+}
+// the kettle and a glass on the clear patch
+const kettle = add(new THREE.CylinderGeometry(0.10, 0.11, 0.20, 20), M.chrome, [GX - 0.30, TOP + 0.10, GZ + 0.02]);
+add(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 10), M.chrome, [GX - 0.44, TOP + 0.12, GZ + 0.02], [0, 0, 0.7]);
+const steam = L.dust(18, [GX - 0.34, TOP + 0.20, GZ], [GX - 0.16, TOP + 0.62, GZ + 0.1], '#fff6e0', 0.05, 0.3);
+const glass = add(new THREE.CylinderGeometry(0.034, 0.026, 0.10, 18), paint({color: '#dfeef2', roughness: 0.2}), [GX + 0.02, TOP + 0.05, GZ + 0.10]);
+const ladle = add(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, 0.5]);
+const ladleBowl = add(new THREE.SphereGeometry(0.045, 18, 12), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
+
+// the stool for the seller, in the open at the left of the gerobak
+const SX = -2.05, SZ = 0.35, SEAT = 0.39;
+box(0.44, 0.06, 0.40, M.wood, [SX, SEAT - 0.03, SZ], 0.01);
+for (const sx of [-1, 1]) for (const sz of [-1, 1])
+  box(0.05, SEAT - 0.06, 0.05, M.wood, [SX + sx * 0.18, (SEAT - 0.06) / 2, SZ + sz * 0.16], 0.008);
+
+// foreground layer: sacks near the lens, so the frame has a front
+add(new THREE.CylinderGeometry(0.26, 0.24, 0.5, 20), M.sack, [1.55, 0.25, 1.85]);
+add(new THREE.CylinderGeometry(0.22, 0.2, 0.42, 20), M.sack, [-1.75, 0.21, 1.95]);
+for (const [sx, sz] of [[1.55, 1.85], [-1.75, 1.95]]) box(0.14, 0.06, 0.14, paint({color: '#b8a582', roughness: 0.9}), [sx, 0.5, sz], 0.006);
+
+// ---------- light: ep2's rig, unchanged ----------
+scene.add(new THREE.HemisphereLight('#fff2dc', '#8b7a63', 0.95));
+const sun = new THREE.DirectionalLight('#ffe6bd', 1.2); sun.position.set(2.6, 3.4, 2.4); sun.target.position.set(-0.4, 0.9, -0.4);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -4; sun.shadow.camera.right = 4; sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -2; sun.shadow.bias = -0.0015; sun.shadow.radius = 5;
+scene.add(sun, sun.target);
+const win = new THREE.PointLight('#ffeecb', 2.0, 6, 1.7); win.position.set(0.6, 2.4, -3.4); scene.add(win);
+const warm = new THREE.PointLight('#ffd9a0', 1.6, 3.4, 1.8); warm.position.set(GX, 2.2, GZ + 0.5); scene.add(warm);
+
+// ---------- the cast ----------
+const decorate = (canvas, o = {}) => {
+  const g = canvas.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (o.skin) {
+    g.save(); g.beginPath(); g.ellipse(700, 860, 252, 224, 0, 0, 7); g.clip();
+    g.globalCompositeOperation = 'multiply'; g.globalAlpha = o.skinA ?? 0.42; g.fillStyle = o.skin;
+    g.fillRect(440, 620, 520, 480); g.restore();
+  }
+  if (o.bun) { g.fillStyle = o.bun; g.beginPath(); g.arc(700, 618, 76, 0, 7); g.fill(); g.strokeStyle = '#43291c'; g.lineWidth = 9; g.stroke(); }
+  if (o.scarf) {
+    g.save(); g.globalCompositeOperation = 'destination-over';
+    g.beginPath(); g.ellipse(700, 852, 330, 306, 0, 0, 7); g.fillStyle = o.scarf; g.fill();
+    g.beginPath(); g.moveTo(410, 1010); g.quadraticCurveTo(700, 960, 990, 1010);
+    g.lineTo(960, 1290); g.quadraticCurveTo(700, 1360, 440, 1290); g.closePath(); g.fill();
+    g.restore();
+  }
+  if (o.glasses) {
+    g.strokeStyle = '#2b2118'; g.lineWidth = 11;
+    for (const s of [-1, 1]) { g.beginPath(); g.ellipse(700 + s * 70, 892, 58, 46, 0, 0, 7); g.stroke(); }
+    g.beginPath(); g.moveTo(642, 888); g.lineTo(758, 888); g.stroke();
+    g.beginPath(); g.moveTo(582, 880); g.lineTo(536, 872); g.stroke();
+    g.beginPath(); g.moveTo(818, 880); g.lineTo(864, 872); g.stroke();
+  }
+  if (o.bump) {
+    g.save(); g.beginPath(); g.ellipse(700, 1320, 196, 148, 0, 0, 7); g.fillStyle = o.bump; g.fill(); g.clip();
+    const sh2 = g.createRadialGradient(640, 1220, 20, 700, 1300, 190);
+    sh2.addColorStop(0, 'rgba(255,255,255,0.35)'); sh2.addColorStop(1, 'rgba(0,0,0,0.18)');
+    g.fillStyle = sh2; g.fillRect(520, 1100, 380, 400); g.restore();
+    g.beginPath(); g.ellipse(700, 1320, 196, 148, 0, 0, 7); g.strokeStyle = 'rgba(67,41,28,0.30)'; g.lineWidth = 5; g.stroke();
+  }
+  return canvas;
+};
+const cast = (looks, deco) => decorate(drawPerson(Object.assign({into: document.createElement('canvas')}, looks)), deco);
+
+const sariLook = {seed: 71, hat: false, hair: '#3a2a20', top: '#8e3b5a', topShade: '#6d2c45', apron: '#e9d6b4', buttons: false, zip: false, collar: null, holding: 'none'};
+const lastriLook = {seed: 83, hat: false, hair: '#2f231b', top: '#3f6b4a', topShade: '#2e5038', apron: '#d9c9a8', buttons: false, zip: false, collar: null, holding: 'none'};
+const rinaLook = {seed: 97, hat: false, hair: '#2b1f18', top: '#c9a227', topShade: '#a8851d', apron: null, buttons: false, zip: false, collar: null, holding: 'none'};
+const sariDeco = {skin: '#e8b98c', bun: '#3a2a20', glasses: true};
+const lastriDeco = {skin: '#d9a878', scarf: '#e2a53c'};
+const rinaDeco = {skin: '#e8b98c', bun: '#2b1f18', bump: '#c9a227'};
+
+const sari = L.person(cast(sariLook, sariDeco), [0.55, 0.87, 0.75], 1.66, 0.28);
+const lastri = L.person(cast(lastriLook, lastriDeco), [GX - 0.05, 0.814, GZ - 0.30], 1.55, 0.24);
+const rina = L.person(cast(rinaLook, rinaDeco), [1.05, 0.851, 0.10], 1.62, 0.24);
+
+const faceCache = new Map();
+const faceOf = (who, looks, deco, face) => {
+  const key = `${who}-${face}`;
+  if (!faceCache.has(key)) faceCache.set(key, L.texture(cast(Object.assign({}, looks, {face}), deco)));
+  return faceCache.get(key);
+};
+const setTex = (mesh, t) => { mesh.material.map = t; mesh.material.emissiveMap = t; mesh.material.needsUpdate = true;
+  mesh.userData.tex = t; mesh.userData.depthMat.uniforms.map.value = t; };
+let curSari = null, curLastri = null, curRina = null;
+const sariFace = f => { if (f !== curSari) { curSari = f; setTex(sari, faceOf('sari', sariLook, sariDeco, f)); } };
+const lastriFace = f => { if (f !== curLastri) { curLastri = f; setTex(lastri, faceOf('lastri', lastriLook, lastriDeco, f)); } };
+const rinaFace = f => { if (f !== curRina) { curRina = f; setTex(rina, faceOf('rina', rinaLook, rinaDeco, f)); } };
+
+// seated Bu Lastri: wipe the straight legs off the canvas and draw bent ones with the kit's own brush line
+const seatedCanvas = (looks, deco) => {
+  const c = cast(looks, deco), g = c.getContext('2d');
+  g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(470, 1690, 460, 410); g.restore();
+  const leg = (hx, kx, ax) => {
+    line(g, hx, 1700, kx, 1830, 17, L.INK);
+    line(g, kx, 1830, ax, 2030, 17, L.INK);
+    line(g, ax, 2030, ax + 44, 2044, 15, L.INK);
+  };
+  leg(645, 618, 622); leg(757, 784, 780);
+  return c;
+};
+const sitCache = new Map();
+const sitTex = (who, looks, deco, face) => {
+  const key = `${who}-sit-${face}`;
+  if (!sitCache.has(key)) sitCache.set(key, L.texture(seatedCanvas(Object.assign({}, looks, {face}), deco)));
+  return sitCache.get(key);
+};
+let sitting = false;
+const setSit = (on) => { if (on !== sitting) { sitting = on; } };
+
+const air = L.dust(30, [-1.8, 0.4, -2.0], [1.8, 2.6, 1.2], '#fff3d8', 0.02, 0.5);
+const organ = add(new THREE.PlaneGeometry(0.46, 0.575), M.card, [1.15, 1.42, 0.15], [0, -0.32, 0], false);
+organ.visible = false;
+
+// ---------- cameras ----------
+const drift = (t, a) => Math.sin(t * a) * 0.006;
+const CAM = {
+  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.75, 1.16, 3.45], [0.66, 1.14, 3.20], smooth(k)));
+    camera.lookAt(...mix([-0.35, 1.00, -0.20], [0.30, 0.96, -0.10], smooth(k))); camera.position.y += drift(t, a * 1.6); },
+  medium(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.26, 2.25], [0.50, 1.25, 2.10], smooth(k)));
+    camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
+  face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
+    camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
+  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.55, 1.42, 1.95], [GX + 0.62, 1.41, 1.82], smooth(k)));
+    camera.lookAt(GX - 0.10, 1.14, GZ + 0.05); camera.position.y += drift(t, a * 2.2) * 0.4; },
+  hand(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.95, 1.34, 1.75], [GX + 1.02, 1.33, 1.62], smooth(k)));
+    camera.lookAt(GX + 0.30, 1.10, GZ + 0.30); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 0.75, 1.18, 2.60], [SX + 0.80, 1.17, 2.44], smooth(k)));
+    camera.lookAt(SX, 0.72, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
+};
+
+// ---------- the Short: preview timing, retimed to the VO once it lands ----------
+L.play({
+  seconds: 12.0,
+  fps: 24,
+  captions: [],
+  shots: [
+    {from: 0.0, to: 3.0, zoom: {start: 1.02, punches: [[0, 0.10]]}, focusOn: () => sari.position.toArray(),
+     camera(t, k) { CAM.wide(k, t, 1);
+       sariFace('shock'); lastriFace('smirk'); rinaFace('tired');
+       L.act(sari, {face: 'shock', lean: 1 + 2 * k, tilt: -2 + 3 * Math.sin(t * 2.6)}); }},
+    {from: 3.0, to: 6.0, zoom: {start: 1.05, punches: [[3.0, 0.10]]}, focusOn: () => [GX - 0.2, 1.1, GZ],
+     camera(t, k) { CAM.pour(k, t, 1);
+       lastriFace('smirk');
+       const pour = Math.min(1, Math.max(0, (t - 3.4) / 1.2));
+       const hand = [GX - 0.16, TOP + 0.30 - 0.05 * pour, GZ + 0.05];
+       ladle.position.set(hand[0], hand[1], hand[2]);
+       ladleBowl.position.set(hand[0] - 0.06, hand[1] - 0.10, hand[2]);
+       ladle.rotation.z = 0.45 + 0.55 * pour;
+       L.act(lastri, {face: 'smirk', reach: hand, lean: 2}); }},
+    {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [GX + 0.5, 1.05, GZ + 0.4],
+     camera(t, k) { CAM.hand(k, t, 1);
+       sariFace('smirk'); lastriFace('smirk');
+       const p = Math.min(1, Math.max(0, (t - 6.2) / 1.4));
+       const gx = GX + 0.10 + p * 0.60, gy = TOP + 0.22, gz = GZ + 0.28;
+       glass.position.set(gx, gy, gz);
+       L.act(lastri, {face: 'smirk', reach: [gx - 0.10, gy, gz], lean: 2});
+       L.act(sari, {face: 'smirk', reachL: [gx + 0.10, gy, gz], lean: 2}); }},
+    {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => lastri.position.toArray(),
+     camera(t, k) { CAM.sit(k, t, 1);
+       lastriFace('tired');
+       lastri.position.set(SX, 0.814, SZ);
+       setSit(true);
+       setTex(lastri, sitTex('lastri', lastriLook, lastriDeco, 'tired'));
+       L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 * Math.sin(t * 2)}); }},
+  ],
+  world(t) {
+    organ.visible = t > 0.5 && t < 1.2;
+    ladle.visible = t > 3.0 && t < 6.05; ladleBowl.visible = ladle.visible;
+    glass.visible = t > 2.5;
+    air.position.y = t * 0.02; air.rotation.y = t * 0.015;
+  },
+});
