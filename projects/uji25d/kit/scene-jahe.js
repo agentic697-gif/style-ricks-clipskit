@@ -255,12 +255,12 @@ const CAM = {
     camera.lookAt(0.35, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
   face(k, t = 0, a = 1) { camera.position.set(...mix([0.35, 1.33, 1.76], [0.35, 1.32, 1.64], smooth(k)));
     camera.lookAt(0.35, 1.06, 0.55); camera.position.x += drift(t, a * 1.9) * 0.6; },
-  stall(k, t = 0, a = 1) { camera.position.set(...mix([-0.72, 1.22, 1.45], [-0.66, 1.21, 1.30], smooth(k)));
-    camera.lookAt(-0.95, 1.02, -0.45); camera.position.y += drift(t, a * 2.1) * 0.4; },
-  seller(k, t = 0, a = 1) { camera.position.set(...mix([-0.55, 1.22, 1.30], [-0.60, 1.21, 1.16], smooth(k)));
-    camera.lookAt(-0.95, 1.00, -0.55); camera.position.y += drift(t, a * 1.8); },
-  pregnant(k, t = 0, a = 1) { camera.position.set(...mix([0.30, 1.24, 1.95], [0.36, 1.23, 1.82], smooth(k)));
-    camera.lookAt(0.10, 1.04, -0.20); camera.position.x += drift(t, a * 1.9) * 0.5; },
+  stall(k, t = 0, a = 1) { camera.position.set(...mix([-0.80, 1.16, 2.05], [-0.74, 1.15, 1.90], smooth(k)));
+    camera.lookAt(-0.92, 0.98, -0.50); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  seller(k, t = 0, a = 1) { camera.position.set(...mix([-0.50, 1.18, 1.95], [-0.56, 1.17, 1.80], smooth(k)));
+    camera.lookAt(-0.95, 0.98, -0.55); camera.position.y += drift(t, a * 1.8); },
+  pregnant(k, t = 0, a = 1) { camera.position.set(...mix([0.05, 1.18, 2.55], [0.11, 1.17, 2.40], smooth(k)));
+    camera.lookAt(0.20, 1.02, -0.20); camera.position.x += drift(t, a * 1.9) * 0.5; },
   organ(k, t = 0, a = 1) { camera.position.set(...mix([0.86, 1.40, 1.12], [0.90, 1.39, 1.02], smooth(k)));
     camera.lookAt(0.98, 1.36, 0.12); camera.position.y += drift(t, a * 2.2) * 0.3; },
 };
@@ -338,8 +338,8 @@ L.play({
      camera(t, k) { CAM.wide(k, t, 1.1); L.face(sari); L.face(lastri); L.face(rina); sariFace('smirk');
        L.act(sari, {face: 'smirk', lean: 2, tilt: 2 + 3 * Math.sin(t * 2.1)}); }},
     {from: 49.00, to: 65.00, zoom: {start: 1.00, creep: 0, punches: []}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { camera.position.set(0.35, 1.24, 2.05);
-       camera.lookAt(0.35, 1.08, 0.55);
+     camera(t, k) { camera.position.set(0.35, 1.22, 2.40);
+       camera.lookAt(0.35, 1.06, 0.55);
        L.face(sari);
        L.act(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.1)}); }},
   ],
