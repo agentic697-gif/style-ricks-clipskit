@@ -102,7 +102,7 @@ const GX = -0.95, GZ = -0.45, TOP = 0.95;
 box(2.0, 0.10, 0.70, M.wood, [GX, TOP - 0.05, GZ], 0.014);
 box(1.9, 0.82, 0.62, M.wood, [GX, (TOP - 0.10) / 2, GZ], 0.012);
 box(2.1, 0.06, 1.5, M.cloth, [GX, 2.55, GZ + 0.25], 0.008, [-0.1, 0, 0]);
-for (const dx of [-0.95, 0.95]) box(0.07, 2.5, 0.07, M.wood, [GX + dx, 1.25, GZ + 0.85], 0.006);
+box(0.07, 2.5, 0.07, M.wood, [GX - 1.38, 1.25, GZ + 0.85], 0.006);
 // jamu bottles on the counter
 for (let i = 0; i < 5; i++) {
   const x = GX - 0.72 + i * 0.16;
@@ -164,8 +164,7 @@ box(0.06, 2.6, 0.06, M.wood, [3.18, 1.30, -4.80], 0.005);
 // two warm lamps over the gerobak
 for (const lx of [GX - 0.55, GX + 0.55]) {
   add(new THREE.CylinderGeometry(0.10, 0.17, 0.14, 18, 1, true), M.mustard, [lx, 2.34, GZ + 0.30]);
-  add(new THREE.SphereGeometry(0.055, 12, 10), new THREE.MeshBasicMaterial({color: '#ffe9b8'}), [lx, 2.26, GZ + 0.30]);
-  const gl = new THREE.PointLight('#ffd9a0', 1.1, 2.2, 2); gl.position.set(lx, 2.22, GZ + 0.30); scene.add(gl);
+  add(new THREE.SphereGeometry(0.05, 12, 10), paint({color: '#f6e2b4', roughness: 0.6}), [lx, 2.26, GZ + 0.30]);
 }
 
 // the stool for the seller, in the open at the left of the gerobak
@@ -179,6 +178,7 @@ for (const [sx, sz] of [[0.10, 2.05], [-1.75, 1.95]]) box(0.14, 0.06, 0.14, pain
 
 // ---------- light: ep2's rig, unchanged ----------
 scene.add(new THREE.HemisphereLight('#fff2dc', '#8b7a63', 0.95));
+const fill = new THREE.DirectionalLight('#fff4e2', 0.45); fill.position.set(0.4, 1.9, 4.2); fill.target.position.set(-0.3, 1.2, 0); scene.add(fill); scene.add(fill.target);
 const sun = new THREE.DirectionalLight('#ffe6bd', 1.2); sun.position.set(2.6, 3.4, 2.4); sun.target.position.set(-0.4, 0.9, -0.4);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 sun.shadow.camera.left = -4; sun.shadow.camera.right = 4; sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -2; sun.shadow.bias = -0.0015; sun.shadow.radius = 5;
@@ -307,8 +307,8 @@ organ.visible = false;
 // ---------- cameras ----------
 const drift = (t, a) => Math.sin(t * a) * 0.006;
 const CAM = {
-  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.30, 1.55, 5.10], [0.22, 1.54, 4.85], smooth(k)));
-    camera.lookAt(...mix([-0.30, 1.05, -0.25], [0.10, 1.03, -0.15], smooth(k))); camera.position.y += drift(t, a * 1.6); },
+  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.62, 1.55, 5.10], [0.56, 1.54, 4.85], smooth(k)));
+    camera.lookAt(...mix([0.10, 1.05, -0.25], [0.44, 1.03, -0.15], smooth(k))); camera.position.y += drift(t, a * 1.6); },
   medium(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.26, 2.25], [0.50, 1.25, 2.10], smooth(k)));
     camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
   face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
@@ -329,7 +329,7 @@ L.play({
   shots: [
     {from: 0.0, to: 3.0, zoom: {start: 1.02, punches: [[0, 0.10]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.wide(k, t, 1);
-       sari.visible = true; rina.visible = true;
+       sari.visible = true; rina.visible = false;
        sariFace('shock'); lastriFace('smirk'); rinaFace('tired');
        actD(sari, {face: 'shock', lean: 1 + 2 * k, tilt: -2 + 3 * Math.sin(t * 2.6)}); }},
     {from: 3.0, to: 6.0, zoom: {start: 1.05, punches: [[3.0, 0.10]]}, focusOn: () => [GX - 0.2, 1.1, GZ],
