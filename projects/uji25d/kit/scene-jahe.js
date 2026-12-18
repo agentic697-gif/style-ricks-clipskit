@@ -114,6 +114,21 @@ for (const [bx, bz] of [[-0.35, -0.12], [-0.15, 0.05]]) {
 }
 // a hanging bunch of plastic bags
 for (let i = 0; i < 3; i++) add(new THREE.PlaneGeometry(0.10, 0.14), paint({color: '#e9e2d4', roughness: 0.6}), [0.10 + i * 0.03, 1.85 - i * 0.02, 0.28], [0, 0.2, 0], false);
+// sacks, ground baskets, a hanging dacin scale, crates: the market's clutter
+for (const [sx, sz, r] of [[-1.95, -0.55, 0.18], [-1.75, -0.35, 0.15]]) {
+  add(new THREE.CylinderGeometry(r, r * 0.9, 0.34, 18), paint({color: '#d9c9a8', roughness: 0.9}), [sx, 0.17, sz]);
+  box(0.10, 0.05, 0.10, paint({color: '#b8a582', roughness: 0.9}), [sx, 0.35, sz], 0.006);
+}
+for (const [bx, bz] of [[0.95, 0.45], [1.25, 0.30]]) {
+  add(new THREE.CylinderGeometry(0.13, 0.10, 0.10, 18), paint({color: '#c9a06a', roughness: 0.85}), [bx, 0.05, bz]);
+  for (let i = 0; i < 5; i++) add(new THREE.CapsuleGeometry(0.016, 0.04, 6, 10), M.ginger,
+      [bx + (rnd() - 0.5) * 0.14, 0.11, bz + (rnd() - 0.5) * 0.12], [0, rnd() * 3, 1.2 + rnd() * 0.5]);
+}
+box(0.55, 0.05, 0.05, M.woodDark, [-0.95, 2.05, -0.05], 0.006);
+add(new THREE.CylinderGeometry(0.012, 0.012, 0.42, 8), paint({color: '#8f9aa3', roughness: 0.5}), [-0.75, 1.83, -0.05], [0, 0, 0], false);
+add(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 18), paint({color: '#8f9aa3', metalness: 0.3, roughness: 0.5}), [-0.75, 1.60, -0.05], [0, 0, 0]);
+box(0.30, 0.22, 0.24, paint({color: '#a9743f', roughness: 0.8}), [-1.85, 0.11, -0.95], 0.008);
+box(0.30, 0.22, 0.24, paint({color: '#b98a52', roughness: 0.8}), [-1.60, 0.11, -0.85], 0.008, [0, 0.3, 0]);
 // a plant and a stool for depth
 add(new THREE.CylinderGeometry(0.13, 0.1, 0.24, 20), paint({color: '#c0703f', roughness: 0.8}), [1.95, 0.12, -1.35]);
 for (const [dx, dy, dz, r, col] of [[0, 0.42, 0, 0.16, '#4d8a4a'], [-0.1, 0.34, 0.06, 0.12, '#5f9c58'], [0.1, 0.36, -0.05, 0.12, '#427a40']])
@@ -122,7 +137,7 @@ box(0.34, 0.05, 0.34, M.wood, [1.45, 0.42, 0.10], 0.01);
 for (const dx of [-0.13, 0.13]) for (const dz of [-0.13, 0.13]) box(0.04, 0.42, 0.04, M.woodDark, [1.45 + dx, 0.21, 0.10 + dz], 0.006);
 
 // ---------- the organ / flow card ----------
-const organ = add(new THREE.PlaneGeometry(0.62, 0.775), M.card, [1.05, 1.42, 0.05], [0, -0.35, 0], false);
+const organ = add(new THREE.PlaneGeometry(0.46, 0.575), M.card, [0.98, 1.38, 0.12], [0, -0.30, 0], false);
 organ.visible = false;
 
 // ---------- light: morning sun from the right, soft bounce ----------
@@ -163,9 +178,16 @@ const decorate = (canvas, o = {}) => {
     g.beginPath(); g.moveTo(818, 880); g.lineTo(864, 872); g.stroke();
   }
   if (o.bump) {                                     // a pregnant belly over the body
-    g.beginPath(); g.ellipse(700, 1330, 200, 215, 0, 0, 7);
+    g.save();
+    g.beginPath(); g.ellipse(700, 1290, 168, 172, 0, 0, 7);
     g.fillStyle = o.bump; g.fill();
-    g.strokeStyle = 'rgba(67,41,28,0.5)'; g.lineWidth = 8; g.stroke();
+    g.clip();
+    const sh2 = g.createRadialGradient(640, 1220, 20, 700, 1300, 190);
+    sh2.addColorStop(0, 'rgba(255,255,255,0.35)'); sh2.addColorStop(1, 'rgba(0,0,0,0.18)');
+    g.fillStyle = sh2; g.fillRect(520, 1100, 380, 400);
+    g.restore();
+    g.beginPath(); g.ellipse(700, 1290, 168, 172, 0, 0, 7);
+    g.strokeStyle = 'rgba(67,41,28,0.45)'; g.lineWidth = 7; g.stroke();
   }
   return canvas;
 };
@@ -217,12 +239,12 @@ const CAM = {
     camera.lookAt(0.35, 1.06, 0.55); camera.position.x += drift(t, a * 1.9) * 0.6; },
   stall(k, t = 0, a = 1) { camera.position.set(...mix([-0.42, 1.06, 1.28], [-0.38, 1.05, 1.16], smooth(k)));
     camera.lookAt(-0.80, 0.92, -0.22); camera.position.y += drift(t, a * 2.1) * 0.4; },
-  seller(k, t = 0, a = 1) { camera.position.set(...mix([0.10, 1.18, 1.75], [0.16, 1.17, 1.60], smooth(k)));
-    camera.lookAt(-1.30, 1.06, -0.55); camera.position.y += drift(t, a * 1.8); },
+  seller(k, t = 0, a = 1) { camera.position.set(...mix([-0.55, 1.20, 1.15], [-0.62, 1.19, 1.02], smooth(k)));
+    camera.lookAt(-1.35, 1.02, -0.55); camera.position.y += drift(t, a * 1.8); },
   pregnant(k, t = 0, a = 1) { camera.position.set(...mix([1.22, 1.20, 1.62], [1.28, 1.19, 1.50], smooth(k)));
     camera.lookAt(1.55, 1.04, -0.35); camera.position.x += drift(t, a * 1.9) * 0.5; },
-  organ(k, t = 0, a = 1) { camera.position.set(...mix([0.70, 1.46, 1.28], [0.74, 1.45, 1.16], smooth(k)));
-    camera.lookAt(1.05, 1.42, 0.05); camera.position.y += drift(t, a * 2.2) * 0.4; },
+  organ(k, t = 0, a = 1) { camera.position.set(...mix([0.86, 1.40, 1.12], [0.90, 1.39, 1.02], smooth(k)));
+    camera.lookAt(0.98, 1.36, 0.12); camera.position.y += drift(t, a * 2.2) * 0.3; },
 };
 
 // ---------- the Short: preview timing (captions and shots are retimed once the VO lands) ----------
@@ -247,7 +269,7 @@ L.play({
     {from: 11.00, to: 14.00, zoom: {start: 1.02, punches: [[11.0, 0.09]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1); L.face(sari); L.face(lastri); sariFace('tired');
        L.act(sari, {face: 'tired', lean: 1, tilt: 2 * Math.sin(t * 1.9)}); }},
-    {from: 14.00, to: 18.00, zoom: {start: 1.02, punches: [[14.0, 0.10]]}, focusOn: () => [1.05, 1.42, 0.05],
+    {from: 14.00, to: 18.00, zoom: {start: 1.02, punches: [[14.0, 0.10]]}, focusOn: () => [0.98, 1.36, 0.12],
      camera(t, k) { CAM.organ(k, t, 1); L.face(sari); L.face(lastri); sariFace('shock');
        L.act(sari, {face: 'shock', lean: 2, tilt: -2 + 3 * Math.sin(t * 2.2)}); }},
     {from: 18.00, to: 21.50, zoom: {start: 1.03, punches: [[18.0, 0.10]]}, focusOn: () => sari.position.toArray(),
@@ -259,7 +281,7 @@ L.play({
     {from: 25.00, to: 28.50, zoom: {start: 1.03, punches: [[25.0, 0.10]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1); L.face(sari); L.face(lastri); sariFace('tired');
        L.act(sari, {face: 'tired', lean: 1, tilt: 2 * Math.sin(t * 2.1)}); }},
-    {from: 28.50, to: 31.50, zoom: {start: 1.02, punches: [[28.5, 0.08]]}, focusOn: () => [1.05, 1.42, 0.05],
+    {from: 28.50, to: 31.50, zoom: {start: 1.02, punches: [[28.5, 0.08]]}, focusOn: () => [0.98, 1.36, 0.12],
      camera(t, k) { CAM.organ(k, t, 1.3); L.face(sari); L.face(lastri);
        L.act(sari, {face: 'down', tilt: 2 * Math.sin(t * 2.2)}); }},
     {from: 31.50, to: 35.00, zoom: {start: 1.04, punches: [[31.5, 0.10]]}, focusOn: () => sari.position.toArray(),
