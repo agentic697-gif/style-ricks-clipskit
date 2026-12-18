@@ -4,6 +4,6 @@
   "description": "The quick draw of the blender-shorts skill: three.js in a headless browser.",
   "type": "module",
   "dependencies": {
-    "three": "0.187.0"
+    "three": "^0.187.0"
   }
 }
