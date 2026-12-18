@@ -254,8 +254,8 @@ const CAM = {
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
   pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.22, 1.50, 2.75], [GX + 0.28, 1.49, 2.58], smooth(k)));
     camera.lookAt(GX - 0.06, 1.14, GZ); camera.position.y += drift(t, a * 2.2) * 0.4; },
-  hand(k, t = 0, a = 1) { camera.position.set(...mix([2.20, 1.40, 1.20], [2.26, 1.39, 1.06], smooth(k)));
-    camera.lookAt(-0.60, 1.05, -0.10); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  hand(k, t = 0, a = 1) { camera.position.set(...mix([-4.05, 1.52, 3.55], [-3.95, 1.51, 3.36], smooth(k)));
+    camera.lookAt(-0.62, 1.02, 0.10); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 1.05, 1.22, 3.60], [SX + 1.10, 1.21, 3.42], smooth(k)));
     camera.lookAt(SX + 0.05, 0.70, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
 };
