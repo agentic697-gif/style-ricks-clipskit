@@ -120,7 +120,7 @@ for (const [bx, bz] of [[GX + 0.45, GZ + 0.12], [GX + 0.78, GZ - 0.06]]) {
 const kettle = add(new THREE.CylinderGeometry(0.10, 0.11, 0.20, 20), M.chrome, [GX - 0.30, TOP + 0.10, GZ + 0.02]);
 add(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 10), M.chrome, [GX - 0.44, TOP + 0.12, GZ + 0.02], [0, 0, 0.7]);
 const steam = L.dust(18, [GX - 0.34, TOP + 0.20, GZ], [GX - 0.16, TOP + 0.62, GZ + 0.1], '#fff6e0', 0.05, 0.3);
-const glass = add(new THREE.CylinderGeometry(0.034, 0.026, 0.10, 18), paint({color: '#dfeef2', roughness: 0.2}), [GX + 0.02, TOP + 0.05, GZ + 0.10]);
+const glass = add(new THREE.CylinderGeometry(0.045, 0.035, 0.12, 18), paint({color: '#dfeef2', roughness: 0.2}), [GX + 0.02, TOP + 0.05, GZ + 0.10]);
 const ladle = add(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, 0.5]);
 const ladleBowl = add(new THREE.SphereGeometry(0.045, 18, 12), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
 
@@ -309,7 +309,7 @@ L.play({
        rina.position.set(2.95, 0.92, -0.20);
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1000, 1150]}));
        setTex(sari, poseTex('sari', sariLook, sariDeco, 'smirk', {reachL: [400, 1150]}));
-       const gx = 1.42 + 0.22 * p, gy = 1.30, gz = 0.95;
+       const gx = 1.50 + 0.20 * p, gy = 1.05, gz = 0.62;
        glass.position.set(gx, gy, gz);
 }},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
