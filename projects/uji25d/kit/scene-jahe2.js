@@ -196,9 +196,9 @@ const sariDeco = {skin: '#e8b98c', bun: '#3a2a20', glasses: true};
 const lastriDeco = {skin: '#d9a878', scarf: '#e2a53c'};
 const rinaDeco = {skin: '#e8b98c', bun: '#2b1f18', bump: '#c9a227'};
 
-const sari = L.person(cast(sariLook, sariDeco), [0.55, 0.87, 0.75], 1.66, 0.28);
-const lastri = L.person(cast(lastriLook, lastriDeco), [GX - 0.05, 0.872, GZ - 0.12], 1.66, 0.24);
-const rina = L.person(cast(rinaLook, rinaDeco), [1.05, 0.851, 0.10], 1.62, 0.24);
+const sari = L.person(cast(sariLook, sariDeco), [0.55, 0.94, 0.75], 2.06, 0.28);
+const lastri = L.person(cast(lastriLook, lastriDeco), [GX - 0.05, 0.94, GZ - 0.12], 2.06, 0.24);
+const rina = L.person(cast(rinaLook, rinaDeco), [1.05, 0.92, 0.10], 2.02, 0.24);
 
 const faceCache = new Map();
 const faceOf = (who, looks, deco, face) => {
@@ -246,16 +246,16 @@ organ.visible = false;
 // ---------- cameras ----------
 const drift = (t, a) => Math.sin(t * a) * 0.006;
 const CAM = {
-  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.30, 1.34, 4.30], [0.22, 1.33, 4.05], smooth(k)));
-    camera.lookAt(...mix([-0.30, 0.92, -0.25], [0.10, 0.90, -0.15], smooth(k))); camera.position.y += drift(t, a * 1.6); },
+  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.30, 1.55, 5.10], [0.22, 1.54, 4.85], smooth(k)));
+    camera.lookAt(...mix([-0.30, 1.05, -0.25], [0.10, 1.03, -0.15], smooth(k))); camera.position.y += drift(t, a * 1.6); },
   medium(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.26, 2.25], [0.50, 1.25, 2.10], smooth(k)));
     camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
   face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
-  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.22, 1.50, 2.75], [GX + 0.28, 1.49, 2.58], smooth(k)));
-    camera.lookAt(GX - 0.06, 1.14, GZ); camera.position.y += drift(t, a * 2.2) * 0.4; },
-  hand(k, t = 0, a = 1) { camera.position.set(...mix([1.60, 1.34, 4.20], [1.66, 1.33, 4.02], smooth(k)));
-    camera.lookAt(1.60, 0.98, 0.55); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.26, 1.72, 3.20], [GX + 0.32, 1.71, 3.02], smooth(k)));
+    camera.lookAt(GX - 0.04, 1.30, GZ); camera.position.y += drift(t, a * 2.2) * 0.4; },
+  hand(k, t = 0, a = 1) { camera.position.set(...mix([1.60, 1.60, 4.90], [1.66, 1.59, 4.70], smooth(k)));
+    camera.lookAt(1.60, 1.24, 0.55); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 1.05, 1.22, 3.60], [SX + 1.10, 1.21, 3.42], smooth(k)));
     camera.lookAt(SX + 0.05, 0.70, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
 };
@@ -285,10 +285,10 @@ L.play({
      camera(t, k) { CAM.hand(k, t, 1);
        sariFace('smirk'); lastriFace('smirk');
        const p = Math.min(1, Math.max(0, (t - 6.2) / 1.4));
-       lastri.position.set(1.15, 0.872, 0.55);
-       sari.position.set(2.05, 0.872, 0.55);
-       rina.position.set(2.95, 0.851, -0.20);
-       const gx = 1.34 + 0.26 * p, gy = 1.10, gz = 0.72;
+       lastri.position.set(1.15, 0.94, 0.55);
+       sari.position.set(2.05, 0.94, 0.55);
+       rina.position.set(2.95, 0.92, -0.20);
+       const gx = 1.34 + 0.26 * p, gy = 1.34, gz = 0.72;
        glass.position.set(gx, gy, gz);
        L.act(lastri, {face: 'smirk', reach: [gx - 0.06, gy, gz], lean: 2});
        L.act(sari, {face: 'smirk', reachL: [gx + 0.06, gy, gz], lean: 2});
