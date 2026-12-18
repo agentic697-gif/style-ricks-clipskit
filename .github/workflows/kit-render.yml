@@ -24,6 +24,10 @@ on:
         description: 'JPEG quality 0-1'
         required: false
         default: '0.95'
+      spec:
+        description: 'Optional stills check: an explicit frame spec such as "200,800,1550" (forces a single shard)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -38,6 +42,9 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
+          if os.environ.get('SPEC', '').strip():
+              print('matrix=' + json.dumps({'include': [{'shard': 0, 'spec': os.environ['SPEC'].strip()}]}))
+              raise SystemExit
           frames = int(os.environ['FRAMES']); shards = int(os.environ['SHARDS'])
           per = -(-frames // shards)
           rows = []
@@ -51,6 +58,7 @@ jobs:
         env:
           FRAMES: ${{ inputs.frames }}
           SHARDS: ${{ inputs.shards }}
+          SPEC: ${{ inputs.spec }}
 
   render:
     needs: plan
