@@ -271,10 +271,10 @@ const CAM = {
     camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
   face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
-  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.52, 1.36, 2.78], [GX + 0.58, 1.35, 2.64], smooth(k)));
-    camera.lookAt(GX + 0.06, 1.02, 0.46); camera.position.y += drift(t, a * 2.2) * 0.4; },
-  hand(k, t = 0, a = 1) { camera.position.set(...mix([0.78, 1.30, 3.34], [0.82, 1.29, 3.20], smooth(k)));
-    camera.lookAt(0.84, 1.06, 1.12); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.55, 1.52, 4.55], [GX + 0.61, 1.51, 4.38], smooth(k)));
+    camera.lookAt(GX + 0.05, 1.08, 0.20); camera.position.y += drift(t, a * 2.2) * 0.4; },
+  hand(k, t = 0, a = 1) { camera.position.set(...mix([0.72, 1.50, 4.45], [0.76, 1.49, 4.28], smooth(k)));
+    camera.lookAt(0.86, 1.10, 0.58); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 1.05, 1.22, 3.60], [SX + 1.10, 1.21, 3.42], smooth(k)));
     camera.lookAt(SX + 0.05, 0.70, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
 };
@@ -311,7 +311,7 @@ L.play({
        rina.position.set(2.80, 0.92, -0.20);
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [991, 943]}));
        setTex(sari, poseTex('sari', sariLook, sariDeco, 'smirk', {reachL: [400, 1000]}));
-       glass.scale.set(1.75, 1.75, 1.75);
+       glass.scale.set(1.5, 1.5, 1.5);
        glass.position.set(0.92 + 0.05 * p, 1.02 + 0.03 * p, 1.42 + 0.08 * p);
 }},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
