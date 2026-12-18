@@ -321,7 +321,7 @@ L.play({
   world(t) {
     organ.visible = t > 0.5 && t < 1.2;
     ladle.visible = t > 3.0 && t < 6.05; ladleBowl.visible = ladle.visible;
-    if (t < 3.0 || t > 9.0)     glass.visible = t > 2.5;
+    glass.visible = t > 2.5;
     air.position.y = t * 0.02; air.rotation.y = t * 0.015;
   },
 });
