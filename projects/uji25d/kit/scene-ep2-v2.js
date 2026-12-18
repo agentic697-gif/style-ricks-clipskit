@@ -282,7 +282,7 @@ L.play({
      camera(t, k) { CAM.wide(k, t, 1.1); L.face(host); L.face(friend);
        L.act(host, {face: 'smirk', lean: 2, tilt: 2 + 3 * Math.sin(t * 2.1)}); }},
     // the closing: the host alone, centred, a warm closed smile, the plate above, the tagline in beats
-    {from: 63.90, to: 70.32, zoom: {start: 1.02, punches: [[63.9, 0.08]]}, focusOn: () => host.position.toArray(),
+    {from: 63.90, to: 70.32, zoom: {start: 1.00, creep: 0.06, punches: []}, focusOn: () => host.position.toArray(),
      camera(t, k) { camera.position.set(...mix([0.62, 1.27, 2.40], [0.62, 1.26, 2.18], smooth(k)));
        camera.lookAt(0.62, 1.15, 0.5);
        camera.position.y += drift(t, 1.4);
