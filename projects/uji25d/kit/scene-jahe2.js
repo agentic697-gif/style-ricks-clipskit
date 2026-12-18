@@ -238,7 +238,6 @@ const air = L.dust(30, [-1.8, 0.4, -2.0], [1.8, 2.6, 1.2], '#fff3d8', 0.02, 0.5)
 const palmMat = paint({color: '#e0ae83', roughness: 0.9});
 const palmA = add(new THREE.SphereGeometry(0.042, 16, 12), palmMat, [0, -9, 0]);
 const palmB = add(new THREE.SphereGeometry(0.042, 16, 12), palmMat, [0, -9, 0]);
-palmA.visible = palmB.visible = false;
 const organ = add(new THREE.PlaneGeometry(0.46, 0.575), M.card, [1.15, 1.42, 0.15], [0, -0.32, 0], false);
 organ.visible = false;
 
@@ -279,7 +278,7 @@ L.play({
        ladle.position.set(hand[0] + Math.sin(ang) * 0.10, hand[1] - Math.cos(ang) * 0.10, hand[2]);
        ladleBowl.position.set(hand[0] + Math.sin(ang) * 0.24, hand[1] - Math.cos(ang) * 0.24, hand[2]);
        L.act(lastri, {face: 'smirk', reach: hand, lean: 2});
-       palmA.visible = true; palmA.position.set(hand[0], hand[1], hand[2]); }},
+       }},
     {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [GX + 0.5, 1.05, GZ + 0.4],
      camera(t, k) { CAM.hand(k, t, 1);
        sariFace('smirk'); lastriFace('smirk');
@@ -289,8 +288,7 @@ L.play({
        glass.position.set(gx, gy, gz);
        L.act(lastri, {face: 'smirk', reach: [gx - 0.10, gy, gz], lean: 2});
        L.act(sari, {face: 'smirk', reachL: [gx + 0.10, gy, gz], lean: 2});
-       palmA.visible = true; palmA.position.set(gx - 0.10, gy, gz);
-       palmB.visible = true; palmB.position.set(gx + 0.10, gy, gz); }},
+}},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1);
        sariFace('smirk'); lastriFace('smirk');
@@ -299,8 +297,7 @@ L.play({
   world(t) {
     organ.visible = t > 0.5 && t < 1.2;
     ladle.visible = t > 3.0 && t < 6.05; ladleBowl.visible = ladle.visible;
-    if (t < 3.0 || t > 9.0) palmA.visible = palmB.visible = false;
-    glass.visible = t > 2.5;
+    if (t < 3.0 || t > 9.0)     glass.visible = t > 2.5;
     air.position.y = t * 0.02; air.rotation.y = t * 0.015;
   },
 });
