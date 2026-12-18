@@ -284,14 +284,14 @@ L.play({
     // the closing: the host alone, centred, a warm closed smile, the plate above, the tagline in beats
     {from: 63.90, to: 70.32, zoom: {start: 1.02, punches: [[63.9, 0.08]]}, focusOn: () => host.position.toArray(),
      camera(t, k) { camera.position.set(...mix([0.62, 1.27, 2.40], [0.62, 1.26, 2.18], smooth(k)));
-       camera.lookAt(0.62, 1.05, 0.5);
+       camera.lookAt(0.62, 1.15, 0.5);
        camera.position.y += drift(t, 1.4);
        L.face(host);
        L.act(host, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 + 2.5 * Math.sin(t * 2.1)}); }},
   ],
   world(t) {
     friend.visible = t < 63.90;
-    poster.position.set(t < 63.90 ? -0.42 : 0.62, t < 63.90 ? 2.16 : 2.02, -1.78);
+    poster.position.set(t < 63.90 ? -0.42 : 0.62, t < 63.90 ? 2.16 : 2.55, -1.78);
     air.position.y = t * 0.02; air.rotation.y = t * 0.015;
     lampShade.rotation.z = Math.sin(t * 1.1) * 0.012;
     bulb.position.y = 2.52 + Math.sin(t * 1.1) * 0.006;
