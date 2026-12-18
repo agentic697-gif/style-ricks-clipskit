@@ -165,7 +165,7 @@ box(0.06, 2.6, 0.06, M.wood, [3.18, 1.30, -4.80], 0.005);
 for (const lx of [GX - 0.55, GX + 0.55]) {
   add(new THREE.CylinderGeometry(0.10, 0.17, 0.14, 18, 1, true), M.mustard, [lx, 2.34, GZ + 0.30]);
   add(new THREE.SphereGeometry(0.055, 12, 10), new THREE.MeshBasicMaterial({color: '#ffe9b8'}), [lx, 2.26, GZ + 0.30]);
-  const gl = new THREE.PointLight('#ffd9a0', 6.5, 3.2, 2); gl.position.set(lx, 2.24, GZ + 0.30); scene.add(gl);
+  const gl = new THREE.PointLight('#ffd9a0', 1.1, 2.2, 2); gl.position.set(lx, 2.22, GZ + 0.30); scene.add(gl);
 }
 
 // the stool for the seller, in the open at the left of the gerobak
