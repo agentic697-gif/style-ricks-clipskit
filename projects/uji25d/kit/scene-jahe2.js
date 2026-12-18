@@ -254,8 +254,8 @@ const CAM = {
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
   pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.22, 1.50, 2.75], [GX + 0.28, 1.49, 2.58], smooth(k)));
     camera.lookAt(GX - 0.06, 1.14, GZ); camera.position.y += drift(t, a * 2.2) * 0.4; },
-  hand(k, t = 0, a = 1) { camera.position.set(...mix([0.50, 1.34, 5.40], [0.56, 1.33, 5.20], smooth(k)));
-    camera.lookAt(0.50, 0.98, 0.60); camera.position.y += drift(t, a * 2.1) * 0.4; },
+  hand(k, t = 0, a = 1) { camera.position.set(...mix([1.60, 1.34, 4.20], [1.66, 1.33, 4.02], smooth(k)));
+    camera.lookAt(1.60, 0.98, 0.55); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 1.05, 1.22, 3.60], [SX + 1.10, 1.21, 3.42], smooth(k)));
     camera.lookAt(SX + 0.05, 0.70, SZ); camera.position.y += drift(t, a * 1.9) * 0.4; },
 };
@@ -281,15 +281,17 @@ L.play({
        ladleBowl.position.set(hand[0] + Math.sin(ang) * 0.24, hand[1] - Math.cos(ang) * 0.24, hand[2]);
        L.act(lastri, {face: 'smirk', reach: hand, lean: 2});
        }},
-    {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [GX + 0.5, 1.05, GZ + 0.4],
+    {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [1.60, 1.05, 0.62],
      camera(t, k) { CAM.hand(k, t, 1);
        sariFace('smirk'); lastriFace('smirk');
        const p = Math.min(1, Math.max(0, (t - 6.2) / 1.4));
-       sari.position.set(GX + 0.95, 0.872, GZ + 0.50);
-       const gx = GX + 0.04 + p * 0.34, gy = 1.16 - 0.05 * p, gz = GZ + 0.34 + 0.10 * p;
+       lastri.position.set(1.15, 0.872, 0.55);
+       sari.position.set(2.05, 0.872, 0.55);
+       rina.position.set(2.95, 0.851, -0.20);
+       const gx = 1.32 + 0.56 * p, gy = 1.10, gz = 0.70;
        glass.position.set(gx, gy, gz);
-       L.act(lastri, {face: 'smirk', reach: [gx - 0.10, gy, gz], lean: 2});
-       L.act(sari, {face: 'smirk', reachL: [gx + 0.10, gy, gz], lean: 2});
+       L.act(lastri, {face: 'smirk', reach: [gx - 0.06, gy, gz], lean: 2});
+       L.act(sari, {face: 'smirk', reachL: [gx + 0.06, gy, gz], lean: 2});
 }},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1);
