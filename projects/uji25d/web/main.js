@@ -30,7 +30,16 @@ const brush = (g, x1, y1, x2, y2, w, col = INK_HEX, op = 0.4) => {
   g.moveTo(...a[0]); for (const p of a.slice(1)) g.lineTo(...p); for (const p of b.reverse()) g.lineTo(...p); g.closePath(); g.fill(); g.restore();
 };
 
-// ---------- painted textures: flat fills, solid colours, no gradients (the kit's drawing style) ----------
+// ---------- painted textures: warm daylight, brightest at the window, tan further away ----------
+// measured on the sample: wall at the window (230,227,212), middle (206,190,154), shade (181,163,123)
+const mottle = (g, w, h, n, rgb, op, rmin, rmax) => {
+  for (let i = 0; i < n; i++) {
+    const x = rnd() * w, y = rnd() * h, r = rmin + rnd() * (rmax - rmin);
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, `rgba(${rgb},${op})`); gr.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+  }
+};
 const floorTex = cv(512, 512, (g, w, h) => {
   const n = 4, t = w / n;
   g.fillStyle = '#c9c4b4'; g.fillRect(0, 0, w, h);
@@ -41,17 +50,60 @@ const floorTex = cv(512, 512, (g, w, h) => {
   }
 });
 floorTex.repeat.set(6, 6);
-const wallTex = cv(256, 256, (g, w, h) => { g.fillStyle = '#eae8de'; g.fillRect(0, 0, w, h); });   // one flat colour, no gradient
-const benchTex = cv(512, 256, (g, w, h) => {
-  g.fillStyle = '#cf9a5c'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 4; i++) { const y = i * h / 4; g.fillStyle = i % 2 ? '#cb9556' : '#d4a063'; g.fillRect(0, y + 2, w, h / 4 - 4); g.fillStyle = 'rgba(120,74,32,0.45)'; g.fillRect(0, y, w, 2); }
-  for (let i = 0; i < 12; i++) { const x = rnd() * w; g.fillStyle = 'rgba(150,100,52,0.22)'; g.fillRect(x, rnd() * h, 40 + rnd() * 90, 2); }
+// the daylight wash on the tiles: one soft radial from the window foot, multiplied over the floor
+const floorWash = cv(1024, 1024, (g, w, h) => {
+  const s = w / 18, cx = (-1.75 + 9) * s, cy = (-3.4 + 9) * s;     // window foot in texture space
+  const gr = g.createRadialGradient(cx, cy, 0, cx, cy, 9.5 * s);
+  gr.addColorStop(0.00, '#ffffff'); gr.addColorStop(0.20, '#fffdf6'); gr.addColorStop(0.48, '#fdf8ec');
+  gr.addColorStop(0.74, '#fbf4e4'); gr.addColorStop(1.00, '#f8f0dd');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
 });
-const signTex = cv(768, 200, (g, w, h) => {
+// the cream wall: near white at the window, warm tan away from it (unlit, so the measured colours land as painted)
+const WALL_PX = 114;
+const wallTex = cv(Math.round(18 * WALL_PX), Math.round(7 * WALL_PX), (g, w, h) => {
+  // bright cream around the window, warming to tan as the wall runs away from it (u 0.40 is the window)
+  const lin = g.createLinearGradient(0, 0, w, 0);
+  lin.addColorStop(0.00, '#ded3b5'); lin.addColorStop(0.22, '#efeadb'); lin.addColorStop(0.40, '#f6f3e7');
+  lin.addColorStop(0.50, '#eae4d1'); lin.addColorStop(0.60, '#ddd1b0'); lin.addColorStop(0.72, '#cebd98');
+  lin.addColorStop(0.85, '#c5b38b'); lin.addColorStop(1.00, '#c0ae86');
+  g.fillStyle = lin; g.fillRect(0, 0, w, h);
+  const vert = g.createLinearGradient(0, 0, 0, h);
+  vert.addColorStop(0.00, 'rgba(255,253,244,0.34)'); vert.addColorStop(0.45, 'rgba(255,255,255,0)');
+  vert.addColorStop(1.00, 'rgba(198,180,146,0.16)');
+  g.fillStyle = vert; g.fillRect(0, 0, w, h);
+  const cx = (-1.75 + 9) * WALL_PX, cy = (7 - 2.0) * WALL_PX;      // the hot spot the window throws on the wall
+  const hot = g.createRadialGradient(cx, cy, 0, cx, cy, 2.6 * WALL_PX);
+  hot.addColorStop(0, 'rgba(255,253,246,0.55)'); hot.addColorStop(1, 'rgba(255,253,246,0)');
+  g.fillStyle = hot; g.fillRect(0, 0, w, h);
+  mottle(g, w, h, 30, '150,130,92', 0.035, 60, 210);
+  mottle(g, w, h, 12, '255,252,240', 0.05, 80, 260);
+});
+const wallTex2 = cv(Math.round(18 * WALL_PX), Math.round(7 * WALL_PX), (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, w, 0);
+  gr.addColorStop(0, '#e8e2ce'); gr.addColorStop(0.5, '#d8cba8'); gr.addColorStop(1, '#c6b48d');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  mottle(g, w, h, 20, '150,130,92', 0.035, 60, 210);
+});
+// the window pane: bright cream-white daylight, a soft green tint low in the glass
+const glassTex = cv(512, 384, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0.00, '#fffdf6'); gr.addColorStop(0.34, '#fffefb'); gr.addColorStop(0.62, '#fbf8ec');
+  gr.addColorStop(0.84, '#eef1df'); gr.addColorStop(1.00, '#e4ebd5');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(206,190,152,0.20)'; g.fillRect(w * 0.09, h * 0.26, w * 0.25, h * 0.56);
+  g.fillStyle = 'rgba(198,205,174,0.18)'; g.fillRect(w * 0.56, h * 0.20, w * 0.33, h * 0.62);
+});
+const benchTex = cv(512, 256, (g, w, h) => {
+  g.fillStyle = '#dcb277'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 4; i++) { const y = i * h / 4; g.fillStyle = i % 2 ? '#d8ad71' : '#e0b87e'; g.fillRect(0, y + 2, w, h / 4 - 4); g.fillStyle = 'rgba(138,96,50,0.40)'; g.fillRect(0, y, w, 2); }
+  for (let i = 0; i < 12; i++) { const x = rnd() * w; g.fillStyle = 'rgba(160,112,60,0.18)'; g.fillRect(x, rnd() * h, 40 + rnd() * 90, 2); }
+});
+const signTex = cv(640, 400, (g, w, h) => {
   g.fillStyle = '#1F2340'; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#2ec4b6'; g.fillRect(0, h - 26, w, 26);
   g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '900 96px "Noto Sans", sans-serif'; g.fillText('EH KOK BISA', w / 2, 84);
+  g.font = '900 132px "Noto Sans", sans-serif';
+  g.fillText('EH KOK', w / 2, h * 0.30); g.fillText('BISA', w / 2, h * 0.62);
+  g.fillStyle = '#2ec4b6'; g.fillRect(w * 0.14, h * 0.85, w * 0.72, h * 0.075);
 });
 const canTex = cv(256, 256, (g, w, h) => {
   g.fillStyle = '#c0272d'; g.fillRect(0, 0, w, h);
@@ -63,10 +115,11 @@ const canTex = cv(256, 256, (g, w, h) => {
 
 // ---------- materials ----------
 const M = {
-  floor: toon({ map: floorTex }), wall: toon({ map: wallTex }), bench: toon({ map: benchTex, color: '#ffffff' }),
-  wood: toon({ color: '#c98f52' }), woodD: toon({ color: '#9c6a37' }), lis: toon({ color: '#cf9a3f' }),
-  white: toon({ color: '#f7f4ec' }), glass: new THREE.MeshBasicMaterial({ color: '#cfe4f2' }),
-  sign: toon({ map: signTex }), can: toon({ map: canTex }), canTop: toon({ color: '#b9bec4' }),
+  floor: toon({ map: floorTex, color: '#ffffff' }), bench: toon({ map: benchTex, color: '#ffffff' }),
+  wall: new THREE.MeshBasicMaterial({ map: wallTex }), wall2: new THREE.MeshBasicMaterial({ map: wallTex2 }),
+  wood: toon({ color: '#d2a068' }), woodD: toon({ color: '#a97b48' }), lis: toon({ color: '#c9a55e' }),
+  white: new THREE.MeshBasicMaterial({ color: '#f7f4ec' }), glass: new THREE.MeshBasicMaterial({ map: glassTex }),
+  sign: new THREE.MeshBasicMaterial({ map: signTex }), can: toon({ map: canTex }), canTop: toon({ color: '#b9bec5' }),
   sugar: toon({ color: '#e9e4d6' }),
 };
 
@@ -75,8 +128,12 @@ const add = (geo, mat, x, y, z, opts = {}) => { const m = new THREE.Mesh(geo, ma
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const WALL_Z = -3.4, WALL_X = -3.6, LIS_Y = 1.16;
 add(new THREE.PlaneGeometry(18, 18), M.floor, 0, 0, 0, { rot: [-Math.PI / 2, 0, 0], cast: false });
+{ // the daylight wash, multiplied over the tiles so the floor is warm near the window and still ceramic
+  const wash = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), new THREE.MeshBasicMaterial({ map: floorWash, transparent: true, blending: THREE.MultiplyBlending, depthWrite: false }));
+  wash.rotation.x = -Math.PI / 2; wash.position.set(0, 0.002, 0); wash.userData.ndSkip = true; wash.renderOrder = 1; scene.add(wash);
+}
 add(new THREE.PlaneGeometry(18, 7), M.wall, 0, 3.5, WALL_Z, { cast: false });
-add(new THREE.PlaneGeometry(18, 7), M.wall, WALL_X, 3.5, 0, { rot: [0, Math.PI / 2, 0], cast: false });
+add(new THREE.PlaneGeometry(18, 7), M.wall2, WALL_X, 3.5, 0, { rot: [0, Math.PI / 2, 0], cast: false });
 add(box(18, 0.17, 0.05), M.lis, 0, LIS_Y, WALL_Z + 0.03, { cast: false });
 add(box(0.05, 0.17, 18), M.lis, WALL_X + 0.03, LIS_Y, 0, { cast: false });
 
@@ -85,8 +142,8 @@ add(new THREE.PlaneGeometry(WW, WH), M.glass, WX, WY, WZ + 0.01, { cast: false }
 add(box(WW + 0.2, 0.11, 0.14), M.white, WX, WY + WH / 2 + 0.05, WZ);
 add(box(WW + 0.2, 0.11, 0.14), M.white, WX, WY - WH / 2 - 0.05, WZ);
 add(box(WW + 0.34, 0.08, 0.24), M.white, WX, WY - WH / 2 - 0.14, WZ + 0.06);
-add(box(0.11, WH + 0.1, 0.14), M.white, WX - WW / 2 - 0.05, WY, WZ);
-add(box(0.11, WH + 0.1, 0.14), M.white, WX + WW / 2 + 0.05, WY, WZ);
+add(box(0.09, WH + 0.1, 0.09), M.white, WX - WW / 2 - 0.045, WY, WZ);
+add(box(0.09, WH + 0.1, 0.09), M.white, WX + WW / 2 + 0.045, WY, WZ);
 add(box(0.06, WH, 0.07), M.white, WX, WY, WZ + 0.02, { cast: false });
 add(box(WW, 0.06, 0.07), M.white, WX, WY, WZ + 0.02, { cast: false });
 
@@ -103,19 +160,22 @@ const TOPY = BH + 0.05 + CUBE / 2;                        // the cube bottom sit
 for (let i = 0; i < 3; i++) cube(BX + 0.45 + i * (CUBE + 0.012), TOPY, BZ + 0.06);
 for (let i = 0; i < 2; i++) cube(BX + 0.52 + i * (CUBE + 0.012), TOPY + CUBE + 0.006, BZ + 0.06);
 cube(BX + 0.59, TOPY + 2 * (CUBE + 0.006), BZ + 0.06);
-add(box(1.15, 0.3, 0.03), M.sign, 1.0, 2.72, WALL_Z + 0.03);   // the small wall sign, upper left as in the reference
+add(box(0.85, 0.52, 0.03), M.sign, 1.05, 2.62, WALL_Z + 0.03);   // the small wall sign: EH KOK / BISA, two lines as in the sample
 
-const CX = -0.78, CZ = -0.55, CH_ = 0.5;
-add(box(0.54, 0.07, 0.5), M.wood, CX, CH_, CZ);
-add(box(0.54, 0.52, 0.07), M.wood, CX, CH_ + 0.3, CZ - 0.22);
-for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.07, CH_ - 0.05, 0.07), M.woodD, CX + sx * 0.21, (CH_ - 0.05) / 2, CZ + sz * 0.19);
+const CX = -0.78, CZ = -0.55, CH_ = 0.5;                    // seat height stays: the dangling feet still reach the floor
+add(box(0.44, 0.06, 0.42), M.wood, CX, CH_, CZ);
+add(box(0.44, 0.42, 0.06), M.wood, CX, CH_ + 0.25, CZ - 0.18);
+for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.06, CH_ - 0.04, 0.06), M.woodD, CX + sx * 0.17, (CH_ - 0.04) / 2, CZ + sz * 0.16);
 
-// ---------- light: bright, white, hard shadow through the window ----------
-const hemi = new THREE.HemisphereLight('#f2f6ff', '#cdd0d4', 1.25); scene.add(hemi);
-const sun = new THREE.DirectionalLight('#ffffff', 2.6); sun.castShadow = true;
+// ---------- light: warm daylight from the window, crisp shadow on the tiles ----------
+// the wall is unlit and carries the painted daylight gradient, so the measured colours land exactly as painted
+const hemi = new THREE.HemisphereLight('#ffffff', '#d6cfc0', 1.1); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#fff8ee', 2.9); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0007; sun.shadow.normalBias = 0.015; sun.shadow.radius = 1;
-sun.position.set(-3.2, 4.8, 2.6); sun.target.position.set(0.2, 0.9, -1.8); scene.add(sun, sun.target);
-// no lamp near the wall: the wall must read as one flat colour, so the key light and the sky light do all the work
+sun.position.set(-3.0, 4.6, 2.4); sun.target.position.set(0.2, 0.9, -1.6); scene.add(sun, sun.target);
+// warm bounce from the window side: keeps the shade side warm instead of grey, and the shadow soft-edged but firm
+const bounce = new THREE.DirectionalLight('#fff2dc', 0.6);
+bounce.position.set(-4.2, 2.2, -5.0); bounce.target.position.set(0.4, 0.6, -0.4); scene.add(bounce, bounce.target);
 scene.fog = null;
 
 // ---------- characters: cut-outs drawn by rick.js, unlit so the set light cannot tint them ----------
@@ -139,6 +199,7 @@ const makeActor = (looks, pose, height) => {
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const h = height, w = h * CW / CH;
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5 }));
+  mesh.castShadow = true;          // the cut-out casts its own firm shadow on the tiles, as in the sample
   mesh.userData.nd = cardNdMat(tex);
   const blob = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.62, w * 0.3), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
   blob.rotation.x = -Math.PI / 2; blob.userData.ndSkip = true;
@@ -155,7 +216,7 @@ const blobTex = cv(128, 128, (g, w, h) => {
 });
 
 const HOST = { outfit: 'hoodie', top: '#2ec4b6', pants: '#26343c', shoes: '#1b2228', hair: '#2b211c', hairStyle: 'hair', skin: '#f0cfae' };
-const FRIEND = { outfit: 'tee', top: '#e8a13a', pants: '#3a4a5a', shoes: '#241d1a', hair: '#3b2a1c', hairStyle: 'hair', skin: '#f0cfae' };
+const FRIEND = { outfit: 'tee', top: '#e8a13a', pants: '#e8a13a', shoes: '#241d1a', hair: '#3b2a1c', hairStyle: 'hair', skin: '#f0cfae' };
 const host = makeActor(HOST, { expr: 'smile', look: -0.35, L: 'hang', R: 'hang', weight: 0.9, blink: 0 }, 1.62);
 host.grp.position.set(0.62, 0, -1.15);
 const friend = makeActor(FRIEND, { expr: 'nervous', look: 0.3, L: 'hang', R: 'hang', pose: 'sit', weight: 0.9, blink: 0 }, 1.56);
@@ -179,7 +240,7 @@ const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const fsScene = (mat) => { const s = new THREE.Scene(); const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); q.frustumCulled = false; s.add(q); return s; };
 const vsQuad = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
 
-const inkU = { col: { value: rtColor.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, px: { value: 3.8 },
+const inkU = { col: { value: rtColor.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, px: { value: 2.7 },
   ink: { value: INK_V3 }, exposure: { value: 1.0 }, sat: { value: 1.0 }, vig: { value: 0.0 }, haze: { value: new THREE.Color('#f4f1e6') }, dbg: { value: 0 } };
 const inkScene = fsScene(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader: vsQuad,
   fragmentShader: `uniform sampler2D col, nd; uniform vec2 res; uniform float px, sat, vig, exposure, dbg; uniform vec3 ink, haze; varying vec2 vUv;
@@ -192,7 +253,7 @@ const inkScene = fsScene(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader
       if (card && ds > 0.) continue;
       if (card) ds = 1e4;
       vec3 ns = s.rgb*2.-1.;
-      e = max(e, smoothstep(.015, .05, (ds - d)/d));
+      e = max(e, smoothstep(.022, .065, (ds - d)/d));
       if (!card && abs(ds-d)/d < .06) e = max(e, smoothstep(.88, .72, dot(n, ns)) * .9);
     }
     return e * (1. - smoothstep(40., 140., d)*.75);
