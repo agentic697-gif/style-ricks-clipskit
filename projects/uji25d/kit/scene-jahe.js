@@ -226,6 +226,24 @@ const rinaFace = f => { if (f !== curRina) { curRina = f; setFace(rina, faceOf('
 
 const air = L.dust(30, [-1.8, 0.4, -1.6], [1.8, 2.6, 1.0], '#fff3d8', 0.02, 0.5);
 
+// ---------- hands: a world point mapped onto a character's canvas, so an arm can reach a prop ----------
+const canvasPt = (mesh, h, w) => {
+  const meshH = h * 2100 / 2000, meshW = h * 1400 / 2000;
+  const gy = mesh.position.y - meshH / 2;
+  return [((w[0] - mesh.position.x) / meshW + 0.5) * 1400, (1 - (w[1] - gy) / meshH) * 2100];
+};
+// ---------- props that live in a hand ----------
+const glass = add(new THREE.CylinderGeometry(0.034, 0.026, 0.10, 18), paint({color: '#dfeef2', roughness: 0.2}), [-1.05, 1.02, -0.12]);
+glass.visible = false;
+const ladle = add(new THREE.CylinderGeometry(0.012, 0.012, 0.24, 12), paint({color: '#c3c8cc', metalness: 0.3, roughness: 0.4}), [-1.15, 1.10, -0.16], [0, 0, 0.5]);
+const ladleBowl = add(new THREE.SphereGeometry(0.045, 18, 12), paint({color: '#c3c8cc', metalness: 0.3, roughness: 0.4}), [-1.22, 0.99, -0.16]);
+ladle.visible = false; ladleBowl.visible = false;
+const kettle = add(new THREE.CylinderGeometry(0.10, 0.11, 0.20, 20), paint({color: '#8f9aa3', metalness: 0.3, roughness: 0.45}), [-1.20, 1.00, -0.20]);
+add(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 10), paint({color: '#8f9aa3', roughness: 0.45}), [-1.34, 1.02, -0.20], [0, 0, 0.7]);
+const steam = L.dust(16, [-1.24, 1.10, -0.22], [-1.06, 1.52, -0.12], '#fff6e0', 0.05, 0.3);
+const stool = box(0.30, 0.05, 0.30, M.wood, [-1.35, 0.44, -0.55], 0.01);
+for (const dx of [-0.11, 0.11]) for (const dz of [-0.11, 0.11]) box(0.04, 0.44, 0.04, M.woodDark, [-1.35 + dx, 0.22, -0.55 + dz], 0.006);
+
 // ---------- the camera ----------
 const drift = (t, a) => Math.sin(t * a) * 0.006;
 const CAM = {
@@ -256,12 +274,23 @@ L.play({
     {from: 0.00, to: 2.20, zoom: {start: 1.02, punches: [[0, 0.10]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.wideLow(k, t, 1); L.face(sari); L.face(lastri); L.face(rina);
        sariFace('shock'); lastriFace('smirk'); rinaFace('tired');
-       L.act(sari, {face: 'shock', lean: 1 + 3 * k, tilt: -2 + 3 * Math.sin(t * 2.6)}); }},
+       const w = Math.min(1, t / 2.0);
+       sari.position.x = -0.55 + w * 0.90;
+       L.act(sari, {face: 'shock', lean: 1 + 3 * k, tilt: -2 + 3 * Math.sin(t * 2.6),
+                    walk: w < 0.98 ? t * 7 : null, bob: w < 0.98 ? -8 * Math.abs(Math.sin(t * 7)) : 0}); }},
     {from: 2.20, to: 4.60, zoom: {start: 1.04, punches: [[2.2, 0.10]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1); L.face(sari); L.face(lastri); L.face(rina);
        sariFace('smirk'); L.act(sari, {face: 'smirk', lean: 2, tilt: 2 * Math.sin(t * 2.2)}); }},
+    // the seller pours: her right hand holds the ladle over the glass, steam rising
     {from: 4.60, to: 8.00, zoom: {start: 1.05, punches: [[4.6, 0.12]]}, focusOn: () => [-0.80, 0.92, -0.22],
      camera(t, k) { CAM.stall(k, t, 1); L.face(sari); L.face(lastri);
+       ladle.visible = true; ladleBowl.visible = true; glass.visible = true;
+       const pour = Math.min(1, Math.max(0, (t - 4.9) / 1.2));
+       const hand = [-1.20 + 0.02 * Math.sin(t * 3), 1.14 - 0.06 * pour, -0.16];
+       ladle.position.set(hand[0], hand[1] + 0.04, hand[2]);
+       ladleBowl.position.set(hand[0] - 0.07, hand[1] - 0.09, hand[2]);
+       ladle.rotation.z = 0.5 + 0.5 * pour;
+       L.act(lastri, {face: 'smirk', reach: canvasPt(lastri, 1.55, hand)});
        L.act(sari, {face: 'tired', lean: 2 + 2 * k, tilt: 3 - 4 * Math.sin(t * 2.1)}); }},
     {from: 8.00, to: 11.00, zoom: {start: 1.03, punches: [[8.0, 0.10]]}, focusOn: () => lastri.position.toArray(),
      camera(t, k) { CAM.seller(k, t, 1); L.face(sari); L.face(lastri); lastriFace('smirk');
@@ -275,8 +304,15 @@ L.play({
     {from: 18.00, to: 21.50, zoom: {start: 1.03, punches: [[18.0, 0.10]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.2); L.face(sari); L.face(lastri); sariFace('smirk');
        L.act(sari, {face: 'smirk', lean: 2, tilt: 2 + 3 * Math.sin(t * 2.1), armL: -10}); }},
+    // the handoff: the seller gives the glass to the pregnant woman, both hands on it
     {from: 21.50, to: 25.00, zoom: {start: 1.02, punches: [[21.5, 0.09]]}, focusOn: () => rina.position.toArray(),
      camera(t, k) { CAM.pregnant(k, t, 1); L.face(sari); L.face(rina); rinaFace('tired');
+       glass.visible = true;
+       const u = Math.min(1, Math.max(0, (t - 21.6) / 2.0)), e2 = u * u * (3 - 2 * u);
+       const gx = -1.20 + e2 * 2.52, gy = 1.06 + Math.sin(e2 * Math.PI) * 0.05, gz = -0.16 + e2 * (-0.14);
+       glass.position.set(gx, gy, gz);
+       if (u < 0.62) L.act(lastri, {face: 'smirk', reach: canvasPt(lastri, 1.55, [gx, gy, gz])});
+       L.act(rina, {face: 'tired', reach: canvasPt(rina, 1.62, [gx + 0.02, gy, gz])});
        L.act(sari, {face: 'down', tilt: 2 * Math.sin(t * 2.0)}); }},
     {from: 25.00, to: 28.50, zoom: {start: 1.03, punches: [[25.0, 0.10]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1); L.face(sari); L.face(lastri); sariFace('tired');
@@ -287,8 +323,10 @@ L.play({
     {from: 31.50, to: 35.00, zoom: {start: 1.04, punches: [[31.5, 0.10]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.wide(k, t, 1); L.face(sari); L.face(lastri); lastriFace('tired');
        L.act(sari, {face: 'tired', lean: 2 + 2 * k, tilt: 3 * Math.sin(t * 1.9)}); }},
+    // the seller sits on her stool while she talks
     {from: 35.00, to: 38.50, zoom: {start: 1.03, punches: [[35.0, 0.10]]}, focusOn: () => lastri.position.toArray(),
      camera(t, k) { CAM.seller(k, t, 1.2); L.face(sari); L.face(lastri); lastriFace('happy');
+       lastri.position.y = -0.28;
        L.act(sari, {face: 'smirk', lean: 1, tilt: 2 * Math.sin(t * 2.0)}); }},
     {from: 38.50, to: 42.00, zoom: {start: 1.03, punches: [[38.5, 0.10]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1); L.face(sari); L.face(lastri); sariFace('tired');
