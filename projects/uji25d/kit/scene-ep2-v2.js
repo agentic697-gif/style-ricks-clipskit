@@ -224,7 +224,7 @@ L.play({
     [61.52, 62.44, 'Jadi besok'], [62.60, 63.12, 'sebelum buka'], [63.62, 63.82, 'ingat'],
     [64.38, 65.08, 'yang kamu'], [65.08, 65.58, 'bukan minuman'], [66.10, 66.62, 'itu utang'],
     [67.24, 67.98, 'Eh, kok bisa?'], [68.38, 68.70, 'Ya bisa.'], [69.12, 69.70, 'Besok ada lagi'],
-    [69.70, 70.10, 'yang lebih aneh.'],
+    [69.70, 70.32, 'yang lebih aneh.'],
   ],
   shots: [
     {from: 0.00, to: 2.60, zoom: {start: 1.02, punches: [[0, 0.10]]}, focusOn: () => host.position.toArray(),
