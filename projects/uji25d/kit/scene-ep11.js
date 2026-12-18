@@ -334,7 +334,7 @@ L.play({
   ],
   world(t) {
     friend.visible = t < 52.34;
-    poster.position.set(t < 52.34 ? -0.42 : 0.62, t < 52.34 ? 2.16 : 2.42, -1.78);
+    
     air.position.y = t * 0.02; air.rotation.y = t * 0.015;
     lampShade.rotation.z = Math.sin(t * 1.1) * 0.012;
     bulb.position.y = 2.52 + Math.sin(t * 1.1) * 0.006;
