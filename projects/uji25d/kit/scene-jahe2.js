@@ -99,7 +99,7 @@ box(3.4, 0.08, 0.02, M.mustard, [0.4, 2.35, -5.08], 0.004);      // a painted ba
 box(0.58, 0.29, 0.03, M.poster, [-1.55, 2.55, -5.08], 0.012);    // the channel poster, far wall
 
 // the gerobak: counter with a painted front, awning over it, posts
-const GX = -0.95, GZ = -0.45, TOP = 0.78;
+const GX = -0.95, GZ = -0.45, TOP = 0.95;
 box(2.0, 0.10, 0.70, M.wood, [GX, TOP - 0.05, GZ], 0.014);
 box(1.9, 0.82, 0.62, M.wood, [GX, (TOP - 0.10) / 2, GZ], 0.012);
 box(2.1, 0.06, 1.5, M.cloth, [GX, 2.55, GZ + 0.25], 0.008, [-0.1, 0, 0]);
@@ -288,7 +288,7 @@ L.play({
        lastri.position.set(1.15, 0.94, 0.55);
        sari.position.set(2.05, 0.94, 0.55);
        rina.position.set(2.95, 0.92, -0.20);
-       const gx = 1.34 + 0.26 * p, gy = 1.34, gz = 0.72;
+       const gx = 1.34 + 0.26 * p, gy = 1.28, gz = 1.05;
        glass.position.set(gx, gy, gz);
        L.act(lastri, {face: 'smirk', reach: [gx - 0.06, gy, gz], lean: 2});
        L.act(sari, {face: 'smirk', reachL: [gx + 0.06, gy, gz], lean: 2});
