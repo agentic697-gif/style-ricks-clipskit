@@ -294,13 +294,13 @@ L.play({
        lastriFace('smirk');
        const pour = Math.min(1, Math.max(0, (t - 3.4) / 1.2));
        lastri.position.set(-0.86, 0.94, 0.36);
-       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [855, 778], reachL: [681, 972]}));
-       glass.position.set(-0.86, 1.03, 0.50);
+       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1063, 905], reachL: [880, 1089]}));
+       glass.position.set(-0.88, 1.00, 0.52);
        glass.scale.set(1.35, 1.35, 1.35);
        const ang = 0.9 + 0.7 * pour;
        ladle.rotation.z = ang;
-       ladle.position.set(-0.72, 1.20, 0.50);
-       ladleBowl.position.set(-0.68, 1.17, 0.50);
+       ladle.position.set(-0.70, 1.18, 0.52);
+       ladleBowl.position.set(-0.68, 1.15, 0.52);
        }},
     {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [1.60, 1.05, 0.62],
      camera(t, k) { CAM.hand(k, t, 1);
@@ -309,10 +309,10 @@ L.play({
        lastri.position.set(0.62, 0.94, 1.02);
        sari.position.set(1.86, 0.94, 0.42);
        rina.position.set(2.80, 0.92, -0.20);
-       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [991, 943]}));
+       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1206, 1038]}));
        setTex(sari, poseTex('sari', sariLook, sariDeco, 'smirk', {reachL: [400, 1000]}));
        glass.scale.set(1.5, 1.5, 1.5);
-       glass.position.set(0.92 + 0.05 * p, 1.02 + 0.03 * p, 1.42 + 0.08 * p);
+       glass.position.set(0.92 + 0.02 * p, 1.05 + 0.02 * p, 1.44 + 0.06 * p);
 }},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1);
