@@ -41,21 +41,17 @@ const floorTex = cv(512, 512, (g, w, h) => {
   }
 });
 floorTex.repeat.set(6, 6);
-const wallTex = cv(256, 256, (g, w, h) => {
-  g.fillStyle = '#ded2b4'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 16; i++) { const x = rnd() * w, y = rnd() * h; g.fillStyle = 'rgba(255,250,235,0.10)'; g.fillRect(x, y, 30 + rnd() * 50, 6); }
-});
+const wallTex = cv(256, 256, (g, w, h) => { g.fillStyle = '#eae8de'; g.fillRect(0, 0, w, h); });   // one flat colour, no gradient
 const benchTex = cv(512, 256, (g, w, h) => {
-  g.fillStyle = '#c98f52'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 4; i++) { const y = i * h / 4; g.fillStyle = i % 2 ? '#c68b4d' : '#cd9457'; g.fillRect(0, y + 2, w, h / 4 - 4); g.fillStyle = 'rgba(120,74,32,0.45)'; g.fillRect(0, y, w, 2); }
+  g.fillStyle = '#cf9a5c'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 4; i++) { const y = i * h / 4; g.fillStyle = i % 2 ? '#cb9556' : '#d4a063'; g.fillRect(0, y + 2, w, h / 4 - 4); g.fillStyle = 'rgba(120,74,32,0.45)'; g.fillRect(0, y, w, 2); }
   for (let i = 0; i < 12; i++) { const x = rnd() * w; g.fillStyle = 'rgba(150,100,52,0.22)'; g.fillRect(x, rnd() * h, 40 + rnd() * 90, 2); }
 });
-const signTex = cv(512, 320, (g, w, h) => {
+const signTex = cv(768, 200, (g, w, h) => {
   g.fillStyle = '#1F2340'; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#2ec4b6'; g.fillRect(0, h - 46, w, 46);
+  g.fillStyle = '#2ec4b6'; g.fillRect(0, h - 26, w, 26);
   g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '900 96px "Noto Sans", sans-serif'; g.fillText('EH KOK', w / 2, 120);
-  g.font = '900 96px "Noto Sans", sans-serif'; g.fillText('BISA', w / 2, 226);
+  g.font = '900 96px "Noto Sans", sans-serif'; g.fillText('EH KOK BISA', w / 2, 84);
 });
 const canTex = cv(256, 256, (g, w, h) => {
   g.fillStyle = '#c0272d'; g.fillRect(0, 0, w, h);
@@ -67,7 +63,7 @@ const canTex = cv(256, 256, (g, w, h) => {
 
 // ---------- materials ----------
 const M = {
-  floor: toon({ map: floorTex }), wall: toon({ map: wallTex }), bench: toon({ map: benchTex }),
+  floor: toon({ map: floorTex }), wall: toon({ map: wallTex }), bench: toon({ map: benchTex, color: '#ffffff' }),
   wood: toon({ color: '#c98f52' }), woodD: toon({ color: '#9c6a37' }), lis: toon({ color: '#cf9a3f' }),
   white: toon({ color: '#f7f4ec' }), glass: new THREE.MeshBasicMaterial({ color: '#cfe4f2' }),
   sign: toon({ map: signTex }), can: toon({ map: canTex }), canTop: toon({ color: '#b9bec4' }),
@@ -99,26 +95,27 @@ add(box(BW, 0.1, BD), M.bench, BX, BH, BZ);
 add(box(BW - 0.1, 0.16, BD - 0.1), M.woodD, BX, BH - 0.13, BZ);
 for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.1, BH - 0.1, 0.1), M.woodD, BX + sx * (BW / 2 - 0.12), (BH - 0.1) / 2, BZ + sz * (BD / 2 - 0.12));
 
-add(new THREE.CylinderGeometry(0.085, 0.085, 0.24, 20), M.can, BX - 1.05, BH + 0.17, BZ + 0.04);
-add(new THREE.CylinderGeometry(0.085, 0.085, 0.02, 20), M.canTop, BX - 1.05, BH + 0.3, BZ + 0.04, { cast: false });
+add(new THREE.CylinderGeometry(0.085, 0.085, 0.24, 20), M.can, BX - 1.0, BH + 0.17, BZ + 0.06);
+add(new THREE.CylinderGeometry(0.085, 0.085, 0.02, 20), M.canTop, BX - 1.0, BH + 0.3, BZ + 0.06, { cast: false });
 const CUBE = 0.135;
 const cube = (x, y, z) => add(box(CUBE, CUBE, CUBE), M.sugar, x, y, z);
-for (let i = 0; i < 3; i++) cube(BX + 0.55 + i * (CUBE + 0.012), BH + 0.07, BZ + 0.02);
-for (let i = 0; i < 2; i++) cube(BX + 0.62 + i * (CUBE + 0.012), BH + 0.07 + CUBE + 0.006, BZ + 0.02);
-cube(BX + 0.69, BH + 0.07 + 2 * (CUBE + 0.006), BZ + 0.02);
-add(box(0.7, 0.42, 0.03), M.sign, -2.0, 3.0, WALL_Z + 0.03);   // the small wall sign, upper left as in the reference
+const TOPY = BH + 0.05 + CUBE / 2;                        // the cube bottom sits on the bench top
+for (let i = 0; i < 3; i++) cube(BX + 0.45 + i * (CUBE + 0.012), TOPY, BZ + 0.06);
+for (let i = 0; i < 2; i++) cube(BX + 0.52 + i * (CUBE + 0.012), TOPY + CUBE + 0.006, BZ + 0.06);
+cube(BX + 0.59, TOPY + 2 * (CUBE + 0.006), BZ + 0.06);
+add(box(1.15, 0.3, 0.03), M.sign, 1.0, 2.72, WALL_Z + 0.03);   // the small wall sign, upper left as in the reference
 
-const CX = -1.35, CZ = -0.55, CH_ = 0.5;
+const CX = -0.78, CZ = -0.55, CH_ = 0.5;
 add(box(0.54, 0.07, 0.5), M.wood, CX, CH_, CZ);
 add(box(0.54, 0.52, 0.07), M.wood, CX, CH_ + 0.3, CZ - 0.22);
 for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.07, CH_ - 0.05, 0.07), M.woodD, CX + sx * 0.21, (CH_ - 0.05) / 2, CZ + sz * 0.19);
 
 // ---------- light: bright, white, hard shadow through the window ----------
-const hemi = new THREE.HemisphereLight('#f2f6ff', '#cfc7b6', 1.25); scene.add(hemi);
+const hemi = new THREE.HemisphereLight('#f2f6ff', '#cdd0d4', 1.25); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#ffffff', 2.6); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0007; sun.shadow.normalBias = 0.015; sun.shadow.radius = 1;
 sun.position.set(-3.2, 4.8, 2.6); sun.target.position.set(0.2, 0.9, -1.8); scene.add(sun, sun.target);
-const win = new THREE.PointLight('#eaf4ff', 1.6, 7, 2); win.position.set(WX, WY, WZ + 0.6); scene.add(win);
+// no lamp near the wall: the wall must read as one flat colour, so the key light and the sky light do all the work
 scene.fog = null;
 
 // ---------- characters: cut-outs drawn by rick.js, unlit so the set light cannot tint them ----------
@@ -159,9 +156,9 @@ const blobTex = cv(128, 128, (g, w, h) => {
 
 const HOST = { outfit: 'hoodie', top: '#2ec4b6', pants: '#26343c', shoes: '#1b2228', hair: '#2b211c', hairStyle: 'hair', skin: '#f0cfae' };
 const FRIEND = { outfit: 'tee', top: '#e8a13a', pants: '#3a4a5a', shoes: '#241d1a', hair: '#3b2a1c', hairStyle: 'hair', skin: '#f0cfae' };
-const host = makeActor(HOST, { expr: 'smile', look: -0.2, L: 'hip', R: 'point', weight: 0.9, blink: 0 }, 1.62);
-host.grp.position.set(0.75, 0, -1.15);
-const friend = makeActor(FRIEND, { expr: 'nervous', look: 0.3, L: 'hip', R: 'hang', pose: 'sit', weight: 0.9, blink: 0 }, 1.56);
+const host = makeActor(HOST, { expr: 'smile', look: -0.35, L: 'hang', R: 'hang', weight: 0.9, blink: 0 }, 1.62);
+host.grp.position.set(0.62, 0, -1.15);
+const friend = makeActor(FRIEND, { expr: 'nervous', look: 0.3, L: 'hang', R: 'hang', pose: 'sit', weight: 0.9, blink: 0 }, 1.56);
 friend.grp.position.set(CX, CH_ + 0.035, CZ + 0.01);     // seated on the chair: the pose origin is the seat
 friend.blob.position.set(0, 0.012 - (CH_ + 0.035), 0.06);
 
@@ -182,7 +179,7 @@ const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const fsScene = (mat) => { const s = new THREE.Scene(); const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); q.frustumCulled = false; s.add(q); return s; };
 const vsQuad = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
 
-const inkU = { col: { value: rtColor.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, px: { value: 4.4 },
+const inkU = { col: { value: rtColor.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, px: { value: 3.8 },
   ink: { value: INK_V3 }, exposure: { value: 1.0 }, sat: { value: 1.0 }, vig: { value: 0.0 }, haze: { value: new THREE.Color('#f4f1e6') }, dbg: { value: 0 } };
 const inkScene = fsScene(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader: vsQuad,
   fragmentShader: `uniform sampler2D col, nd; uniform vec2 res; uniform float px, sat, vig, exposure, dbg; uniform vec3 ink, haze; varying vec2 vUv;
@@ -195,7 +192,7 @@ const inkScene = fsScene(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader
       if (card && ds > 0.) continue;
       if (card) ds = 1e4;
       vec3 ns = s.rgb*2.-1.;
-      e = max(e, smoothstep(.006, .02, (ds - d)/d));
+      e = max(e, smoothstep(.015, .05, (ds - d)/d));
       if (!card && abs(ds-d)/d < .06) e = max(e, smoothstep(.88, .72, dot(n, ns)) * .9);
     }
     return e * (1. - smoothstep(40., 140., d)*.75);
@@ -265,9 +262,9 @@ const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[1];
 const camAt = (f) => {
   const S = shotAt(f), u = ease((f - S.a) / Math.max(1, S.b - S.a));
   if (S.a === 0) {   // wide: see the whole room, then creep toward the host
-    return { pos: [-0.25 + 0.05 * u, 1.36 + 0.03 * u, 4.9 - 0.4 * u], look: [-0.25 + 0.05 * u, 1.06, -1.6], fov: 50 - 1 * u };
+    return { pos: [-0.15 + 0.04 * u, 1.34 + 0.02 * u, 3.95 - 0.3 * u], look: [-0.15 + 0.04 * u, 1.2, -1.7], fov: 50 - 1 * u };
   }
-  return { pos: [0.35 + 0.12 * u, 1.34 + 0.02 * u, 1.9 - 0.2 * u], look: [0.55 + 0.1 * u, 1.22, -1.3], fov: 40 - 2 * u };  // medium on the host
+  return { pos: [0.3 + 0.1 * u, 1.34 + 0.02 * u, 2.1 - 0.2 * u], look: [0.5 + 0.08 * u, 1.3, -1.3], fov: 40 - 2 * u };  // medium on the host
 };
 
 window.renderFrame = (f) => {
@@ -275,7 +272,7 @@ window.renderFrame = (f) => {
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look);
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   for (const a of [host, friend]) a.mesh.lookAt(camera.position.x, a.mesh.getWorldPosition(new THREE.Vector3()).y, camera.position.z);
-  dofU.focus.value = Math.hypot(C.pos[0] - (f >= 48 ? 0.75 : -0.2), C.pos[2] + 1.15);
+  dofU.focus.value = Math.hypot(C.pos[0] - (f >= 48 ? 0.62 : -0.2), C.pos[2] + 1.15);
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
   const fog = scene.fog; scene.fog = null; const sm = renderer.shadowMap.enabled;
   renderer.shadowMap.enabled = false; renderer.shadowMap.autoUpdate = false;
