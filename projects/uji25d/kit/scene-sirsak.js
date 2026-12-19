@@ -181,7 +181,7 @@ for (let i = 0; i < 9; i++) {
     [1.45, rnd() * 0.5, (rnd() - 0.5) * 0.3]);
   m.scale.set(0.44, 0.44, 0.44);
 }
-add(new THREE.CylinderGeometry(0.012, 0.012, 0.14, 8), paint({color: '#c8b48c', roughness: 0.9}), [BUNDLE.x, COUNT.top + 0.06, BUNDLE.z], [0, 0, Math.PI / 2]);
+add(new THREE.CylinderGeometry(0.008, 0.008, 0.10, 8), paint({color: '#8a6f4a', roughness: 0.9}), [BUNDLE.x, COUNT.top + 0.055, BUNDLE.z], [0, 0.4, Math.PI / 2]);
 
 const JAR = {x: 0.52, z: -0.82};
 add(new THREE.CylinderGeometry(0.075, 0.075, 0.17, 18, 1, true), paint({color: '#dcebee', roughness: 0.10, metalness: 0.12, transparent: true, opacity: 0.55}), [JAR.x, COUNT.top + 0.095, JAR.z]);
@@ -369,15 +369,15 @@ const cam = (pos, look, t = 0, a = 1.8) => {
 };
 const CAM = {
   wide(k, t) { cam(mix([0.10, 1.58, 4.10], [0.05, 1.56, 3.82], smooth(k)), [-0.20, 1.14, -0.90], t, 1.6); },
-  counter(k, t) { cam(mix([0.34, 1.26, 0.30], [0.32, 1.25, 0.20], smooth(k)), [-0.22, 0.96, -0.78], t, 1.9); },
+  counter(k, t) { cam(mix([0.28, 1.18, 0.22], [0.26, 1.17, 0.12], smooth(k)), [-0.10, 0.94, -0.76], t, 1.9); },
   shelf(k, t) { cam(mix([0.10, 1.52, -0.05], [0.10, 1.51, -0.18], smooth(k)), [0.15, 1.50, -2.25], t, 1.9); },
   sachets(k, t) { cam(mix([0.32, 1.30, -0.42], [0.32, 1.29, -0.55], smooth(k)), [0.34, 1.22, -2.00], t, 2.0); },
   basket(k, t) { cam(mix([-0.44, 1.22, 0.52], [-0.46, 1.21, 0.40], smooth(k)), [-0.62, 0.94, -0.80], t, 2.0); },
-  handover(k, t) { cam(mix([0.55, 1.52, 3.05], [0.50, 1.51, 2.80], smooth(k)), [0.00, 1.06, -0.95], t, 1.8); },
+  handover(k, t) { cam(mix([0.20, 1.50, 3.35], [0.15, 1.49, 3.10], smooth(k)), [-0.10, 1.04, -0.95], t, 1.8); },
   sariTH(k, t) { cam(mix([1.30, 1.58, 3.70], [1.26, 1.57, 3.44], smooth(k)), [0.95, 1.36, 0.35], t, 1.9); },
   jar(k, t) { cam(mix([0.60, 1.12, 0.10], [0.60, 1.11, 0.00], smooth(k)), [0.52, 0.96, -0.80], t, 2.0); },
   money(k, t) { cam(mix([0.16, 1.34, 1.34], [0.14, 1.33, 1.18], smooth(k)), [-0.14, 1.02, -0.80], t, 1.9); },
-  exitWide(k, t) { cam(mix([0.78, 1.64, 4.20], [0.72, 1.62, 3.92], smooth(k)), [0.20, 1.12, -0.70], t, 1.6); },
+  exitWide(k, t) { cam(mix([0.55, 1.66, 4.60], [0.50, 1.64, 4.30], smooth(k)), [0.55, 1.14, -0.60], t, 1.6); },
 };
 
 // ---------------------------------------------------------------- the 40 shots, retimed to the 105.76 s VO
