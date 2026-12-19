@@ -284,9 +284,10 @@ box(0.2, 1.75, 4.6, paint({map: wallTex, roughness: 0.95}), [DX - 3.1, 2.02, 0.0
 box(0.2, 2.9, 4.6, paint({map: wallTex, roughness: 0.95}), [DX + 3.1, 1.45, 0.0], 0.01);
 box(6.6, 0.12, 4.8, paint({color: '#d8cfba', roughness: 0.95}), [DX, 2.92, 0.0], 0.01);
 // window with the morning behind it
-box(0.06, 1.05, 1.30, new THREE.MeshBasicMaterial({color: '#ffeec4', toneMapped: false}), [DX - 3.02, 1.80, -0.30], 0.01);
-box(0.10, 1.16, 1.42, M.cream, [DX - 3.08, 1.80, -0.30], 0.01);
-box(0.10, 0.06, 1.34, M.wood, [DX - 3.06, 1.80, -0.30], 0.008);
+box(1.30, 1.00, 0.06, new THREE.MeshBasicMaterial({color: '#ffeec4', toneMapped: false}), [DX - 2.10, 1.78, -2.20], 0.01);
+box(1.44, 1.14, 0.09, M.cream, [DX - 2.10, 1.78, -2.24], 0.01);
+box(0.07, 1.06, 0.09, M.wood, [DX - 2.10, 1.78, -2.19], 0.008);
+box(1.34, 0.07, 0.09, M.wood, [DX - 2.10, 1.78, -2.19], 0.008);
 
 // the counter: plain wooden bench, no laminate cabinet
 box(2.70, KIT.top - 0.06, 0.70, M.wood, [KIT.x, (KIT.top - 0.06) / 2, KIT.z], 0.012);
@@ -299,11 +300,11 @@ for (const bx of [-0.15, 0.15]) {
   for (let k = 0; k < 3; k++) add(new THREE.TorusGeometry(0.085, 0.006, 6, 14), paint({color: '#3d3a34', roughness: 0.8}), [STOVE.x + bx, KIT.top + 0.185, STOVE.z], [Math.PI / 2, 0, k * 1.05]);
 }
 for (const kx of [-0.22, 0.22]) add(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 12), paint({color: '#1f232b', roughness: 0.6}), [STOVE.x + kx, KIT.top + 0.06, STOVE.z + 0.23], [Math.PI / 2, 0, 0]);
-const GAS = {x: KIT.x - 1.18, z: KIT.z + 0.10};
+const GAS = {x: KIT.x - 1.62, z: KIT.z + 0.34};
 add(new THREE.CylinderGeometry(0.145, 0.145, 0.52, 20), paint({color: '#2f8a4a', roughness: 0.5}), [GAS.x, 0.26, GAS.z]);
 add(new THREE.CylinderGeometry(0.075, 0.075, 0.10, 14), paint({color: '#d9c9a8', roughness: 0.8}), [GAS.x, 0.56, GAS.z]);
 add(new THREE.TorusGeometry(0.145, 0.012, 6, 20), paint({color: '#276e3c', roughness: 0.6}), [GAS.x, 0.50, GAS.z], [Math.PI / 2, 0, 0]);
-add(new THREE.CylinderGeometry(0.012, 0.012, 0.30, 8), paint({color: '#c8543a', roughness: 0.7}), [GAS.x + 0.17, 0.50, GAS.z - 0.05], [0, 0, 0.5]);
+add(new THREE.CylinderGeometry(0.013, 0.013, 0.52, 8), paint({color: '#c8543a', roughness: 0.7}), [GAS.x + 0.20, 0.52, GAS.z - 0.14], [0.5, 0, 0.55]);
 // the wok on the left burner, the kettle on the right
 const POT = {x: STOVE.x - 0.15, z: STOVE.z, top: KIT.top + 0.30};
 const wok = add(new THREE.SphereGeometry(0.19, 20, 12, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58),
@@ -316,21 +317,24 @@ add(new THREE.CylinderGeometry(0.017, 0.017, 0.14, 10), paint({color: '#c2c6cb',
 add(new THREE.TorusGeometry(0.07, 0.011, 8, 16, Math.PI), paint({color: '#c2c6cb', metalness: 0.5, roughness: 0.35}), [KETTLE.x, KIT.top + 0.39, KETTLE.z]);
 // glass of the dark brew, and the plate of seeds
 const GLASS = {x: KIT.x + 0.52, z: KIT.z + 0.24};
-add(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 18), M.glass, [GLASS.x, KIT.top + 0.07, GLASS.z]);
-add(new THREE.CylinderGeometry(0.040, 0.034, 0.085, 18), paint({color: '#4a3320', roughness: 0.35}), [GLASS.x, KIT.top + 0.05, GLASS.z]);
+add(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 18, 1, true), paint({color: '#e6f2f4', roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.45}), [GLASS.x, KIT.top + 0.07, GLASS.z]);
+add(new THREE.TorusGeometry(0.045, 0.005, 6, 20), paint({color: '#f2fbfd', roughness: 0.05}), [GLASS.x, KIT.top + 0.135, GLASS.z], [Math.PI / 2, 0, 0]);
+add(new THREE.CylinderGeometry(0.041, 0.041, 0.008, 18), paint({color: '#3f2a19', roughness: 0.3}), [GLASS.x, KIT.top + 0.115, GLASS.z]);
+add(new THREE.CylinderGeometry(0.039, 0.034, 0.085, 18), paint({color: '#4a3320', roughness: 0.4}), [GLASS.x, KIT.top + 0.05, GLASS.z]);
 const SEEDPLATE = {x: KIT.x + 0.95, z: KIT.z + 0.10};
-add(new THREE.CylinderGeometry(0.105, 0.095, 0.020, 22), paint({color: '#f6f1e0', roughness: 0.75}), [SEEDPLATE.x, KIT.top + 0.025, SEEDPLATE.z]);
+add(new THREE.CylinderGeometry(0.130, 0.115, 0.022, 24), paint({color: '#f8f3e2', roughness: 0.7}), [SEEDPLATE.x, KIT.top + 0.028, SEEDPLATE.z]);
+add(new THREE.TorusGeometry(0.130, 0.008, 6, 24), paint({color: '#ece5d0', roughness: 0.7}), [SEEDPLATE.x, KIT.top + 0.038, SEEDPLATE.z], [Math.PI / 2, 0, 0]);
 // sirsak seeds: dark brown, flat, teardrop, about 1.5 cm, some with white fibre still on them
 const seedMat = paint({color: '#3a2416', roughness: 0.72});
 const fibreMat = paint({color: '#f2efe0', roughness: 0.9});
 for (let i = 0; i < 6; i++) {
   const a = i * 1.9, rr = 0.030 + (i % 3) * 0.018;
   const sd = add(new THREE.SphereGeometry(0.011, 10, 8), seedMat,
-    [SEEDPLATE.x + Math.cos(a) * rr, KIT.top + 0.035, SEEDPLATE.z + Math.sin(a) * rr], [1.3 + (i % 2) * 0.2, a, 0.2]);
+    [SEEDPLATE.x + Math.cos(a) * rr, KIT.top + 0.048, SEEDPLATE.z + Math.sin(a) * rr], [1.45 + (i % 2) * 0.15, a, 0.2]);
   sd.scale.set(0.75, 0.34, 1.35);
   if (i % 2 === 0) {
     const fb = add(new THREE.SphereGeometry(0.008, 8, 6), fibreMat,
-      [SEEDPLATE.x + Math.cos(a) * rr + 0.006, KIT.top + 0.036, SEEDPLATE.z + Math.sin(a) * rr + 0.004]);
+      [SEEDPLATE.x + Math.cos(a) * rr + 0.006, KIT.top + 0.049, SEEDPLATE.z + Math.sin(a) * rr + 0.004]);
     fb.scale.set(0.8, 0.4, 1.1);
   }
 }
@@ -363,10 +367,14 @@ for (let i = 0; i < 6; i++) {
   const px = PLATE.x + (rnd() - 0.5) * 0.20, pz = PLATE.z + (rnd() - 0.5) * 0.16;
   const pc = add(new THREE.IcosahedronGeometry(0.040, 1), paint({color: i % 2 ? '#f4f2e6' : '#eeead6', roughness: 0.9}),
     [px, TAB.top + 0.040, pz], [rnd() * 0.6, rnd() * 3, rnd() * 0.5]);
-  pc.scale.set(0.8 + rnd() * 0.6, 0.45 + rnd() * 0.2, 0.9 + rnd() * 0.5);
-  for (let k = 0; k < 2; k++) {                       // seeds showing through the flesh
+  pc.scale.set(0.9 + rnd() * 0.7, 0.30 + rnd() * 0.16, 0.9 + rnd() * 0.6);
+  for (let k = 0; k < 3; k++) {                       // white fibres running through the flesh
+    const fb = add(new THREE.CapsuleGeometry(0.0035, 0.030 + rnd() * 0.020, 4, 6), paint({color: '#fbf8ee', roughness: 0.9}),
+      [px + (rnd() - 0.5) * 0.07, TAB.top + 0.052, pz + (rnd() - 0.5) * 0.06], [1.4, rnd() * 3, rnd() * 0.8]);
+  }
+  for (let k = 0; k < 3; k++) {                       // seeds showing through the flesh
     const sd = add(new THREE.SphereGeometry(0.011, 10, 8), seedMat,
-      [px + (rnd() - 0.5) * 0.06, TAB.top + 0.052 + rnd() * 0.012, pz + (rnd() - 0.5) * 0.05], [1.4, rnd() * 3, 0.2]);
+      [px + (rnd() - 0.5) * 0.07, TAB.top + 0.048 + rnd() * 0.014, pz + (rnd() - 0.5) * 0.06], [1.4, rnd() * 3, 0.2]);
     sd.scale.set(0.75, 0.34, 1.35);
   }
 }
@@ -377,14 +385,16 @@ add(new THREE.CylinderGeometry(0.045, 0.045, 0.13, 16), paint({color: '#e8e2d2',
 add(new THREE.CylinderGeometry(0.048, 0.048, 0.025, 16), M.navy, [PILL.x, TAB.top + 0.152, PILL.z]);
 box(0.13, 0.09, 0.02, M.cream, [PILL.x, TAB.top + 0.075, PILL.z + 0.047], 0.003);
 // a rattan basket of leaves, a mat, and a plastic chair
-const DBASKET = {x: DX - 2.05, z: -1.30};
+const DBASKET = {x: DX - 1.95, z: -0.70};
 add(new THREE.CylinderGeometry(0.21, 0.18, 0.22, 18, 1, true), M.basket, [DBASKET.x, 0.11, DBASKET.z]);
 add(new THREE.TorusGeometry(0.21, 0.014, 8, 20), M.basket, [DBASKET.x, 0.22, DBASKET.z], [Math.PI / 2, 0, 0]);
 leafFan(DBASKET.x, 0.20, DBASKET.z, 6, 0.30, 1.0);
-box(0.90, 0.02, 0.55, paint({color: '#8a6f4a', roughness: 0.95}), [DX - 2.35, 0.012, -0.55], 0.006);
-box(0.36, 0.04, 0.36, paint({color: '#cfd6d8', roughness: 0.6}), [DX + 2.05, 0.44, 0.30], 0.03);
-for (const dx2 of [-1, 1]) for (const dz2 of [-1, 1]) box(0.04, 0.44, 0.04, paint({color: '#cfd6d8', roughness: 0.6}), [DX + 2.05 + dx2 * 0.14, 0.22, 0.30 + dz2 * 0.14], 0.02);
-box(0.36, 0.34, 0.04, paint({color: '#cfd6d8', roughness: 0.6}), [DX + 2.05, 0.62, 0.12], 0.03);
+box(0.95, 0.02, 0.58, paint({color: '#8a6f4a', roughness: 0.95}), [DX - 1.30, 0.012, -0.20], 0.006);
+box(0.36, 0.04, 0.36, paint({color: '#cfd6d8', roughness: 0.6}), [DX + 1.55, 0.44, -0.55], 0.03);
+for (const dx2 of [-1, 1]) for (const dz2 of [-1, 1]) box(0.04, 0.44, 0.04, paint({color: '#cfd6d8', roughness: 0.6}), [DX + 1.55 + dx2 * 0.14, 0.22, -0.55 + dz2 * 0.14], 0.02);
+box(0.36, 0.34, 0.04, paint({color: '#cfd6d8', roughness: 0.6}), [DX + 1.55, 0.62, -0.73], 0.03);
+box(0.34, 0.02, 0.30, paint({color: '#b8493a', roughness: 0.9}), [KIT.x + 1.02, KIT.top + 0.055, KIT.z + 0.14], 0.006);
+add(new THREE.CylinderGeometry(0.15, 0.11, 0.12, 18), paint({color: '#8fa3a8', roughness: 0.5}), [KIT.x + 1.02, KIT.top + 0.13, KIT.z - 0.16]);
 
 // ---------------------------------------------------------------- light rigs
 const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra = []) => {
@@ -556,14 +566,14 @@ const CAM = {
   jar(k, t) { cam(mix([0.74, 1.02, -0.16], [0.74, 1.01, -0.24], smooth(k)), [0.56, 0.94, -0.84], t, 2.0); },
   money(k, t) { cam(mix([0.16, 1.34, 1.34], [0.14, 1.33, 1.18], smooth(k)), [-0.14, 1.02, -0.80], t, 1.9); },
   // dapur
-  pot(k, t) { cam(mix([DX + 0.85, 1.55, 2.95], [DX + 0.80, 1.53, 2.66], smooth(k)), [DX - 0.55, 1.02, -1.20], t, 1.7); },
+  pot(k, t) { cam(mix([DX + 1.00, 1.58, 3.35], [DX + 0.94, 1.56, 3.04], smooth(k)), [DX - 0.60, 0.92, -1.10], t, 1.7); },
   sip(k, t) { cam(mix([DX + 0.35, 1.52, 2.30], [DX + 0.31, 1.51, 2.06], smooth(k)), [DX - 0.52, 1.22, -1.10], t, 1.8); },
   dregs(k, t) { cam(mix([GLASS.x + 0.20, 1.16, GLASS.z + 0.78], [GLASS.x + 0.18, 1.15, GLASS.z + 0.66], smooth(k)), [GLASS.x, KIT.top + 0.07, GLASS.z], t, 2.0); },
-  seeds(k, t) { cam(mix([SEEDPLATE.x + 0.10, 1.14, SEEDPLATE.z + 0.72], [SEEDPLATE.x + 0.09, 1.13, SEEDPLATE.z + 0.60], smooth(k)), [SEEDPLATE.x, KIT.top + 0.04, SEEDPLATE.z], t, 2.0); },
+  seeds(k, t) { cam(mix([SEEDPLATE.x + 0.08, 1.12, SEEDPLATE.z + 0.52], [SEEDPLATE.x + 0.07, 1.11, SEEDPLATE.z + 0.42], smooth(k)), [SEEDPLATE.x, KIT.top + 0.05, SEEDPLATE.z], t, 2.0); },
   pills(k, t) { cam(mix([TAB.x + 0.26, 1.10, TAB.z + 0.92], [TAB.x + 0.25, 1.09, TAB.z + 0.80], smooth(k)), [TAB.x + 0.24, TAB.top + 0.09, TAB.z + 0.16], t, 2.0); },
   family(k, t) { cam(mix([TAB.x + 0.10, 1.56, TAB.z + 3.30], [TAB.x + 0.10, 1.54, TAB.z + 3.04], smooth(k)), [TAB.x, 1.02, TAB.z - 0.20], t, 1.7); },
   plate(k, t) { cam(mix([PLATE.x + 0.06, 1.08, PLATE.z + 0.66], [PLATE.x + 0.06, 1.07, PLATE.z + 0.54], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 2.0); },
-  endPull(k, t) { cam(mix([TAB.x - 0.40, 1.02, PLATE.z + 0.70], [DX + 1.75, 1.62, 3.70], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 1.9); },
+  endPull(k, t) { cam(mix([PLATE.x - 0.30, 1.02, PLATE.z + 0.60], [DX + 1.85, 1.64, 3.10], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 1.9); },
   exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
 
