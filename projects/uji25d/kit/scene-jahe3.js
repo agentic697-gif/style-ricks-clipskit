@@ -100,11 +100,11 @@ const organTex = tex(512, 640, (g, w, h) => {
   g.beginPath(); g.moveTo(w * 0.10, h * 0.30); g.lineTo(w * 0.30, h * 0.44); g.stroke();
   g.beginPath(); g.moveTo(w * 0.30, h * 0.44); g.lineTo(w * 0.24, h * 0.42); g.moveTo(w * 0.30, h * 0.44); g.lineTo(w * 0.27, h * 0.50); g.stroke();
   g.strokeStyle = '#7ee0ff';
-  g.beginPath(); g.moveTo(w * 0.52, h * 0.36); g.lineTo(w * 0.52, h * 0.20); g.stroke();
-  g.beginPath(); g.moveTo(w * 0.52, h * 0.20); g.lineTo(w * 0.46, h * 0.26); g.moveTo(w * 0.52, h * 0.20); g.lineTo(w * 0.58, h * 0.26); g.stroke();
+  g.beginPath(); g.moveTo(w * 0.66, h * 0.40); g.lineTo(w * 0.80, h * 0.22); g.stroke();
+  g.beginPath(); g.moveTo(w * 0.80, h * 0.22); g.lineTo(w * 0.72, h * 0.24); g.moveTo(w * 0.80, h * 0.22); g.lineTo(w * 0.80, h * 0.31); g.stroke();
   g.fillStyle = '#ecad40'; g.font = `900 30px ${F}`; g.fillText('jahe', w * 0.13, h * 0.26);
   g.fillStyle = '#7ee0ff'; g.fillText('sinyal mual', w * 0.76, h * 0.20);
-  g.fillStyle = '#f2ece0'; g.font = `900 34px ${F}`; g.fillText('lambung', w * 0.45, h * 0.78);
+  g.fillStyle = '#f2ece0'; g.font = `900 34px ${F}`; g.fillText('lambung', w * 0.24, h * 0.70);
 });
 
 // ---------- materials ----------
@@ -432,8 +432,8 @@ const CAM = {
     camera.lookAt(0.80, 1.06, 1.05); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([0.24, 1.28, 3.30], [0.18, 1.27, 3.14], smooth(k)));
     camera.lookAt(0.06, 1.12, 0.42); camera.position.y += drift(t, a * 1.9) * 0.4; },
-  organ(k, t = 0, a = 1) { camera.position.set(...mix([1.18, 1.42, 1.78], [1.18, 1.41, 1.62], smooth(k)));
-    camera.lookAt(1.15, 1.42, 0.15); camera.position.y += drift(t, a * 2.2) * 0.3; },
+  organ(k, t = 0, a = 1) { camera.position.set(...mix([0.72, 1.40, 2.42], [0.76, 1.39, 2.26], smooth(k)));
+    camera.lookAt(0.98, 1.32, 0.15); camera.position.y += drift(t, a * 2.2) * 0.3; },
   stall(k, t = 0, a = 1) { camera.position.set(...mix([-0.30, 1.34, 2.62], [-0.24, 1.33, 2.46], smooth(k)));
     camera.lookAt(-0.55, 1.10, 0.34); camera.position.y += drift(t, a * 2.0) * 0.4; },
   seller(k, t = 0, a = 1) { camera.position.set(...mix([-0.14, 1.36, 1.92], [-0.08, 1.35, 1.78], smooth(k)));
@@ -590,11 +590,11 @@ L.play({
     {from: 10.04, to: 12.05, zoom: {start: 1.03, punches: [[10.04, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.4); stage({fS: 'tired'}); }},
     {from: 12.05, to: 14.05, zoom: {start: 1.03, punches: [[12.05, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.organ(k, t, 1.0); stage({sx: 0.72, sz: 0.34, fS: 'smirk', organ: true, pS: {lean: 2, tilt: 2, reach: [980, 900]}}); }},
+     camera(t, k) { CAM.organ(k, t, 1.0); stage({sx: 0.40, sz: 0.42, fS: 'smirk', organ: true, pS: {lean: 2, tilt: 2, reach: [980, 900]}}); }},
     {from: 14.05, to: 16.06, zoom: {start: 1.03, punches: [[14.05, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.2); stage({fS: 'smirk', pS: '{lean: 3, tilt: 4}'}); }},
     {from: 16.06, to: 18.07, zoom: {start: 1.03, punches: [[16.06, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.organ(k, t, 1.4); stage({sx: 0.72, sz: 0.34, fS: 'smirk', organ: true, pS: {lean: 2, tilt: 2, reach: [980, 900]}}); }},
+     camera(t, k) { CAM.organ(k, t, 1.4); stage({sx: 0.40, sz: 0.42, fS: 'smirk', organ: true, pS: {lean: 2, tilt: 2, reach: [980, 900]}}); }},
     {from: 18.07, to: 20.08, zoom: {start: 1.03, punches: [[18.07, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.0); stage({fS: 'shock'}); }},
     {from: 20.08, to: 22.09, zoom: {start: 1.03, punches: [[20.08, 0.08]]}, focusOn: () => sari.position.toArray(),
@@ -606,7 +606,7 @@ L.play({
     {from: 26.10, to: 28.11, zoom: {start: 1.03, punches: [[26.10, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.2); stage({fS: 'smirk', fL: 'tired'}); }},
     {from: 28.11, to: 30.12, zoom: {start: 1.03, punches: [[28.11, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.organ(k, t, 1.4); stage({sx: 0.72, sz: 0.34, fS: 'tired', fL: 'tired', organ: true, pS: {lean: 2, tilt: 2, reach: [980, 900]}}); }},
+     camera(t, k) { CAM.organ(k, t, 1.4); stage({sx: 0.40, sz: 0.42, fS: 'tired', fL: 'tired', organ: true, pS: {lean: 2, tilt: 2, reach: [980, 900]}}); }},
     {from: 30.12, to: 32.12, zoom: {start: 1.03, punches: [[30.12, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.wide(k, t, 1.0); stage({fS: 'tired'}); }},
     {from: 32.12, to: 34.13, zoom: {start: 1.03, punches: [[32.12, 0.08]]}, focusOn: () => sari.position.toArray(),
@@ -626,7 +626,7 @@ L.play({
     {from: 46.18, to: 48.19, zoom: {start: 1.03, punches: [[46.18, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.4); stage({fS: 'shock'}); }},
     {from: 48.19, to: 50.19, zoom: {start: 1.03, punches: [[48.19, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.organ(k, t, 1.0); stage({sx: 0.72, sz: 0.34, fS: 'smirk', fL: 'tired', organ: true, pS: {lean: 2, tilt: 2, reach: [980, 900]}}); }},
+     camera(t, k) { CAM.organ(k, t, 1.0); stage({sx: 0.40, sz: 0.42, fS: 'smirk', fL: 'tired', organ: true, pS: {lean: 2, tilt: 2, reach: [980, 900]}}); }},
     {from: 50.19, to: 52.20, zoom: {start: 1.03, punches: [[50.19, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.2); stage({fS: 'smirk', fL: 'tired'}); }},
     {from: 52.20, to: 54.21, zoom: {start: 1.03, punches: [[52.20, 0.08]]}, focusOn: () => sari.position.toArray(),
