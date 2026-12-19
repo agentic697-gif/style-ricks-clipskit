@@ -73,7 +73,7 @@ const leafTexA = tex(128, 256, (g, w, h) => {
   const grd = g.createLinearGradient(0, 0, w, 0);
   grd.addColorStop(0, 'rgba(126,170,88,0.55)'); grd.addColorStop(0.5, 'rgba(0,0,0,0)'); grd.addColorStop(1, 'rgba(126,170,88,0.55)');
   g.fillStyle = grd; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#2c5326'; g.lineWidth = 6; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
+  g.strokeStyle = '#a9c98c'; g.lineWidth = 7; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
   g.lineWidth = 2;
   for (let y = 24; y < h - 20; y += 20) for (const sd of [-1, 1]) {
     g.beginPath(); g.moveTo(w / 2, y); g.quadraticCurveTo(w / 2 + sd * 24, y + 8, w / 2 + sd * 46, y + 22); g.stroke();
@@ -81,12 +81,23 @@ const leafTexA = tex(128, 256, (g, w, h) => {
 });
 const leafTexB = tex(128, 256, (g, w, h) => {
   g.fillStyle = '#427034'; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#2a4b24'; g.lineWidth = 6; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
+  g.strokeStyle = '#9dbe82'; g.lineWidth = 7; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
   g.lineWidth = 2;
   for (let y = 20; y < h - 20; y += 22) for (const sd of [-1, 1]) {
     g.beginPath(); g.moveTo(w / 2, y); g.quadraticCurveTo(w / 2 + sd * 22, y + 8, w / 2 + sd * 44, y + 20); g.stroke();
   }
 });
+
+// a fan of flat leaves: tips radiate outward, each leaf overlapping the next
+const leafFan = (cx, cy, cz, n, s, spread = 1) => {
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + 0.35;
+    const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
+      [cx + Math.cos(a) * 0.035 * spread, cy + i * 0.0035, cz + Math.sin(a) * 0.035 * spread],
+      [1.5708 - 0.05 * (i % 3), a, 0]);
+    m.scale.set(s, s, s);
+  }
+};
 
 // ---------------------------------------------------------------- materials
 const M = {
@@ -238,76 +249,136 @@ for (const lx of [-0.75, 0.75]) {
   add(new THREE.SphereGeometry(0.045, 12, 10), paint({color: '#f8e6bc', roughness: 0.6}), [lx, 2.02, -0.30]);
 }
 
-// ---------------------------------------------------------------- SET 2: dapur (x = 24)
+// ---------------------------------------------------------------- SET 2: dapur Indonesia (x = 24)
 const DX = 24;
 const KIT = {x: DX - 0.60, z: -1.62, top: 0.90};      // the cooking counter
 const TAB = {x: DX + 1.05, z: 0.35, top: 0.74};       // the eating table
-add(new THREE.PlaneGeometry(9, 9), M.floor, [DX, 0, 0.6], [-Math.PI / 2, 0, 0], false);
-box(6.4, 2.9, 0.2, paint({map: wallTex, roughness: 0.95}), [DX, 1.45, -2.25], 0.01);
-box(0.2, 2.9, 4.6, paint({map: wallTex, roughness: 0.95}), [DX - 3.1, 1.45, 0.0], 0.01);
+const tileFloorTex = tex(512, 512, (g, w, h) => {
+  g.fillStyle = '#9a9184'; g.fillRect(0, 0, w, h);
+  const s2 = 128;
+  for (let y = 0; y < h; y += s2) for (let x = 0; x < w; x += s2) {
+    g.fillStyle = ['#a49a8b', '#93897c', '#ada395', '#8b8175'][((x / s2) + (y / s2) * 2) % 4];
+    g.fillRect(x + 3, y + 3, s2 - 6, s2 - 6);
+  }
+  g.globalAlpha = 0.25;
+  for (let i = 0; i < 400; i++) { g.fillStyle = '#7a7166'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 3 + rnd() * 10, 2 + rnd() * 6, rnd() * 3, 0, 7); g.fill(); }
+  g.globalAlpha = 1;
+}, [3, 3]);
+const tileWallTex = tex(512, 512, (g, w, h) => {
+  g.fillStyle = '#cfc9b8'; g.fillRect(0, 0, w, h);
+  const s2 = 64;
+  for (let y = 0; y < h; y += s2) for (let x = 0; x < w; x += s2) {
+    g.fillStyle = ['#eae3cf', '#e2dac4', '#f0e9d6', '#dcd4be'][((x / s2) * 3 + (y / s2)) % 4];
+    g.fillRect(x + 2, y + 2, s2 - 4, s2 - 4);
+  }
+  g.globalAlpha = 0.18;
+  for (let i = 0; i < 200; i++) { g.fillStyle = '#b6ae98'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 4 + rnd() * 12, 3 + rnd() * 8, rnd() * 3, 0, 7); g.fill(); }
+  g.globalAlpha = 1;
+}, [4, 1]);
+
+add(new THREE.PlaneGeometry(9, 9), new THREE.MeshPhysicalMaterial({map: tileFloorTex, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5}), [DX, 0, 0.6], [-Math.PI / 2, 0, 0], false);
+box(6.4, 1.15, 0.2, paint({map: tileWallTex, roughness: 0.6}), [DX, 0.575, -2.25], 0.01);          // tiled dado
+box(6.4, 1.75, 0.2, paint({map: wallTex, roughness: 0.95}), [DX, 2.02, -2.25], 0.01);              // plaster above
+box(0.2, 1.15, 4.6, paint({map: tileWallTex, roughness: 0.6}), [DX - 3.1, 0.575, 0.0], 0.01);
+box(0.2, 1.75, 4.6, paint({map: wallTex, roughness: 0.95}), [DX - 3.1, 2.02, 0.0], 0.01);
 box(0.2, 2.9, 4.6, paint({map: wallTex, roughness: 0.95}), [DX + 3.1, 1.45, 0.0], 0.01);
 box(6.6, 0.12, 4.8, paint({color: '#d8cfba', roughness: 0.95}), [DX, 2.92, 0.0], 0.01);
-// window on the left wall, with the morning behind it
-box(0.06, 1.05, 1.30, new THREE.MeshBasicMaterial({color: '#ffeec4', toneMapped: false}), [DX - 3.02, 1.72, -0.30], 0.01);
-box(0.10, 1.16, 1.42, M.cream, [DX - 3.08, 1.72, -0.30], 0.01);
-box(0.10, 0.06, 1.34, M.wood, [DX - 3.06, 1.72, -0.30], 0.008);
+// window with the morning behind it
+box(0.06, 1.05, 1.30, new THREE.MeshBasicMaterial({color: '#ffeec4', toneMapped: false}), [DX - 3.02, 1.80, -0.30], 0.01);
+box(0.10, 1.16, 1.42, M.cream, [DX - 3.08, 1.80, -0.30], 0.01);
+box(0.10, 0.06, 1.34, M.wood, [DX - 3.06, 1.80, -0.30], 0.008);
 
-// the cooking counter, stove, pot, kettle
+// the counter: plain wooden bench, no laminate cabinet
 box(2.70, KIT.top - 0.06, 0.70, M.wood, [KIT.x, (KIT.top - 0.06) / 2, KIT.z], 0.012);
-box(2.84, 0.08, 0.80, paint({color: '#cfc6b2', roughness: 0.55}), [KIT.x, KIT.top, KIT.z], 0.012);
-box(0.62, 0.10, 0.52, paint({color: '#3a3f4a', roughness: 0.5, metalness: 0.3}), [KIT.x - 0.35, KIT.top + 0.09, KIT.z + 0.02], 0.02);
-for (const bx of [-0.48, -0.22]) add(new THREE.CylinderGeometry(0.09, 0.09, 0.02, 18), paint({color: '#1f232b', roughness: 0.6}), [KIT.x + bx, KIT.top + 0.145, KIT.z + 0.02]);
-const POT = {x: KIT.x - 0.48, z: KIT.z + 0.02, top: KIT.top + 0.34};
-add(new THREE.CylinderGeometry(0.17, 0.15, 0.24, 20), paint({color: '#b8bcc2', metalness: 0.45, roughness: 0.32}), [POT.x, KIT.top + 0.26, POT.z]);
-add(new THREE.TorusGeometry(0.17, 0.012, 8, 20), paint({color: '#9aa0a8', metalness: 0.5, roughness: 0.3}), [POT.x, KIT.top + 0.38, POT.z], [Math.PI / 2, 0, 0]);
-add(new THREE.CylinderGeometry(0.175, 0.175, 0.03, 20), paint({color: '#a8aeb6', metalness: 0.5, roughness: 0.3}), [POT.x, KIT.top + 0.395, POT.z]);
-const KETTLE = {x: KIT.x - 0.02, z: KIT.z + 0.06};
-add(new THREE.CylinderGeometry(0.10, 0.11, 0.20, 18), paint({color: '#c9ced4', metalness: 0.45, roughness: 0.3}), [KETTLE.x, KIT.top + 0.14, KETTLE.z]);
-add(new THREE.CylinderGeometry(0.018, 0.018, 0.15, 10), paint({color: '#c9ced4', metalness: 0.45, roughness: 0.3}), [KETTLE.x + 0.14, KIT.top + 0.16, KETTLE.z], [0, 0, 0.75]);
-add(new THREE.TorusGeometry(0.075, 0.012, 8, 16, Math.PI), paint({color: '#c9ced4', metalness: 0.45, roughness: 0.3}), [KETTLE.x, KIT.top + 0.26, KETTLE.z]);
-// glass and the dark brew, a small plate of seeds, the pill bottle
-const GLASS = {x: KIT.x + 0.34, z: KIT.z + 0.26};
+box(2.84, 0.08, 0.80, M.wood, [KIT.x, KIT.top, KIT.z], 0.012);
+// the LPG stove standing on the bench: two burners, knobs, and the green cylinder beside it with its hose
+const STOVE = {x: KIT.x - 0.42, z: KIT.z + 0.02};
+box(0.66, 0.11, 0.44, paint({color: '#b9b3a4', roughness: 0.55, metalness: 0.2}), [STOVE.x, KIT.top + 0.10, STOVE.z], 0.02);
+for (const bx of [-0.15, 0.15]) {
+  add(new THREE.CylinderGeometry(0.10, 0.10, 0.025, 20), paint({color: '#2a2d33', roughness: 0.7}), [STOVE.x + bx, KIT.top + 0.17, STOVE.z]);
+  for (let k = 0; k < 3; k++) add(new THREE.TorusGeometry(0.085, 0.006, 6, 14), paint({color: '#3d3a34', roughness: 0.8}), [STOVE.x + bx, KIT.top + 0.185, STOVE.z], [Math.PI / 2, 0, k * 1.05]);
+}
+for (const kx of [-0.22, 0.22]) add(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 12), paint({color: '#1f232b', roughness: 0.6}), [STOVE.x + kx, KIT.top + 0.06, STOVE.z + 0.23], [Math.PI / 2, 0, 0]);
+const GAS = {x: KIT.x - 1.18, z: KIT.z + 0.10};
+add(new THREE.CylinderGeometry(0.145, 0.145, 0.52, 20), paint({color: '#2f8a4a', roughness: 0.5}), [GAS.x, 0.26, GAS.z]);
+add(new THREE.CylinderGeometry(0.075, 0.075, 0.10, 14), paint({color: '#d9c9a8', roughness: 0.8}), [GAS.x, 0.56, GAS.z]);
+add(new THREE.TorusGeometry(0.145, 0.012, 6, 20), paint({color: '#276e3c', roughness: 0.6}), [GAS.x, 0.50, GAS.z], [Math.PI / 2, 0, 0]);
+add(new THREE.CylinderGeometry(0.012, 0.012, 0.30, 8), paint({color: '#c8543a', roughness: 0.7}), [GAS.x + 0.17, 0.50, GAS.z - 0.05], [0, 0, 0.5]);
+// the wok on the left burner, the kettle on the right
+const POT = {x: STOVE.x - 0.15, z: STOVE.z, top: KIT.top + 0.30};
+const wok = add(new THREE.SphereGeometry(0.19, 20, 12, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58),
+  paint({color: '#2f2b26', roughness: 0.75, metalness: 0.25}), [POT.x, KIT.top + 0.34, POT.z], [0, 0, 0]);
+wok.scale.set(1, 0.85, 1);
+add(new THREE.TorusGeometry(0.19, 0.010, 6, 20), paint({color: '#3b352e', roughness: 0.8}), [POT.x, KIT.top + 0.40, POT.z], [Math.PI / 2, 0, 0]);
+const KETTLE = {x: STOVE.x + 0.17, z: STOVE.z + 0.02};
+add(new THREE.CylinderGeometry(0.095, 0.105, 0.19, 18), paint({color: '#c2c6cb', metalness: 0.5, roughness: 0.35}), [KETTLE.x, KIT.top + 0.28, KETTLE.z]);
+add(new THREE.CylinderGeometry(0.017, 0.017, 0.14, 10), paint({color: '#c2c6cb', metalness: 0.5, roughness: 0.35}), [KETTLE.x + 0.13, KIT.top + 0.30, KETTLE.z], [0, 0, 0.8]);
+add(new THREE.TorusGeometry(0.07, 0.011, 8, 16, Math.PI), paint({color: '#c2c6cb', metalness: 0.5, roughness: 0.35}), [KETTLE.x, KIT.top + 0.39, KETTLE.z]);
+// glass of the dark brew, and the plate of seeds
+const GLASS = {x: KIT.x + 0.52, z: KIT.z + 0.24};
 add(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 18), M.glass, [GLASS.x, KIT.top + 0.07, GLASS.z]);
 add(new THREE.CylinderGeometry(0.040, 0.034, 0.085, 18), paint({color: '#4a3320', roughness: 0.35}), [GLASS.x, KIT.top + 0.05, GLASS.z]);
-add(new THREE.CylinderGeometry(0.075, 0.075, 0.015, 20), M.cream, [KIT.x + 0.66, KIT.top + 0.02, KIT.z + 0.18]);
-for (let i = 0; i < 7; i++)
-  add(new THREE.SphereGeometry(0.012, 8, 6), paint({color: '#2b2118', roughness: 0.8}),
-    [KIT.x + 0.66 + (rnd() - 0.5) * 0.10, KIT.top + 0.035, KIT.z + 0.18 + (rnd() - 0.5) * 0.10]);
-// a rack of glasses and jars above the counter
-box(1.9, 0.07, 0.28, M.wood, [KIT.x - 0.10, 1.66, KIT.z - 0.18], 0.006);
-for (let i = 0; i < 5; i++) {
-  add(new THREE.CylinderGeometry(0.042, 0.036, 0.12, 14), M.glass, [KIT.x - 0.90 + i * 0.30, 1.76, KIT.z - 0.18]);
-  contact(KIT.x - 0.90 + i * 0.30, 1.70, KIT.z - 0.18, 0.06, 0.05, 0.45);
+const SEEDPLATE = {x: KIT.x + 0.95, z: KIT.z + 0.10};
+add(new THREE.CylinderGeometry(0.085, 0.085, 0.014, 22), M.cream, [SEEDPLATE.x, KIT.top + 0.02, SEEDPLATE.z]);
+// sirsak seeds: dark brown, flat, teardrop, about 1.5 cm, some with white fibre still on them
+const seedMat = paint({color: '#3a2416', roughness: 0.72});
+const fibreMat = paint({color: '#f2efe0', roughness: 0.9});
+for (let i = 0; i < 6; i++) {
+  const a = i * 1.9, rr = 0.030 + (i % 3) * 0.018;
+  const sd = add(new THREE.SphereGeometry(0.011, 10, 8), seedMat,
+    [SEEDPLATE.x + Math.cos(a) * rr, KIT.top + 0.035, SEEDPLATE.z + Math.sin(a) * rr], [1.3 + (i % 2) * 0.2, a, 0.2]);
+  sd.scale.set(0.75, 0.34, 1.35);
+  if (i % 2 === 0) {
+    const fb = add(new THREE.SphereGeometry(0.008, 8, 6), fibreMat,
+      [SEEDPLATE.x + Math.cos(a) * rr + 0.006, KIT.top + 0.036, SEEDPLATE.z + Math.sin(a) * rr + 0.004]);
+    fb.scale.set(0.8, 0.4, 1.1);
+  }
 }
-// the eating table and its stools
+// open wooden shelves with glasses and jars, no cabinet doors
+for (const sy of [1.52, 1.90]) {
+  box(1.9, 0.07, 0.30, M.wood, [KIT.x - 0.10, sy, KIT.z - 0.22], 0.006);
+  for (const ex of [-0.90, 0.90]) box(0.05, 0.26, 0.22, M.wood, [KIT.x - 0.10 + ex, sy - 0.15, KIT.z - 0.24], 0.006);
+}
+for (let i = 0; i < 6; i++)
+  add(new THREE.CylinderGeometry(0.040, 0.034, 0.115, 14), M.glass, [KIT.x - 0.88 + i * 0.29, 1.62, KIT.z - 0.22]);
+for (let i = 0; i < 3; i++)
+  add(new THREE.CylinderGeometry(0.055, 0.055, 0.14, 14), paint({color: '#d8cfb8', roughness: 0.7}), [KIT.x - 0.62 + i * 0.34, 1.99, KIT.z - 0.22]);
+// the eating table with its chairs, the plate of cut fruit, the glass, the pill bottle
 box(1.40, 0.07, 0.80, M.wood, [TAB.x, TAB.top - 0.035, TAB.z], 0.012);
 for (const sx of [-1, 1]) for (const sz of [-1, 1])
   box(0.07, TAB.top - 0.07, 0.07, M.wood, [TAB.x + sx * 0.60, (TAB.top - 0.07) / 2, TAB.z + sz * 0.32], 0.006);
 contact(TAB.x, 0.008, TAB.z, 0.78, 0.46, 0.35);
-for (const [sx, sz] of [[-0.85, 0.0], [0.85, 0.0], [0.0, 0.75]])
-  { box(0.34, 0.06, 0.30, M.wood, [TAB.x + sx, 0.40, TAB.z + sz], 0.01);
-    for (const dx2 of [-1, 1]) for (const dz2 of [-1, 1]) box(0.05, 0.37, 0.05, M.wood, [TAB.x + sx + dx2 * 0.13, 0.185, TAB.z + sz + dz2 * 0.11], 0.006); }
-// on the table: a plate of cut sirsak, a glass, the pill bottle
-const PLATE = {x: TAB.x - 0.28, z: TAB.z - 0.06};
-add(new THREE.CylinderGeometry(0.16, 0.16, 0.02, 22), M.cream, [PLATE.x, TAB.top + 0.012, PLATE.z]);
-for (let i = 0; i < 4; i++)
-  add(new THREE.SphereGeometry(0.045, 10, 8), paint({color: '#f2f0e2', roughness: 0.85}),
-    [PLATE.x + (rnd() - 0.5) * 0.16, TAB.top + 0.045, PLATE.z + (rnd() - 0.5) * 0.14], [rnd(), rnd(), rnd()]);
-const TGLASS = {x: TAB.x + 0.34, z: TAB.z + 0.10};
+for (const [sx, sz] of [[-0.88, -0.10], [0.88, -0.10]]) {
+  box(0.36, 0.06, 0.32, M.wood, [TAB.x + sx, 0.42, TAB.z + sz], 0.01);
+  for (const dx2 of [-1, 1]) for (const dz2 of [-1, 1]) box(0.05, 0.39, 0.05, M.wood, [TAB.x + sx + dx2 * 0.14, 0.195, TAB.z + sz + dz2 * 0.12], 0.006);
+}
+const PLATE = {x: TAB.x - 0.26, z: TAB.z - 0.04};
+add(new THREE.CylinderGeometry(0.15, 0.15, 0.018, 22), M.cream, [PLATE.x, TAB.top + 0.012, PLATE.z]);
+for (let i = 0; i < 5; i++) {
+  const pc = add(new THREE.SphereGeometry(0.038, 10, 8), paint({color: '#f4f2e6', roughness: 0.85}),
+    [PLATE.x + (rnd() - 0.5) * 0.16, TAB.top + 0.040, PLATE.z + (rnd() - 0.5) * 0.13], [rnd(), rnd(), rnd()]);
+  pc.scale.set(1, 0.8, 1);
+}
+for (let i = 0; i < 3; i++) {
+  const sd = add(new THREE.SphereGeometry(0.011, 10, 8), seedMat,
+    [PLATE.x + (rnd() - 0.5) * 0.20, TAB.top + 0.055, PLATE.z + (rnd() - 0.5) * 0.16], [1.4, rnd() * 3, 0.2]);
+  sd.scale.set(0.75, 0.34, 1.35);
+}
+const TGLASS = {x: TAB.x + 0.36, z: TAB.z + 0.08};
 add(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 18), M.glass, [TGLASS.x, TAB.top + 0.075, TGLASS.z]);
-const PILL = {x: TAB.x + 0.10, z: TAB.z + 0.24};
+const PILL = {x: TAB.x + 0.12, z: TAB.z + 0.22};
 add(new THREE.CylinderGeometry(0.045, 0.045, 0.13, 16), paint({color: '#e8e2d2', roughness: 0.6}), [PILL.x, TAB.top + 0.075, PILL.z]);
 add(new THREE.CylinderGeometry(0.048, 0.048, 0.025, 16), M.navy, [PILL.x, TAB.top + 0.152, PILL.z]);
 box(0.13, 0.09, 0.02, M.cream, [PILL.x, TAB.top + 0.075, PILL.z + 0.047], 0.003);
-// a cloth, a cutting board, and a basket of leaves on the floor
-box(0.60, 0.02, 0.34, paint({color: '#b8493a', roughness: 0.9}), [KIT.x + 0.95, KIT.top + 0.05, KIT.z + 0.05], 0.006);
-for (let i = 0; i < 10; i++) {
-  const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
-    [DX - 1.85 + (rnd() - 0.5) * 0.22, 0.16 + rnd() * 0.05, -1.35 + (rnd() - 0.5) * 0.22],
-    [1.57 + (rnd() - 0.5) * 0.5, rnd() * 3, 0]);
-  m.scale.set(0.30, 0.30, 0.30);
-}
-add(new THREE.CylinderGeometry(0.20, 0.17, 0.20, 18, 1, true), M.basket, [DX - 1.85, 0.10, -1.35]);
+// a rattan basket of leaves, a mat, and a plastic chair
+const DBASKET = {x: DX - 2.05, z: -1.30};
+add(new THREE.CylinderGeometry(0.21, 0.18, 0.22, 18, 1, true), M.basket, [DBASKET.x, 0.11, DBASKET.z]);
+add(new THREE.TorusGeometry(0.21, 0.014, 8, 20), M.basket, [DBASKET.x, 0.22, DBASKET.z], [Math.PI / 2, 0, 0]);
+leafFan(DBASKET.x, 0.20, DBASKET.z, 6, 0.30, 1.0);
+box(0.90, 0.02, 0.55, paint({color: '#8a6f4a', roughness: 0.95}), [DX - 2.35, 0.012, -0.55], 0.006);
+box(0.36, 0.04, 0.36, paint({color: '#cfd6d8', roughness: 0.6}), [DX + 2.05, 0.44, 0.30], 0.03);
+for (const dx2 of [-1, 1]) for (const dz2 of [-1, 1]) box(0.04, 0.44, 0.04, paint({color: '#cfd6d8', roughness: 0.6}), [DX + 2.05 + dx2 * 0.14, 0.22, 0.30 + dz2 * 0.14], 0.02);
+box(0.36, 0.34, 0.04, paint({color: '#cfd6d8', roughness: 0.6}), [DX + 2.05, 0.62, 0.12], 0.03);
 
 // ---------------------------------------------------------------- light rigs
 const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra = []) => {
@@ -408,16 +479,16 @@ const LOOK = {
   yati:  {seed: 83, hat: false, hair: '#33251c', top: '#4a6f7a', topShade: '#365560', apron: null, buttons: false, zip: false, collar: null, holding: 'none'},
   hasan: {seed: 97, hat: false, hair: '#5b5b5b', top: '#7d6f8f', topShade: '#5d5270', apron: null, buttons: true, zip: false, collar: null, holding: 'none'},
   bagas: {seed: 109, hat: false, hair: '#241a14', top: '#3a5a8c', topShade: '#2a4269', apron: '#e6d3ad', buttons: false, zip: false, collar: null, holding: 'none'},
-  ratna: {seed: 131, hat: false, hair: '#2b1f18', top: '#f2efe6', topShade: '#d9d4c6', apron: null, buttons: false, zip: false, collar: null, holding: 'none'},
+  ratna: {seed: 131, hat: false, hair: '#4a3a2c', top: '#f2efe6', topShade: '#d9d4c6', apron: null, buttons: false, zip: false, collar: null, holding: 'none'},
 };
 const DECO = {
   sari:  {skin: '#e8b98c', bun: '#3a2a20', glasses: true},
   yati:  {skin: '#d9a878', bun: '#33251c'},
   hasan: {skin: '#c99a6e'},
   bagas: {skin: '#d9a878', cap: '#2f6fb0'},
-  ratna: {skin: '#e0b48c', bun: '#2b1f18', glasses: true},
+  ratna: {skin: '#e0b48c'},
 };
-const HEIGHT = {sari: 2.92, yati: 2.74, hasan: 2.80, bagas: 2.76, ratna: 2.82};
+const HEIGHT = {sari: 2.92, yati: 2.74, hasan: 2.84, bagas: 2.76, ratna: 2.64};   // every one a different height, one pair of glasses in the cast
 const WHO = {}, FEET = {};
 const faceCache = new Map();
 const faceTex = (who, face) => {
@@ -462,14 +533,16 @@ const clearStage = () => { for (const k of Object.keys(WHO)) { WHO[k].visible = 
 
 // ---------------------------------------------------------------- cameras
 const drift = (t, a) => Math.sin(t * a) * 0.005;
+let lastLook = [0, 1, 0];
 const cam = (pos, look, t = 0, a = 1.8) => {
   camera.position.set(pos[0], pos[1] + drift(t, a), pos[2]);
   camera.lookAt(look[0], look[1], look[2]);
+  lastLook = look;
 };
 const CAM = {
   wide(k, t) { cam(mix([0.10, 1.58, 4.10], [0.05, 1.56, 3.82], smooth(k)), [-0.20, 1.14, -0.90], t, 1.6); },
   counter(k, t) { cam(mix([0.58, 1.26, 0.86], [0.56, 1.25, 0.70], smooth(k)), [-0.10, 0.94, -0.74], t, 1.9); },
-  shelf(k, t) { cam(mix([0.10, 1.52, -0.05], [0.10, 1.51, -0.18], smooth(k)), [0.15, 1.50, -2.25], t, 1.9); },
+  shelf(k, t) { cam(mix([0.14, 1.14, 0.36], [0.12, 1.13, 0.24], smooth(k)), [-0.05, 0.99, -0.80], t, 1.9); },
   sachets(k, t) { cam(mix([0.32, 1.30, -0.42], [0.32, 1.29, -0.55], smooth(k)), [0.34, 1.22, -2.00], t, 2.0); },
   basket(k, t) { cam(mix([-0.44, 1.22, 0.52], [-0.46, 1.21, 0.40], smooth(k)), [-0.62, 0.94, -0.80], t, 2.0); },
   handover(k, t) { cam(mix([0.20, 1.50, 3.35], [0.15, 1.49, 3.10], smooth(k)), [-0.10, 1.04, -0.95], t, 1.8); },
@@ -477,14 +550,14 @@ const CAM = {
   jar(k, t) { cam(mix([0.74, 1.02, -0.16], [0.74, 1.01, -0.24], smooth(k)), [0.56, 0.94, -0.84], t, 2.0); },
   money(k, t) { cam(mix([0.16, 1.34, 1.34], [0.14, 1.33, 1.18], smooth(k)), [-0.14, 1.02, -0.80], t, 1.9); },
   // dapur
-  pot(k, t) { cam(mix([KIT.x + 0.45, 1.34, KIT.z + 1.15], [KIT.x + 0.42, 1.33, KIT.z + 1.02], smooth(k)), [POT.x, 1.20, POT.z], t, 1.9); },
-  sip(k, t) { cam(mix([DX - 0.30, 1.52, 1.45], [DX - 0.34, 1.51, 1.26], smooth(k)), [DX - 0.62, 1.28, -0.55], t, 1.8); },
-  dregs(k, t) { cam(mix([GLASS.x + 0.30, 1.14, KIT.z + 1.05], [GLASS.x + 0.28, 1.13, KIT.z + 0.92], smooth(k)), [GLASS.x, KIT.top + 0.07, GLASS.z], t, 2.0); },
-  seeds(k, t) { cam(mix([KIT.x + 1.00, 1.12, KIT.z + 1.00], [KIT.x + 0.98, 1.11, KIT.z + 0.88], smooth(k)), [KIT.x + 0.66, KIT.top + 0.03, KIT.z + 0.18], t, 2.0); },
-  pills(k, t) { cam(mix([TAB.x + 0.18, 1.12, TAB.z + 1.05], [TAB.x + 0.18, 1.11, TAB.z + 0.92], smooth(k)), [TAB.x + 0.18, TAB.top + 0.08, TAB.z + 0.16], t, 2.0); },
-  family(k, t) { cam(mix([TAB.x + 0.05, 1.58, TAB.z + 3.30], [TAB.x + 0.05, 1.56, TAB.z + 3.02], smooth(k)), [TAB.x, 1.16, TAB.z - 0.10], t, 1.7); },
-  plate(k, t) { cam(mix([PLATE.x + 0.06, 1.10, PLATE.z + 0.80], [PLATE.x + 0.06, 1.09, PLATE.z + 0.68], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 2.0); },
-  endPull(k, t) { cam(mix([PLATE.x - 0.45, 1.06, PLATE.z + 0.80], [PLATE.x - 0.45, 1.24, PLATE.z + 1.90], smooth(k)), [PLATE.x, TAB.top + 0.06, PLATE.z], t, 1.9); },
+  pot(k, t) { cam(mix([DX + 0.55, 1.58, 2.60], [DX + 0.50, 1.57, 2.34], smooth(k)), [DX - 0.50, 1.20, -0.55], t, 1.8); },
+  sip(k, t) { cam(mix([DX + 0.30, 1.50, 2.15], [DX + 0.26, 1.49, 1.92], smooth(k)), [DX - 0.55, 1.26, -0.55], t, 1.8); },
+  dregs(k, t) { cam(mix([GLASS.x + 0.06, 1.02, GLASS.z + 0.30], [GLASS.x + 0.06, 1.01, GLASS.z + 0.22], smooth(k)), [GLASS.x, KIT.top + 0.07, GLASS.z], t, 2.0); },
+  seeds(k, t) { cam(mix([SEEDPLATE.x + 0.05, 1.02, SEEDPLATE.z + 0.40], [SEEDPLATE.x + 0.05, 1.01, SEEDPLATE.z + 0.31], smooth(k)), [SEEDPLATE.x, KIT.top + 0.04, SEEDPLATE.z], t, 2.0); },
+  pills(k, t) { cam(mix([TAB.x + 0.24, 1.02, TAB.z + 0.64], [TAB.x + 0.24, 1.01, TAB.z + 0.54], smooth(k)), [TAB.x + 0.24, TAB.top + 0.09, TAB.z + 0.16], t, 2.0); },
+  family(k, t) { cam(mix([TAB.x, 1.60, TAB.z + 3.20], [TAB.x, 1.58, TAB.z + 2.96], smooth(k)), [TAB.x, 1.14, TAB.z - 0.30], t, 1.7); },
+  plate(k, t) { cam(mix([PLATE.x + 0.05, 1.00, PLATE.z + 0.46], [PLATE.x + 0.05, 0.99, PLATE.z + 0.36], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 2.0); },
+  endPull(k, t) { cam(mix([PLATE.x - 0.34, 0.98, PLATE.z + 0.48], [PLATE.x - 0.34, 1.16, PLATE.z + 1.70], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 1.9); },
   exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
 
@@ -547,9 +620,9 @@ stage.D3 = (t, k) => { useSet('dapur'); clearStage(); CAM.dregs(k, t); };
 stage.D4 = (t, k) => { useSet('dapur'); clearStage(); CAM.seeds(k, t); };
 stage.D5 = (t, k) => { useSet('dapur'); clearStage(); CAM.pills(k, t); };
 stage.D6 = (t, k) => { useSet('dapur'); clearStage();
-  person('hasan', TAB.x - 0.92, TAB.z - 0.52, 'smirk', {lean: 2, tilt: 2});
-  person('yati', TAB.x + 0.92, TAB.z - 0.52, 'smirk', {lean: -2, tilt: 2});
-  person('sari', TAB.x + 0.10, TAB.z + 0.95, 'smirk', {lean: 2, tilt: 2});
+  person('hasan', TAB.x - 0.82, TAB.z - 0.30, 'smirk', {lean: 2, tilt: 2});
+  person('sari', TAB.x + 0.02, TAB.z - 0.30, 'smirk', {lean: 1, tilt: 2});
+  person('yati', TAB.x + 0.86, TAB.z - 0.30, 'smirk', {lean: -2, tilt: 2});
   CAM.family(k, t); };
 stage.D7 = (t, k) => { useSet('dapur'); clearStage(); CAM.plate(k, t); };
 stage.D8 = (t, k) => { useSet('dapur'); clearStage(); CAM.endPull(k, t); };
@@ -589,6 +662,7 @@ const SHOTS = SHOT_AT.map(([key, from, to]) => ({
   from, to,
   zoom: {start: 1.03, punches: [[from, 0.06]]},
   camera(t, k) { run(key, t, k); },
+  focusOn() { return lastLook; },
 }));
 
 L.play({fade: 0, seconds: SECONDS, fps: 24, shots: SHOTS, captions: [], world: () => {}});
