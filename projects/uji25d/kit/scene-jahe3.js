@@ -408,10 +408,10 @@ const CAM = {
     camera.lookAt(GX + 0.04, 1.10, 0.44); camera.position.y += drift(t, a * 2.2) * 0.4; },
   hand(k, t = 0, a = 1) { camera.position.set(...mix([0.80, 1.46, 4.45], [0.84, 1.45, 4.28], smooth(k)));
     camera.lookAt(0.80, 1.06, 1.05); camera.position.y += drift(t, a * 2.1) * 0.4; },
-  sit(k, t = 0, a = 1) { camera.position.set(...mix([-1.32, 1.24, 2.35], [-1.26, 1.23, 2.18], smooth(k)));
-    camera.lookAt(-2.40, 0.82, 0.92); camera.position.y += drift(t, a * 1.9) * 0.4; },
-  organ(k, t = 0, a = 1) { camera.position.set(...mix([0.92, 1.44, 1.62], [0.96, 1.43, 1.48], smooth(k)));
-    camera.lookAt(1.10, 1.36, 0.16); camera.position.y += drift(t, a * 2.2) * 0.3; },
+  sit(k, t = 0, a = 1) { camera.position.set(...mix([0.24, 1.28, 3.30], [0.18, 1.27, 3.14], smooth(k)));
+    camera.lookAt(0.06, 1.12, 0.42); camera.position.y += drift(t, a * 1.9) * 0.4; },
+  organ(k, t = 0, a = 1) { camera.position.set(...mix([1.18, 1.42, 1.78], [1.18, 1.41, 1.62], smooth(k)));
+    camera.lookAt(1.15, 1.42, 0.15); camera.position.y += drift(t, a * 2.2) * 0.3; },
   stall(k, t = 0, a = 1) { camera.position.set(...mix([-0.30, 1.28, 2.18], [-0.24, 1.27, 2.04], smooth(k)));
     camera.lookAt(-0.55, 1.06, 0.34); camera.position.y += drift(t, a * 2.0) * 0.4; },
   seller(k, t = 0, a = 1) { camera.position.set(...mix([-0.14, 1.36, 1.92], [-0.08, 1.35, 1.78], smooth(k)));
@@ -420,8 +420,8 @@ const CAM = {
     camera.lookAt(1.05, 1.00, 0.12); camera.position.x += drift(t, a * 1.9) * 0.5; },
   ask(k, t = 0, a = 1) { camera.position.set(...mix([1.30, 1.28, 2.45], [1.34, 1.27, 2.30], smooth(k)));
     camera.lookAt(1.35, 1.02, -0.28); camera.position.y += drift(t, a * 1.9) * 0.4; },
-  bukti(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.95, 1.16, 1.55], [GX + 0.98, 1.15, 1.42], smooth(k)));
-    camera.lookAt(GX + 0.30, 1.06, GZ + 0.16); camera.position.y += drift(t, a * 2.0) * 0.3; },
+  bukti(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.42, 1.24, 1.05], [GX + 0.44, 1.23, 0.92], smooth(k)));
+    camera.lookAt(GX + 0.30, 1.07, GZ + 0.16); camera.position.y += drift(t, a * 2.0) * 0.3; },
 };
 
 // ---------- staging helpers ----------
@@ -599,7 +599,7 @@ L.play({
     {from: 42.16, to: 44.17, zoom: {start: 1.03, punches: [[42.16, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.0); stage({fS: 'smirk', bukti: true}); }},
     {from: 44.17, to: 46.18, zoom: {start: 1.03, punches: [[44.17, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.bukti(k, t, 1.2); stage({sari: false, fS: 'tired', bukti: true}); }},
+     camera(t, k) { CAM.bukti(k, t, 1.2); stage({sari: false, lastri: false, fS: 'tired', bukti: true}); }},
     {from: 46.18, to: 48.19, zoom: {start: 1.03, punches: [[46.18, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.4); stage({fS: 'shock'}); }},
     {from: 48.19, to: 50.19, zoom: {start: 1.03, punches: [[48.19, 0.08]]}, focusOn: () => sari.position.toArray(),
