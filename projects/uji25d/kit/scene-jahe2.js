@@ -102,8 +102,8 @@ box(0.58, 0.29, 0.03, M.poster, [-1.55, 2.55, -5.08], 0.012);    // the channel 
 
 // the gerobak: counter with a painted front, awning over it, posts
 const GX = -0.95, GZ = -0.45, TOP = 0.95;
-box(2.0, 0.10, 0.70, M.wood, [GX, TOP - 0.05, GZ], 0.014);
-box(1.9, 0.82, 0.62, M.wood, [GX, (TOP - 0.10) / 2, GZ], 0.012);
+box(1.66, 0.10, 0.70, M.wood, [GX, TOP - 0.05, GZ], 0.014);
+box(1.56, 0.82, 0.62, M.wood, [GX, (TOP - 0.10) / 2, GZ], 0.012);
 box(2.1, 0.06, 1.5, M.cloth, [GX, 3.18, GZ + 0.25], 0.008, [-0.1, 0, 0]);
 box(0.07, 2.5, 0.07, M.wood, [GX - 1.38, 1.25, GZ + 0.85], 0.006);
 // jamu bottles on the counter
