@@ -369,7 +369,7 @@ L.play({
        sari.visible = false; rina.visible = false;
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1043, 1170]}));
        glass.scale.set(1.3, 1.3, 1.3);
-       glass.position.set(0.560 + 0.02 * p, 0.925 + 0.02 * p, 1.14 + 0.04 * p);
+       glass.position.set(0.885 + 0.02 * p, 0.905 + 0.02 * p, 1.14 + 0.04 * p);
 }},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1);
