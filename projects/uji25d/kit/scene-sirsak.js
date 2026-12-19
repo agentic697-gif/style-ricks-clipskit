@@ -30,16 +30,16 @@ const barkTex = tex(256, 512, (g, w, h) => {
 }, [2, 1]);
 
 const leafBlobTex = tex(256, 256, (g, w, h) => {
-  g.fillStyle = '#3f7a3a'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 90; i++) {
-    const x = rnd() * w, y = rnd() * h, r = 14 + rnd() * 30;
-    g.fillStyle = ['#4c8c42', '#356b32', '#59a04c', '#2c5c2b'][i % 4];
-    g.beginPath(); g.ellipse(x, y, r, r * 0.55, rnd() * 3, 0, 7); g.fill();
+  g.fillStyle = '#4a7d3d'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 120; i++) {
+    const x = rnd() * w, y = rnd() * h, r = 11 + rnd() * 15, a = rnd() * 3.14;
+    g.save(); g.translate(x, y); g.rotate(a);
+    g.fillStyle = ['#548b45', '#436f37', '#5f9a4e'][i % 3];
+    g.beginPath(); g.ellipse(0, 0, r, r * 0.42, 0, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(38,66,32,0.55)'; g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(-r * 0.9, 0); g.lineTo(r * 0.9, 0); g.stroke();
+    g.restore();
   }
-  g.strokeStyle = '#2a4d28'; g.lineWidth = 3; g.globalAlpha = 0.5;
-  for (let i = 0; i < 40; i++) { const x = rnd() * w, y = rnd() * h;
-    g.beginPath(); g.moveTo(x, y); g.lineTo(x + 10 - rnd() * 20, y + 12 + rnd() * 14); g.stroke(); }
-  g.globalAlpha = 1;
 }, [2, 2]);
 
 const fruitTex = tex(256, 256, (g, w, h) => {
@@ -133,22 +133,22 @@ for (let i = 0; i < 11; i++) {                                                  
 }
 for (const y of [0.55, 1.10]) add(new THREE.CylinderGeometry(0.035, 0.035, 4.2, 10), M.bamboo, [0.35, y, -3.46], [0, 0, Math.PI / 2]);
 
-add(new THREE.CylinderGeometry(0.15, 0.24, 2.6, 14), M.bark, [TX, 1.3, TZ]);                 // trunk
+add(new THREE.CylinderGeometry(0.15, 0.26, 2.2, 14), M.bark, [TX, 1.1, TZ]);                 // trunk
 for (const [dx, dy, dz, len, rot] of [[0.55, 0.75, 0.15, 1.15, [0, 0, -0.95]],
                                       [-0.5, 0.6, 0.2, 1.0, [0, 0, 0.95]],
                                       [0.15, 0.7, -0.45, 1.0, [0.8, 0, 0.1]]])
-  add(new THREE.CylinderGeometry(0.055, 0.10, len, 10), M.bark, [TX + dx * 0.5, 2.35 + dy * 0.4, TZ + dz * 0.5], rot);
+  add(new THREE.CylinderGeometry(0.055, 0.10, len, 10), M.bark, [TX + dx * 0.5, 1.95 + dy * 0.4, TZ + dz * 0.5], rot);
 
-for (const [x, y, z, r] of [[TX + 0.55, 2.95, TZ + 0.1, 0.78], [TX - 0.55, 2.85, TZ + 0.25, 0.70],
-                            [TX + 0.05, 3.25, TZ - 0.35, 0.82], [TX + 0.95, 2.55, TZ - 0.15, 0.58],
-                            [TX - 0.95, 2.50, TZ - 0.05, 0.54], [TX + 0.25, 2.60, TZ + 0.65, 0.60],
-                            [TX - 0.15, 3.55, TZ + 0.15, 0.52]]) {
+for (const [x, y, z, r] of [[TX + 0.55, 2.42, TZ + 0.10, 0.62], [TX - 0.55, 2.34, TZ + 0.25, 0.56],
+                            [TX + 0.05, 2.68, TZ - 0.35, 0.66], [TX + 0.95, 2.10, TZ - 0.15, 0.46],
+                            [TX - 0.95, 2.06, TZ - 0.05, 0.44], [TX + 0.25, 2.14, TZ + 0.62, 0.48],
+                            [TX - 0.15, 2.92, TZ + 0.15, 0.42]]) {
   const c = add(new THREE.IcosahedronGeometry(r, 2), M.leaf, [x, y, z], [rnd(), rnd() * 3, rnd()]);
   c.scale.set(1, 0.78, 1);
 }
 const branchFruit = [];                                                                      // fruit hanging on the tree
-for (const [x, y, z, s] of [[TX + 0.62, 2.20, TZ + 0.18, 0.115], [TX - 0.30, 2.05, TZ + 0.42, 0.105],
-                            [TX + 0.05, 1.95, TZ - 0.42, 0.10]]) {
+for (const [x, y, z, s] of [[TX + 0.62, 1.78, TZ + 0.18, 0.135], [TX - 0.30, 1.66, TZ + 0.42, 0.125],
+                            [TX + 0.05, 1.58, TZ - 0.42, 0.115]]) {
   const f = add(new THREE.IcosahedronGeometry(1, 1), M.fruit, [x, y, z], [rnd(), rnd(), rnd()]);
   f.scale.set(s, s * 1.35, s); branchFruit.push(f);
   add(new THREE.CylinderGeometry(0.008, 0.008, 0.14, 6), M.bark, [x, y + s * 1.4, z]);
@@ -193,7 +193,7 @@ for (let i = 0; i < 16; i++) {                                                  
 
 // the fruit Sari holds, and the glass she carries: props that follow the pose
 const heldFruit = add(new THREE.IcosahedronGeometry(1, 1), M.fruit, [0, -9, 0], [0.3, 0.6, 0.1]);
-heldFruit.scale.set(0.125, 0.165, 0.125); heldFruit.visible = false;
+heldFruit.scale.set(0.145, 0.185, 0.145); heldFruit.visible = false;
 
 // ---------------------------------------------------------------- light rigs (one per set; only the active set's is on)
 const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra = []) => {
@@ -208,11 +208,11 @@ const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra 
   return {hemi, sun, fills};
 };
 const RIGS = {
-  halaman: rig([TX + 3.4, 4.2, 3.2], [TX, 1.2, TZ], '#ffe0b0', '#fff3d8', '#7d6a4c', 0.85, 1.35,
-    [['#ffd9a0', 1.4, [TBL.x - 0.6, 1.9, 1.4], 5.0]]),
+  halaman: rig([TX + 3.4, 4.6, 3.6], [TX, 1.2, TZ], '#ffe6bd', '#fff6e2', '#6d5a3c', 1.00, 1.85,
+    [['#ffd9a0', 1.6, [TBL.x - 0.4, 2.1, 1.6], 6.0], ['#cfe3ff', 0.5, [TX - 1.2, 1.6, -0.6], 4.0]]),
 };
 const MOOD = {
-  halaman: {sky: '#c9d3c6', fog: '#cdd6c8', density: 0.016},
+  halaman: {sky: '#aec3c4', fog: '#c3cfc4', density: 0.012},
 };
 const useSet = (name) => {
   for (const k of Object.keys(RIGS)) {
@@ -286,7 +286,7 @@ const DECO = {
   bagas: {skin: '#d9a878', cap: '#2f6fb0'},
   ratna: {skin: '#e0b48c', bun: '#2b1f18', glasses: true},
 };
-const HEIGHT = {sari: 1.98, yati: 1.86, hasan: 1.90, bagas: 1.90, ratna: 1.92};
+const HEIGHT = {sari: 2.92, yati: 2.74, hasan: 2.80, bagas: 2.76, ratna: 2.82};   // plane height: the drawn figure is 68% of it
 const WHO = {}, FEET = {};
 const faceCache = new Map();
 const faceTex = (who, face) => {
@@ -313,7 +313,7 @@ const person = (who, x, z, face = 'smirk', pose = null) => {
   }
   const m = WHO[who];
   m.visible = true;
-  m.position.set(x, HEIGHT[who] * 2100 / 2000 / 2, z);
+  m.position.set(x, HEIGHT[who] / 2, z);
   if (pose) { m.userData.looks.face = face; L.act(m, pose); paintDeco(m, DECO[who]); }
   else setTex(m, faceTex(who, face));
   FEET[who].position.set(x, 0.008, z); FEET[who].visible = true;
@@ -331,13 +331,13 @@ const cam = (pos, look, t = 0, a = 1.8) => {
   camera.lookAt(look[0], look[1], look[2]);
 };
 const CAM = {
-  yardWide(k, t) { cam(mix([0.45, 1.60, 4.55], [0.40, 1.58, 4.28], smooth(k)), [0.10, 1.28, -0.60], t, 1.6); },
-  yatiPick(k, t) { cam(mix([0.15, 1.55, 2.75], [0.10, 1.53, 2.55], smooth(k)), [TX + 0.45, 1.48, TZ + 0.30], t, 1.7); },
-  pickInsert(k, t) { cam(mix([-0.55, 1.70, 1.35], [-0.58, 1.68, 1.20], smooth(k)), [TX + 0.45, 1.95, TZ + 0.15], t, 2.0); },
-  countInsert(k, t) { cam(mix([1.15, 1.28, 1.45], [1.15, 1.27, 1.32], smooth(k)), [1.05, 0.80, 0.05], t, 2.0); },
-  fruitInsert(k, t) { cam(mix([-0.35, 1.95, 1.30], [-0.38, 1.93, 1.18], smooth(k)), [TX + 0.62, 2.20, TZ + 0.18], t, 2.0); },
-  bagasPick(k, t) { cam(mix([0.35, 1.62, 2.45], [0.30, 1.60, 2.28], smooth(k)), [TX + 0.55, 1.75, TZ + 0.10], t, 1.8); },
-  sariHold(k, t) { cam(mix([1.15, 1.42, 2.45], [1.12, 1.41, 2.26], smooth(k)), [1.15, 1.36, 0.50], t, 1.9); },
+  yardWide(k, t) { cam(mix([0.60, 1.70, 5.60], [0.55, 1.68, 5.30], smooth(k)), [0.10, 1.15, 0.30], t, 1.6); },
+  yatiPick(k, t) { cam(mix([0.15, 1.66, 3.30], [0.10, 1.64, 3.06], smooth(k)), [TX + 0.55, 1.45, TZ + 0.55], t, 1.7); },
+  pickInsert(k, t) { cam(mix([-0.10, 1.86, -0.42], [-0.13, 1.85, -0.50], smooth(k)), [TX + 0.55, 1.80, TZ + 0.20], t, 2.0); },
+  countInsert(k, t) { cam(mix([1.15, 1.12, 0.86], [1.15, 1.11, 0.78], smooth(k)), [1.02, 0.76, -0.02], t, 2.0); },
+  fruitInsert(k, t) { cam(mix([-0.36, 1.82, -0.52], [-0.38, 1.81, -0.60], smooth(k)), [TX + 0.62, 1.78, TZ + 0.18], t, 2.0); },
+  bagasPick(k, t) { cam(mix([0.42, 1.66, 3.10], [0.38, 1.64, 2.88], smooth(k)), [TX + 0.60, 1.55, TZ + 0.40], t, 1.8); },
+  sariHold(k, t) { cam(mix([1.42, 1.64, 4.02], [1.38, 1.63, 3.78], smooth(k)), [1.15, 1.42, 0.62], t, 1.9); },
 };
 
 // ---------------------------------------------------------------- the 40 shots, retimed to the 105.76 s VO
@@ -389,18 +389,18 @@ const stage = {};
 const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet('halaman'); clearStage(); CAM.yardWide(k, t); } };
 
 stage.A1 = (t, k) => { useSet('halaman'); clearStage();
-  person('yati', TX + 0.72, TZ + 1.05, 'smirk', {lean: 3, tilt: 3, reach: [TX + 0.58, 2.06, TZ + 0.30]});
+  person('yati', TX + 0.72, TZ + 1.05, 'smirk', {lean: 4, tilt: 4, reach: [TX + 0.58, 1.86, TZ + 0.26]});
   CAM.yatiPick(k, t); };
 stage.A2 = (t, k) => { useSet('halaman'); clearStage();
-  person('yati', TX + 0.72, TZ + 1.05, 'smirk', {lean: 3, tilt: 3, reach: [TX + 0.58, 2.06, TZ + 0.30]});
+  person('yati', TX + 0.72, TZ + 1.05, 'smirk', {lean: 4, tilt: 4, reach: [TX + 0.58, 1.86, TZ + 0.26]});
   CAM.pickInsert(k, t); };
 stage.A4 = (t, k) => { useSet('halaman'); clearStage(); CAM.fruitInsert(k, t); };
 stage.A5 = (t, k) => { useSet('halaman'); clearStage();
-  person('bagas', TX + 1.02, TZ + 1.00, 'smirk', {lean: 2, tilt: 2, reach: [TX + 0.62, 2.20, TZ + 0.18]});
+  person('bagas', TX + 1.02, TZ + 1.00, 'smirk', {lean: 2, tilt: 2, reach: [TX + 0.62, 1.78, TZ + 0.18]});
   CAM.bagasPick(k, t); };
 stage.A6 = (t, k) => { useSet('halaman'); clearStage();
-  person('sari', 1.15, 0.62, 'smirk', {lean: 2, tilt: 2, reach: [1.12, 1.22, 0.42]});
-  heldFruit.position.set(1.12, 1.20, 0.40); heldFruit.visible = true;
+  person('sari', 1.15, 0.62, 'smirk', {lean: 2, tilt: 2, reach: [1.10, 1.34, 0.42]});
+  heldFruit.position.set(1.10, 1.32, 0.40); heldFruit.visible = true;
   CAM.sariHold(k, t); };
 stage.A7 = (t, k) => { useSet('halaman'); clearStage();
   person('sari', 1.05, 0.70, 'smirk', {lean: 2, tilt: 2});
