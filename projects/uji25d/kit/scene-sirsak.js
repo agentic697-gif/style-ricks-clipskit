@@ -458,7 +458,7 @@ box(0.10, 2.10, 0.10, M.wood, [KX + 2.36, 1.05, 1.70], 0.01);
 box(0.10, 0.12, 1.70, M.wood, [KX + 2.36, 2.10, 0.90], 0.01);
 add(new THREE.CylinderGeometry(0.15, 0.15, 0.04, 24), paint({color: '#f4efe2', roughness: 0.6}), [KX + 0.70, 2.28, -2.06], [Math.PI / 2, 0, 0]);
 add(new THREE.CylinderGeometry(0.012, 0.012, 0.14, 8), paint({color: '#2b2b2b', roughness: 0.7}), [KX + 0.70, 2.33, -2.04], [0, 0, 0.4]);
-const glassK = add(new THREE.CylinderGeometry(0.040, 0.034, 0.11, 16), M.glass, [BED.x + 0.24, 0.96, BED.z + 0.40]);
+const glassK = add(new THREE.CylinderGeometry(0.042, 0.036, 0.12, 16), M.glass, [BED.x + 0.30, 0.98, BED.z + 0.30]);
 glassK.visible = false;
 // ---------------------------------------------------------------- SET 4: klinik (x = 72)
 const CX = 72;
@@ -789,7 +789,7 @@ const CAM = {
   plate(k, t) { cam(mix([PLATE.x + 0.06, 1.08, PLATE.z + 0.66], [PLATE.x + 0.06, 1.07, PLATE.z + 0.54], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 2.0); },
   endPull(k, t) { cam(mix([PLATE.x - 0.30, 1.02, PLATE.z + 0.60], [DX + 2.35, 1.60, 2.10], smooth(k)), [DX - 1.10, 1.02, -1.45], t, 1.9); },
   // kamar
-  bedSide(k, t) { cam(mix([KX + 0.62, 1.54, 2.60], [KX + 0.58, 1.53, 2.34], smooth(k)), [KX - 0.05, 1.12, -0.62], t, 1.9); },
+  bedSide(k, t) { cam(mix([KX - 0.25, 1.50, 2.95], [KX - 0.28, 1.49, 2.68], smooth(k)), [KX - 0.60, 1.12, -0.58], t, 1.9); },
   doorTH(k, t) { cam(mix([KX + 0.06, 1.58, 4.05], [KX + 0.08, 1.57, 3.78], smooth(k)), [KX + 1.28, 1.36, 0.92], t, 1.9); },
   bedHold(k, t) { cam(mix([KX + 0.30, 1.46, 2.55], [KX + 0.28, 1.45, 2.30], smooth(k)), [KX - 0.02, 1.06, -0.58], t, 2.0); },
   calendar(k, t) { cam(mix([KX + 1.60, 1.64, -1.02], [KX + 1.60, 1.63, -1.12], smooth(k)), [KX + 1.60, 1.62, -2.06], t, 2.0); },
@@ -856,9 +856,9 @@ const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet
 // kamar shots
 stage.K1 = (t, k) => { useSet('kamar'); clearStage(); glassK.visible = false;
   // he takes the glass himself, held close to his chest: no arm crossing the frame
-  person('hasan', BED.x + 0.02, BED.z + 0.52, 'smirk', {lean: 3, tilt: 3, reachWorld: [BED.x + 0.24, 0.96, BED.z + 0.40]});
+  person('hasan', BED.x + 0.02, BED.z + 0.52, 'smirk', {lean: 3, tilt: 3, reachWorld: [BED.x + 0.30, 0.98, BED.z + 0.30]});
   WHO.hasan.position.y -= 0.26;
-  person('yati', BED.x + 0.78, BED.z + 0.92, 'smirk', {lean: -3, tilt: 4});
+  person('yati', BED.x - 0.78, BED.z + 0.42, 'smirk', {lean: 4, tilt: 4});
   glassK.visible = true;
   CAM.bedSide(k, t); };
 stage.K2 = (t, k) => { useSet('kamar'); clearStage(); glassK.visible = false;
