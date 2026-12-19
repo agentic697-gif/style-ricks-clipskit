@@ -133,10 +133,10 @@ const contact = (x, y, z, rx, rz = rx, op = 0.5) =>
 // ---------------------------------------------------------------- SET 1: warung jamu
 const COUNT = {x: 0, z: -0.85, top: 0.86, w: 2.5, d: 0.72};
 add(new THREE.PlaneGeometry(11, 11), M.floor, [0, 0, 0.4], [-Math.PI / 2, 0, 0], false);
-box(5.6, 2.9, 0.2, M.wall, [0, 1.45, -2.45], 0.01);                                   // back wall
+const warungBack = box(5.6, 2.9, 0.2, M.wall, [0, 1.45, -2.45], 0.01); warungBack.receiveShadow = false;   // plaster, no shadow banding
 box(5.6, 0.5, 0.16, M.wood, [0, 0.25, -2.40], 0.01);                                  // skirting
-box(0.2, 2.9, 3.2, M.wall, [-2.75, 1.45, -0.9], 0.01);                                // side wall
-box(0.2, 2.9, 3.2, M.wall, [2.75, 1.45, -0.9], 0.01);                                 // side wall
+const warungL = box(0.2, 2.9, 3.2, M.wall, [-2.75, 1.45, -0.9], 0.01); warungL.receiveShadow = false;
+const warungR = box(0.2, 2.9, 3.2, M.wall, [2.75, 1.45, -0.9], 0.01); warungR.receiveShadow = false;
 box(5.8, 0.12, 3.4, paint({color: '#c9bfa8', roughness: 0.95}), [0, 2.92, -0.9], 0.01); // ceiling
 
 // counter: front panel, top slab, and the goods on it
@@ -319,7 +319,7 @@ const GLASS = {x: KIT.x + 0.52, z: KIT.z + 0.24};
 add(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 18), M.glass, [GLASS.x, KIT.top + 0.07, GLASS.z]);
 add(new THREE.CylinderGeometry(0.040, 0.034, 0.085, 18), paint({color: '#4a3320', roughness: 0.35}), [GLASS.x, KIT.top + 0.05, GLASS.z]);
 const SEEDPLATE = {x: KIT.x + 0.95, z: KIT.z + 0.10};
-add(new THREE.CylinderGeometry(0.085, 0.085, 0.014, 22), M.cream, [SEEDPLATE.x, KIT.top + 0.02, SEEDPLATE.z]);
+add(new THREE.CylinderGeometry(0.105, 0.095, 0.020, 22), paint({color: '#f6f1e0', roughness: 0.75}), [SEEDPLATE.x, KIT.top + 0.025, SEEDPLATE.z]);
 // sirsak seeds: dark brown, flat, teardrop, about 1.5 cm, some with white fibre still on them
 const seedMat = paint({color: '#3a2416', roughness: 0.72});
 const fibreMat = paint({color: '#f2efe0', roughness: 0.9});
@@ -344,25 +344,31 @@ for (let i = 0; i < 6; i++)
 for (let i = 0; i < 3; i++)
   add(new THREE.CylinderGeometry(0.055, 0.055, 0.14, 14), paint({color: '#d8cfb8', roughness: 0.7}), [KIT.x - 0.62 + i * 0.34, 1.99, KIT.z - 0.22]);
 // the eating table with its chairs, the plate of cut fruit, the glass, the pill bottle
-box(1.40, 0.07, 0.80, M.wood, [TAB.x, TAB.top - 0.035, TAB.z], 0.012);
+box(1.90, 0.08, 0.95, M.wood, [TAB.x, TAB.top - 0.04, TAB.z], 0.014);
 for (const sx of [-1, 1]) for (const sz of [-1, 1])
-  box(0.07, TAB.top - 0.07, 0.07, M.wood, [TAB.x + sx * 0.60, (TAB.top - 0.07) / 2, TAB.z + sz * 0.32], 0.006);
-contact(TAB.x, 0.008, TAB.z, 0.78, 0.46, 0.35);
+  box(0.07, TAB.top - 0.08, 0.07, M.wood, [TAB.x + sx * 0.86, (TAB.top - 0.08) / 2, TAB.z + sz * 0.40], 0.006);
+contact(TAB.x, 0.008, TAB.z, 1.02, 0.56, 0.35);
 for (const [sx, sz] of [[-0.88, -0.10], [0.88, -0.10]]) {
   box(0.36, 0.06, 0.32, M.wood, [TAB.x + sx, 0.42, TAB.z + sz], 0.01);
   for (const dx2 of [-1, 1]) for (const dz2 of [-1, 1]) box(0.05, 0.39, 0.05, M.wood, [TAB.x + sx + dx2 * 0.14, 0.195, TAB.z + sz + dz2 * 0.12], 0.006);
 }
+for (const cx of [-0.72, 0.06, 0.82]) {
+  box(0.38, 0.05, 0.36, M.wood, [TAB.x + cx, 0.40, TAB.z - 0.62], 0.01);
+  box(0.38, 0.42, 0.05, M.wood, [TAB.x + cx, 0.62, TAB.z - 0.80], 0.01);
+  for (const dx2 of [-1, 1]) for (const dz2 of [-1, 1]) box(0.05, 0.40, 0.05, M.wood, [TAB.x + cx + dx2 * 0.15, 0.20, TAB.z - 0.62 + dz2 * 0.14], 0.006);
+}
 const PLATE = {x: TAB.x - 0.26, z: TAB.z - 0.04};
 add(new THREE.CylinderGeometry(0.15, 0.15, 0.018, 22), M.cream, [PLATE.x, TAB.top + 0.012, PLATE.z]);
-for (let i = 0; i < 5; i++) {
-  const pc = add(new THREE.SphereGeometry(0.038, 10, 8), paint({color: '#f4f2e6', roughness: 0.85}),
-    [PLATE.x + (rnd() - 0.5) * 0.16, TAB.top + 0.040, PLATE.z + (rnd() - 0.5) * 0.13], [rnd(), rnd(), rnd()]);
-  pc.scale.set(1, 0.8, 1);
-}
-for (let i = 0; i < 3; i++) {
-  const sd = add(new THREE.SphereGeometry(0.011, 10, 8), seedMat,
-    [PLATE.x + (rnd() - 0.5) * 0.20, TAB.top + 0.055, PLATE.z + (rnd() - 0.5) * 0.16], [1.4, rnd() * 3, 0.2]);
-  sd.scale.set(0.75, 0.34, 1.35);
+for (let i = 0; i < 6; i++) {
+  const px = PLATE.x + (rnd() - 0.5) * 0.20, pz = PLATE.z + (rnd() - 0.5) * 0.16;
+  const pc = add(new THREE.IcosahedronGeometry(0.040, 1), paint({color: i % 2 ? '#f4f2e6' : '#eeead6', roughness: 0.9}),
+    [px, TAB.top + 0.040, pz], [rnd() * 0.6, rnd() * 3, rnd() * 0.5]);
+  pc.scale.set(0.8 + rnd() * 0.6, 0.45 + rnd() * 0.2, 0.9 + rnd() * 0.5);
+  for (let k = 0; k < 2; k++) {                       // seeds showing through the flesh
+    const sd = add(new THREE.SphereGeometry(0.011, 10, 8), seedMat,
+      [px + (rnd() - 0.5) * 0.06, TAB.top + 0.052 + rnd() * 0.012, pz + (rnd() - 0.5) * 0.05], [1.4, rnd() * 3, 0.2]);
+    sd.scale.set(0.75, 0.34, 1.35);
+  }
 }
 const TGLASS = {x: TAB.x + 0.36, z: TAB.z + 0.08};
 add(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 18), M.glass, [TGLASS.x, TAB.top + 0.075, TGLASS.z]);
@@ -385,7 +391,7 @@ const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra 
   const hemi = new THREE.HemisphereLight(hemiSky, hemiGround, hemiI);
   const sun = new THREE.DirectionalLight(sunCol, sunI);
   sun.position.set(...sunPos); sun.target.position.set(...sunTarget);
-  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.camera.left = -4; sun.shadow.camera.right = 4; sun.shadow.camera.top = 4.6; sun.shadow.camera.bottom = -2.4;
   sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 18; sun.shadow.bias = -0.0015; sun.shadow.radius = 4;
   scene.add(hemi, sun, sun.target);
@@ -550,14 +556,14 @@ const CAM = {
   jar(k, t) { cam(mix([0.74, 1.02, -0.16], [0.74, 1.01, -0.24], smooth(k)), [0.56, 0.94, -0.84], t, 2.0); },
   money(k, t) { cam(mix([0.16, 1.34, 1.34], [0.14, 1.33, 1.18], smooth(k)), [-0.14, 1.02, -0.80], t, 1.9); },
   // dapur
-  pot(k, t) { cam(mix([DX + 0.55, 1.58, 2.60], [DX + 0.50, 1.57, 2.34], smooth(k)), [DX - 0.50, 1.20, -0.55], t, 1.8); },
-  sip(k, t) { cam(mix([DX + 0.30, 1.50, 2.15], [DX + 0.26, 1.49, 1.92], smooth(k)), [DX - 0.55, 1.26, -0.55], t, 1.8); },
-  dregs(k, t) { cam(mix([GLASS.x + 0.06, 1.02, GLASS.z + 0.30], [GLASS.x + 0.06, 1.01, GLASS.z + 0.22], smooth(k)), [GLASS.x, KIT.top + 0.07, GLASS.z], t, 2.0); },
-  seeds(k, t) { cam(mix([SEEDPLATE.x + 0.05, 1.02, SEEDPLATE.z + 0.40], [SEEDPLATE.x + 0.05, 1.01, SEEDPLATE.z + 0.31], smooth(k)), [SEEDPLATE.x, KIT.top + 0.04, SEEDPLATE.z], t, 2.0); },
-  pills(k, t) { cam(mix([TAB.x + 0.24, 1.02, TAB.z + 0.64], [TAB.x + 0.24, 1.01, TAB.z + 0.54], smooth(k)), [TAB.x + 0.24, TAB.top + 0.09, TAB.z + 0.16], t, 2.0); },
-  family(k, t) { cam(mix([TAB.x, 1.60, TAB.z + 3.20], [TAB.x, 1.58, TAB.z + 2.96], smooth(k)), [TAB.x, 1.14, TAB.z - 0.30], t, 1.7); },
-  plate(k, t) { cam(mix([PLATE.x + 0.05, 1.00, PLATE.z + 0.46], [PLATE.x + 0.05, 0.99, PLATE.z + 0.36], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 2.0); },
-  endPull(k, t) { cam(mix([PLATE.x - 0.34, 0.98, PLATE.z + 0.48], [PLATE.x - 0.34, 1.16, PLATE.z + 1.70], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 1.9); },
+  pot(k, t) { cam(mix([DX + 0.85, 1.55, 2.95], [DX + 0.80, 1.53, 2.66], smooth(k)), [DX - 0.55, 1.02, -1.20], t, 1.7); },
+  sip(k, t) { cam(mix([DX + 0.35, 1.52, 2.30], [DX + 0.31, 1.51, 2.06], smooth(k)), [DX - 0.52, 1.22, -1.10], t, 1.8); },
+  dregs(k, t) { cam(mix([GLASS.x + 0.20, 1.16, GLASS.z + 0.78], [GLASS.x + 0.18, 1.15, GLASS.z + 0.66], smooth(k)), [GLASS.x, KIT.top + 0.07, GLASS.z], t, 2.0); },
+  seeds(k, t) { cam(mix([SEEDPLATE.x + 0.10, 1.14, SEEDPLATE.z + 0.72], [SEEDPLATE.x + 0.09, 1.13, SEEDPLATE.z + 0.60], smooth(k)), [SEEDPLATE.x, KIT.top + 0.04, SEEDPLATE.z], t, 2.0); },
+  pills(k, t) { cam(mix([TAB.x + 0.26, 1.10, TAB.z + 0.92], [TAB.x + 0.25, 1.09, TAB.z + 0.80], smooth(k)), [TAB.x + 0.24, TAB.top + 0.09, TAB.z + 0.16], t, 2.0); },
+  family(k, t) { cam(mix([TAB.x + 0.10, 1.56, TAB.z + 3.30], [TAB.x + 0.10, 1.54, TAB.z + 3.04], smooth(k)), [TAB.x, 1.02, TAB.z - 0.20], t, 1.7); },
+  plate(k, t) { cam(mix([PLATE.x + 0.06, 1.08, PLATE.z + 0.66], [PLATE.x + 0.06, 1.07, PLATE.z + 0.54], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 2.0); },
+  endPull(k, t) { cam(mix([TAB.x - 0.40, 1.02, PLATE.z + 0.70], [DX + 1.75, 1.62, 3.70], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 1.9); },
   exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
 
@@ -611,18 +617,19 @@ const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet
 
 // dapur shots
 stage.D1 = (t, k) => { useSet('dapur'); clearStage();
-  person('yati', DX - 0.66, -0.62, 'smirk', {lean: 3, tilt: 3, reachWorld: [KETTLE.x, KIT.top + 0.20, KETTLE.z]});
+  person('yati', DX - 0.12, -0.95, 'smirk', {lean: 3, tilt: 3});
   CAM.pot(k, t); };
 stage.D2 = (t, k) => { useSet('dapur'); clearStage();
-  person('yati', DX - 0.62, -0.55, 'smirk', {lean: 2, tilt: 4, reachWorld: [GLASS.x, KIT.top + 0.10, GLASS.z]});
+  person('yati', DX - 0.52, -1.02, 'smirk', {lean: 2, tilt: 5, reachWorld: [GLASS.x - 0.02, KIT.top + 0.13, GLASS.z]});
   CAM.sip(k, t); };
 stage.D3 = (t, k) => { useSet('dapur'); clearStage(); CAM.dregs(k, t); };
 stage.D4 = (t, k) => { useSet('dapur'); clearStage(); CAM.seeds(k, t); };
 stage.D5 = (t, k) => { useSet('dapur'); clearStage(); CAM.pills(k, t); };
 stage.D6 = (t, k) => { useSet('dapur'); clearStage();
-  person('hasan', TAB.x - 0.82, TAB.z - 0.30, 'smirk', {lean: 2, tilt: 2});
-  person('sari', TAB.x + 0.02, TAB.z - 0.30, 'smirk', {lean: 1, tilt: 2});
-  person('yati', TAB.x + 0.86, TAB.z - 0.30, 'smirk', {lean: -2, tilt: 2});
+  // seated: sunk to the table's height, a chair back behind each, bodies turned a little
+  person('hasan', TAB.x - 0.72, TAB.z - 0.42, 'smirk', {lean: 5, tilt: 4}); WHO.hasan.position.y -= 0.42;
+  person('sari', TAB.x + 0.06, TAB.z - 0.46, 'smirk', {lean: 2, tilt: 3}); WHO.sari.position.y -= 0.40;
+  person('yati', TAB.x + 0.82, TAB.z - 0.40, 'smirk', {lean: -5, tilt: 4}); WHO.yati.position.y -= 0.42;
   CAM.family(k, t); };
 stage.D7 = (t, k) => { useSet('dapur'); clearStage(); CAM.plate(k, t); };
 stage.D8 = (t, k) => { useSet('dapur'); clearStage(); CAM.endPull(k, t); };
