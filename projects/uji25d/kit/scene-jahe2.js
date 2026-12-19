@@ -306,6 +306,8 @@ const paintDeco = (mesh, deco) => {
 };
 const DECO = new Map();
 const actD = (mesh, pose) => { L.act(mesh, pose); paintDeco(mesh, DECO.get(mesh) || {}); };
+const onceSeen = new Set();
+const once = (key, fn) => { if (!onceSeen.has(key)) { onceSeen.add(key); fn(); } };
 const faceCache = new Map();
 const faceOf = (who, looks, deco, face) => {
   const key = `${who}-${face}`;
@@ -388,7 +390,7 @@ L.play({
        lastri.position.set(-0.28, 0.94, 0.48);
        sari.position.set(0.52, 0.94, 0.28);
        sariFace('shock'); lastriFace('smirk'); rinaFace('tired');
-       setTex(sari, poseTex('sari', sariLook, sariDeco, 'shock', {lean: 3, tilt: -2})); }},
+       once('s1', () => actD(sari, {face: 'shock', lean: 3, tilt: -2})); }},
     {from: 3.0, to: 6.0, zoom: {start: 1.05, punches: [[3.0, 0.10]]}, focusOn: () => [GX - 0.2, 1.1, GZ],
      camera(t, k) { CAM.pour(k, t, 1);
        lastriFace('smirk');
