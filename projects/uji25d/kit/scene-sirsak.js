@@ -488,10 +488,10 @@ for (let i = 0; i < 3; i++) {
 }
 box(0.14, 0.012, 0.14, paint({color: '#cfd8d4', roughness: 0.7}), [MICRO.x + 0.44, DESK.top + 0.006, MICRO.z - 0.13], 0.006);
 const FOLDER = {x: DESK.x + 0.34, z: DESK.z + 0.10};
-box(0.30, 0.02, 0.22, paint({color: '#c9a227', roughness: 0.85}), [FOLDER.x, DESK.top + 0.045, FOLDER.z], 0.004);
-box(0.28, 0.01, 0.20, paint({color: '#f8f5ea', roughness: 0.9}), [FOLDER.x, DESK.top + 0.062, FOLDER.z], 0.003);
+box(0.34, 0.02, 0.26, paint({color: '#c9a227', roughness: 0.85}), [FOLDER.x, DESK.top + 0.045, FOLDER.z], 0.004);
+box(0.32, 0.01, 0.24, paint({color: '#f8f5ea', roughness: 0.9}), [FOLDER.x, DESK.top + 0.062, FOLDER.z], 0.003);
 box(0.02, 0.01, 0.16, paint({color: '#2f4d7a', roughness: 0.8}), [FOLDER.x - 0.06, DESK.top + 0.070, FOLDER.z], 0.002);
-const noteK = add(new THREE.PlaneGeometry(0.14, 0.09), paint({color: '#f8f5ea', roughness: 0.9}), [DESK.x + 0.10, DESK.top + 0.10, DESK.z + 0.24]);
+const noteK = add(new THREE.PlaneGeometry(0.20, 0.13), paint({color: '#f8f5ea', roughness: 0.9}), [DESK.x + 0.10, DESK.top + 0.10, DESK.z + 0.24]);
 noteK.visible = false;
 // the examination bed and a chair
 box(0.90, 0.52, 1.85, paint({color: '#e8ece6', roughness: 0.6}), [CX + 1.75, 0.26, -0.90], 0.04);
@@ -595,11 +595,11 @@ const CARD = {
     g.fillStyle = '#e0a83e'; g.font = `900 44px ${F}`; g.fillText('2,5x', 345, 150);
   })),
 };
-const cardMesh = add(new THREE.PlaneGeometry(0.90, 1.12), new THREE.MeshBasicMaterial({map: CARD.cawan, toneMapped: false}),
-  [CX + 0.10, 1.44, -1.05], [0, 0, 0], false);
-const cardBack = box(0.94, 1.16, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [CX + 0.10, 1.44, -1.08], 0.008);
+const cardMesh = add(new THREE.PlaneGeometry(0.78, 0.98), new THREE.MeshBasicMaterial({map: CARD.cawan, toneMapped: false}),
+  [CX + 0.10, 1.52, -1.05], [0, 0, 0], false);
+const cardBack = box(0.82, 1.02, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [CX + 0.10, 1.52, -1.08], 0.008);
 const cardLegs = [];
-for (const lx of [-0.30, 0.30]) cardLegs.push(box(0.035, 1.42, 0.035, paint({color: '#2a2f4e', roughness: 0.9}), [CX + 0.10 + lx, 0.71, -1.06], 0.004));
+for (const lx of [-0.30, 0.30]) cardLegs.push(box(0.035, 1.50, 0.035, paint({color: '#2a2f4e', roughness: 0.9}), [CX + 0.10 + lx, 0.75, -1.06], 0.004));
 const showCard = (key) => { cardMesh.material.map = CARD[key]; cardMesh.material.needsUpdate = true;
   cardMesh.visible = cardBack.visible = true; cardLegs.forEach(l => { l.visible = true; }); };
 const hideCard = () => { cardMesh.visible = cardBack.visible = false; cardLegs.forEach(l => { l.visible = false; }); };
@@ -797,11 +797,11 @@ const CAM = {
   desk(k, t) { cam(mix([CX + 0.30, 1.52, 2.45], [CX + 0.28, 1.51, 2.18], smooth(k)), [CX - 0.52, 1.06, -0.78], t, 1.8); },
   micro(k, t) { cam(mix([MICRO.x + 0.28, 1.02, MICRO.z + 0.62], [MICRO.x + 0.26, 1.01, MICRO.z + 0.50], smooth(k)), [MICRO.x + 0.02, 0.90, MICRO.z], t, 2.0); },
   thSari(k, t) { cam(mix([CX + 0.48, 1.58, 3.95], [CX + 0.50, 1.57, 3.68], smooth(k)), [CX + 0.52, 1.34, 0.55], t, 1.9); },
-  card(k, t) { cam(mix([CX + 0.10, 1.46, 0.52], [CX + 0.10, 1.45, 0.44], smooth(k)), [CX + 0.10, 1.44, -1.05], t, 1.9); },
-  sariCard(k, t) { cam(mix([CX + 0.82, 1.52, 2.30], [CX + 0.80, 1.51, 2.06], smooth(k)), [CX + 0.62, 1.34, -0.80], t, 1.8); },
-  folder(k, t) { cam(mix([CX + 0.10, 1.52, 2.95], [CX + 0.08, 1.51, 2.68], smooth(k)), [CX - 0.30, 1.10, -0.60], t, 1.8); },
-  examHand(k, t) { cam(mix([CX - 0.05, 1.36, 2.15], [CX - 0.07, 1.35, 1.94], smooth(k)), [CX - 0.20, 1.02, -0.50], t, 1.9); },
-  note(k, t) { cam(mix([CX + 0.24, 1.52, 2.70], [CX + 0.22, 1.51, 2.44], smooth(k)), [CX - 0.12, 1.10, -0.60], t, 1.8); },
+  card(k, t) { cam(mix([CX + 0.10, 1.40, 0.81], [CX + 0.10, 1.40, 0.74], smooth(k)), [CX + 0.10, 1.40, -1.05], t, 1.9); },
+  sariCard(k, t) { cam(mix([CX + 0.46, 1.44, 2.70], [CX + 0.46, 1.43, 2.48], smooth(k)), [CX + 0.46, 1.30, -0.70], t, 1.8); },
+  folder(k, t) { cam(mix([CX - 0.16, 1.50, 2.55], [CX - 0.16, 1.49, 2.34], smooth(k)), [CX - 0.16, 1.10, -0.76], t, 1.8); },
+  examHand(k, t) { cam(mix([CX - 0.36, 1.36, 2.60], [CX - 0.36, 1.35, 2.38], smooth(k)), [CX - 0.36, 1.04, -0.73], t, 1.9); },
+  note(k, t) { cam(mix([CX - 0.30, 1.50, 2.65], [CX - 0.30, 1.49, 2.44], smooth(k)), [CX - 0.30, 1.10, -0.77], t, 1.8); },
   exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
 
@@ -883,11 +883,11 @@ stage.C4 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   CAM.thSari(k, t); };
 stage.C5 = (t, k) => { useSet('klinik'); clearStage(); showCard('tahap'); CAM.card(k, t); };
 stage.C6 = (t, k) => { useSet('klinik'); clearStage(); showCard('angka');
-  person('sari', CX + 1.32, -0.50, 'smirk', {lean: 2, tilt: 3, reachWorld: [CX + 0.52, 1.30, -1.02]});
+  person('sari', CX + 0.92, -0.55, 'smirk', {lean: 2, tilt: 3, reachWorld: [CX + 0.50, 1.36, -1.02]});
   CAM.sariCard(k, t); };
 stage.C7 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  person('ratna', DESK.x - 0.42, DESK.z - 0.72, 'smirk', {lean: 6, tilt: 5, reachWorld: [FOLDER.x - 0.04, DESK.top + 0.12, FOLDER.z]});
-  person('sari', CX + 0.50, 0.15, 'smirk', {lean: 2, tilt: 3});
+  person('ratna', DESK.x - 0.42, DESK.z - 0.62, 'smirk', {lean: 6, tilt: 5, reachWorld: [FOLDER.x - 0.02, DESK.top + 0.16, FOLDER.z]});
+  person('sari', CX + 0.50, -0.30, 'smirk', {lean: 2, tilt: 3, reachWorld: [FOLDER.x + 0.10, DESK.top + 0.12, FOLDER.z + 0.06]});
   CAM.folder(k, t); };
 stage.C8 = (t, k) => { useSet('klinik'); clearStage(); showCard('damping'); CAM.card(k, t); };
 stage.C9 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
@@ -895,8 +895,8 @@ stage.C9 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   CAM.thSari(k, t); };
 stage.C10 = (t, k) => { useSet('klinik'); clearStage(); showCard('kutipan'); CAM.card(k, t); };
 stage.C11 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  person('ratna', DESK.x - 0.44, DESK.z - 0.68, 'smirk', {lean: 6, tilt: 5, reachWorld: [CX - 0.02, 0.96, -0.60]});
-  person('hasan', CX - 0.02, 0.20, 'smirk', {lean: 3, tilt: 4, reachWorld: [CX - 0.02, 0.98, -0.58]});
+  person('ratna', DESK.x - 0.44, DESK.z - 0.58, 'smirk', {lean: 6, tilt: 5, reachWorld: [CX - 0.08, 0.98, -0.70]});
+  person('hasan', CX - 0.08, -0.28, 'smirk', {lean: 3, tilt: 4, reachWorld: [CX - 0.08, 1.00, -0.66]});
   CAM.examHand(k, t); };
 stage.C12 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   person('sari', CX + 0.52, 0.55, 'smirk', {lean: 2, tilt: 2});
@@ -907,8 +907,8 @@ stage.C14 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   CAM.thSari(k, t); };
 stage.C15 = (t, k) => { useSet('klinik'); clearStage(); showCard('risiko'); CAM.card(k, t); };
 stage.C16 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); noteK.visible = false;
-  person('ratna', DESK.x - 0.44, DESK.z - 0.70, 'smirk', {lean: 5, tilt: 5});
-  person('sari', CX + 0.16, 0.28, 'smirk', {lean: 2, tilt: 3, reachWorld: [DESK.x + 0.10, DESK.top + 0.10, DESK.z + 0.24]});
+  person('ratna', DESK.x - 0.44, DESK.z - 0.62, 'smirk', {lean: 5, tilt: 5, reachWorld: [DESK.x + 0.06, DESK.top + 0.14, DESK.z + 0.20]});
+  person('sari', CX + 0.25, -0.32, 'smirk', {lean: 2, tilt: 3, reachWorld: [DESK.x + 0.14, DESK.top + 0.16, DESK.z + 0.22]});
   noteK.visible = true;
   CAM.note(k, t); };
 
