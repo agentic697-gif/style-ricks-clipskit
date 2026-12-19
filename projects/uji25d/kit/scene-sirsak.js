@@ -408,6 +408,184 @@ box(0.36, 0.34, 0.04, paint({color: '#cfd6d8', roughness: 0.6}), [DX + 1.55, 0.6
 box(0.34, 0.02, 0.30, paint({color: '#b8493a', roughness: 0.9}), [KIT.x + 1.34, KIT.top + 0.055, KIT.z + 0.08], 0.006);
 add(new THREE.CylinderGeometry(0.15, 0.11, 0.12, 18), paint({color: '#8fa3a8', roughness: 0.5}), [KIT.x + 1.34, KIT.top + 0.13, KIT.z - 0.22]);
 
+// ---------------------------------------------------------------- SET 3: kamar (x = 48)
+const KX = 48;
+const BED = {x: KX - 0.55, z: -1.10, top: 0.56};
+add(new THREE.PlaneGeometry(8, 8), new THREE.MeshPhysicalMaterial({map: tileFloorTex, roughness: 0.6, clearcoat: 0.2}), [KX, 0, 0.4], [-Math.PI / 2, 0, 0], false);
+const kWall = box(5.0, 2.9, 0.2, paint({map: wallTex, roughness: 0.95}), [KX, 1.45, -2.20], 0.01); kWall.receiveShadow = false;
+const kWallL = box(0.2, 2.9, 4.2, paint({map: wallTex, roughness: 0.95}), [KX - 2.5, 1.45, -0.20], 0.01); kWallL.receiveShadow = false;
+const kWallR = box(0.2, 2.9, 4.2, paint({map: wallTex, roughness: 0.95}), [KX + 2.5, 1.45, -0.20], 0.01); kWallR.receiveShadow = false;
+box(5.2, 0.12, 4.4, paint({color: '#d6cdb8', roughness: 0.95}), [KX, 2.92, -0.20], 0.01);
+// window with a curtain, evening light
+box(0.06, 1.10, 1.30, new THREE.MeshBasicMaterial({color: '#ffd9a0', toneMapped: false}), [KX - 2.42, 1.80, -1.10], 0.01);
+box(0.09, 1.24, 1.44, M.cream, [KX - 2.47, 1.80, -1.10], 0.01);
+box(0.10, 1.30, 0.36, paint({color: '#b8493a', roughness: 0.95}), [KX - 2.40, 1.80, -1.66], 0.02);
+box(0.10, 1.30, 0.36, paint({color: '#b8493a', roughness: 0.95}), [KX - 2.40, 1.80, -0.54], 0.02);
+// the bed: frame, mattress, blanket, pillow, headboard
+box(1.05, 0.36, 2.00, M.wood, [BED.x, 0.18, BED.z], 0.02);
+box(1.00, 0.16, 1.94, paint({color: '#f2efe2', roughness: 0.95}), [BED.x, 0.42, BED.z], 0.05);
+box(1.06, 0.10, 1.36, paint({color: '#7fa8b8', roughness: 0.95}), [BED.x, 0.53, BED.z + 0.24], 0.05);
+box(0.62, 0.14, 0.34, paint({color: '#f8f5ea', roughness: 0.95}), [BED.x, 0.55, BED.z - 0.78], 0.07);
+box(1.10, 0.70, 0.08, M.wood, [BED.x, 0.62, BED.z - 0.98], 0.02);
+contact(BED.x, 0.008, BED.z, 0.60, 1.05, 0.4);
+// nightstand with the medicine and a glass
+const STAND = {x: BED.x + 0.85, z: BED.z - 0.72, top: 0.52};
+box(0.44, STAND.top, 0.40, M.wood, [STAND.x, STAND.top / 2, STAND.z], 0.012);
+box(0.48, 0.04, 0.44, M.wood, [STAND.x, STAND.top, STAND.z], 0.01);
+add(new THREE.CylinderGeometry(0.042, 0.042, 0.12, 14), paint({color: '#e8e2d2', roughness: 0.6}), [STAND.x - 0.10, STAND.top + 0.08, STAND.z + 0.04]);
+add(new THREE.CylinderGeometry(0.045, 0.045, 0.022, 14), M.navy, [STAND.x - 0.10, STAND.top + 0.15, STAND.z + 0.04]);
+add(new THREE.CylinderGeometry(0.040, 0.034, 0.11, 16), M.glass, [STAND.x + 0.10, STAND.top + 0.075, STAND.z - 0.02]);
+// a chair by the bed, a small rug, and the calendar on the wall
+box(0.40, 0.05, 0.38, M.wood, [BED.x + 1.05, 0.42, BED.z + 0.75], 0.01);
+box(0.40, 0.42, 0.05, M.wood, [BED.x + 1.05, 0.63, BED.z + 0.93], 0.01);
+for (const dx2 of [-1, 1]) for (const dz2 of [-1, 1]) box(0.05, 0.40, 0.05, M.wood, [BED.x + 1.05 + dx2 * 0.16, 0.20, BED.z + 0.75 + dz2 * 0.15], 0.006);
+box(0.80, 0.02, 0.55, paint({color: '#8a6f4a', roughness: 0.95}), [BED.x + 0.10, 0.012, BED.z + 1.05], 0.006);
+const calTex = tex(256, 320, (g, w, h) => {
+  g.fillStyle = '#f6f1e2'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#b8493a'; g.fillRect(0, 0, w, 56);
+  g.fillStyle = '#f6f1e2'; g.font = `900 30px ${F}`; g.textAlign = 'center'; g.fillText('DESEMBER', w / 2, 40);
+  g.strokeStyle = '#9a917e'; g.lineWidth = 2;
+  for (let i = 0; i < 5; i++) { const y = 90 + i * 42; g.beginPath(); g.moveTo(12, y); g.lineTo(w - 12, y); g.stroke(); }
+  for (let i = 0; i < 6; i++) { const x = 22 + i * 40; g.beginPath(); g.moveTo(x, 70); g.lineTo(x, h - 16); g.stroke(); }
+  g.strokeStyle = '#c8543a'; g.lineWidth = 5;
+  for (const [x, y] of [[62, 132], [142, 174], [102, 258]]) { g.beginPath(); g.arc(x, y, 13, 0, 7); g.stroke(); }
+});
+box(0.42, 0.52, 0.03, paint({map: calTex, roughness: 0.9}), [KX + 1.60, 1.62, -2.14], 0.006);
+
+// ---------------------------------------------------------------- SET 4: klinik (x = 72)
+const CX = 72;
+const DESK = {x: CX - 0.20, z: -0.60, top: 0.76};
+add(new THREE.PlaneGeometry(9, 9), new THREE.MeshPhysicalMaterial({map: tileFloorTex, roughness: 0.45, clearcoat: 0.3}), [CX, 0, 0.4], [-Math.PI / 2, 0, 0], false);
+const cWall = box(6.0, 2.9, 0.2, paint({color: '#eef0ea', roughness: 0.9}), [CX, 1.45, -2.30], 0.01); cWall.receiveShadow = false;
+const cWallL = box(0.2, 2.9, 4.6, paint({color: '#eef0ea', roughness: 0.9}), [CX - 3.0, 1.45, -0.10], 0.01); cWallL.receiveShadow = false;
+const cWallR = box(0.2, 2.9, 4.6, paint({color: '#eef0ea', roughness: 0.9}), [CX + 3.0, 1.45, -0.10], 0.01); cWallR.receiveShadow = false;
+box(6.2, 0.12, 4.8, paint({color: '#e4e7e2', roughness: 0.95}), [CX, 2.92, -0.10], 0.01);
+box(6.0, 0.9, 0.16, paint({color: '#cfd8d4', roughness: 0.8}), [CX, 0.45, -2.20], 0.01);
+// the desk with the microscope, a folder, a pen and a lamp
+box(1.70, DESK.top - 0.05, 0.80, paint({color: '#dfe4e0', roughness: 0.6}), [DESK.x, (DESK.top - 0.05) / 2, DESK.z], 0.012);
+box(1.78, 0.06, 0.86, paint({color: '#f2f4f0', roughness: 0.5}), [DESK.x, DESK.top, DESK.z], 0.012);
+contact(DESK.x, 0.008, DESK.z, 0.92, 0.46, 0.32);
+const MICRO = {x: DESK.x - 0.42, z: DESK.z - 0.10};
+box(0.16, 0.03, 0.20, paint({color: '#3d444c', roughness: 0.5, metalness: 0.3}), [MICRO.x, DESK.top + 0.045, MICRO.z], 0.012);
+add(new THREE.CylinderGeometry(0.022, 0.022, 0.24, 12), paint({color: '#4a525c', roughness: 0.45, metalness: 0.35}), [MICRO.x - 0.05, DESK.top + 0.16, MICRO.z], [0, 0, 0.12]);
+add(new THREE.CylinderGeometry(0.030, 0.026, 0.16, 14), paint({color: '#5b636d', roughness: 0.4, metalness: 0.35}), [MICRO.x + 0.05, DESK.top + 0.20, MICRO.z], [0, 0, -0.5]);
+add(new THREE.CylinderGeometry(0.014, 0.014, 0.05, 10), paint({color: '#2f353c', roughness: 0.6}), [MICRO.x - 0.02, DESK.top + 0.10, MICRO.z + 0.05], [Math.PI / 2, 0, 0]);
+add(new THREE.CylinderGeometry(0.048, 0.048, 0.012, 18), paint({color: '#dfe9ee', roughness: 0.2}), [MICRO.x + 0.02, DESK.top + 0.06, MICRO.z + 0.09]);
+const FOLDER = {x: DESK.x + 0.34, z: DESK.z + 0.10};
+box(0.30, 0.02, 0.22, paint({color: '#c9a227', roughness: 0.85}), [FOLDER.x, DESK.top + 0.045, FOLDER.z], 0.004);
+box(0.28, 0.01, 0.20, paint({color: '#f8f5ea', roughness: 0.9}), [FOLDER.x, DESK.top + 0.062, FOLDER.z], 0.003);
+box(0.02, 0.01, 0.16, paint({color: '#2f4d7a', roughness: 0.8}), [FOLDER.x - 0.06, DESK.top + 0.070, FOLDER.z], 0.002);
+// the examination bed and a chair
+box(0.90, 0.52, 1.85, paint({color: '#e8ece6', roughness: 0.6}), [CX + 1.75, 0.26, -0.90], 0.04);
+box(0.94, 0.10, 1.90, paint({color: '#7fa8b8', roughness: 0.9}), [CX + 1.75, 0.56, -0.90], 0.05);
+box(0.40, 0.05, 0.38, paint({color: '#cfd8d4', roughness: 0.7}), [DESK.x + 0.55, 0.42, DESK.z + 0.85], 0.01);
+box(0.40, 0.40, 0.05, paint({color: '#cfd8d4', roughness: 0.7}), [DESK.x + 0.55, 0.62, DESK.z + 1.03], 0.01);
+for (const dx2 of [-1, 1]) for (const dz2 of [-1, 1]) box(0.05, 0.40, 0.05, paint({color: '#cfd8d4', roughness: 0.7}), [DESK.x + 0.55 + dx2 * 0.16, 0.20, DESK.z + 0.85 + dz2 * 0.15], 0.006);
+// a glass cabinet with jars, and a poster
+box(1.10, 1.50, 0.32, paint({color: '#dfe4e0', roughness: 0.6}), [CX - 2.20, 1.30, -2.10], 0.01);
+for (const sy of [0.90, 1.35, 1.80]) box(1.00, 0.05, 0.28, paint({color: '#f2f4f0', roughness: 0.5}), [CX - 2.20, sy, -2.08], 0.004);
+for (let i = 0; i < 6; i++)
+  add(new THREE.CylinderGeometry(0.035, 0.035, 0.11, 12), paint({color: i % 2 ? '#d8e4e8' : '#e8e2d2', roughness: 0.4}), [CX - 2.60 + i * 0.16, 0.97 + Math.floor(i / 3) * 0.45, -2.06]);
+const posterKlinik = tex(256, 340, (g, w, h) => {
+  g.fillStyle = '#f2f4f0'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#2f6fb0'; g.fillRect(0, 0, w, 44);
+  g.fillStyle = '#ffffff'; g.font = `900 22px ${F}`; g.textAlign = 'center'; g.fillText('PERIKSA DINI', w / 2, 30);
+  g.strokeStyle = '#8fa3a8'; g.lineWidth = 4;
+  g.beginPath(); g.arc(w / 2, h * 0.45, 58, 0, 7); g.stroke();
+  g.beginPath(); g.moveTo(w / 2 - 58, h * 0.45); g.lineTo(w / 2 + 58, h * 0.45); g.stroke();
+  g.beginPath(); g.moveTo(w / 2, h * 0.45 - 58); g.lineTo(w / 2, h * 0.45 + 58); g.stroke();
+  g.fillStyle = '#2f6fb0'; g.fillRect(28, h * 0.74, w - 56, 8);
+  g.fillStyle = '#6b7a80'; g.fillRect(28, h * 0.82, w - 90, 6);
+});
+box(0.50, 0.66, 0.03, paint({map: posterKlinik, roughness: 0.9}), [CX + 1.30, 1.90, -2.24], 0.006);
+
+// ---------------------------------------------------------------- the seven diagram cards
+const cardCanvas = (draw) => { const c = document.createElement('canvas'); c.width = 512; c.height = 640;
+  const g = c.getContext('2d');
+  g.fillStyle = '#1f2340'; g.fillRect(0, 0, 512, 640);
+  L.brush(g, 512, 640, '#2a3055', 26, 80, 0.35);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  draw(g);
+  return c;
+};
+const CARD = {
+  cawan: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 54px ${F}`; g.fillText('DI CAWAN', 256, 74);
+    g.strokeStyle = '#e9d6b4'; g.lineWidth = 10;
+    g.beginPath(); g.ellipse(256, 330, 150, 52, 0, 0, 7); g.stroke();
+    g.beginPath(); g.ellipse(256, 300, 150, 52, 0, 0, 7); g.stroke();
+    g.beginPath(); g.moveTo(106, 300); g.lineTo(106, 330); g.moveTo(406, 300); g.lineTo(406, 330); g.stroke();
+    g.fillStyle = '#59a04c';
+    for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(190 + (i % 4) * 42, 320 + Math.floor(i / 4) * 24, 15, 10, rnd() * 3, 0, 7); g.fill(); }
+    g.strokeStyle = '#e05a4a'; g.lineWidth = 12; g.beginPath(); g.moveTo(150, 470); g.lineTo(362, 566); g.moveTo(362, 470); g.lineTo(150, 566); g.stroke();
+    g.fillStyle = '#f2ece0'; g.font = `900 34px ${F}`; g.fillText('uji laboratorium', 256, 612);
+  })),
+  tahap: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 50px ${F}`; g.fillText('TIGA TAHAP', 256, 70);
+    const box2 = (x, y, w, h, col, dashed) => { g.strokeStyle = col; g.lineWidth = 8; g.setLineDash(dashed ? [14, 10] : []);
+      g.strokeRect(x, y, w, h); g.setLineDash([]); };
+    box2(52, 150, 180, 150, '#e9d6b4'); box2(262, 150, 180, 150, '#e9d6b4'); box2(52, 380, 180, 150, '#e05a4a', true);
+    g.fillStyle = '#f2ece0'; g.font = `900 34px ${F}`;
+    g.fillText('cawan', 142, 340); g.fillText('tikus', 352, 340); g.fillText('manusia', 142, 570);
+    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('?', 142, 460);
+    g.strokeStyle = '#8d93b0'; g.lineWidth = 8;
+    g.beginPath(); g.moveTo(240, 225); g.lineTo(256, 225); g.stroke();
+    g.beginPath(); g.moveTo(352, 310); g.lineTo(352, 350); g.lineTo(150, 350); g.lineTo(150, 372); g.stroke();
+  })),
+  angka: L.texture(cardCanvas(g => {
+    g.fillStyle = '#e0a83e'; g.font = `900 150px ${F}`; g.fillText('10.000x', 256, 220);
+    g.fillStyle = '#f2ece0'; g.font = `900 40px ${F}`; g.fillText('kata iklan', 256, 330);
+    g.fillStyle = '#7ee0ff'; g.font = `900 44px ${F}`; g.fillText('dari cawan', 256, 420);
+    g.fillStyle = '#e05a4a'; g.font = `900 44px ${F}`; g.fillText('bukan dari pasien', 256, 500);
+    g.strokeStyle = '#8d93b0'; g.lineWidth = 6; g.beginPath(); g.moveTo(90, 560); g.lineTo(422, 560); g.stroke();
+  })),
+  damping: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 50px ${F}`; g.fillText('PENDAMPING', 256, 70);
+    g.strokeStyle = '#e9d6b4'; g.lineWidth = 7; g.strokeRect(48, 140, 196, 380); g.strokeRect(268, 140, 196, 380);
+    g.fillStyle = '#f2ece0'; g.font = `900 32px ${F}`;
+    g.fillText('pengobatan', 146, 190); g.fillText('utama', 146, 230);
+    g.fillText('herbal', 366, 190); g.fillText('pendamping', 366, 230);
+    g.fillStyle = '#e0a83e'; g.beginPath(); g.arc(366, 330, 46, 0, 7); g.fill();
+    g.fillStyle = '#1f2340'; g.font = `900 26px ${F}`; g.fillText('sirsak', 366, 330);
+    g.fillStyle = '#e05a4a'; g.font = `900 30px ${F}`; g.fillText('bukan pengganti', 256, 600);
+  })),
+  kutipan: L.texture(cardCanvas(g => {
+    g.fillStyle = '#e0a83e'; g.font = `900 60px ${F}`; g.fillText('"', 256, 70);
+    g.fillStyle = '#f2ece0'; g.font = `900 40px ${F}`;
+    g.fillText('jamu tidak bisa', 256, 200); g.fillText('disebut', 256, 256);
+    g.fillStyle = '#7ee0ff'; g.fillText('menyembuhkan', 256, 320); g.fillText('kanker', 256, 376);
+    g.fillStyle = '#8d93b0'; g.font = `900 26px ${F}`;
+    g.fillText('Balai Besar Tanaman Obat', 256, 500); g.fillText('Kementerian Kesehatan', 256, 540);
+  })),
+  saraf: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 52px ${F}`; g.fillText('SARAF', 256, 70);
+    g.strokeStyle = '#e9d6b4'; g.lineWidth = 10; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(110, 560); g.bezierCurveTo(200, 460, 150, 330, 256, 240); g.stroke();
+    g.fillStyle = '#e9d6b4'; g.beginPath(); g.ellipse(276, 210, 84, 66, 0, 0, 7); g.fill();
+    g.strokeStyle = '#43291c'; g.lineWidth = 6; g.stroke();
+    g.fillStyle = '#e05a4a'; g.beginPath(); g.arc(256, 300, 26, 0, 7); g.fill();
+    g.strokeStyle = '#e05a4a'; g.lineWidth = 8;
+    for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(256, 300); g.lineTo(190 + i * 32, 360 + (i % 2) * 26); g.stroke(); }
+    g.fillStyle = '#f2ece0'; g.font = `900 30px ${F}`; g.fillText('gerakan melambat', 256, 600);
+  })),
+  risiko: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 50px ${F}`; g.fillText('RISIKO', 256, 70);
+    g.fillStyle = '#8d93b0'; g.fillRect(110, 430, 90, 110);
+    g.fillStyle = '#e05a4a'; g.fillRect(300, 180, 90, 360);
+    g.fillStyle = '#f2ece0'; g.font = `900 28px ${F}`;
+    g.fillText('obat', 155, 580); g.fillText('alternatif', 345, 580);
+    g.fillStyle = '#e0a83e'; g.font = `900 44px ${F}`; g.fillText('2,5x', 345, 150);
+  })),
+};
+const cardMesh = add(new THREE.PlaneGeometry(0.78, 0.98), new THREE.MeshBasicMaterial({map: CARD.cawan, toneMapped: false}),
+  [CX + 0.10, 1.45, -1.05], [0, 0, 0], false);
+const cardBack = box(0.82, 1.02, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [CX + 0.10, 1.45, -1.08], 0.008);
+const cardLegs = [];
+for (const lx of [-0.30, 0.30]) cardLegs.push(box(0.035, 1.42, 0.035, paint({color: '#2a2f4e', roughness: 0.9}), [CX + 0.10 + lx, 0.71, -1.06], 0.004));
+const showCard = (key) => { cardMesh.material.map = CARD[key]; cardMesh.material.needsUpdate = true;
+  cardMesh.visible = cardBack.visible = true; cardLegs.forEach(l => { l.visible = true; }); };
+const hideCard = () => { cardMesh.visible = cardBack.visible = false; cardLegs.forEach(l => { l.visible = false; }); };
+
 // ---------------------------------------------------------------- light rigs
 const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra = []) => {
   const hemi = new THREE.HemisphereLight(hemiSky, hemiGround, hemiI);
@@ -421,12 +599,18 @@ const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra 
   return {hemi, sun, fills};
 };
 const RIGS = {
+  kamar: rig([KX + 2.4, 4.2, 2.8], [KX, 1.1, -1.0], '#ffdcae', '#ffeccd', '#5f5142', 0.8, 1.1,
+    [['#ffcf94', 1.5, [KX - 1.6, 1.90, -1.20], 4.2], ['#ffd9a0', 0.9, [BED.x + 0.4, 1.60, BED.z - 0.2], 3.0]]),
+  klinik: rig([CX + 2.6, 4.4, 3.0], [CX, 1.2, -0.8], '#f2f6ff', '#f4f8ff', '#7d8478', 1.15, 1.0,
+    [['#eaf2ff', 1.1, [CX - 1.0, 2.20, -0.40], 5.0], ['#fff4e0', 0.7, [DESK.x, 1.55, DESK.z + 0.5], 3.0]]),
   dapur: rig([DX + 3.0, 4.4, 3.2], [DX, 1.2, -1.0], '#ffe9c8', '#fff6e6', '#6f6250', 0.95, 1.35,
     [['#ffe0b0', 1.5, [DX - 2.4, 1.75, -0.30], 4.6], ['#ffd9a0', 1.2, [DX - 0.6, 1.90, -1.30], 3.4]]),
   warung: rig([2.2, 4.4, 3.4], [0, 1.1, -0.9], '#ffe2b4', '#fff4de', '#6b5a44', 0.85, 1.25,
     [['#ffd39a', 1.9, [-0.75, 2.05, -0.30], 4.2], ['#ffd39a', 1.9, [0.75, 2.05, -0.30], 4.2], ['#cfe0ff', 0.35, [0, 1.6, 2.4], 5.0]]),
 };
 const MOOD = {
+  kamar: {sky: '#2a2620', fog: '#3a342c', density: 0.020},
+  klinik: {sky: '#c9d2cc', fog: '#d3dad4', density: 0.012},
   dapur: {sky: '#3a352c', fog: '#4a4438', density: 0.018},
   warung: {sky: '#2b2a26', fog: '#3a352c', density: 0.020},
 };
@@ -586,6 +770,20 @@ const CAM = {
   family(k, t) { cam(mix([TAB.x + 0.10, 1.56, TAB.z + 3.30], [TAB.x + 0.10, 1.54, TAB.z + 3.04], smooth(k)), [TAB.x, 1.02, TAB.z - 0.20], t, 1.7); },
   plate(k, t) { cam(mix([PLATE.x + 0.06, 1.08, PLATE.z + 0.66], [PLATE.x + 0.06, 1.07, PLATE.z + 0.54], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 2.0); },
   endPull(k, t) { cam(mix([PLATE.x - 0.30, 1.02, PLATE.z + 0.60], [DX + 2.35, 1.60, 2.10], smooth(k)), [DX - 1.10, 1.02, -1.45], t, 1.9); },
+  // kamar
+  bedSide(k, t) { cam(mix([BED.x + 1.30, 1.44, BED.z + 1.95], [BED.x + 1.26, 1.43, BED.z + 1.72], smooth(k)), [BED.x + 0.06, 1.06, BED.z + 0.42], t, 1.9); },
+  doorTH(k, t) { cam(mix([KX + 0.20, 1.50, 2.20], [KX + 0.22, 1.49, 2.00], smooth(k)), [KX + 1.45, 1.34, 1.10], t, 1.9); },
+  bedHold(k, t) { cam(mix([BED.x + 1.02, 1.36, BED.z + 1.30], [BED.x + 0.99, 1.35, BED.z + 1.12], smooth(k)), [BED.x + 0.08, 1.02, BED.z + 0.30], t, 2.0); },
+  calendar(k, t) { cam(mix([KX + 1.60, 1.64, -1.42], [KX + 1.60, 1.63, -1.54], smooth(k)), [KX + 1.60, 1.62, -2.14], t, 2.0); },
+  // klinik
+  desk(k, t) { cam(mix([DESK.x + 0.28, 1.46, 1.70], [DESK.x + 0.26, 1.45, 1.48], smooth(k)), [DESK.x - 0.22, 1.06, -0.78], t, 1.8); },
+  micro(k, t) { cam(mix([MICRO.x + 0.30, 1.02, MICRO.z + 0.52], [MICRO.x + 0.28, 1.01, MICRO.z + 0.42], smooth(k)), [MICRO.x, 0.96, MICRO.z], t, 2.0); },
+  thSari(k, t) { cam(mix([CX + 0.44, 1.48, 2.85], [CX + 0.46, 1.47, 2.60], smooth(k)), [CX + 0.50, 1.34, 0.55], t, 1.9); },
+  card(k, t) { cam(mix([CX + 0.10, 1.44, -0.02], [CX + 0.10, 1.44, -0.12], smooth(k)), [CX + 0.10, 1.42, -1.05], t, 1.9); },
+  sariCard(k, t) { cam(mix([CX + 0.72, 1.46, 1.30], [CX + 0.70, 1.45, 1.12], smooth(k)), [CX + 0.50, 1.38, -0.85], t, 1.8); },
+  folder(k, t) { cam(mix([CX + 0.62, 1.46, 1.62], [CX + 0.60, 1.45, 1.42], smooth(k)), [CX - 0.05, 1.04, -0.72], t, 1.8); },
+  examHand(k, t) { cam(mix([CX + 0.46, 1.24, 1.10], [CX + 0.44, 1.23, 0.96], smooth(k)), [CX - 0.02, 1.00, -0.62], t, 1.9); },
+  note(k, t) { cam(mix([CX + 0.40, 1.46, 1.72], [CX + 0.38, 1.45, 1.52], smooth(k)), [CX + 0.02, 1.10, -0.68], t, 1.8); },
   exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
 
@@ -636,6 +834,63 @@ const SECONDS = 105.76;
 
 const stage = {};
 const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet('warung'); clearStage(); CAM.wide(k, t); } };
+
+// kamar shots
+stage.K1 = (t, k) => { useSet('kamar'); clearStage();
+  person('hasan', BED.x + 0.02, BED.z + 0.52, 'smirk', {lean: 4, tilt: 3}); WHO.hasan.position.y -= 0.26;
+  person('yati', BED.x + 1.05, BED.z + 0.62, 'smirk', {lean: -2, tilt: 3, reachWorld: [BED.x + 0.34, 0.86, BED.z + 0.50]});
+  CAM.bedSide(k, t); };
+stage.K2 = (t, k) => { useSet('kamar'); clearStage();
+  person('hasan', BED.x + 0.02, BED.z + 0.52, 'smirk', {lean: 4, tilt: 3}); WHO.hasan.position.y -= 0.26;
+  person('sari', KX + 1.30, 1.05, 'smirk', {lean: 2, tilt: 2});
+  CAM.doorTH(k, t); };
+stage.K3 = (t, k) => { useSet('kamar'); clearStage();
+  person('hasan', BED.x + 0.02, BED.z + 0.52, 'smirk', {lean: 6, tilt: 4}); WHO.hasan.position.y -= 0.26;
+  person('yati', BED.x + 0.92, BED.z + 0.58, 'smirk', {lean: -4, tilt: 8, reachWorld: [BED.x + 0.30, 0.84, BED.z + 0.46]});
+  CAM.bedHold(k, t); };
+stage.K4 = (t, k) => { useSet('kamar'); clearStage(); CAM.calendar(k, t); };
+
+// klinik shots
+stage.C1 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('ratna', DESK.x - 0.42, DESK.z - 0.72, 'smirk', {lean: 5, tilt: 4, reachWorld: [MICRO.x + 0.02, DESK.top + 0.10, MICRO.z + 0.06]});
+  CAM.desk(k, t); };
+stage.C2 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('ratna', DESK.x - 0.42, DESK.z - 0.72, 'smirk', {lean: 5, tilt: 4, reachWorld: [MICRO.x + 0.02, DESK.top + 0.10, MICRO.z + 0.06]});
+  CAM.micro(k, t); };
+stage.C3 = (t, k) => { useSet('klinik'); clearStage(); showCard('cawan'); CAM.card(k, t); };
+stage.C4 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('ratna', DESK.x - 0.42, DESK.z - 0.72, 'smirk', {lean: 6, tilt: 4, reachWorld: [FOLDER.x, DESK.top + 0.08, FOLDER.z]});
+  person('sari', CX + 0.52, 0.55, 'smirk', {lean: 2, tilt: 2});
+  CAM.thSari(k, t); };
+stage.C5 = (t, k) => { useSet('klinik'); clearStage(); showCard('tahap'); CAM.card(k, t); };
+stage.C6 = (t, k) => { useSet('klinik'); clearStage(); showCard('angka');
+  person('sari', CX + 1.32, -0.50, 'smirk', {lean: 2, tilt: 3, reachWorld: [CX + 0.52, 1.30, -1.02]});
+  CAM.sariCard(k, t); };
+stage.C7 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('ratna', DESK.x - 0.42, DESK.z - 0.72, 'smirk', {lean: 6, tilt: 5, reachWorld: [FOLDER.x - 0.04, DESK.top + 0.12, FOLDER.z]});
+  person('sari', CX + 0.50, 0.15, 'smirk', {lean: 2, tilt: 3});
+  CAM.folder(k, t); };
+stage.C8 = (t, k) => { useSet('klinik'); clearStage(); showCard('damping'); CAM.card(k, t); };
+stage.C9 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('sari', CX + 0.52, 0.55, 'smirk', {lean: 2, tilt: 2});
+  CAM.thSari(k, t); };
+stage.C10 = (t, k) => { useSet('klinik'); clearStage(); showCard('kutipan'); CAM.card(k, t); };
+stage.C11 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('ratna', DESK.x - 0.44, DESK.z - 0.68, 'smirk', {lean: 6, tilt: 5, reachWorld: [CX - 0.02, 0.96, -0.60]});
+  person('hasan', CX - 0.02, 0.20, 'smirk', {lean: 3, tilt: 4, reachWorld: [CX - 0.02, 0.98, -0.58]});
+  CAM.examHand(k, t); };
+stage.C12 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('sari', CX + 0.52, 0.55, 'smirk', {lean: 2, tilt: 2});
+  CAM.thSari(k, t); };
+stage.C13 = (t, k) => { useSet('klinik'); clearStage(); showCard('saraf'); CAM.card(k, t); };
+stage.C14 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('sari', CX + 0.52, 0.55, 'smirk', {lean: 2, tilt: 3, reachWorld: [CX + 0.18, 0.94, -0.52]});
+  CAM.thSari(k, t); };
+stage.C15 = (t, k) => { useSet('klinik'); clearStage(); showCard('risiko'); CAM.card(k, t); };
+stage.C16 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('ratna', DESK.x - 0.44, DESK.z - 0.70, 'smirk', {lean: 5, tilt: 5});
+  person('sari', CX + 0.16, 0.28, 'smirk', {lean: 2, tilt: 3, reachWorld: [DESK.x + 0.10, DESK.top + 0.16, DESK.z + 0.24]});
+  CAM.note(k, t); };
 
 // dapur shots
 stage.D1 = (t, k) => { useSet('dapur'); clearStage();
