@@ -337,8 +337,8 @@ const CAM = {
     camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
   face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
-  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.28, 1.14, 2.58], [GX + 0.33, 1.13, 2.46], smooth(k)));
-    camera.lookAt(GX + 0.06, 1.02, 0.42); camera.position.y += drift(t, a * 2.2) * 0.4; },
+  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.30, 1.22, 3.30], [GX + 0.35, 1.21, 3.16], smooth(k)));
+    camera.lookAt(GX + 0.04, 1.10, 0.44); camera.position.y += drift(t, a * 2.2) * 0.4; },
   hand(k, t = 0, a = 1) { camera.position.set(...mix([0.80, 1.46, 4.45], [0.84, 1.45, 4.28], smooth(k)));
     camera.lookAt(0.80, 1.06, 1.05); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 1.05, 1.22, 3.60], [SX + 1.10, 1.21, 3.42], smooth(k)));
@@ -364,15 +364,14 @@ L.play({
        const pour = Math.min(1, Math.max(0, (t - 3.4) / 1.2));
        lastri.position.set(-0.86, 0.94, 0.36);
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1206, 1068], reachL: [1022, 1231]}));
-       glass.position.set(-0.74, 0.86, 0.52);
+       glass.position.set(-0.740, 0.880, 0.52);
        glass.scale.set(1.35, 1.35, 1.35);
-       ladle.rotation.z = -1.10 - 0.22 * pour;
-       ladle.position.set(-0.645, 0.995, 0.52);
-       ladleBowl.position.set(-0.700, 0.960, 0.52);
-       ladleBowl.rotation.z = -1.05 - 0.45 * pour;
-       gripGlass.position.set(-0.665, 0.870, 0.52);
-       gripLadle.position.set(-0.560, 1.025, 0.52);
-       gripLadle.rotation.z = -1.10;
+       ladle.rotation.z = 0.70 - 0.30 * pour;
+       ladle.position.set(-0.700, 0.975, 0.52);
+       ladleBowl.position.set(-0.760, 1.030, 0.52);
+       ladleBowl.rotation.z = 2.30 - 0.45 * pour;
+       gripGlass.position.set(-0.678, 0.878, 0.52);
+       gripLadle.visible = false;
        }},
     {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [1.60, 1.05, 0.62],
      camera(t, k) { CAM.hand(k, t, 1);
