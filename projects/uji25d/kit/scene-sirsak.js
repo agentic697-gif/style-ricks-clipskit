@@ -392,13 +392,13 @@ const cam = (pos, look, t = 0, a = 1.8) => {
 };
 const CAM = {
   wide(k, t) { cam(mix([0.10, 1.58, 4.10], [0.05, 1.56, 3.82], smooth(k)), [-0.20, 1.14, -0.90], t, 1.6); },
-  counter(k, t) { cam(mix([-0.92, 1.10, 0.62], [-0.88, 1.09, 0.50], smooth(k)), [-0.06, 0.99, -0.73], t, 1.9); },
+  counter(k, t) { cam(mix([0.28, 1.04, 0.06], [0.26, 1.03, -0.04], smooth(k)), [-0.06, 0.95, -0.74], t, 1.9); },
   shelf(k, t) { cam(mix([0.10, 1.52, -0.05], [0.10, 1.51, -0.18], smooth(k)), [0.15, 1.50, -2.25], t, 1.9); },
   sachets(k, t) { cam(mix([0.32, 1.30, -0.42], [0.32, 1.29, -0.55], smooth(k)), [0.34, 1.22, -2.00], t, 2.0); },
   basket(k, t) { cam(mix([-0.44, 1.22, 0.52], [-0.46, 1.21, 0.40], smooth(k)), [-0.62, 0.94, -0.80], t, 2.0); },
   handover(k, t) { cam(mix([0.20, 1.50, 3.35], [0.15, 1.49, 3.10], smooth(k)), [-0.10, 1.04, -0.95], t, 1.8); },
   sariTH(k, t) { cam(mix([1.30, 1.58, 3.70], [1.26, 1.57, 3.44], smooth(k)), [0.95, 1.36, 0.35], t, 1.9); },
-  jar(k, t) { cam(mix([0.50, 1.02, -0.08], [0.50, 1.01, -0.16], smooth(k)), [0.52, 0.95, -0.82], t, 2.0); },
+  jar(k, t) { cam(mix([0.40, 1.00, -0.12], [0.40, 0.99, -0.20], smooth(k)), [0.52, 0.94, -0.82], t, 2.0); },
   money(k, t) { cam(mix([0.16, 1.34, 1.34], [0.14, 1.33, 1.18], smooth(k)), [-0.14, 1.02, -0.80], t, 1.9); },
   exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
@@ -453,13 +453,10 @@ const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet
 
 // warung shots
 stage.W0 = (t, k) => { useSet('warung'); clearStage();
-  person('yati', -0.46, 0.34, 'smirk', {lean: 2, tilt: 2, reachWorld: [-0.05, 1.02, -0.70]});
-  person('bagas', 0.34, -1.42, 'smirk', {lean: 2, tilt: 2, reachWorld: [-0.02, 1.06, -0.72]});
+  person('yati', -0.46, 0.34, 'smirk', {lean: 2, tilt: 2});
+  person('bagas', 0.34, -1.42, 'smirk', {lean: 2, tilt: 2});
   CAM.wide(k, t); };
-stage.W1 = (t, k) => { useSet('warung'); clearStage();
-  person('yati', -0.42, 0.30, 'smirk', {lean: 4, tilt: 3, reachWorld: [-0.10, 1.00, -0.74]});
-  person('bagas', 0.30, -1.20, 'smirk', {lean: 5, tilt: 3, reachWorld: [-0.02, 1.00, -0.72]});
-  CAM.counter(k, t); };
+stage.W1 = (t, k) => { useSet('warung'); clearStage(); CAM.counter(k, t); };
 stage.W2 = (t, k) => { useSet('warung'); clearStage(); CAM.shelf(k, t); };
 stage.W3 = (t, k) => { useSet('warung'); clearStage(); CAM.sachets(k, t); };
 stage.W4 = (t, k) => { useSet('warung'); clearStage(); CAM.basket(k, t); };
@@ -473,9 +470,7 @@ stage.W6 = (t, k) => { useSet('warung'); clearStage();
 stage.W7 = (t, k) => { useSet('warung'); clearStage();
   person('sari', 0.95, 0.35, 'smirk', {lean: 2, tilt: 2});
   CAM.sariTH(k, t); };
-stage.W8 = (t, k) => { useSet('warung'); clearStage();
-  person('bagas', 0.34, -1.10, 'smirk', {lean: 7, tilt: 3, reachWorld: [0.52, 0.98, -0.80]});
-  CAM.jar(k, t); };
+stage.W8 = (t, k) => { useSet('warung'); clearStage(); CAM.jar(k, t); };
 stage.W9 = (t, k) => { useSet('warung'); clearStage();
   person('yati', -0.40, 0.28, 'smirk', {lean: 3, tilt: 2, reachWorld: [0.02, 1.00, -0.72]});
   person('bagas', 0.30, -1.38, 'smirk', {lean: 3, tilt: 2, reachWorld: [0.06, 1.00, -0.74]});
