@@ -417,10 +417,10 @@ const kWallL = box(0.2, 2.9, 4.2, paint({map: wallTex, roughness: 0.95}), [KX - 
 const kWallR = box(0.2, 2.9, 4.2, paint({map: wallTex, roughness: 0.95}), [KX + 2.5, 1.45, -0.20], 0.01); kWallR.receiveShadow = false;
 box(5.2, 0.12, 4.4, paint({color: '#d6cdb8', roughness: 0.95}), [KX, 2.92, -0.20], 0.01);
 // window with a curtain, evening light
-box(0.06, 1.10, 1.30, new THREE.MeshBasicMaterial({color: '#ffd9a0', toneMapped: false}), [KX - 2.42, 1.80, -1.10], 0.01);
-box(0.09, 1.24, 1.44, M.cream, [KX - 2.47, 1.80, -1.10], 0.01);
-box(0.10, 1.30, 0.36, paint({color: '#b8493a', roughness: 0.95}), [KX - 2.40, 1.80, -1.66], 0.02);
-box(0.10, 1.30, 0.36, paint({color: '#b8493a', roughness: 0.95}), [KX - 2.40, 1.80, -0.54], 0.02);
+box(0.06, 1.10, 1.30, new THREE.MeshBasicMaterial({color: '#ffd9a0', toneMapped: false}), [KX - 2.38, 1.80, -1.10], 0.01);
+box(0.09, 1.24, 1.44, M.cream, [KX - 2.44, 1.80, -1.10], 0.01);
+box(0.10, 1.30, 0.36, paint({color: '#b8493a', roughness: 0.95}), [KX - 2.36, 1.80, -1.66], 0.02);
+box(0.10, 1.30, 0.36, paint({color: '#b8493a', roughness: 0.95}), [KX - 2.36, 1.80, -0.54], 0.02);
 // the bed: frame, mattress, blanket, pillow, headboard
 box(1.05, 0.36, 2.00, M.wood, [BED.x, 0.18, BED.z], 0.02);
 box(1.00, 0.16, 1.94, paint({color: '#f2efe2', roughness: 0.95}), [BED.x, 0.42, BED.z], 0.05);
@@ -450,8 +450,18 @@ const calTex = tex(256, 320, (g, w, h) => {
   g.strokeStyle = '#c8543a'; g.lineWidth = 5;
   for (const [x, y] of [[62, 132], [142, 174], [102, 258]]) { g.beginPath(); g.arc(x, y, 13, 0, 7); g.stroke(); }
 });
-box(0.42, 0.52, 0.03, paint({map: calTex, roughness: 0.9}), [KX + 1.60, 1.62, -2.14], 0.006);
+box(0.42, 0.52, 0.03, paint({map: calTex, roughness: 0.9}), [KX + 1.60, 1.62, -2.06], 0.006);
 
+// a door frame on the right wall, a clock, and the glass Pak Hasan is handed
+box(0.10, 2.10, 0.10, M.wood, [KX + 2.36, 1.05, 0.10], 0.01);
+box(0.10, 2.10, 0.10, M.wood, [KX + 2.36, 1.05, 1.70], 0.01);
+box(0.10, 0.12, 1.70, M.wood, [KX + 2.36, 2.10, 0.90], 0.01);
+add(new THREE.CylinderGeometry(0.15, 0.15, 0.04, 24), paint({color: '#f4efe2', roughness: 0.6}), [KX + 0.70, 2.28, -2.06], [Math.PI / 2, 0, 0]);
+add(new THREE.CylinderGeometry(0.012, 0.012, 0.14, 8), paint({color: '#2b2b2b', roughness: 0.7}), [KX + 0.70, 2.33, -2.04], [0, 0, 0.4]);
+const glassK = add(new THREE.CylinderGeometry(0.038, 0.032, 0.10, 16), M.glass, [BED.x + 0.30, 0.92, BED.z + 0.46]);
+glassK.visible = false;
+const noteK = add(new THREE.PlaneGeometry(0.14, 0.09), paint({color: '#f8f5ea', roughness: 0.9}), [DESK.x + 0.10, DESK.top + 0.10, DESK.z + 0.24]);
+noteK.visible = false;
 // ---------------------------------------------------------------- SET 4: klinik (x = 72)
 const CX = 72;
 const DESK = {x: CX - 0.20, z: -0.60, top: 0.76};
@@ -466,11 +476,19 @@ box(1.70, DESK.top - 0.05, 0.80, paint({color: '#dfe4e0', roughness: 0.6}), [DES
 box(1.78, 0.06, 0.86, paint({color: '#f2f4f0', roughness: 0.5}), [DESK.x, DESK.top, DESK.z], 0.012);
 contact(DESK.x, 0.008, DESK.z, 0.92, 0.46, 0.32);
 const MICRO = {x: DESK.x - 0.42, z: DESK.z - 0.10};
-box(0.16, 0.03, 0.20, paint({color: '#3d444c', roughness: 0.5, metalness: 0.3}), [MICRO.x, DESK.top + 0.045, MICRO.z], 0.012);
-add(new THREE.CylinderGeometry(0.022, 0.022, 0.24, 12), paint({color: '#4a525c', roughness: 0.45, metalness: 0.35}), [MICRO.x - 0.05, DESK.top + 0.16, MICRO.z], [0, 0, 0.12]);
-add(new THREE.CylinderGeometry(0.030, 0.026, 0.16, 14), paint({color: '#5b636d', roughness: 0.4, metalness: 0.35}), [MICRO.x + 0.05, DESK.top + 0.20, MICRO.z], [0, 0, -0.5]);
-add(new THREE.CylinderGeometry(0.014, 0.014, 0.05, 10), paint({color: '#2f353c', roughness: 0.6}), [MICRO.x - 0.02, DESK.top + 0.10, MICRO.z + 0.05], [Math.PI / 2, 0, 0]);
-add(new THREE.CylinderGeometry(0.048, 0.048, 0.012, 18), paint({color: '#dfe9ee', roughness: 0.2}), [MICRO.x + 0.02, DESK.top + 0.06, MICRO.z + 0.09]);
+const MB = DESK.top + 0.03;
+box(0.22, 0.035, 0.28, paint({color: '#3b424b', roughness: 0.5, metalness: 0.25}), [MICRO.x, MB + 0.017, MICRO.z], 0.014);
+box(0.06, 0.30, 0.08, paint({color: '#4d5560', roughness: 0.45, metalness: 0.3}), [MICRO.x - 0.07, MB + 0.17, MICRO.z - 0.06], [0, 0, 0.10], 0.012);
+box(0.16, 0.014, 0.14, paint({color: '#20252b', roughness: 0.55}), [MICRO.x + 0.02, MB + 0.135, MICRO.z + 0.03], 0.008);
+add(new THREE.CylinderGeometry(0.030, 0.030, 0.20, 14), paint({color: '#5b636d', roughness: 0.4, metalness: 0.3}), [MICRO.x + 0.04, MB + 0.255, MICRO.z - 0.03], [0, 0, -0.30]);
+add(new THREE.CylinderGeometry(0.024, 0.024, 0.09, 14), paint({color: '#2b3138', roughness: 0.5}), [MICRO.x + 0.10, MB + 0.355, MICRO.z - 0.03], [0, 0, -0.30]);
+add(new THREE.CylinderGeometry(0.013, 0.010, 0.07, 10), paint({color: '#767f8a', roughness: 0.35, metalness: 0.4}), [MICRO.x - 0.01, MB + 0.175, MICRO.z - 0.02], [0, 0, -0.30]);
+for (const sx of [-1, 1]) add(new THREE.CylinderGeometry(0.026, 0.026, 0.020, 12), paint({color: '#20252b', roughness: 0.6}), [MICRO.x - 0.07 + sx * 0.048, MB + 0.10, MICRO.z - 0.06], [0, 0, Math.PI / 2]);
+// a rack of petri dishes behind it
+for (let i = 0; i < 3; i++) {
+  add(new THREE.CylinderGeometry(0.048, 0.048, 0.016, 18), paint({color: '#eef3f2', roughness: 0.3}), [MICRO.x + 0.44, DESK.top + 0.012 + i * 0.018, MICRO.z - 0.14 + i * 0.01]);
+}
+box(0.14, 0.012, 0.14, paint({color: '#cfd8d4', roughness: 0.7}), [MICRO.x + 0.44, DESK.top + 0.006, MICRO.z - 0.13], 0.006);
 const FOLDER = {x: DESK.x + 0.34, z: DESK.z + 0.10};
 box(0.30, 0.02, 0.22, paint({color: '#c9a227', roughness: 0.85}), [FOLDER.x, DESK.top + 0.045, FOLDER.z], 0.004);
 box(0.28, 0.01, 0.20, paint({color: '#f8f5ea', roughness: 0.9}), [FOLDER.x, DESK.top + 0.062, FOLDER.z], 0.003);
@@ -482,10 +500,10 @@ box(0.40, 0.05, 0.38, paint({color: '#cfd8d4', roughness: 0.7}), [DESK.x + 0.55,
 box(0.40, 0.40, 0.05, paint({color: '#cfd8d4', roughness: 0.7}), [DESK.x + 0.55, 0.62, DESK.z + 1.03], 0.01);
 for (const dx2 of [-1, 1]) for (const dz2 of [-1, 1]) box(0.05, 0.40, 0.05, paint({color: '#cfd8d4', roughness: 0.7}), [DESK.x + 0.55 + dx2 * 0.16, 0.20, DESK.z + 0.85 + dz2 * 0.15], 0.006);
 // a glass cabinet with jars, and a poster
-box(1.10, 1.50, 0.32, paint({color: '#dfe4e0', roughness: 0.6}), [CX - 2.20, 1.30, -2.10], 0.01);
-for (const sy of [0.90, 1.35, 1.80]) box(1.00, 0.05, 0.28, paint({color: '#f2f4f0', roughness: 0.5}), [CX - 2.20, sy, -2.08], 0.004);
+box(1.10, 1.50, 0.32, paint({color: '#dfe4e0', roughness: 0.6}), [CX - 2.20, 1.30, -2.00], 0.01);
+for (const sy of [0.90, 1.35, 1.80]) box(1.00, 0.05, 0.28, paint({color: '#f2f4f0', roughness: 0.5}), [CX - 2.20, sy, -1.98], 0.004);
 for (let i = 0; i < 6; i++)
-  add(new THREE.CylinderGeometry(0.035, 0.035, 0.11, 12), paint({color: i % 2 ? '#d8e4e8' : '#e8e2d2', roughness: 0.4}), [CX - 2.60 + i * 0.16, 0.97 + Math.floor(i / 3) * 0.45, -2.06]);
+  add(new THREE.CylinderGeometry(0.035, 0.035, 0.11, 12), paint({color: i % 2 ? '#d8e4e8' : '#e8e2d2', roughness: 0.4}), [CX - 2.60 + i * 0.16, 0.97 + Math.floor(i / 3) * 0.45, -1.94]);
 const posterKlinik = tex(256, 340, (g, w, h) => {
   g.fillStyle = '#f2f4f0'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#2f6fb0'; g.fillRect(0, 0, w, 44);
@@ -497,7 +515,7 @@ const posterKlinik = tex(256, 340, (g, w, h) => {
   g.fillStyle = '#2f6fb0'; g.fillRect(28, h * 0.74, w - 56, 8);
   g.fillStyle = '#6b7a80'; g.fillRect(28, h * 0.82, w - 90, 6);
 });
-box(0.50, 0.66, 0.03, paint({map: posterKlinik, roughness: 0.9}), [CX + 1.30, 1.90, -2.24], 0.006);
+box(0.50, 0.66, 0.03, paint({map: posterKlinik, roughness: 0.9}), [CX + 1.30, 1.90, -2.16], 0.006);
 
 // ---------------------------------------------------------------- the seven diagram cards
 const cardCanvas = (draw) => { const c = document.createElement('canvas'); c.width = 512; c.height = 640;
@@ -577,9 +595,9 @@ const CARD = {
     g.fillStyle = '#e0a83e'; g.font = `900 44px ${F}`; g.fillText('2,5x', 345, 150);
   })),
 };
-const cardMesh = add(new THREE.PlaneGeometry(0.78, 0.98), new THREE.MeshBasicMaterial({map: CARD.cawan, toneMapped: false}),
-  [CX + 0.10, 1.45, -1.05], [0, 0, 0], false);
-const cardBack = box(0.82, 1.02, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [CX + 0.10, 1.45, -1.08], 0.008);
+const cardMesh = add(new THREE.PlaneGeometry(0.90, 1.12), new THREE.MeshBasicMaterial({map: CARD.cawan, toneMapped: false}),
+  [CX + 0.10, 1.44, -1.05], [0, 0, 0], false);
+const cardBack = box(0.94, 1.16, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [CX + 0.10, 1.44, -1.08], 0.008);
 const cardLegs = [];
 for (const lx of [-0.30, 0.30]) cardLegs.push(box(0.035, 1.42, 0.035, paint({color: '#2a2f4e', roughness: 0.9}), [CX + 0.10 + lx, 0.71, -1.06], 0.004));
 const showCard = (key) => { cardMesh.material.map = CARD[key]; cardMesh.material.needsUpdate = true;
@@ -771,19 +789,19 @@ const CAM = {
   plate(k, t) { cam(mix([PLATE.x + 0.06, 1.08, PLATE.z + 0.66], [PLATE.x + 0.06, 1.07, PLATE.z + 0.54], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 2.0); },
   endPull(k, t) { cam(mix([PLATE.x - 0.30, 1.02, PLATE.z + 0.60], [DX + 2.35, 1.60, 2.10], smooth(k)), [DX - 1.10, 1.02, -1.45], t, 1.9); },
   // kamar
-  bedSide(k, t) { cam(mix([BED.x + 1.30, 1.44, BED.z + 1.95], [BED.x + 1.26, 1.43, BED.z + 1.72], smooth(k)), [BED.x + 0.06, 1.06, BED.z + 0.42], t, 1.9); },
-  doorTH(k, t) { cam(mix([KX + 0.20, 1.50, 2.20], [KX + 0.22, 1.49, 2.00], smooth(k)), [KX + 1.45, 1.34, 1.10], t, 1.9); },
-  bedHold(k, t) { cam(mix([BED.x + 1.02, 1.36, BED.z + 1.30], [BED.x + 0.99, 1.35, BED.z + 1.12], smooth(k)), [BED.x + 0.08, 1.02, BED.z + 0.30], t, 2.0); },
-  calendar(k, t) { cam(mix([KX + 1.60, 1.64, -1.42], [KX + 1.60, 1.63, -1.54], smooth(k)), [KX + 1.60, 1.62, -2.14], t, 2.0); },
+  bedSide(k, t) { cam(mix([KX + 0.62, 1.54, 2.60], [KX + 0.58, 1.53, 2.34], smooth(k)), [KX - 0.05, 1.12, -0.62], t, 1.9); },
+  doorTH(k, t) { cam(mix([KX + 0.06, 1.58, 4.05], [KX + 0.08, 1.57, 3.78], smooth(k)), [KX + 1.28, 1.36, 0.92], t, 1.9); },
+  bedHold(k, t) { cam(mix([KX + 0.30, 1.46, 2.55], [KX + 0.28, 1.45, 2.30], smooth(k)), [KX - 0.02, 1.06, -0.58], t, 2.0); },
+  calendar(k, t) { cam(mix([KX + 1.60, 1.64, -1.30], [KX + 1.60, 1.63, -1.40], smooth(k)), [KX + 1.60, 1.62, -2.06], t, 2.0); },
   // klinik
-  desk(k, t) { cam(mix([DESK.x + 0.28, 1.46, 1.70], [DESK.x + 0.26, 1.45, 1.48], smooth(k)), [DESK.x - 0.22, 1.06, -0.78], t, 1.8); },
-  micro(k, t) { cam(mix([MICRO.x + 0.30, 1.02, MICRO.z + 0.52], [MICRO.x + 0.28, 1.01, MICRO.z + 0.42], smooth(k)), [MICRO.x, 0.96, MICRO.z], t, 2.0); },
-  thSari(k, t) { cam(mix([CX + 0.44, 1.48, 2.85], [CX + 0.46, 1.47, 2.60], smooth(k)), [CX + 0.50, 1.34, 0.55], t, 1.9); },
-  card(k, t) { cam(mix([CX + 0.10, 1.44, -0.02], [CX + 0.10, 1.44, -0.12], smooth(k)), [CX + 0.10, 1.42, -1.05], t, 1.9); },
-  sariCard(k, t) { cam(mix([CX + 0.72, 1.46, 1.30], [CX + 0.70, 1.45, 1.12], smooth(k)), [CX + 0.50, 1.38, -0.85], t, 1.8); },
-  folder(k, t) { cam(mix([CX + 0.62, 1.46, 1.62], [CX + 0.60, 1.45, 1.42], smooth(k)), [CX - 0.05, 1.04, -0.72], t, 1.8); },
-  examHand(k, t) { cam(mix([CX + 0.46, 1.24, 1.10], [CX + 0.44, 1.23, 0.96], smooth(k)), [CX - 0.02, 1.00, -0.62], t, 1.9); },
-  note(k, t) { cam(mix([CX + 0.40, 1.46, 1.72], [CX + 0.38, 1.45, 1.52], smooth(k)), [CX + 0.02, 1.10, -0.68], t, 1.8); },
+  desk(k, t) { cam(mix([CX + 0.30, 1.52, 2.45], [CX + 0.28, 1.51, 2.18], smooth(k)), [CX - 0.52, 1.06, -0.78], t, 1.8); },
+  micro(k, t) { cam(mix([MICRO.x + 0.28, 1.02, MICRO.z + 0.62], [MICRO.x + 0.26, 1.01, MICRO.z + 0.50], smooth(k)), [MICRO.x + 0.02, 0.90, MICRO.z], t, 2.0); },
+  thSari(k, t) { cam(mix([CX + 0.48, 1.58, 3.95], [CX + 0.50, 1.57, 3.68], smooth(k)), [CX + 0.52, 1.34, 0.55], t, 1.9); },
+  card(k, t) { cam(mix([CX + 0.10, 1.46, 0.52], [CX + 0.10, 1.45, 0.44], smooth(k)), [CX + 0.10, 1.44, -1.05], t, 1.9); },
+  sariCard(k, t) { cam(mix([CX + 0.82, 1.52, 2.30], [CX + 0.80, 1.51, 2.06], smooth(k)), [CX + 0.62, 1.34, -0.80], t, 1.8); },
+  folder(k, t) { cam(mix([CX + 0.10, 1.52, 2.95], [CX + 0.08, 1.51, 2.68], smooth(k)), [CX - 0.30, 1.10, -0.60], t, 1.8); },
+  examHand(k, t) { cam(mix([CX - 0.05, 1.36, 2.15], [CX - 0.07, 1.35, 1.94], smooth(k)), [CX - 0.20, 1.02, -0.50], t, 1.9); },
+  note(k, t) { cam(mix([CX + 0.24, 1.52, 2.70], [CX + 0.22, 1.51, 2.44], smooth(k)), [CX - 0.12, 1.10, -0.60], t, 1.8); },
   exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
 
@@ -836,15 +854,16 @@ const stage = {};
 const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet('warung'); clearStage(); CAM.wide(k, t); } };
 
 // kamar shots
-stage.K1 = (t, k) => { useSet('kamar'); clearStage();
+stage.K1 = (t, k) => { useSet('kamar'); clearStage(); glassK.visible = false;
   person('hasan', BED.x + 0.02, BED.z + 0.52, 'smirk', {lean: 4, tilt: 3}); WHO.hasan.position.y -= 0.26;
-  person('yati', BED.x + 1.05, BED.z + 0.62, 'smirk', {lean: -2, tilt: 3, reachWorld: [BED.x + 0.34, 0.86, BED.z + 0.50]});
+  person('yati', BED.x + 1.05, BED.z + 0.62, 'smirk', {lean: -2, tilt: 3, reachWorld: [BED.x + 0.30, 0.92, BED.z + 0.46]});
+  glassK.visible = true;
   CAM.bedSide(k, t); };
-stage.K2 = (t, k) => { useSet('kamar'); clearStage();
+stage.K2 = (t, k) => { useSet('kamar'); clearStage(); glassK.visible = false;
   person('hasan', BED.x + 0.02, BED.z + 0.52, 'smirk', {lean: 4, tilt: 3}); WHO.hasan.position.y -= 0.26;
   person('sari', KX + 1.30, 1.05, 'smirk', {lean: 2, tilt: 2});
   CAM.doorTH(k, t); };
-stage.K3 = (t, k) => { useSet('kamar'); clearStage();
+stage.K3 = (t, k) => { useSet('kamar'); clearStage(); glassK.visible = false;
   person('hasan', BED.x + 0.02, BED.z + 0.52, 'smirk', {lean: 6, tilt: 4}); WHO.hasan.position.y -= 0.26;
   person('yati', BED.x + 0.92, BED.z + 0.58, 'smirk', {lean: -4, tilt: 8, reachWorld: [BED.x + 0.30, 0.84, BED.z + 0.46]});
   CAM.bedHold(k, t); };
@@ -887,9 +906,10 @@ stage.C14 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   person('sari', CX + 0.52, 0.55, 'smirk', {lean: 2, tilt: 3, reachWorld: [CX + 0.18, 0.94, -0.52]});
   CAM.thSari(k, t); };
 stage.C15 = (t, k) => { useSet('klinik'); clearStage(); showCard('risiko'); CAM.card(k, t); };
-stage.C16 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+stage.C16 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); noteK.visible = false;
   person('ratna', DESK.x - 0.44, DESK.z - 0.70, 'smirk', {lean: 5, tilt: 5});
-  person('sari', CX + 0.16, 0.28, 'smirk', {lean: 2, tilt: 3, reachWorld: [DESK.x + 0.10, DESK.top + 0.16, DESK.z + 0.24]});
+  person('sari', CX + 0.16, 0.28, 'smirk', {lean: 2, tilt: 3, reachWorld: [DESK.x + 0.10, DESK.top + 0.10, DESK.z + 0.24]});
+  noteK.visible = true;
   CAM.note(k, t); };
 
 // dapur shots
