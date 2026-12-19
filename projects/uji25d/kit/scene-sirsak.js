@@ -157,10 +157,10 @@ const boardTex = tex(256, 180, (g, w, h) => {
   g.fillStyle = '#e0a83e'; g.beginPath(); g.arc(206, 132, 16, 0, 7); g.fill();
 });
 box(0.50, 0.36, 0.03, paint({map: boardTex, roughness: 0.9}), [-1.85, 2.05, -2.32], 0.006, [0.05, 0.18, -0.03]);
-for (let i = 0; i < 6; i++) {
+for (let i = 0; i < 12; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [1.35 + (i % 4) * 0.05, 1.95 - Math.floor(i / 4) * 0.16, -2.16], [0.15, 0.4, 0.1 + (i % 3) * 0.12]);
-  m.scale.set(0.50, 0.50, 0.50);
+  m.scale.set(0.28, 0.28, 0.28);
 }
 
 // the channel poster on the wall, and a bunch of leaves hung from the beam
@@ -175,9 +175,9 @@ const posterTex = tex(512, 256, (g, w, h) => {
 });
 box(0.66, 0.34, 0.03, paint({map: posterTex, roughness: 0.85}), [1.55, 2.10, -2.33], 0.008, [0.04, -0.22, 0.02]);
 box(0.014, 0.55, 0.014, M.navy, [-1.95, 2.20, -0.30], 0.003);
-for (let i = 0; i < 5; i++) {
+for (let i = 0; i < 10; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB, [-1.95 + (rnd() - 0.5) * 0.12, 1.86 - rnd() * 0.16, -0.30 + (rnd() - 0.5) * 0.12], [2.6 + rnd() * 0.5, rnd() * 3, 0]);
-  m.scale.set(0.48, 0.48, 0.48);
+  m.scale.set(0.27, 0.27, 0.27);
 }
 // two stacked baskets on the floor by the counter
 for (const [bx, by] of [[-1.62, 0.10], [-1.62, 0.28]]) {
@@ -190,20 +190,20 @@ const BASKET = {x: -0.62, z: -0.80};
 add(new THREE.CylinderGeometry(0.19, 0.16, 0.20, 18, 1, true), M.basket, [BASKET.x, COUNT.top + 0.10, BASKET.z]);
 add(new THREE.CylinderGeometry(0.16, 0.16, 0.03, 18), M.basket, [BASKET.x, COUNT.top + 0.015, BASKET.z]);
 add(new THREE.TorusGeometry(0.19, 0.014, 8, 20), M.basket, [BASKET.x, COUNT.top + 0.20, BASKET.z], [Math.PI / 2, 0, 0]);
-for (let i = 0; i < 6; i++) {
+for (let i = 0; i < 12; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [BASKET.x + (rnd() - 0.5) * 0.26, COUNT.top + 0.15 + rnd() * 0.05, BASKET.z + (rnd() - 0.5) * 0.26],
     [1.57 + (rnd() - 0.5) * 0.5, rnd() * 3, 0]);
-  m.scale.set(0.54, 0.54, 0.54);
+  m.scale.set(0.30, 0.30, 0.30);
 }
 
 const BUNDLE = {x: -0.18, z: -0.70};
 // the bundle: a neat overlapping pile, all face-up, so it never reads as crossed blades
-for (let i = 0; i < 8; i++) {
+for (let i = 0; i < 18; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [BUNDLE.x - 0.09 + (i % 3) * 0.09, COUNT.top + 0.012 + Math.floor(i / 3) * 0.014, BUNDLE.z - 0.05 + (i % 2) * 0.10],
     [1.5708, 0.55 + (i % 4) * 0.22, 0]);
-  m.scale.set(0.62, 0.62, 0.62);
+  m.scale.set(0.34, 0.34, 0.34);
 }
 
 const JAR = {x: 0.52, z: -0.82};
@@ -227,7 +227,7 @@ box(0.55, 0.40, 0.42, M.sack, [1.55, 0.20, -1.55], 0.05);
 for (let i = 0; i < 4; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [1.55 + (rnd() - 0.5) * 0.3, 0.42, -1.55 + (rnd() - 0.5) * 0.24], [1.57 + (rnd() - 0.5) * 0.4, rnd() * 3, 0]);
-  m.scale.set(0.52, 0.52, 0.52);
+  m.scale.set(0.29, 0.29, 0.29);
 }
 box(1.1, 0.08, 0.34, M.wood, [-1.75, 0.44, 0.55], 0.01);
 for (const sx of [-1, 1]) box(0.07, 0.44, 0.28, M.wood, [-1.75 + sx * 0.45, 0.22, 0.55], 0.008);
