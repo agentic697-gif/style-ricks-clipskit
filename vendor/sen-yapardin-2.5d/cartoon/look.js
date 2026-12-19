@@ -291,11 +291,32 @@ composer.addPass(new OutputPass());
 const out = document.createElement('canvas'); out.id = 'frame'; window.FRAME = out; out.width = W; out.height = H;
 const og = out.getContext('2d');
 function caption(text) {
-  og.font = '900 92px "Arial Rounded MT Bold", "Nunito", "Arial Black", "Segoe UI Black", "DejaVu Sans", sans-serif'; og.textAlign = 'center'; og.textBaseline = 'middle';
-  const x = W / 2, y = H * 0.7;
-  og.shadowColor = 'rgba(0,0,0,0.55)'; og.shadowBlur = 18; og.shadowOffsetY = 6;
-  og.lineWidth = 12; og.strokeStyle = '#141414'; og.lineJoin = 'round'; og.strokeText(text, x, y);
-  og.shadowColor = 'transparent'; og.fillStyle = '#ffffff'; og.fillText(text, x, y);
+  const fam = '"Arial Rounded MT Bold", "Nunito", "Arial Black", "Segoe UI Black", "DejaVu Sans", sans-serif';
+  const maxW = W * 0.84;                                       // keep every caption inside the safe width
+  let size = 92, lines = [text];
+  og.font = `900 ${size}px ${fam}`;
+  if (og.measureText(text).width > maxW) {
+    size = Math.max(60, Math.floor(size * maxW / og.measureText(text).width));
+    og.font = `900 ${size}px ${fam}`;
+    if (og.measureText(text).width > maxW) {                   // still too wide: break it over two lines
+      const words = text.split(' '); let best = 1, bestDiff = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+        const d = Math.abs(og.measureText(a).width - og.measureText(b).width);
+        if (d < bestDiff) { bestDiff = d; best = i; }
+      }
+      lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+    }
+  }
+  og.textAlign = 'center'; og.textBaseline = 'middle';
+  const x = W / 2, lh = size * 1.12, y0 = H * 0.7 - (lines.length - 1) * lh / 2;
+  og.lineWidth = 12; og.strokeStyle = '#141414'; og.lineJoin = 'round';
+  lines.forEach((ln, i) => {
+    const y = y0 + i * lh;
+    og.shadowColor = 'rgba(0,0,0,0.55)'; og.shadowBlur = 18; og.shadowOffsetY = 6;
+    og.strokeText(ln, x, y);
+    og.shadowColor = 'transparent'; og.fillStyle = '#ffffff'; og.fillText(ln, x, y);
+  });
 }
 
 
