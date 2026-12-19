@@ -18,6 +18,13 @@ const soilTex = tex(512, 512, (g, w, h) => {
   g.globalAlpha = 1;
 }, [3, 3]);
 
+const pathTex = tex(512, 512, (g, w, h) => {
+  g.fillStyle = '#a08a63'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 700; i++) { g.fillStyle = ['#b09a72', '#8e7a56', '#c0aa80'][i % 3]; g.globalAlpha = 0.4;
+    g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 2 + rnd() * 9, 2 + rnd() * 5, rnd() * 3, 0, 7); g.fill(); }
+  g.globalAlpha = 1;
+}, [1, 3]);
+
 const barkTex = tex(256, 512, (g, w, h) => {
   g.fillStyle = '#6a4a33'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 60; i++) {
@@ -75,6 +82,21 @@ const wallTex = tex(512, 512, (g, w, h) => {
   g.globalAlpha = 1;
 }, [2, 2]);
 
+const leafTexture = (base, edge, vein) => tex(128, 256, (g, w, h) => {
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  const grd = g.createLinearGradient(0, 0, w, 0);
+  grd.addColorStop(0, edge); grd.addColorStop(0.5, 'rgba(0,0,0,0)'); grd.addColorStop(1, edge);
+  g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  g.strokeStyle = vein; g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
+  g.lineWidth = 2;
+  for (let y = 24; y < h - 20; y += 20) for (const sd of [-1, 1]) {
+    g.beginPath(); g.moveTo(w / 2, y); g.quadraticCurveTo(w / 2 + sd * 24, y + 8, w / 2 + sd * 46, y + 22); g.stroke();
+  }
+});
+const leafTexA = leafTexture('#3f6f34', 'rgba(126,170,88,0.55)', '#2a4c24');
+const leafTexB = leafTexture('#48793a', 'rgba(140,182,98,0.5)', '#2f5628');
+const leafTexC = leafTexture('#37622e', 'rgba(112,156,80,0.45)', '#254420');
+
 const skyTex = tex(1024, 512, (g, w, h) => {
   const grd = g.createLinearGradient(0, 0, 0, h);
   grd.addColorStop(0, '#8fb6d8'); grd.addColorStop(0.55, '#cfd9d2'); grd.addColorStop(1, '#f4dfb4');
@@ -100,6 +122,8 @@ const M = {
   stone: paint({color: '#8d8778', roughness: 0.95}),
   glass: paint({color: '#dfeef2', roughness: 0.08, metalness: 0.12}),
   cloth: paint({color: '#b9c6c9', roughness: 0.95}),
+  path: paint({map: pathTex, roughness: 0.95}),
+  spine: paint({color: '#2f4d22', roughness: 0.85}),
 };
 
 // ---------------------------------------------------------------- contact shadows
@@ -116,7 +140,9 @@ const contact = (x, y, z, rx, rz = rx, op = 0.5) =>
 const TX = -1.35, TZ = -1.35;                       // the tree
 const TBL = {x: 1.15, z: 0.10, top: 0.74};          // the wooden table
 
+// ground: soil with speckles and stones, a lighter footpath, grass clumps
 add(new THREE.PlaneGeometry(16, 16), M.soil, [0, 0, -1], [-Math.PI / 2, 0, 0], false);
+add(new THREE.PlaneGeometry(1.5, 7.0), M.path, [0.35, 0.006, 0.9], [-Math.PI / 2, 0, -0.32], false);
 const sky = add(new THREE.PlaneGeometry(26, 12), new THREE.MeshBasicMaterial({map: skyTex, toneMapped: false, fog: false}),
   [0, 4.2, -7.6], [0, 0, 0], false);
 
@@ -131,26 +157,75 @@ for (let i = 0; i < 11; i++) {                                                  
 }
 for (const y of [0.55, 1.10]) add(new THREE.CylinderGeometry(0.035, 0.035, 4.2, 10), M.bamboo, [0.35, y, -3.46], [0, 0, Math.PI / 2]);
 
-add(new THREE.CylinderGeometry(0.15, 0.26, 2.2, 14), M.bark, [TX, 1.1, TZ]);                 // trunk
+// the sirsak tree: trunk, branches, then leaves as real pointed leaves, gaps left so the wood shows
+add(new THREE.CylinderGeometry(0.15, 0.26, 2.2, 14), M.bark, [TX, 1.1, TZ]);
 for (const [dx, dy, dz, len, rot] of [[0.55, 0.75, 0.15, 1.15, [0, 0, -0.95]],
                                       [-0.5, 0.6, 0.2, 1.0, [0, 0, 0.95]],
                                       [0.15, 0.7, -0.45, 1.0, [0.8, 0, 0.1]]])
   add(new THREE.CylinderGeometry(0.055, 0.10, len, 10), M.bark, [TX + dx * 0.5, 1.95 + dy * 0.4, TZ + dz * 0.5], rot);
 
-for (const [x, y, z, r] of [[TX + 0.55, 2.42, TZ + 0.10, 0.62], [TX - 0.55, 2.34, TZ + 0.25, 0.56],
-                            [TX + 0.05, 2.68, TZ - 0.35, 0.66], [TX + 0.95, 2.10, TZ - 0.15, 0.46],
-                            [TX - 0.95, 2.06, TZ - 0.05, 0.44], [TX + 0.25, 2.14, TZ + 0.62, 0.48],
-                            [TX - 0.15, 2.92, TZ + 0.15, 0.42]]) {
-  const c = add(new THREE.IcosahedronGeometry(r, 2), M.leaf, [x, y, z], [rnd(), rnd() * 3, rnd()]);
-  c.scale.set(1, 0.78, 1);
+const leafShape = new THREE.Shape();
+leafShape.moveTo(0, -0.5);
+leafShape.quadraticCurveTo(0.20, -0.16, 0.055, 0.34);
+leafShape.quadraticCurveTo(0.02, 0.46, 0, 0.52);
+leafShape.quadraticCurveTo(-0.02, 0.46, -0.055, 0.34);
+leafShape.quadraticCurveTo(-0.20, -0.16, 0, -0.5);
+const leafGeo = new THREE.ExtrudeGeometry(leafShape, {depth: 0.010, bevelEnabled: false, curveSegments: 7});
+const LEAFMAT = [paint({map: leafTexA, roughness: 0.88}), paint({map: leafTexB, roughness: 0.88}), paint({map: leafTexC, roughness: 0.88})];
+const leaves = [];
+const leafAt = (x, y, z, len, yaw, pitch, mat) => {
+  const m = add(leafGeo, mat, [x, y, z], [pitch, yaw, 0]);
+  m.scale.set(len * 0.55, len, len);
+  leaves.push(m);
+  return m;
+};
+// two layers of leaves round a dome: the outer ring droops, the top layer stands up
+for (let i = 0; i < 34; i++) {
+  const a = (i / 34) * Math.PI * 2 + rnd() * 0.3;
+  const r = 0.62 + rnd() * 0.42, yy = 2.06 + rnd() * 0.30;
+  leafAt(TX + Math.cos(a) * r, yy, TZ + Math.sin(a) * r, 0.62 + rnd() * 0.26,
+         -a + Math.PI / 2 + (rnd() - 0.5) * 0.5, 0.95 + rnd() * 0.35, LEAFMAT[i % 3]);
 }
-const branchFruit = [];                                                                      // fruit hanging on the tree
-for (const [x, y, z, s] of [[TX + 1.05, 1.55, TZ + 0.95, 0.16], [TX - 0.85, 1.60, TZ + 0.85, 0.145],
-                            [TX + 0.10, 1.48, TZ - 0.50, 0.13]]) {
-  const f = add(new THREE.IcosahedronGeometry(1, 1), M.fruit, [x, y, z], [rnd(), rnd(), rnd()]);
-  f.scale.set(s, s * 1.35, s); branchFruit.push(f);
-  add(new THREE.CylinderGeometry(0.008, 0.008, 0.16, 6), M.bark, [x, y + s * 1.5, z]);
+for (let i = 0; i < 22; i++) {
+  const a = (i / 22) * Math.PI * 2 + rnd() * 0.4;
+  const r = 0.18 + rnd() * 0.44, yy = 2.40 + rnd() * 0.34;
+  leafAt(TX + Math.cos(a) * r, yy, TZ + Math.sin(a) * r, 0.58 + rnd() * 0.24,
+         -a + Math.PI / 2 + (rnd() - 0.5) * 0.7, 0.45 + rnd() * 0.4, LEAFMAT[(i + 1) % 3]);
 }
+
+// sirsak fruit: an irregular oblong with dense short soft spines, hanging off a branch
+const fruitGeo = new THREE.IcosahedronGeometry(1, 2);
+{ const pos = fruitGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const k = 1 + (rnd() - 0.5) * 0.10;
+    pos.setXYZ(i, pos.getX(i) * k, pos.getY(i) * k, pos.getZ(i) * k);
+  }
+  fruitGeo.computeVertexNormals(); }
+const spineGeo = new THREE.ConeGeometry(0.012, 0.05, 5);
+const makeFruit = (x, y, z, s) => {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(fruitGeo, M.fruit);
+  body.scale.set(s * 0.86, s * 1.28, s * 0.86);
+  body.castShadow = true; body.receiveShadow = true; g.add(body);
+  const n = 54, inst = new THREE.InstancedMesh(spineGeo, M.spine, n);
+  const up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), mtx = new THREE.Matrix4(), p = new THREE.Vector3(), nrm = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    const th = Math.acos(1 - 2 * (i + 0.5) / n), ph = i * 2.399963;
+    nrm.set(Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph));
+    p.copy(nrm).multiply(new THREE.Vector3(s * 0.86, s * 1.28, s * 0.86));
+    q.setFromUnitVectors(up, nrm);
+    mtx.compose(p, q, new THREE.Vector3(1, 1, 1));
+    inst.setMatrixAt(i, mtx);
+  }
+  inst.castShadow = false; g.add(inst);
+  g.position.set(x, y, z); g.rotation.set(0.2, rnd() * 3, 0.12);
+  scene.add(g); return g;
+};
+const branchFruit = [
+  makeFruit(TX + 0.55, 1.52, TZ + 0.42, 0.17),
+  makeFruit(TX - 0.62, 1.58, TZ + 0.55, 0.15),
+];
+for (const f of branchFruit) add(new THREE.CylinderGeometry(0.008, 0.008, 0.18, 6), M.bark, [f.position.x, f.position.y + 0.24, f.position.z]);
 
 box(1.30, 0.07, 0.72, M.wood, [TBL.x, TBL.top - 0.035, TBL.z], 0.012);                        // table
 for (const sx of [-1, 1]) for (const sz of [-1, 1])
@@ -164,37 +239,36 @@ const basketAt = (x, z, s = 1) => {                                             
   add(new THREE.TorusGeometry(0.15 * s, 0.012 * s, 8, 18, Math.PI), paint({color: '#b08a56', roughness: 0.9}), [x, 0.22 * s, z]);
   contact(x, 0.006, z, 0.20 * s, 0.20 * s, 0.45);
 };
-const BASKET = {x: TX + 0.42, z: TZ + 0.92};
+const BASKET = {x: TX + 0.55, z: TZ + 1.05};
 basketAt(BASKET.x, BASKET.z, 1.0);
-for (let i = 0; i < 7; i++) {                                                                 // leaves already picked
-  const l = add(new THREE.IcosahedronGeometry(0.075, 1), M.leaf,
-    [BASKET.x + (rnd() - 0.5) * 0.16, 0.20 + rnd() * 0.03, BASKET.z + (rnd() - 0.5) * 0.16], [rnd(), rnd() * 3, rnd()]);
-  l.scale.set(1.5, 0.4, 1);
+for (let i = 0; i < 9; i++) {                                                                 // leaves already picked
+  const m = add(leafGeo, LEAFMAT[i % 3],
+    [BASKET.x + (rnd() - 0.5) * 0.18, 0.20 + rnd() * 0.04, BASKET.z + (rnd() - 0.5) * 0.18],
+    [1.2 + rnd() * 0.5, rnd() * 3, 0]);
+  m.scale.set(0.30, 0.42, 0.42);
 }
-const leafPile = [];                                                                          // the seven leaves on the table for the counting insert
-for (let i = 0; i < 7; i++) {
-  const l = add(new THREE.IcosahedronGeometry(0.055, 1), M.leaf,
-    [TBL.x - 0.42 + (i % 4) * 0.16, TBL.top + 0.015, TBL.z - 0.06 + Math.floor(i / 4) * 0.14], [0.2, rnd() * 3, 0.1]);
-  l.scale.set(1.6, 0.35, 1); leafPile.push(l);
+const tableFruit = makeFruit(TBL.x - 0.26, TBL.top + 0.19, TBL.z - 0.02, 0.17);
+contact(TBL.x - 0.26, TBL.top + 0.004, TBL.z - 0.02, 0.16, 0.14, 0.4);
+const tableLeaves = [];
+for (let i = 0; i < 5; i++) {
+  const m = add(leafGeo, LEAFMAT[i % 3], [TBL.x + 0.18 + (rnd() - 0.5) * 0.30, TBL.top + 0.012, TBL.z + (rnd() - 0.5) * 0.34],
+    [1.45 + rnd() * 0.2, rnd() * 3, 0]);
+  m.scale.set(0.28, 0.40, 0.40); tableLeaves.push(m);
 }
-for (const [x, z, r] of [[-0.2, 1.2, 0.07], [0.55, 1.9, 0.05], [-2.2, 1.6, 0.06], [1.9, -0.9, 0.055]]) {
-  const s = add(new THREE.IcosahedronGeometry(r, 0), M.stone, [x, r * 0.6, z], [rnd(), rnd(), rnd()]);
-}
-for (let i = 0; i < 16; i++) {                                                                // grass clumps, solid so they carry a line
-  const x = -3.4 + rnd() * 6.4, z = -3.2 + rnd() * 5.0;
+// pebbles and grass on the bare ground
+for (const [x, z, r] of [[-0.2, 1.2, 0.07], [0.55, 1.9, 0.05], [-2.2, 1.6, 0.06], [1.9, -0.9, 0.055],
+                         [0.2, 2.6, 0.05], [-1.6, 2.3, 0.06], [1.5, 1.5, 0.045], [-0.9, 3.0, 0.05]])
+  add(new THREE.IcosahedronGeometry(r, 0), M.stone, [x, r * 0.55, z], [rnd(), rnd(), rnd()]);
+for (let i = 0; i < 22; i++) {
+  const x = -3.4 + rnd() * 6.4, z = -3.2 + rnd() * 5.4;
   if (Math.hypot(x - TX, z - TZ) < 0.9 || Math.hypot(x - TBL.x, z - TBL.z) < 0.9) continue;
-  for (let k = 0; k < 4; k++) {
-    const b = add(new THREE.ConeGeometry(0.03, 0.16 + rnd() * 0.10, 5), paint({color: '#5f8c46', roughness: 0.95}),
-      [x + (rnd() - 0.5) * 0.12, 0.08, z + (rnd() - 0.5) * 0.12], [0, rnd() * 3, (rnd() - 0.5) * 0.5]);
-  }
+  for (let k = 0; k < 5; k++)
+    add(new THREE.ConeGeometry(0.028, 0.15 + rnd() * 0.12, 5), paint({color: k % 2 ? '#5f8c46' : '#6f9c50', roughness: 0.95}),
+      [x + (rnd() - 0.5) * 0.16, 0.08, z + (rnd() - 0.5) * 0.16], [0, rnd() * 3, (rnd() - 0.5) * 0.6]);
 }
 
-// the fruit Sari holds, and the glass she carries: props that follow the pose
-const tableFruit = add(new THREE.IcosahedronGeometry(1, 1), M.fruit, [TBL.x - 0.24, TBL.top + 0.15, TBL.z - 0.04], [0.2, 0.9, 0.1]);
-tableFruit.scale.set(0.155, 0.20, 0.155);
-contact(TBL.x - 0.24, TBL.top + 0.002, TBL.z - 0.04, 0.15, 0.13, 0.4);
-const heldFruit = add(new THREE.IcosahedronGeometry(1, 1), M.fruit, [0, -9, 0], [0.3, 0.6, 0.1]);
-heldFruit.scale.set(0.15, 0.19, 0.15); heldFruit.visible = false;
+// the fruit a character holds, in front of the chest and never across the face
+const heldFruit = makeFruit(0, -9, 0, 0.17); heldFruit.visible = false;
 
 // ---------------------------------------------------------------- light rigs (one per set; only the active set's is on)
 const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra = []) => {
@@ -257,6 +331,24 @@ const decorate = (canvas, o = {}) => {
     g.drawImage(t, 0, 0);
     g.strokeStyle = 'rgba(67,41,28,0.45)'; g.lineWidth = 9;
     g.beginPath(); g.ellipse(700, 878, 240, 214, 0, 0, 7); g.stroke();
+  }
+  if (o.arms !== false) {
+    const skin = o.skin || '#e8b98c';
+    const S2 = canvas.width / 1400;
+    for (const sd of [-1, 1]) {
+      const sx = 500 + sd * 128, sy = 1198, ex = 500 + sd * 196, ey = 1350, wx = 500 + sd * 176, wy = 1492;
+      const path = [[sx, sy], [ex, ey], [wx, wy]];
+      g.save(); g.translate(200, 100);
+      if (o.lean) { g.translate(500, 1965); g.rotate(o.lean * Math.PI / 180); g.translate(-500, -1965); }
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      g.strokeStyle = '#43291c'; g.lineWidth = 40;
+      g.beginPath(); g.moveTo(...path[0]); g.quadraticCurveTo(ex + sd * 12, ey, wx, wy); g.stroke();
+      g.strokeStyle = skin; g.lineWidth = 27;
+      g.beginPath(); g.moveTo(...path[0]); g.quadraticCurveTo(ex + sd * 12, ey, wx, wy); g.stroke();
+      g.beginPath(); g.arc(wx, wy, 22, 0, 7); g.fillStyle = skin; g.fill();
+      g.lineWidth = 9; g.strokeStyle = '#43291c'; g.stroke();
+      g.restore();
+    }
   }
   if (o.glasses && !canvas.__g) {
     canvas.__g = 1;
@@ -353,8 +445,8 @@ const CAM = {
   // the shot zoom multiplies the lens by ~1.25, so every distance below is a quarter more than the plain geometry
   yardWide(k, t) { cam(mix([0.95, 1.72, 5.90], [0.88, 1.70, 5.55], smooth(k)), [0.05, 1.15, 0.25], t, 1.6); },
   yatiPick(k, t) { cam(mix([0.55, 1.68, 3.45], [0.48, 1.66, 3.20], smooth(k)), [-0.45, 1.32, -0.20], t, 1.7); },
-  handClose(k, t) { cam(mix([0.36, 1.50, 1.55], [0.32, 1.49, 1.42], smooth(k)), [-0.20, 1.30, 0.02], t, 2.0); },
-  tableInsert(k, t) { cam(mix([1.15, 1.06, 1.18], [1.15, 1.05, 1.06], smooth(k)), [1.02, 0.84, 0.04], t, 2.0); },
+  handClose(k, t) { cam(mix([0.30, 1.36, 1.70], [0.26, 1.35, 1.56], smooth(k)), [-0.18, 1.24, 0.06], t, 2.0); },
+  tableInsert(k, t) { cam(mix([1.30, 1.16, 1.05], [1.28, 1.15, 0.94], smooth(k)), [0.94, 0.95, 0.06], t, 2.0); },
   bagasPick(k, t) { cam(mix([0.80, 1.66, 3.55], [0.74, 1.64, 3.30], smooth(k)), [-0.24, 1.30, -0.15], t, 1.8); },
   sariHold(k, t) { cam(mix([1.52, 1.66, 4.75], [1.46, 1.65, 4.48], smooth(k)), [1.15, 1.35, 0.80], t, 1.9); },
 };
@@ -415,7 +507,9 @@ stage.A2 = (t, k) => { useSet('halaman'); clearStage();
   person('yati', -0.62, -0.24, 'smirk', {lean: 2, tilt: 2, reachWorld: [-0.20, 1.26, 0.06]});
   heldFruit.position.set(-0.20, 1.24, 0.08); heldFruit.visible = true;
   CAM.handClose(k, t); };
-stage.A4 = (t, k) => { useSet('halaman'); clearStage(); CAM.tableInsert(k, t); };
+stage.A4 = (t, k) => { useSet('halaman'); clearStage();
+  person('bagas', 0.72, 0.62, 'smirk', {lean: 6, tilt: 3, reachWorld: [0.89, 0.95, 0.06]});
+  CAM.tableInsert(k, t); };
 stage.A5 = (t, k) => { useSet('halaman'); clearStage();
   person('bagas', -0.10, -0.10, 'smirk', {lean: 2, tilt: 2, reachWorld: [-0.18, 1.26, 0.06]});
   heldFruit.position.set(-0.18, 1.24, 0.08); heldFruit.visible = true;
