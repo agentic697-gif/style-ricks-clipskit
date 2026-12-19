@@ -150,15 +150,15 @@ const boardTex = chalkTex;
 box(0.44, 0.32, 0.03, paint({map: boardTex, roughness: 0.9}), [-2.42, 1.42, -4.88], 0.006, [0.06, 0.22, -0.04]);
 // wooden shelves on the far wall, stocked with jars and bottles that have labels and caps
 for (const sy of [1.46, 1.90]) {
-  box(3.6, 0.05, 0.26, M.wood, [1.05, sy, -4.94], 0.006);
+  box(3.6, 0.09, 0.30, M.wood, [1.05, sy, -4.92], 0.006);
   for (const ex of [-1.78, 1.78]) box(0.05, 0.30, 0.22, M.wood, [1.05 + ex, sy - 0.16, -4.94], 0.006);
 }
 for (let i = 0; i < 9; i++) {
-  const x = -0.60 + i * 0.40, sy = i % 2 ? 1.90 : 1.46;
+  const x = -0.72 + i * 0.34, sy = i % 2 ? 1.90 : 1.46;
   const tall = i % 3 === 0;
-  add(new THREE.CylinderGeometry(0.055, 0.058, tall ? 0.20 : 0.15, 16), M.bottle, [x, sy + (tall ? 0.13 : 0.10), -4.94]);
-  add(new THREE.CylinderGeometry(0.030, 0.030, 0.035, 12), M.navy, [x, sy + (tall ? 0.245 : 0.19), -4.94]);
-  box(0.07, 0.055, 0.012, M.cream, [x, sy + (tall ? 0.13 : 0.10), -4.885], 0.002);
+  add(new THREE.CylinderGeometry(0.075, 0.078, tall ? 0.26 : 0.19, 16), M.bottle, [x, sy + (tall ? 0.175 : 0.14), -4.92]);
+  add(new THREE.CylinderGeometry(0.040, 0.040, 0.045, 12), M.navy, [x, sy + (tall ? 0.325 : 0.255), -4.92]);
+  box(0.09, 0.075, 0.014, M.cream, [x, sy + (tall ? 0.175 : 0.14), -4.855], 0.002);
 }
 // ginger piled in baskets on the floor, shape readable
 for (const [bx, bz, n] of [[-2.05, -4.35, 9], [-1.62, -4.28, 8], [2.35, -4.32, 9]]) {
@@ -314,8 +314,8 @@ organ.visible = false;
 // ---------- cameras ----------
 const drift = (t, a) => Math.sin(t * a) * 0.006;
 const CAM = {
-  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.62, 1.55, 5.10], [0.56, 1.54, 4.85], smooth(k)));
-    camera.lookAt(...mix([0.10, 1.05, -0.25], [0.44, 1.03, -0.15], smooth(k))); camera.position.y += drift(t, a * 1.6); },
+  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.12, 1.30, 3.52], [0.07, 1.29, 3.38], smooth(k)));
+    camera.lookAt(...mix([0.12, 1.36, 0.50], [0.12, 1.35, 0.46], smooth(k))); camera.position.y += drift(t, a * 1.6); },
   medium(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.26, 2.25], [0.50, 1.25, 2.10], smooth(k)));
     camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
   face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
@@ -337,6 +337,8 @@ L.play({
     {from: 0.0, to: 3.0, zoom: {start: 1.02, punches: [[0, 0.10]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.wide(k, t, 1);
        sari.visible = true; rina.visible = false;
+       lastri.position.set(-0.28, 0.94, 0.48);
+       sari.position.set(0.52, 0.94, 0.28);
        sariFace('shock'); lastriFace('smirk'); rinaFace('tired');
        actD(sari, {face: 'shock', lean: 1 + 2 * k, tilt: -2 + 3 * Math.sin(t * 2.6)}); }},
     {from: 3.0, to: 6.0, zoom: {start: 1.05, punches: [[3.0, 0.10]]}, focusOn: () => [GX - 0.2, 1.1, GZ],
