@@ -166,10 +166,10 @@ for (const [dx, dy, dz, len, rot] of [[0.55, 0.75, 0.15, 1.15, [0, 0, -0.95]],
 
 const leafShape = new THREE.Shape();
 leafShape.moveTo(0, -0.5);
-leafShape.quadraticCurveTo(0.20, -0.16, 0.055, 0.34);
+leafShape.quadraticCurveTo(0.24, -0.16, 0.055, 0.34);
 leafShape.quadraticCurveTo(0.02, 0.46, 0, 0.52);
 leafShape.quadraticCurveTo(-0.02, 0.46, -0.055, 0.34);
-leafShape.quadraticCurveTo(-0.20, -0.16, 0, -0.5);
+leafShape.quadraticCurveTo(-0.24, -0.16, 0, -0.5);
 const leafGeo = new THREE.ExtrudeGeometry(leafShape, {depth: 0.010, bevelEnabled: false, curveSegments: 7});
 const LEAFMAT = [paint({map: leafTexA, roughness: 0.88}), paint({map: leafTexB, roughness: 0.88}), paint({map: leafTexC, roughness: 0.88})];
 const leaves = [];
@@ -180,17 +180,23 @@ const leafAt = (x, y, z, len, yaw, pitch, mat) => {
   return m;
 };
 // two layers of leaves round a dome: the outer ring droops, the top layer stands up
-for (let i = 0; i < 34; i++) {
-  const a = (i / 34) * Math.PI * 2 + rnd() * 0.3;
-  const r = 0.62 + rnd() * 0.42, yy = 2.06 + rnd() * 0.30;
-  leafAt(TX + Math.cos(a) * r, yy, TZ + Math.sin(a) * r, 0.62 + rnd() * 0.26,
-         -a + Math.PI / 2 + (rnd() - 0.5) * 0.5, 0.95 + rnd() * 0.35, LEAFMAT[i % 3]);
+for (let i = 0; i < 52; i++) {
+  const a = (i / 52) * Math.PI * 2 + rnd() * 0.35;
+  const r = 0.46 + rnd() * 0.56, yy = 1.92 + rnd() * 0.34;
+  leafAt(TX + Math.cos(a) * r, yy, TZ + Math.sin(a) * r, 0.72 + rnd() * 0.30,
+         -a + Math.PI / 2 + (rnd() - 0.5) * 0.55, 1.15 + rnd() * 0.45, LEAFMAT[i % 3]);
 }
-for (let i = 0; i < 22; i++) {
-  const a = (i / 22) * Math.PI * 2 + rnd() * 0.4;
-  const r = 0.18 + rnd() * 0.44, yy = 2.40 + rnd() * 0.34;
-  leafAt(TX + Math.cos(a) * r, yy, TZ + Math.sin(a) * r, 0.58 + rnd() * 0.24,
-         -a + Math.PI / 2 + (rnd() - 0.5) * 0.7, 0.45 + rnd() * 0.4, LEAFMAT[(i + 1) % 3]);
+for (let i = 0; i < 34; i++) {
+  const a = (i / 34) * Math.PI * 2 + rnd() * 0.45;
+  const r = 0.12 + rnd() * 0.50, yy = 2.34 + rnd() * 0.40;
+  leafAt(TX + Math.cos(a) * r, yy, TZ + Math.sin(a) * r, 0.66 + rnd() * 0.28,
+         -a + Math.PI / 2 + (rnd() - 0.5) * 0.8, 0.55 + rnd() * 0.45, LEAFMAT[(i + 1) % 3]);
+}
+for (let i = 0; i < 16; i++) {
+  const a = (i / 16) * Math.PI * 2 + rnd() * 0.5;
+  const r = 0.28 + rnd() * 0.40, yy = 2.62 + rnd() * 0.26;
+  leafAt(TX + Math.cos(a) * r, yy, TZ + Math.sin(a) * r, 0.58 + rnd() * 0.22,
+         -a + Math.PI / 2 + (rnd() - 0.5) * 0.9, 0.30 + rnd() * 0.35, LEAFMAT[(i + 2) % 3]);
 }
 
 // sirsak fruit: an irregular oblong with dense short soft spines, hanging off a branch
@@ -201,13 +207,13 @@ const fruitGeo = new THREE.IcosahedronGeometry(1, 2);
     pos.setXYZ(i, pos.getX(i) * k, pos.getY(i) * k, pos.getZ(i) * k);
   }
   fruitGeo.computeVertexNormals(); }
-const spineGeo = new THREE.ConeGeometry(0.012, 0.05, 5);
+const spineGeo = new THREE.ConeGeometry(0.009, 0.026, 5);
 const makeFruit = (x, y, z, s) => {
   const g = new THREE.Group();
   const body = new THREE.Mesh(fruitGeo, M.fruit);
   body.scale.set(s * 0.86, s * 1.28, s * 0.86);
   body.castShadow = true; body.receiveShadow = true; g.add(body);
-  const n = 54, inst = new THREE.InstancedMesh(spineGeo, M.spine, n);
+  const n = 96, inst = new THREE.InstancedMesh(spineGeo, M.spine, n);
   const up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), mtx = new THREE.Matrix4(), p = new THREE.Vector3(), nrm = new THREE.Vector3();
   for (let i = 0; i < n; i++) {
     const th = Math.acos(1 - 2 * (i + 0.5) / n), ph = i * 2.399963;
@@ -336,16 +342,16 @@ const decorate = (canvas, o = {}) => {
     const skin = o.skin || '#e8b98c';
     const S2 = canvas.width / 1400;
     for (const sd of [-1, 1]) {
-      const sx = 500 + sd * 128, sy = 1198, ex = 500 + sd * 196, ey = 1350, wx = 500 + sd * 176, wy = 1492;
+      const sx = 500 + sd * 108, sy = 1180, ex = 500 + sd * 178, ey = 1344, wx = 500 + sd * 158, wy = 1486;
       const path = [[sx, sy], [ex, ey], [wx, wy]];
       g.save(); g.translate(200, 100);
       if (o.lean) { g.translate(500, 1965); g.rotate(o.lean * Math.PI / 180); g.translate(-500, -1965); }
       g.lineCap = 'round'; g.lineJoin = 'round';
-      g.strokeStyle = '#43291c'; g.lineWidth = 40;
+      g.strokeStyle = '#43291c'; g.lineWidth = 34;
       g.beginPath(); g.moveTo(...path[0]); g.quadraticCurveTo(ex + sd * 12, ey, wx, wy); g.stroke();
-      g.strokeStyle = skin; g.lineWidth = 27;
+      g.strokeStyle = skin; g.lineWidth = 23;
       g.beginPath(); g.moveTo(...path[0]); g.quadraticCurveTo(ex + sd * 12, ey, wx, wy); g.stroke();
-      g.beginPath(); g.arc(wx, wy, 22, 0, 7); g.fillStyle = skin; g.fill();
+      g.beginPath(); g.arc(wx, wy, 19, 0, 7); g.fillStyle = skin; g.fill();
       g.lineWidth = 9; g.strokeStyle = '#43291c'; g.stroke();
       g.restore();
     }
