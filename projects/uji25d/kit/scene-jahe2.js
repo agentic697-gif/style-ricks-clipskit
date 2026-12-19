@@ -109,7 +109,7 @@ box(0.58, 0.29, 0.03, M.poster, [-1.55, 2.55, -5.08], 0.012);    // the channel 
 const GX = -0.95, GZ = -0.45, TOP = 0.95;
 box(2.0, 0.10, 0.70, M.wood, [GX, TOP - 0.05, GZ], 0.014);
 box(1.9, 0.82, 0.62, M.wood, [GX, (TOP - 0.10) / 2, GZ], 0.012);
-box(2.1, 0.06, 1.5, M.cloth, [GX, 2.55, GZ + 0.25], 0.008, [-0.1, 0, 0]);
+box(2.1, 0.06, 1.5, M.cloth, [GX, 2.82, GZ + 0.25], 0.008, [-0.1, 0, 0]);
 box(0.07, 2.5, 0.07, M.wood, [GX - 1.38, 1.25, GZ + 0.85], 0.006);
 // jamu bottles on the counter
 for (let i = 0; i < 5; i++) {
@@ -314,8 +314,8 @@ organ.visible = false;
 // ---------- cameras ----------
 const drift = (t, a) => Math.sin(t * a) * 0.006;
 const CAM = {
-  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.12, 1.30, 3.52], [0.07, 1.29, 3.38], smooth(k)));
-    camera.lookAt(...mix([0.12, 1.36, 0.50], [0.12, 1.35, 0.46], smooth(k))); camera.position.y += drift(t, a * 1.6); },
+  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.03, 1.30, 3.52], [-0.02, 1.29, 3.38], smooth(k)));
+    camera.lookAt(...mix([0.03, 1.36, 0.50], [0.03, 1.35, 0.46], smooth(k))); camera.position.y += drift(t, a * 1.6); },
   medium(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.26, 2.25], [0.50, 1.25, 2.10], smooth(k)));
     camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
   face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
