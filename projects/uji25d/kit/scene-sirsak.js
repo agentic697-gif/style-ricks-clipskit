@@ -595,11 +595,11 @@ const CARD = {
     g.fillStyle = '#e0a83e'; g.font = `900 44px ${F}`; g.fillText('2,5x', 345, 150);
   })),
 };
-const cardMesh = add(new THREE.PlaneGeometry(0.78, 0.98), new THREE.MeshBasicMaterial({map: CARD.cawan, toneMapped: false}),
-  [CX + 0.10, 1.62, -1.05], [0, 0, 0], false);
-const cardBack = box(0.82, 1.02, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [CX + 0.10, 1.62, -1.08], 0.008);
+const cardMesh = add(new THREE.PlaneGeometry(0.66, 0.83), new THREE.MeshBasicMaterial({map: CARD.cawan, toneMapped: false}),
+  [CX + 0.10, 1.72, -1.05], [0, 0, 0], false);
+const cardBack = box(0.70, 0.87, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [CX + 0.10, 1.72, -1.08], 0.008);
 const cardLegs = [];
-for (const lx of [-0.30, 0.30]) cardLegs.push(box(0.035, 1.60, 0.035, paint({color: '#2a2f4e', roughness: 0.9}), [CX + 0.10 + lx, 0.80, -1.06], 0.004));
+for (const lx of [-0.26, 0.26]) cardLegs.push(box(0.032, 1.30, 0.032, paint({color: '#2a2f4e', roughness: 0.9}), [CX + 0.10 + lx, 0.65, -1.06], 0.004));
 const showCard = (key) => { cardMesh.material.map = CARD[key]; cardMesh.material.needsUpdate = true;
   cardMesh.visible = cardBack.visible = true; cardLegs.forEach(l => { l.visible = true; }); };
 const hideCard = () => { cardMesh.visible = cardBack.visible = false; cardLegs.forEach(l => { l.visible = false; }); };
@@ -797,7 +797,7 @@ const CAM = {
   desk(k, t) { cam(mix([CX + 0.30, 1.52, 2.45], [CX + 0.28, 1.51, 2.18], smooth(k)), [CX - 0.52, 1.06, -0.78], t, 1.8); },
   micro(k, t) { cam(mix([MICRO.x + 0.28, 1.02, MICRO.z + 0.62], [MICRO.x + 0.26, 1.01, MICRO.z + 0.50], smooth(k)), [MICRO.x + 0.02, 0.90, MICRO.z], t, 2.0); },
   thSari(k, t) { cam(mix([CX + 0.48, 1.58, 3.95], [CX + 0.50, 1.57, 3.68], smooth(k)), [CX + 0.52, 1.34, 0.55], t, 1.9); },
-  card(k, t) { cam(mix([CX + 0.10, 1.44, 0.86], [CX + 0.10, 1.44, 0.79], smooth(k)), [CX + 0.10, 1.44, -1.05], t, 1.9); },
+  card(k, t) { cam(mix([CX + 0.10, 1.50, 0.70], [CX + 0.10, 1.50, 0.63], smooth(k)), [CX + 0.10, 1.50, -1.05], t, 1.9); },
   sariCard(k, t) { cam(mix([CX + 0.46, 1.44, 2.70], [CX + 0.46, 1.43, 2.48], smooth(k)), [CX + 0.46, 1.30, -0.70], t, 1.8); },
   folder(k, t) { cam(mix([CX - 0.16, 1.50, 2.55], [CX - 0.16, 1.49, 2.34], smooth(k)), [CX - 0.16, 1.10, -0.76], t, 1.8); },
   examHand(k, t) { cam(mix([CX - 0.36, 1.36, 2.60], [CX - 0.36, 1.35, 2.38], smooth(k)), [CX - 0.36, 1.04, -0.73], t, 1.9); },
