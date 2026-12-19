@@ -284,10 +284,10 @@ box(0.2, 1.75, 4.6, paint({map: wallTex, roughness: 0.95}), [DX - 3.1, 2.02, 0.0
 box(0.2, 2.9, 4.6, paint({map: wallTex, roughness: 0.95}), [DX + 3.1, 1.45, 0.0], 0.01);
 box(6.6, 0.12, 4.8, paint({color: '#d8cfba', roughness: 0.95}), [DX, 2.92, 0.0], 0.01);
 // window with the morning behind it
-box(1.30, 1.00, 0.06, new THREE.MeshBasicMaterial({color: '#ffeec4', toneMapped: false}), [DX - 2.10, 1.78, -2.20], 0.01);
-box(1.44, 1.14, 0.09, M.cream, [DX - 2.10, 1.78, -2.24], 0.01);
-box(0.07, 1.06, 0.09, M.wood, [DX - 2.10, 1.78, -2.19], 0.008);
-box(1.34, 0.07, 0.09, M.wood, [DX - 2.10, 1.78, -2.19], 0.008);
+box(0.06, 1.00, 1.30, new THREE.MeshBasicMaterial({color: '#ffeec4', toneMapped: false}), [DX - 3.02, 1.74, -1.05], 0.01);
+box(0.09, 1.14, 1.44, M.cream, [DX - 3.07, 1.74, -1.05], 0.01);
+box(0.09, 1.06, 0.07, M.wood, [DX - 3.03, 1.74, -1.05], 0.008);
+box(0.09, 0.07, 1.34, M.wood, [DX - 3.03, 1.74, -1.05], 0.008);
 
 // the counter: plain wooden bench, no laminate cabinet
 box(2.70, KIT.top - 0.06, 0.70, M.wood, [KIT.x, (KIT.top - 0.06) / 2, KIT.z], 0.012);
@@ -330,11 +330,11 @@ const fibreMat = paint({color: '#f2efe0', roughness: 0.9});
 for (let i = 0; i < 6; i++) {
   const a = i * 1.9, rr = 0.030 + (i % 3) * 0.018;
   const sd = add(new THREE.SphereGeometry(0.011, 10, 8), seedMat,
-    [SEEDPLATE.x + Math.cos(a) * rr, KIT.top + 0.048, SEEDPLATE.z + Math.sin(a) * rr], [1.45 + (i % 2) * 0.15, a, 0.2]);
+    [SEEDPLATE.x + Math.cos(a) * rr, KIT.top + 0.042, SEEDPLATE.z + Math.sin(a) * rr], [1.45 + (i % 2) * 0.15, a, 0.2]);
   sd.scale.set(0.75, 0.34, 1.35);
   if (i % 2 === 0) {
     const fb = add(new THREE.SphereGeometry(0.008, 8, 6), fibreMat,
-      [SEEDPLATE.x + Math.cos(a) * rr + 0.006, KIT.top + 0.049, SEEDPLATE.z + Math.sin(a) * rr + 0.004]);
+      [SEEDPLATE.x + Math.cos(a) * rr + 0.006, KIT.top + 0.043, SEEDPLATE.z + Math.sin(a) * rr + 0.004]);
     fb.scale.set(0.8, 0.4, 1.1);
   }
 }
@@ -569,7 +569,7 @@ const CAM = {
   pot(k, t) { cam(mix([DX + 1.75, 1.56, 2.90], [DX + 1.68, 1.54, 2.62], smooth(k)), [DX - 1.05, 0.98, -1.25], t, 1.7); },
   sip(k, t) { cam(mix([DX + 0.35, 1.52, 2.30], [DX + 0.31, 1.51, 2.06], smooth(k)), [DX - 0.52, 1.22, -1.10], t, 1.8); },
   dregs(k, t) { cam(mix([GLASS.x + 0.20, 1.16, GLASS.z + 0.78], [GLASS.x + 0.18, 1.15, GLASS.z + 0.66], smooth(k)), [GLASS.x, KIT.top + 0.07, GLASS.z], t, 2.0); },
-  seeds(k, t) { cam(mix([SEEDPLATE.x + 0.08, 1.12, SEEDPLATE.z + 0.52], [SEEDPLATE.x + 0.07, 1.11, SEEDPLATE.z + 0.42], smooth(k)), [SEEDPLATE.x, KIT.top + 0.05, SEEDPLATE.z], t, 2.0); },
+  seeds(k, t) { cam(mix([SEEDPLATE.x + 0.10, 1.20, SEEDPLATE.z + 0.62], [SEEDPLATE.x + 0.09, 1.19, SEEDPLATE.z + 0.52], smooth(k)), [SEEDPLATE.x, KIT.top + 0.04, SEEDPLATE.z], t, 2.0); },
   pills(k, t) { cam(mix([TAB.x + 0.26, 1.10, TAB.z + 0.92], [TAB.x + 0.25, 1.09, TAB.z + 0.80], smooth(k)), [TAB.x + 0.24, TAB.top + 0.09, TAB.z + 0.16], t, 2.0); },
   family(k, t) { cam(mix([TAB.x + 0.10, 1.56, TAB.z + 3.30], [TAB.x + 0.10, 1.54, TAB.z + 3.04], smooth(k)), [TAB.x, 1.02, TAB.z - 0.20], t, 1.7); },
   plate(k, t) { cam(mix([PLATE.x + 0.06, 1.08, PLATE.z + 0.66], [PLATE.x + 0.06, 1.07, PLATE.z + 0.54], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 2.0); },
