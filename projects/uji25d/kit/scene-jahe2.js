@@ -109,7 +109,7 @@ box(0.58, 0.29, 0.03, M.poster, [-1.55, 2.55, -5.08], 0.012);    // the channel 
 const GX = -0.95, GZ = -0.45, TOP = 0.95;
 box(2.0, 0.10, 0.70, M.wood, [GX, TOP - 0.05, GZ], 0.014);
 box(1.9, 0.82, 0.62, M.wood, [GX, (TOP - 0.10) / 2, GZ], 0.012);
-box(2.1, 0.06, 1.5, M.cloth, [GX, 2.82, GZ + 0.25], 0.008, [-0.1, 0, 0]);
+box(2.1, 0.06, 1.5, M.cloth, [GX, 3.18, GZ + 0.25], 0.008, [-0.1, 0, 0]);
 box(0.07, 2.5, 0.07, M.wood, [GX - 1.38, 1.25, GZ + 0.85], 0.006);
 // jamu bottles on the counter
 for (let i = 0; i < 5; i++) {
@@ -148,6 +148,12 @@ const chalkTex = tex(256, 180, (g, w, h) => {
 });
 const boardTex = chalkTex;
 box(0.44, 0.32, 0.03, paint({map: boardTex, roughness: 0.9}), [-2.42, 1.42, -4.88], 0.006, [0.06, 0.22, -0.04]);
+
+// a bunch of ginger hung up to dry, on the back wall
+box(0.012, 0.60, 0.012, M.navy, [0.98, 2.18, -4.74], 0.002);
+for (let i = 0; i < 6; i++) add(new THREE.CapsuleGeometry(0.024, 0.075, 6, 10), M.ginger,
+  [0.98 + (rnd() - 0.5) * 0.16, 1.80 + rnd() * 0.14, -4.74 + (rnd() - 0.5) * 0.06], [rnd() * 0.6, rnd() * 3, 0.9 + rnd() * 0.5]);
+add(new THREE.CylinderGeometry(0.055, 0.045, 0.05, 14), paint({color: '#8a6b42', roughness: 0.9}), [0.98, 1.95, -4.74]);
 // wooden shelves on the far wall, stocked with jars and bottles that have labels and caps
 for (const sy of [1.46, 1.90]) {
   box(3.6, 0.09, 0.30, M.wood, [1.05, sy, -4.92], 0.006);
@@ -171,8 +177,9 @@ box(1.05, 1.55, 0.03, M.sack, [2.62, 1.35, -4.80], 0.008, [0, 0.12, 0.02]);
 box(0.06, 2.6, 0.06, M.wood, [3.18, 1.30, -4.80], 0.005);
 // two warm lamps over the gerobak
 for (const lx of [GX - 0.55, GX + 0.55]) {
-  add(new THREE.CylinderGeometry(0.10, 0.17, 0.14, 18, 1, true), M.mustard, [lx, 2.34, GZ + 0.30]);
-  add(new THREE.SphereGeometry(0.05, 12, 10), paint({color: '#f6e2b4', roughness: 0.6}), [lx, 2.26, GZ + 0.30]);
+  box(0.014, 0.52, 0.014, M.navy, [lx, 2.72, GZ + 0.30], 0.003);
+  add(new THREE.CylinderGeometry(0.10, 0.17, 0.14, 18, 1, true), M.mustard, [lx, 2.39, GZ + 0.30]);
+  add(new THREE.SphereGeometry(0.05, 12, 10), paint({color: '#f6e2b4', roughness: 0.6}), [lx, 2.31, GZ + 0.30]);
 }
 
 // the stool for the seller, in the open at the left of the gerobak
