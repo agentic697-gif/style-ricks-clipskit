@@ -250,6 +250,15 @@ const decorate = (canvas, o = {}) => {
     g.globalCompositeOperation = 'multiply'; g.globalAlpha = o.skinA ?? 0.42; g.fillStyle = o.skin;
     g.fillRect(440, 620, 520, 480); g.restore();
   }
+  if (o.cap) {
+    g.fillStyle = o.cap;
+    g.beginPath(); g.ellipse(700, 712, 252, 150, 0, Math.PI, 0); g.fill();
+    g.beginPath(); g.ellipse(700, 716, 252, 44, 0, Math.PI, 0); g.fill();
+    g.strokeStyle = '#43291c'; g.lineWidth = 8;
+    g.beginPath(); g.ellipse(700, 712, 252, 150, 0, Math.PI, 0); g.stroke();
+    g.beginPath(); g.moveTo(448, 712); g.lineTo(952, 712); g.stroke();
+    g.beginPath(); g.ellipse(760, 706, 196, 34, -0.06, 0, Math.PI); g.fillStyle = '#1f4f8c'; g.fill(); g.stroke();
+  }
   if (o.bun) { g.fillStyle = o.bun; g.beginPath(); g.arc(700, 618, 76, 0, 7); g.fill(); g.strokeStyle = '#43291c'; g.lineWidth = 9; g.stroke(); }
   if (o.scarf) {
     const t = document.createElement('canvas'); t.width = 1400; t.height = 2100;
@@ -372,8 +381,8 @@ organ.visible = false;
 
 
 // ---------- the recurring asker: the young neighbour in a cap ----------
-const tatangLook = {seed: 109, hat: true, hair: '#241a14', top: '#3a5a8c', topShade: '#2a4269', apron: null, buttons: false, zip: false, collar: null, holding: 'none'};
-const tatangDeco = {skin: '#d9a878'};
+const tatangLook = {seed: 109, hat: false, hair: '#241a14', top: '#3a5a8c', topShade: '#2a4269', apron: null, buttons: false, zip: false, collar: null, holding: 'none'};
+const tatangDeco = {skin: '#d9a878', cap: '#2f6fb0'};
 const tatang = L.person(Object.assign({}, tatangLook), [1.45, 0.92, -0.30], 2.02, 0.24);
 DECO.set(tatang, tatangDeco); paintDeco(tatang, tatangDeco);
 const tatangFoot = contact(0, 0.010, 0, 0.30, 0.17, 0.42);
@@ -562,7 +571,7 @@ L.play({
     {from: 14.05, to: 16.06, zoom: {start: 1.03, punches: [[14.05, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.2); stage({fS: 'smirk', pS: '{lean: 3, tilt: 4}'}); }},
     {from: 16.06, to: 18.07, zoom: {start: 1.03, punches: [[16.06, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.organ(k, t, 1.4); stage({fS: 'smirk', tatang: true, fT: 'shock'}); }},
+     camera(t, k) { CAM.organ(k, t, 1.4); stage({fS: 'smirk'}); }},
     {from: 18.07, to: 20.08, zoom: {start: 1.03, punches: [[18.07, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.0); stage({fS: 'shock'}); }},
     {from: 20.08, to: 22.09, zoom: {start: 1.03, punches: [[20.08, 0.08]]}, focusOn: () => sari.position.toArray(),
@@ -590,7 +599,7 @@ L.play({
     {from: 42.16, to: 44.17, zoom: {start: 1.03, punches: [[42.16, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.0); stage({fS: 'smirk', bukti: true}); }},
     {from: 44.17, to: 46.18, zoom: {start: 1.03, punches: [[44.17, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.bukti(k, t, 1.2); stage({fS: 'tired', bukti: true}); }},
+     camera(t, k) { CAM.bukti(k, t, 1.2); stage({sari: false, fS: 'tired', bukti: true}); }},
     {from: 46.18, to: 48.19, zoom: {start: 1.03, punches: [[46.18, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.4); stage({fS: 'shock'}); }},
     {from: 48.19, to: 50.19, zoom: {start: 1.03, punches: [[48.19, 0.08]]}, focusOn: () => sari.position.toArray(),
@@ -606,17 +615,17 @@ L.play({
     {from: 58.23, to: 60.23, zoom: {start: 1.03, punches: [[58.23, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.wide(k, t, 1.4); stage({fS: 'smirk', fL: 'tired'}); }},
     {from: 60.23, to: 62.24, zoom: {start: 1.03, punches: [[60.23, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.sit(k, t, 1.0); stage({sx: 0.3, sz: 0.8, fS: 'smirk', seated: true, fL: 'tired'}); }},
+     camera(t, k) { CAM.sit(k, t, 1.0); stage({fS: 'smirk', fL: 'tired'}); }},
     {from: 62.24, to: 64.25, zoom: {start: 1.03, punches: [[62.24, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.sit(k, t, 1.2); stage({sx: 0.3, sz: 0.8, fS: 'smirk', seated: true, fL: 'tired'}); }},
+     camera(t, k) { CAM.sit(k, t, 1.2); stage({fS: 'smirk', fL: 'tired'}); }},
     {from: 64.25, to: 66.26, zoom: {start: 1.03, punches: [[64.25, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.face(k, t, 1.4); stage({sx: 0.3, sz: 0.8, fS: 'smirk', seated: true, fL: 'tired'}); }},
+     camera(t, k) { CAM.face(k, t, 1.4); stage({fS: 'smirk', fL: 'tired'}); }},
     {from: 66.26, to: 68.26, zoom: {start: 1.03, punches: [[66.26, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.medium(k, t, 1.0); stage({sx: 0.3, sz: 0.8, fS: 'smirk', seated: true, fL: 'tired'}); }},
+     camera(t, k) { CAM.medium(k, t, 1.0); stage({fS: 'smirk', fL: 'tired'}); }},
     {from: 68.26, to: 70.27, zoom: {start: 1.03, punches: [[68.26, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.wide(k, t, 1.2); stage({sx: 0.3, sz: 0.8, fS: 'smirk', seated: true, fL: 'tired'}); }},
+     camera(t, k) { CAM.wide(k, t, 1.2); stage({fS: 'smirk', fL: 'tired'}); }},
     {from: 70.27, to: 72.28, zoom: {start: 1.03, punches: [[70.27, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.medium(k, t, 1.4); stage({sx: 0.3, sz: 0.8, fS: 'smirk', seated: true, fL: 'tired'}); }},
+     camera(t, k) { CAM.medium(k, t, 1.4); stage({fS: 'smirk', fL: 'tired'}); }},
   ],
   world(t) {
     air.position.y = t * 0.02; air.rotation.y = t * 0.015;
