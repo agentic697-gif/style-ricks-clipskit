@@ -596,10 +596,10 @@ const CARD = {
   })),
 };
 const cardMesh = add(new THREE.PlaneGeometry(0.78, 0.98), new THREE.MeshBasicMaterial({map: CARD.cawan, toneMapped: false}),
-  [CX + 0.10, 1.52, -1.05], [0, 0, 0], false);
-const cardBack = box(0.82, 1.02, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [CX + 0.10, 1.52, -1.08], 0.008);
+  [CX + 0.10, 1.62, -1.05], [0, 0, 0], false);
+const cardBack = box(0.82, 1.02, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [CX + 0.10, 1.62, -1.08], 0.008);
 const cardLegs = [];
-for (const lx of [-0.30, 0.30]) cardLegs.push(box(0.035, 1.50, 0.035, paint({color: '#2a2f4e', roughness: 0.9}), [CX + 0.10 + lx, 0.75, -1.06], 0.004));
+for (const lx of [-0.30, 0.30]) cardLegs.push(box(0.035, 1.60, 0.035, paint({color: '#2a2f4e', roughness: 0.9}), [CX + 0.10 + lx, 0.80, -1.06], 0.004));
 const showCard = (key) => { cardMesh.material.map = CARD[key]; cardMesh.material.needsUpdate = true;
   cardMesh.visible = cardBack.visible = true; cardLegs.forEach(l => { l.visible = true; }); };
 const hideCard = () => { cardMesh.visible = cardBack.visible = false; cardLegs.forEach(l => { l.visible = false; }); };
@@ -620,7 +620,7 @@ const RIGS = {
   kamar: rig([KX + 2.4, 4.2, 2.8], [KX, 1.1, -1.0], '#ffdcae', '#ffeccd', '#5f5142', 0.8, 1.1,
     [['#ffcf94', 1.5, [KX - 1.6, 1.90, -1.20], 4.2], ['#ffd9a0', 0.9, [BED.x + 0.4, 1.60, BED.z - 0.2], 3.0]]),
   klinik: rig([CX + 2.6, 4.4, 3.0], [CX, 1.2, -0.8], '#f2f6ff', '#f4f8ff', '#7d8478', 1.15, 1.0,
-    [['#eaf2ff', 1.1, [CX - 1.0, 2.20, -0.40], 5.0], ['#fff4e0', 0.7, [DESK.x, 1.55, DESK.z + 0.5], 3.0]]),
+    [['#eaf2ff', 0.5, [CX - 1.5, 2.45, 0.10], 7.0], ['#fff4e0', 0.35, [DESK.x + 0.3, 1.70, DESK.z + 0.8], 4.5]]),
   dapur: rig([DX + 3.0, 4.4, 3.2], [DX, 1.2, -1.0], '#ffe9c8', '#fff6e6', '#6f6250', 0.95, 1.35,
     [['#ffe0b0', 1.5, [DX - 2.4, 1.75, -0.30], 4.6], ['#ffd9a0', 1.2, [DX - 0.6, 1.90, -1.30], 3.4]]),
   warung: rig([2.2, 4.4, 3.4], [0, 1.1, -0.9], '#ffe2b4', '#fff4de', '#6b5a44', 0.85, 1.25,
@@ -792,12 +792,12 @@ const CAM = {
   bedSide(k, t) { cam(mix([KX + 0.62, 1.54, 2.60], [KX + 0.58, 1.53, 2.34], smooth(k)), [KX - 0.05, 1.12, -0.62], t, 1.9); },
   doorTH(k, t) { cam(mix([KX + 0.06, 1.58, 4.05], [KX + 0.08, 1.57, 3.78], smooth(k)), [KX + 1.28, 1.36, 0.92], t, 1.9); },
   bedHold(k, t) { cam(mix([KX + 0.30, 1.46, 2.55], [KX + 0.28, 1.45, 2.30], smooth(k)), [KX - 0.02, 1.06, -0.58], t, 2.0); },
-  calendar(k, t) { cam(mix([KX + 1.60, 1.64, -1.30], [KX + 1.60, 1.63, -1.40], smooth(k)), [KX + 1.60, 1.62, -2.06], t, 2.0); },
+  calendar(k, t) { cam(mix([KX + 1.60, 1.64, -1.02], [KX + 1.60, 1.63, -1.12], smooth(k)), [KX + 1.60, 1.62, -2.06], t, 2.0); },
   // klinik
   desk(k, t) { cam(mix([CX + 0.30, 1.52, 2.45], [CX + 0.28, 1.51, 2.18], smooth(k)), [CX - 0.52, 1.06, -0.78], t, 1.8); },
   micro(k, t) { cam(mix([MICRO.x + 0.28, 1.02, MICRO.z + 0.62], [MICRO.x + 0.26, 1.01, MICRO.z + 0.50], smooth(k)), [MICRO.x + 0.02, 0.90, MICRO.z], t, 2.0); },
   thSari(k, t) { cam(mix([CX + 0.48, 1.58, 3.95], [CX + 0.50, 1.57, 3.68], smooth(k)), [CX + 0.52, 1.34, 0.55], t, 1.9); },
-  card(k, t) { cam(mix([CX + 0.10, 1.40, 0.81], [CX + 0.10, 1.40, 0.74], smooth(k)), [CX + 0.10, 1.40, -1.05], t, 1.9); },
+  card(k, t) { cam(mix([CX + 0.10, 1.44, 0.86], [CX + 0.10, 1.44, 0.79], smooth(k)), [CX + 0.10, 1.44, -1.05], t, 1.9); },
   sariCard(k, t) { cam(mix([CX + 0.46, 1.44, 2.70], [CX + 0.46, 1.43, 2.48], smooth(k)), [CX + 0.46, 1.30, -0.70], t, 1.8); },
   folder(k, t) { cam(mix([CX - 0.16, 1.50, 2.55], [CX - 0.16, 1.49, 2.34], smooth(k)), [CX - 0.16, 1.10, -0.76], t, 1.8); },
   examHand(k, t) { cam(mix([CX - 0.36, 1.36, 2.60], [CX - 0.36, 1.35, 2.38], smooth(k)), [CX - 0.36, 1.04, -0.73], t, 1.9); },
