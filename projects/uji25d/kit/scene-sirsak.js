@@ -61,26 +61,26 @@ const sachetTex = tex(256, 320, (g, w, h) => {
 
 const leafShape = new THREE.Shape();
 leafShape.moveTo(0, -0.5);
-leafShape.quadraticCurveTo(0.24, -0.16, 0.055, 0.34);
+leafShape.quadraticCurveTo(0.34, -0.14, 0.075, 0.32);
 leafShape.quadraticCurveTo(0.02, 0.46, 0, 0.52);
 leafShape.quadraticCurveTo(-0.02, 0.46, -0.055, 0.34);
-leafShape.quadraticCurveTo(-0.24, -0.16, 0, -0.5);
+leafShape.quadraticCurveTo(-0.34, -0.14, 0, -0.5);
 const leafGeo = new THREE.ExtrudeGeometry(leafShape, {depth: 0.010, bevelEnabled: false, curveSegments: 7});
 
 const leafTexA = tex(128, 256, (g, w, h) => {
-  g.fillStyle = '#3f6f34'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#35602c'; g.fillRect(0, 0, w, h);
   const grd = g.createLinearGradient(0, 0, w, 0);
   grd.addColorStop(0, 'rgba(126,170,88,0.55)'); grd.addColorStop(0.5, 'rgba(0,0,0,0)'); grd.addColorStop(1, 'rgba(126,170,88,0.55)');
   g.fillStyle = grd; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#2a4c24'; g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
+  g.strokeStyle = '#1f3d1c'; g.lineWidth = 6; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
   g.lineWidth = 2;
   for (let y = 24; y < h - 20; y += 20) for (const sd of [-1, 1]) {
     g.beginPath(); g.moveTo(w / 2, y); g.quadraticCurveTo(w / 2 + sd * 24, y + 8, w / 2 + sd * 46, y + 22); g.stroke();
   }
 });
 const leafTexB = tex(128, 256, (g, w, h) => {
-  g.fillStyle = '#48793a'; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#2f5628'; g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
+  g.fillStyle = '#2f5626'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#22401e'; g.lineWidth = 6; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
   g.lineWidth = 2;
   for (let y = 20; y < h - 20; y += 22) for (const sd of [-1, 1]) {
     g.beginPath(); g.moveTo(w / 2, y); g.quadraticCurveTo(w / 2 + sd * 22, y + 8, w / 2 + sd * 44, y + 20); g.stroke();
@@ -156,10 +156,10 @@ const boardTex = tex(256, 180, (g, w, h) => {
   g.fillStyle = '#e0a83e'; g.beginPath(); g.arc(206, 132, 16, 0, 7); g.fill();
 });
 box(0.50, 0.36, 0.03, paint({map: boardTex, roughness: 0.9}), [-1.85, 2.05, -2.32], 0.006, [0.05, 0.18, -0.03]);
-for (let i = 0; i < 10; i++) {
+for (let i = 0; i < 6; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [1.35 + (i % 4) * 0.05, 1.95 - Math.floor(i / 4) * 0.16, -2.16], [0.15, 0.4, 0.1 + (i % 3) * 0.12]);
-  m.scale.set(0.36, 0.36, 0.36);
+  m.scale.set(0.50, 0.50, 0.50);
 }
 
 // the channel poster on the wall, and a bunch of leaves hung from the beam
@@ -174,9 +174,9 @@ const posterTex = tex(512, 256, (g, w, h) => {
 });
 box(0.66, 0.34, 0.03, paint({map: posterTex, roughness: 0.85}), [1.55, 2.10, -2.33], 0.008, [0.04, -0.22, 0.02]);
 box(0.014, 0.55, 0.014, M.navy, [-1.15, 2.20, -0.28], 0.003);
-for (let i = 0; i < 8; i++) {
+for (let i = 0; i < 5; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB, [-1.15 + (rnd() - 0.5) * 0.12, 1.86 - rnd() * 0.16, -0.28 + (rnd() - 0.5) * 0.12], [2.6 + rnd() * 0.5, rnd() * 3, 0]);
-  m.scale.set(0.34, 0.34, 0.34);
+  m.scale.set(0.48, 0.48, 0.48);
 }
 // two stacked baskets on the floor by the counter
 for (const [bx, by] of [[-1.62, 0.10], [-1.62, 0.28]]) {
@@ -189,30 +189,30 @@ const BASKET = {x: -0.62, z: -0.80};
 add(new THREE.CylinderGeometry(0.19, 0.16, 0.20, 18, 1, true), M.basket, [BASKET.x, COUNT.top + 0.10, BASKET.z]);
 add(new THREE.CylinderGeometry(0.16, 0.16, 0.03, 18), M.basket, [BASKET.x, COUNT.top + 0.015, BASKET.z]);
 add(new THREE.TorusGeometry(0.19, 0.014, 8, 20), M.basket, [BASKET.x, COUNT.top + 0.20, BASKET.z], [Math.PI / 2, 0, 0]);
-for (let i = 0; i < 12; i++) {
+for (let i = 0; i < 6; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [BASKET.x + (rnd() - 0.5) * 0.26, COUNT.top + 0.16 + rnd() * 0.06, BASKET.z + (rnd() - 0.5) * 0.26],
     [1.1 + rnd() * 0.6, rnd() * 3, 0]);
-  m.scale.set(0.42, 0.42, 0.42);
+  m.scale.set(0.54, 0.54, 0.54);
 }
 
 const BUNDLE = {x: -0.05, z: -0.74};
-for (let i = 0; i < 9; i++) {
+for (let i = 0; i < 5; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [BUNDLE.x + (rnd() - 0.5) * 0.10, COUNT.top + 0.06, BUNDLE.z + (rnd() - 0.5) * 0.10],
     [1.45, rnd() * 0.5, (rnd() - 0.5) * 0.3]);
-  m.scale.set(0.44, 0.44, 0.44);
+  m.scale.set(0.56, 0.56, 0.56);
 }
 
 const JAR = {x: 0.52, z: -0.82};
-add(new THREE.CylinderGeometry(0.075, 0.075, 0.17, 18, 1, true), paint({color: '#dcebee', roughness: 0.10, metalness: 0.12, transparent: true, opacity: 0.55}), [JAR.x, COUNT.top + 0.095, JAR.z]);
-add(new THREE.CylinderGeometry(0.078, 0.078, 0.03, 18), M.navy, [JAR.x, COUNT.top + 0.195, JAR.z]);
+add(new THREE.CylinderGeometry(0.052, 0.052, 0.13, 18, 1, true), paint({color: '#dcebee', roughness: 0.10, metalness: 0.12, transparent: true, opacity: 0.5}), [JAR.x, COUNT.top + 0.075, JAR.z]);
+add(new THREE.CylinderGeometry(0.055, 0.055, 0.025, 18), M.navy, [JAR.x, COUNT.top + 0.152, JAR.z]);
 for (let i = 0; i < 9; i++)
-  add(new THREE.CapsuleGeometry(0.014, 0.030, 4, 8), paint({color: i % 2 ? '#e6dcc0' : '#cfc4a4', roughness: 0.85}),
-    [JAR.x + (rnd() - 0.5) * 0.075, COUNT.top + 0.035 + Math.floor(i / 3) * 0.032, JAR.z + (rnd() - 0.5) * 0.075], [rnd(), rnd(), rnd()]);
+  add(new THREE.CapsuleGeometry(0.011, 0.024, 4, 8), paint({color: i % 2 ? '#e6dcc0' : '#cfc4a4', roughness: 0.85}),
+    [JAR.x + (rnd() - 0.5) * 0.050, COUNT.top + 0.028 + Math.floor(i / 3) * 0.026, JAR.z + (rnd() - 0.5) * 0.050], [rnd(), rnd(), rnd()]);
 add(new THREE.CylinderGeometry(0.070, 0.070, 0.26, 16), M.bottle, [0.86, COUNT.top + 0.13, -0.86]);
 add(new THREE.CylinderGeometry(0.032, 0.032, 0.05, 12), M.navy, [0.86, COUNT.top + 0.28, -0.86]);
-for (let i = 0; i < 3; i++) box(0.20, 0.08, 0.12, M.sachet, [0.22 + i * 0.02, COUNT.top + 0.05 + i * 0.085, -0.95], 0.004);
+for (let i = 0; i < 3; i++) box(0.20, 0.08, 0.12, M.sachet, [-0.28 + i * 0.02, COUNT.top + 0.05 + i * 0.085, -0.96], 0.004);
 // a sirsak fruit in the basket, and one on the counter as a sample
 const FRUIT1 = add(new THREE.IcosahedronGeometry(0.11, 1), M.fruit, [BASKET.x + 0.06, COUNT.top + 0.20, BASKET.z + 0.02], [0.2, 0.6, 0.1]);
 FRUIT1.scale.set(1, 1.3, 1);
@@ -222,10 +222,10 @@ contact(0.34, COUNT.top + 0.004, -0.62, 0.12, 0.10, 0.45);
 
 // a sack of leaves on the floor, a bench, and the awning over the counter
 box(0.55, 0.40, 0.42, M.sack, [1.55, 0.20, -1.55], 0.05);
-for (let i = 0; i < 7; i++) {
+for (let i = 0; i < 4; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [1.55 + (rnd() - 0.5) * 0.3, 0.42, -1.55 + (rnd() - 0.5) * 0.24], [1.4, rnd() * 3, 0]);
-  m.scale.set(0.40, 0.40, 0.40);
+  m.scale.set(0.52, 0.52, 0.52);
 }
 box(1.1, 0.08, 0.34, M.wood, [-1.75, 0.44, 0.55], 0.01);
 for (const sx of [-1, 1]) box(0.07, 0.44, 0.28, M.wood, [-1.75 + sx * 0.45, 0.22, 0.55], 0.008);
@@ -303,10 +303,12 @@ const decorate = (canvas, o = {}) => {
     if (o.lean) { g.translate(500, 1965); g.rotate(o.lean * Math.PI / 180); g.translate(-500, -1965); }
     g.lineCap = 'round'; g.lineJoin = 'round';
     for (const sd of [-1, 1]) {
-      const sx = 500 + sd * 104, sy = 1186, ex = 500 + sd * 168, ey = 1348, wx = 500 + sd * 150, wy = 1488;
-      g.strokeStyle = '#43291c'; g.lineWidth = 20;
+      if (sd === 1 && o.pose && o.pose.reach) continue;      // that arm is already drawn reaching
+      if (sd === -1 && o.pose && o.pose.reachL) continue;
+      const sx = 500 + sd * 100, sy = 1190, ex = 500 + sd * 152, ey = 1330, wx = 500 + sd * 138, wy = 1442;
+      g.strokeStyle = '#43291c'; g.lineWidth = 17;
       g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(ex, ey, wx, wy); g.stroke();
-      g.beginPath(); g.arc(wx, wy, 16, 0, 7); g.fillStyle = '#43291c'; g.fill();
+      g.beginPath(); g.arc(wx, wy, 13, 0, 7); g.fillStyle = '#43291c'; g.fill();
     }
     g.restore();
   }
@@ -323,7 +325,7 @@ const decorate = (canvas, o = {}) => {
   }
   return canvas;
 };
-const castCanvas = (looks, deco) => decorate(drawPerson(Object.assign({}, looks, {into: document.createElement('canvas')})), deco);
+const castCanvas = (looks, deco, pose) => decorate(drawPerson(Object.assign({}, looks, {into: document.createElement('canvas')})), Object.assign({pose: pose || {}}, deco));
 
 const LOOK = {
   sari:  {seed: 71, hat: false, hair: '#3a2a20', top: '#8e3b5a', topShade: '#6d2c45', apron: null, buttons: false, zip: false, collar: null, holding: 'none'},
@@ -355,7 +357,7 @@ const canvasPt = (mesh, h, w) => {
 const poseCache = new Map();
 const poseTex = (who, face, pose) => {
   const key = `${who}-${face}-${JSON.stringify(pose)}`;
-  if (!poseCache.has(key)) poseCache.set(key, L.texture(castCanvas(Object.assign({}, LOOK[who], {face}, pose), DECO[who])));
+  if (!poseCache.has(key)) poseCache.set(key, L.texture(castCanvas(Object.assign({}, LOOK[who], {face}, pose), DECO[who], pose)));
   return poseCache.get(key);
 };
 const setTex = (mesh, t) => { mesh.material.map = t; mesh.material.emissiveMap = t; mesh.material.needsUpdate = true;
@@ -390,13 +392,13 @@ const cam = (pos, look, t = 0, a = 1.8) => {
 };
 const CAM = {
   wide(k, t) { cam(mix([0.10, 1.58, 4.10], [0.05, 1.56, 3.82], smooth(k)), [-0.20, 1.14, -0.90], t, 1.6); },
-  counter(k, t) { cam(mix([0.28, 1.18, 0.22], [0.26, 1.17, 0.12], smooth(k)), [-0.10, 0.94, -0.76], t, 1.9); },
+  counter(k, t) { cam(mix([0.22, 1.12, 0.46], [0.20, 1.11, 0.34], smooth(k)), [-0.08, 0.98, -0.74], t, 1.9); },
   shelf(k, t) { cam(mix([0.10, 1.52, -0.05], [0.10, 1.51, -0.18], smooth(k)), [0.15, 1.50, -2.25], t, 1.9); },
   sachets(k, t) { cam(mix([0.32, 1.30, -0.42], [0.32, 1.29, -0.55], smooth(k)), [0.34, 1.22, -2.00], t, 2.0); },
   basket(k, t) { cam(mix([-0.44, 1.22, 0.52], [-0.46, 1.21, 0.40], smooth(k)), [-0.62, 0.94, -0.80], t, 2.0); },
   handover(k, t) { cam(mix([0.20, 1.50, 3.35], [0.15, 1.49, 3.10], smooth(k)), [-0.10, 1.04, -0.95], t, 1.8); },
   sariTH(k, t) { cam(mix([1.30, 1.58, 3.70], [1.26, 1.57, 3.44], smooth(k)), [0.95, 1.36, 0.35], t, 1.9); },
-  jar(k, t) { cam(mix([0.60, 1.12, 0.10], [0.60, 1.11, 0.00], smooth(k)), [0.52, 0.96, -0.80], t, 2.0); },
+  jar(k, t) { cam(mix([0.56, 1.06, 0.34], [0.56, 1.05, 0.24], smooth(k)), [0.50, 0.94, -0.80], t, 2.0); },
   money(k, t) { cam(mix([0.16, 1.34, 1.34], [0.14, 1.33, 1.18], smooth(k)), [-0.14, 1.02, -0.80], t, 1.9); },
   exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
@@ -455,7 +457,8 @@ stage.W0 = (t, k) => { useSet('warung'); clearStage();
   person('bagas', 0.34, -1.42, 'smirk', {lean: 2, tilt: 2, reachWorld: [-0.02, 1.06, -0.72]});
   CAM.wide(k, t); };
 stage.W1 = (t, k) => { useSet('warung'); clearStage();
-  person('yati', -0.98, 0.10, 'smirk', {lean: 4, tilt: 3, reachWorld: [-0.12, 1.02, -0.74]});
+  person('yati', -0.42, 0.30, 'smirk', {lean: 4, tilt: 3, reachWorld: [-0.10, 1.00, -0.74]});
+  person('bagas', 0.30, -1.20, 'smirk', {lean: 5, tilt: 3, reachWorld: [-0.02, 1.00, -0.72]});
   CAM.counter(k, t); };
 stage.W2 = (t, k) => { useSet('warung'); clearStage(); CAM.shelf(k, t); };
 stage.W3 = (t, k) => { useSet('warung'); clearStage(); CAM.sachets(k, t); };
@@ -471,7 +474,7 @@ stage.W7 = (t, k) => { useSet('warung'); clearStage();
   person('sari', 0.95, 0.35, 'smirk', {lean: 2, tilt: 2});
   CAM.sariTH(k, t); };
 stage.W8 = (t, k) => { useSet('warung'); clearStage();
-  person('yati', -0.30, 0.10, 'smirk', {lean: 4, tilt: 3, reachWorld: [0.50, 1.00, -0.80]});
+  person('yati', -0.02, 0.06, 'smirk', {lean: 6, tilt: 3, reachWorld: [0.52, 1.02, -0.80]});
   CAM.jar(k, t); };
 stage.W9 = (t, k) => { useSet('warung'); clearStage();
   person('yati', -0.40, 0.28, 'smirk', {lean: 3, tilt: 2, reachWorld: [0.02, 1.00, -0.72]});
