@@ -322,8 +322,8 @@ add(new THREE.TorusGeometry(0.045, 0.005, 6, 20), paint({color: '#f2fbfd', rough
 add(new THREE.CylinderGeometry(0.041, 0.041, 0.008, 18), paint({color: '#3f2a19', roughness: 0.3}), [GLASS.x, KIT.top + 0.115, GLASS.z]);
 add(new THREE.CylinderGeometry(0.039, 0.034, 0.085, 18), paint({color: '#4a3320', roughness: 0.4}), [GLASS.x, KIT.top + 0.05, GLASS.z]);
 const SEEDPLATE = {x: KIT.x + 0.95, z: KIT.z + 0.10};
-add(new THREE.CylinderGeometry(0.130, 0.115, 0.022, 24), paint({color: '#f8f3e2', roughness: 0.7}), [SEEDPLATE.x, KIT.top + 0.028, SEEDPLATE.z]);
-add(new THREE.TorusGeometry(0.130, 0.008, 6, 24), paint({color: '#ece5d0', roughness: 0.7}), [SEEDPLATE.x, KIT.top + 0.038, SEEDPLATE.z], [Math.PI / 2, 0, 0]);
+box(0.26, 0.016, 0.26, paint({color: '#f8f3e2', roughness: 0.7}), [SEEDPLATE.x, KIT.top + 0.022, SEEDPLATE.z], 0.05);
+box(0.26, 0.020, 0.03, paint({color: '#ece5d0', roughness: 0.7}), [SEEDPLATE.x, KIT.top + 0.032, SEEDPLATE.z + 0.115], 0.012);
 // sirsak seeds: dark brown, flat, teardrop, about 1.5 cm, some with white fibre still on them
 const seedMat = paint({color: '#3a2416', roughness: 0.72});
 const fibreMat = paint({color: '#f2efe0', roughness: 0.9});
