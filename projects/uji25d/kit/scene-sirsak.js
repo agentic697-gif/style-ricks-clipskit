@@ -190,6 +190,9 @@ for (let i = 0; i < 16; i++) {                                                  
 }
 
 // the fruit Sari holds, and the glass she carries: props that follow the pose
+const tableFruit = add(new THREE.IcosahedronGeometry(1, 1), M.fruit, [TBL.x - 0.24, TBL.top + 0.15, TBL.z - 0.04], [0.2, 0.9, 0.1]);
+tableFruit.scale.set(0.155, 0.20, 0.155);
+contact(TBL.x - 0.24, TBL.top + 0.002, TBL.z - 0.04, 0.15, 0.13, 0.4);
 const heldFruit = add(new THREE.IcosahedronGeometry(1, 1), M.fruit, [0, -9, 0], [0.3, 0.6, 0.1]);
 heldFruit.scale.set(0.15, 0.19, 0.15); heldFruit.visible = false;
 
@@ -346,15 +349,13 @@ const cam = (pos, look, t = 0, a = 1.8) => {
   camera.position.set(pos[0], pos[1] + drift(t, a), pos[2]);
   camera.lookAt(look[0], look[1], look[2]);
 };
-const FRUIT = [TX + 1.05, 1.55, TZ + 0.95];       // the fruit Bu Yati and Mas Bagas pick
 const CAM = {
   // the shot zoom multiplies the lens by ~1.25, so every distance below is a quarter more than the plain geometry
   yardWide(k, t) { cam(mix([0.95, 1.72, 5.90], [0.88, 1.70, 5.55], smooth(k)), [0.05, 1.15, 0.25], t, 1.6); },
-  yatiPick(k, t) { cam(mix([0.75, 1.68, 3.85], [0.68, 1.66, 3.60], smooth(k)), [FRUIT[0] + 0.05, 1.45, FRUIT[2]], t, 1.7); },
-  pickInsert(k, t) { cam(mix([-0.12, 1.60, 0.42], [-0.15, 1.59, 0.33], smooth(k)), FRUIT, t, 2.0); },
-  countInsert(k, t) { cam(mix([1.15, 1.10, 0.98], [1.15, 1.09, 0.90], smooth(k)), [1.02, 0.76, -0.02], t, 2.0); },
-  fruitInsert(k, t) { cam(mix([-0.06, 1.58, 0.18], [-0.09, 1.57, 0.10], smooth(k)), FRUIT, t, 2.0); },
-  bagasPick(k, t) { cam(mix([0.90, 1.66, 3.75], [0.83, 1.64, 3.50], smooth(k)), [FRUIT[0] + 0.10, 1.45, FRUIT[2]], t, 1.8); },
+  yatiPick(k, t) { cam(mix([0.55, 1.68, 3.45], [0.48, 1.66, 3.20], smooth(k)), [-0.50, 1.45, -0.20], t, 1.7); },
+  handClose(k, t) { cam(mix([0.42, 1.62, 1.62], [0.38, 1.61, 1.48], smooth(k)), [-0.34, 1.52, -0.05], t, 2.0); },
+  tableInsert(k, t) { cam(mix([1.15, 1.06, 1.18], [1.15, 1.05, 1.06], smooth(k)), [1.02, 0.84, 0.04], t, 2.0); },
+  bagasPick(k, t) { cam(mix([0.80, 1.66, 3.55], [0.74, 1.64, 3.30], smooth(k)), [-0.28, 1.42, -0.18], t, 1.8); },
   sariHold(k, t) { cam(mix([1.52, 1.66, 4.75], [1.46, 1.65, 4.48], smooth(k)), [1.15, 1.35, 0.80], t, 1.9); },
 };
 
@@ -407,14 +408,17 @@ const stage = {};
 const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet('halaman'); clearStage(); CAM.yardWide(k, t); } };
 
 stage.A1 = (t, k) => { useSet('halaman'); clearStage();
-  person('yati', TX + 0.72, TZ + 1.05, 'smirk', {lean: 5, tilt: 4, reachWorld: [FRUIT[0] + 0.02, FRUIT[1] + 0.02, FRUIT[2] + 0.02]});
+  person('yati', -0.62, -0.24, 'smirk', {lean: 3, tilt: 3, reachWorld: [-0.34, 1.52, -0.02]});
+  heldFruit.position.set(-0.34, 1.50, 0.00); heldFruit.visible = true;
   CAM.yatiPick(k, t); };
 stage.A2 = (t, k) => { useSet('halaman'); clearStage();
-  person('yati', TX + 0.72, TZ + 1.05, 'smirk', {lean: 5, tilt: 4, reachWorld: [FRUIT[0] + 0.02, FRUIT[1] + 0.02, FRUIT[2] + 0.02]});
-  CAM.pickInsert(k, t); };
-stage.A4 = (t, k) => { useSet('halaman'); clearStage(); CAM.fruitInsert(k, t); };
+  person('yati', -0.62, -0.24, 'smirk', {lean: 3, tilt: 3, reachWorld: [-0.34, 1.52, -0.02]});
+  heldFruit.position.set(-0.34, 1.50, 0.00); heldFruit.visible = true;
+  CAM.handClose(k, t); };
+stage.A4 = (t, k) => { useSet('halaman'); clearStage(); CAM.tableInsert(k, t); };
 stage.A5 = (t, k) => { useSet('halaman'); clearStage();
-  person('bagas', TX + 1.30, TZ + 1.20, 'smirk', {lean: 3, tilt: 2, reachWorld: [FRUIT[0] + 0.02, FRUIT[1] + 0.02, FRUIT[2] + 0.02]});
+  person('bagas', -0.10, -0.10, 'smirk', {lean: 2, tilt: 2, reachWorld: [-0.30, 1.50, -0.02]});
+  heldFruit.position.set(-0.30, 1.48, 0.00); heldFruit.visible = true;
   CAM.bagasPick(k, t); };
 stage.A6 = (t, k) => { useSet('halaman'); clearStage();
   person('sari', 1.15, 0.62, 'smirk', {lean: 2, tilt: 2, reachWorld: [1.15, 1.32, 0.98]});
