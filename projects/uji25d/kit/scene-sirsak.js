@@ -197,11 +197,12 @@ for (let i = 0; i < 6; i++) {
 }
 
 const BUNDLE = {x: -0.05, z: -0.74};
-for (let i = 0; i < 9; i++) {
+// the bundle: a neat overlapping pile, all face-up, so it never reads as crossed blades
+for (let i = 0; i < 8; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
-    [BUNDLE.x + (rnd() - 0.5) * 0.12, COUNT.top + 0.055, BUNDLE.z + (rnd() - 0.5) * 0.10],
-    [1.57 + (rnd() - 0.5) * 0.16, (rnd() - 0.5) * 1.6, 0]);
-  m.scale.set(0.60, 0.60, 0.60);
+    [BUNDLE.x - 0.09 + (i % 3) * 0.09, COUNT.top + 0.012 + Math.floor(i / 3) * 0.014, BUNDLE.z - 0.05 + (i % 2) * 0.10],
+    [1.5708, 0.55 + (i % 4) * 0.22, 0]);
+  m.scale.set(0.62, 0.62, 0.62);
 }
 
 const JAR = {x: 0.52, z: -0.82};
@@ -398,7 +399,7 @@ const CAM = {
   basket(k, t) { cam(mix([-0.44, 1.22, 0.52], [-0.46, 1.21, 0.40], smooth(k)), [-0.62, 0.94, -0.80], t, 2.0); },
   handover(k, t) { cam(mix([0.20, 1.50, 3.35], [0.15, 1.49, 3.10], smooth(k)), [-0.10, 1.04, -0.95], t, 1.8); },
   sariTH(k, t) { cam(mix([1.30, 1.58, 3.70], [1.26, 1.57, 3.44], smooth(k)), [0.95, 1.36, 0.35], t, 1.9); },
-  jar(k, t) { cam(mix([0.40, 1.00, -0.12], [0.40, 0.99, -0.20], smooth(k)), [0.52, 0.94, -0.82], t, 2.0); },
+  jar(k, t) { cam(mix([0.30, 1.00, -0.10], [0.30, 0.99, -0.18], smooth(k)), [0.56, 0.94, -0.84], t, 2.0); },
   money(k, t) { cam(mix([0.16, 1.34, 1.34], [0.14, 1.33, 1.18], smooth(k)), [-0.14, 1.02, -0.80], t, 1.9); },
   exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
