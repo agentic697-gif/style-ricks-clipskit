@@ -397,14 +397,15 @@ L.play({
        sariFace('shock'); lastriFace('smirk'); rinaFace('tired');
        const w = Math.min(1, Math.max(0, (t - 0.2) / 1.5));
        sari.position.set(-0.10 + w * 0.62, 0.94, 0.28);
-       actD(sari, {face: 'shock', lean: 3, tilt: -2, walk: w < 0.98 ? t * 7 : null,
-                   bob: w < 0.98 ? -8 * Math.abs(Math.sin(t * 7)) : 0}); }},
+       const ph = w < 0.98 ? (Math.round(((t * 7) % (Math.PI * 2)) / (Math.PI / 4)) % 8) * Math.PI / 4 : null;
+       setTex(sari, poseTex('sari', sariLook, sariDeco, 'shock',
+         {lean: 3, tilt: -2, walk: ph, bob: ph == null ? 0 : -8 * Math.abs(Math.sin(ph))})); }},
     {from: 3.0, to: 6.0, zoom: {start: 1.05, punches: [[3.0, 0.10]]}, focusOn: () => [GX - 0.2, 1.1, GZ],
      camera(t, k) { CAM.pour(k, t, 1);
        lastriFace('smirk');
        const pour = Math.min(1, Math.max(0, (t - 3.4) / 1.2));
        lastri.position.set(-0.86, 0.94, 0.36);
-       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [965, 1287], reachL: [760, 1330]}));
+       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [965, 1287]}));
        glass.position.set(-0.740, 0.700, 0.52);
        glass.scale.set(1.35, 1.35, 1.35);
        ladle.rotation.z = -0.375 - 0.10 * pour;
@@ -418,12 +419,12 @@ L.play({
      camera(t, k) { CAM.hand(k, t, 1);
        sariFace('smirk'); lastriFace('smirk');
        const p = Math.min(1, Math.max(0, (t - 6.2) / 1.4));
-       lastri.position.set(0.62, 0.94, 1.02);
+       lastri.position.set(1.02, 0.94, 1.02);
        sari.visible = true; rina.visible = false;
-       sari.position.set(0.10, 0.94, 1.26);
+       sari.position.set(0.46, 0.94, 1.26);
        glass.scale.set(1.3, 1.3, 1.3);
-       glass.position.set(0.885 + 0.02 * p, 0.905 + 0.02 * p, 1.14 + 0.04 * p);
-       const gp = [0.905, 0.907, 1.18];
+       glass.position.set(0.800 + 0.02 * p, 0.905 + 0.02 * p, 1.16 + 0.03 * p);
+       const gp = [0.820, 0.907, 1.19];
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: canvasPt(lastri, 2.06, [gp[0] - 0.035, gp[1], gp[2]])}));
        setTex(sari, poseTex('sari', sariLook, sariDeco, 'smirk', {reach: canvasPt(sari, 2.06, [gp[0] + 0.035, gp[1] - 0.01, gp[2]])}));
        gripGlass.position.set(glass.position.x - 0.030, glass.position.y + 0.004, glass.position.z);
