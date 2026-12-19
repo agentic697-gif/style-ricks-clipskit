@@ -33,11 +33,6 @@ const losTex = tex(1024, 512, (g, w, h) => {             // the far row of stall
     g.fillStyle = 'rgba(96,72,44,0.42)'; g.fillRect(x - 6, 0, 12, h);
     g.fillStyle = 'rgba(255,246,214,0.12)'; g.fillRect(x + 6, 0, 3, h);
   }
-  for (let i = 0; i < 14; i++) {                           // bundles and baskets hung on the wall
-    const x = (i + 0.5) * w / 14, y = h * (0.42 + (i % 3) * 0.13), r = 13 + (i % 4) * 4;
-    g.fillStyle = 'rgba(88,66,40,0.30)'; g.beginPath(); g.ellipse(x, y, r, r * 1.35, 0, 0, 7); g.fill();
-    g.fillStyle = 'rgba(70,52,32,0.30)'; g.fillRect(x - 1, y - r * 2.1, 2, r);
-  }
   g.fillStyle = 'rgba(255,246,214,0.22)'; g.fillRect(0, 0, w, h * 0.3);
 }, [1, 1]);
 const skyTex = tex(512, 512, (g, w, h) => {
@@ -128,9 +123,9 @@ const kettle = add(new THREE.CylinderGeometry(0.10, 0.11, 0.20, 20), M.chrome, [
 add(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 10), M.chrome, [GX - 0.44, TOP + 0.12, GZ + 0.02], [0, 0, 0.7]);
 const steam = L.dust(18, [GX - 0.34, TOP + 0.20, GZ], [GX - 0.16, TOP + 0.62, GZ + 0.1], '#fff6e0', 0.05, 0.3);
 const glass = add(new THREE.CylinderGeometry(0.045, 0.035, 0.12, 18), paint({color: '#dfeef2', roughness: 0.2}), [GX + 0.02, TOP + 0.05, GZ + 0.10]);
-const ladle = add(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, 0.5]);
-const ladleBowl = add(new THREE.SphereGeometry(0.078, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
-ladleBowl.scale.set(1, 0.72, 1);
+const ladle = add(new THREE.CylinderGeometry(0.015, 0.015, 0.19, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, 0.5]);
+const ladleBowl = add(new THREE.SphereGeometry(0.125, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
+ladleBowl.scale.set(1, 0.66, 1);
 
 
 // ---------- set dressing: every wall surface earns its place ----------
@@ -173,7 +168,6 @@ for (const [bx, bz, n] of [[-2.05, -4.35, 9], [-1.62, -4.28, 8], [2.35, -4.32, 9
     [bx + (rnd() - 0.5) * 0.26, 0.16 + rnd() * 0.05, bz + (rnd() - 0.5) * 0.22], [rnd(), rnd() * 3, 1.1 + rnd() * 0.7]);
 }
 // a hanging burlap divider, so the wall is broken into depth
-box(1.05, 1.55, 0.03, M.sack, [2.62, 1.35, -4.80], 0.008, [0, 0.12, 0.02]);
 box(0.06, 2.6, 0.06, M.wood, [3.18, 1.30, -4.80], 0.005);
 // two warm lamps over the gerobak
 for (const lx of [GX - 0.55, GX + 0.55]) {
@@ -181,6 +175,22 @@ for (const lx of [GX - 0.55, GX + 0.55]) {
   add(new THREE.CylinderGeometry(0.10, 0.17, 0.14, 18, 1, true), M.mustard, [lx, 2.39, GZ + 0.30]);
   add(new THREE.SphereGeometry(0.05, 12, 10), paint({color: '#f6e2b4', roughness: 0.6}), [lx, 2.31, GZ + 0.30]);
 }
+
+
+// a hand that actually grips: a palm on the side of the glass with fingers across the front
+const gripMat = paint({color: '#e8b98c', roughness: 0.85});
+const makeGrip = () => {
+  const g = new THREE.Group();
+  const palm = new THREE.Mesh(new THREE.SphereGeometry(0.050, 16, 12), gripMat);
+  palm.scale.set(0.95, 1.05, 0.85); g.add(palm);
+  for (let i = 0; i < 3; i++) {
+    const f = new THREE.Mesh(new THREE.CapsuleGeometry(0.010, 0.050, 6, 8), gripMat);
+    f.rotation.z = Math.PI / 2; f.position.set(-0.020, 0.030 - i * 0.030, 0.042); g.add(f);
+  }
+  return g;
+};
+const gripGlass = makeGrip(), gripLadle = makeGrip();
+scene.add(gripGlass); scene.add(gripLadle);
 
 // the stool for the seller, in the open at the left of the gerobak
 const SX = -2.45, SZ = 0.95, SEAT = 0.34;
@@ -327,8 +337,8 @@ const CAM = {
     camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
   face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
     camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
-  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.55, 1.52, 4.55], [GX + 0.61, 1.51, 4.38], smooth(k)));
-    camera.lookAt(GX + 0.05, 1.08, 0.20); camera.position.y += drift(t, a * 2.2) * 0.4; },
+  pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.28, 1.14, 2.58], [GX + 0.33, 1.13, 2.46], smooth(k)));
+    camera.lookAt(GX + 0.06, 1.02, 0.42); camera.position.y += drift(t, a * 2.2) * 0.4; },
   hand(k, t = 0, a = 1) { camera.position.set(...mix([0.80, 1.46, 4.45], [0.84, 1.45, 4.28], smooth(k)));
     camera.lookAt(0.80, 1.06, 1.05); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([SX + 1.05, 1.22, 3.60], [SX + 1.10, 1.21, 3.42], smooth(k)));
@@ -356,10 +366,13 @@ L.play({
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1206, 1068], reachL: [1022, 1231]}));
        glass.position.set(-0.74, 0.86, 0.52);
        glass.scale.set(1.35, 1.35, 1.35);
-       ladle.rotation.z = -1.14 - 0.22 * pour;
-       ladle.position.set(-0.648, 0.982, 0.52);
-       ladleBowl.position.set(-0.735, 0.955, 0.52);
-       ladleBowl.rotation.z = -1.15 - 0.5 * pour;
+       ladle.rotation.z = -1.10 - 0.22 * pour;
+       ladle.position.set(-0.645, 0.995, 0.52);
+       ladleBowl.position.set(-0.700, 0.960, 0.52);
+       ladleBowl.rotation.z = -1.05 - 0.45 * pour;
+       gripGlass.position.set(-0.665, 0.870, 0.52);
+       gripLadle.position.set(-0.560, 1.025, 0.52);
+       gripLadle.rotation.z = -1.10;
        }},
     {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [1.60, 1.05, 0.62],
      camera(t, k) { CAM.hand(k, t, 1);
@@ -370,6 +383,8 @@ L.play({
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1043, 1170]}));
        glass.scale.set(1.3, 1.3, 1.3);
        glass.position.set(0.885 + 0.02 * p, 0.905 + 0.02 * p, 1.14 + 0.04 * p);
+       gripGlass.position.set(glass.position.x + 0.052, glass.position.y + 0.005, glass.position.z);
+       gripLadle.visible = false;
 }},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1);
@@ -380,7 +395,8 @@ L.play({
   world(t) {
     organ.visible = t > 0.5 && t < 1.2;
     ladle.visible = t > 3.0 && t < 6.05; ladleBowl.visible = ladle.visible;
-    glass.visible = t > 2.5;
+    glass.visible = t > 2.5; gripGlass.visible = glass.visible;
+    if (t > 3.0 && t < 6.05) gripLadle.visible = true;
     air.position.y = t * 0.02; air.rotation.y = t * 0.015;
   },
 });
