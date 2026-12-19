@@ -398,7 +398,11 @@ const palmA = add(new THREE.SphereGeometry(0.042, 16, 12), palmMat, [0, -9, 0]);
 const palmB = add(new THREE.SphereGeometry(0.042, 16, 12), palmMat, [0, -9, 0]);
 const marker = add(new THREE.SphereGeometry(0.02, 12, 10), paint({color: '#ff0000', roughness: 1}), [0, -9, 0]);
 marker.visible = false;
-const organ = add(new THREE.PlaneGeometry(0.46, 0.575), M.card, [1.15, 1.42, 0.15], [0, -0.32, 0], false);
+const organBack = add(new THREE.BoxGeometry(0.47, 0.585, 0.035), paint({color: '#1b1f3a', roughness: 0.95, metalness: 0}),
+  [1.15, 1.42, 0.155], [0, -0.32, 0], false);
+const organ = add(new THREE.PlaneGeometry(0.46, 0.575), M.card, [1.15, 1.42, 0.13], [0, -0.32, 0], false);
+for (const lx of [-0.17, 0.17]) box(0.028, 1.16, 0.028, paint({color: '#2a2f4e', roughness: 0.9}), [1.15 + lx, 0.58, 0.19], 0.004);
+const organLegs = scene.children.slice(-2);
 organ.visible = false;
 
 
@@ -432,8 +436,8 @@ const CAM = {
     camera.lookAt(0.80, 1.06, 1.05); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([0.24, 1.28, 3.30], [0.18, 1.27, 3.14], smooth(k)));
     camera.lookAt(0.06, 1.12, 0.42); camera.position.y += drift(t, a * 1.9) * 0.4; },
-  organ(k, t = 0, a = 1) { camera.position.set(...mix([1.12, 1.28, 2.02], [1.12, 1.27, 1.90], smooth(k)));
-    camera.lookAt(1.12, 1.28, 0.15); camera.position.y += drift(t, a * 2.2) * 0.3; },
+  organ(k, t = 0, a = 1) { camera.position.set(...mix([1.12, 1.40, 2.16], [1.12, 1.39, 2.04], smooth(k)));
+    camera.lookAt(1.12, 1.38, 0.15); camera.position.y += drift(t, a * 2.2) * 0.3; },
   stall(k, t = 0, a = 1) { camera.position.set(...mix([-0.30, 1.34, 2.62], [-0.24, 1.33, 2.46], smooth(k)));
     camera.lookAt(-0.55, 1.10, 0.34); camera.position.y += drift(t, a * 2.0) * 0.4; },
   seller(k, t = 0, a = 1) { camera.position.set(...mix([-0.14, 1.36, 1.92], [-0.08, 1.35, 1.78], smooth(k)));
@@ -451,7 +455,8 @@ const put = (who, name, looks, deco, x, y, z, face, pose) => {
   who.position.set(x, y, z);
   setTex(who, pose ? poseTex(name, looks, deco, face, pose) : faceOf(name, looks, deco, face));
 };
-const hideProps = () => { organ.visible = false; organ.scale.set(1, 1, 1); organ.position.set(1.15, 1.42, 0.15); glass.visible = false; gripGlass.visible = false;
+const hideProps = () => { organ.visible = false; organ.scale.set(1, 1, 1); organ.position.set(1.15, 1.42, 0.13);
+  organBack.visible = false; organBack.scale.set(1, 1, 1); organBack.position.set(1.15, 1.42, 0.155); glass.visible = false; gripGlass.visible = false;
   ladle.visible = false; ladleBowl.visible = false; gripLadle.visible = false;
   bukti.visible = false; buktiCap.visible = false; };
 const stage = (o = {}) => {
@@ -464,7 +469,8 @@ const stage = (o = {}) => {
   if (o.tatang) putTatang(o.tx ?? 1.45, o.tz ?? -0.30, o.fT || 'shock', null);
   if (o.seated) { lastri.position.set(-2.42, 0.76, 0.92); setTex(lastri, sitTex('lastri', lastriLook, lastriDeco, o.fL || 'tired')); }
   if (o.bukti) { bukti.visible = true; buktiCap.visible = true; }
-  if (o.organ) { organ.visible = true; organ.scale.set(1.42, 1.42, 1); organ.position.set(1.12, 1.26, 0.15); }
+  if (o.organ) { organ.visible = true; organBack.visible = true; organ.scale.set(1.12, 1.12, 1); organ.position.set(1.12, 1.44, 0.13);
+    organBack.scale.set(1.12, 1.12, 1); organBack.position.set(1.12, 1.44, 0.155); }
   followFoot(sari, footS); followFoot(lastri, footL); followFoot(rina, footR); followFoot(tatang, tatangFoot);
 };
 const pourStage = (t, o = {}) => {
