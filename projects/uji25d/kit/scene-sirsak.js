@@ -162,6 +162,28 @@ for (let i = 0; i < 10; i++) {
   m.scale.set(0.36, 0.36, 0.36);
 }
 
+// the channel poster on the wall, and a bunch of leaves hung from the beam
+const posterTex = tex(512, 256, (g, w, h) => {
+  g.fillStyle = '#1f2340'; g.fillRect(0, 0, w, h);
+  L.brush(g, w, h, '#2a3055', 30, 80, 0.35);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `900 74px ${F}`; g.fillStyle = '#ffffff'; g.fillText('EH KOK', w / 2, h * 0.38);
+  g.fillStyle = '#2ec4b6'; g.fillText('BISA', w / 2, h * 0.68);
+  g.fillStyle = '#e0a83e'; g.fillRect(w * 0.2, h * 0.82, w * 0.6, 10);
+  L.line(g, 6, 6, w - 6, 6, 10); L.line(g, w - 6, 6, w - 6, h - 6, 12); L.line(g, w - 6, h - 6, 6, h - 6, 12); L.line(g, 6, h - 6, 6, 6, 10);
+});
+box(0.66, 0.34, 0.03, paint({map: posterTex, roughness: 0.85}), [1.55, 2.10, -2.33], 0.008, [0.04, -0.22, 0.02]);
+box(0.014, 0.55, 0.014, M.navy, [-1.15, 2.20, -0.28], 0.003);
+for (let i = 0; i < 8; i++) {
+  const m = add(leafGeo, i % 2 ? M.leafA : M.leafB, [-1.15 + (rnd() - 0.5) * 0.12, 1.86 - rnd() * 0.16, -0.28 + (rnd() - 0.5) * 0.12], [2.6 + rnd() * 0.5, rnd() * 3, 0]);
+  m.scale.set(0.34, 0.34, 0.34);
+}
+// two stacked baskets on the floor by the counter
+for (const [bx, by] of [[-1.62, 0.10], [-1.62, 0.28]]) {
+  add(new THREE.CylinderGeometry(0.20, 0.17, 0.17, 16), M.basket, [bx, by, -1.10]);
+  add(new THREE.TorusGeometry(0.20, 0.014, 8, 18), M.basket, [bx, by + 0.085, -1.10], [Math.PI / 2, 0, 0]);
+}
+
 // what sits on the counter: a basket of leaves, a tied bundle, a jar of capsules, a bottle, a sachet
 const BASKET = {x: -0.62, z: -0.80};
 add(new THREE.CylinderGeometry(0.19, 0.16, 0.20, 18, 1, true), M.basket, [BASKET.x, COUNT.top + 0.10, BASKET.z]);
@@ -181,7 +203,6 @@ for (let i = 0; i < 9; i++) {
     [1.45, rnd() * 0.5, (rnd() - 0.5) * 0.3]);
   m.scale.set(0.44, 0.44, 0.44);
 }
-add(new THREE.CylinderGeometry(0.008, 0.008, 0.10, 8), paint({color: '#8a6f4a', roughness: 0.9}), [BUNDLE.x, COUNT.top + 0.055, BUNDLE.z], [0, 0.4, Math.PI / 2]);
 
 const JAR = {x: 0.52, z: -0.82};
 add(new THREE.CylinderGeometry(0.075, 0.075, 0.17, 18, 1, true), paint({color: '#dcebee', roughness: 0.10, metalness: 0.12, transparent: true, opacity: 0.55}), [JAR.x, COUNT.top + 0.095, JAR.z]);
@@ -377,7 +398,7 @@ const CAM = {
   sariTH(k, t) { cam(mix([1.30, 1.58, 3.70], [1.26, 1.57, 3.44], smooth(k)), [0.95, 1.36, 0.35], t, 1.9); },
   jar(k, t) { cam(mix([0.60, 1.12, 0.10], [0.60, 1.11, 0.00], smooth(k)), [0.52, 0.96, -0.80], t, 2.0); },
   money(k, t) { cam(mix([0.16, 1.34, 1.34], [0.14, 1.33, 1.18], smooth(k)), [-0.14, 1.02, -0.80], t, 1.9); },
-  exitWide(k, t) { cam(mix([0.55, 1.66, 4.60], [0.50, 1.64, 4.30], smooth(k)), [0.55, 1.14, -0.60], t, 1.6); },
+  exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
 
 // ---------------------------------------------------------------- the 40 shots, retimed to the 105.76 s VO
