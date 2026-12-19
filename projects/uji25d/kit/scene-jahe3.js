@@ -424,12 +424,12 @@ bukti.visible = false; buktiCap.visible = false;
 // ---------- cameras ----------
 const drift = (t, a) => Math.sin(t * a) * 0.006;
 const CAM = {
-  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.03, 1.30, 3.52], [-0.02, 1.29, 3.38], smooth(k)));
-    camera.lookAt(...mix([0.03, 1.36, 0.50], [0.03, 1.35, 0.46], smooth(k))); camera.position.y += drift(t, a * 1.6); },
+  wide(k, t = 0, a = 1) { camera.position.set(...mix([0.22, 1.30, 3.62], [0.17, 1.29, 3.48], smooth(k)));
+    camera.lookAt(...mix([0.18, 1.36, 0.50], [0.18, 1.35, 0.46], smooth(k))); camera.position.y += drift(t, a * 1.6); },
   medium(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.26, 2.25], [0.50, 1.25, 2.10], smooth(k)));
     camera.lookAt(0.52, 1.02, 0.55); camera.position.y += drift(t, a * 1.7); },
-  face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.32, 1.80], [0.55, 1.31, 1.68], smooth(k)));
-    camera.lookAt(0.55, 1.06, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
+  face(k, t = 0, a = 1) { camera.position.set(...mix([0.55, 1.38, 1.98], [0.55, 1.37, 1.86], smooth(k)));
+    camera.lookAt(0.55, 1.02, 0.62); camera.position.x += drift(t, a * 1.9) * 0.6; },
   pour(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.30, 1.36, 3.72], [GX + 0.35, 1.35, 3.56], smooth(k)));
     camera.lookAt(GX + 0.04, 1.20, 0.44); camera.position.y += drift(t, a * 2.2) * 0.4; },
   hand(k, t = 0, a = 1) { camera.position.set(...mix([0.80, 1.46, 4.45], [0.84, 1.45, 4.28], smooth(k)));
@@ -438,12 +438,12 @@ const CAM = {
     camera.lookAt(0.06, 1.12, 0.42); camera.position.y += drift(t, a * 1.9) * 0.4; },
   organ(k, t = 0, a = 1) { camera.position.set(...mix([1.12, 1.40, 2.16], [1.12, 1.39, 2.04], smooth(k)));
     camera.lookAt(1.12, 1.38, 0.15); camera.position.y += drift(t, a * 2.2) * 0.3; },
-  stall(k, t = 0, a = 1) { camera.position.set(...mix([-0.30, 1.34, 2.62], [-0.24, 1.33, 2.46], smooth(k)));
-    camera.lookAt(-0.55, 1.10, 0.34); camera.position.y += drift(t, a * 2.0) * 0.4; },
-  seller(k, t = 0, a = 1) { camera.position.set(...mix([-0.14, 1.36, 1.92], [-0.08, 1.35, 1.78], smooth(k)));
-    camera.lookAt(-0.30, 1.08, 0.50); camera.position.y += drift(t, a * 1.8) * 0.3; },
-  pregnant(k, t = 0, a = 1) { camera.position.set(...mix([1.02, 1.26, 2.40], [1.06, 1.25, 2.24], smooth(k)));
-    camera.lookAt(1.05, 1.00, 0.12); camera.position.x += drift(t, a * 1.9) * 0.5; },
+  stall(k, t = 0, a = 1) { camera.position.set(...mix([0.06, 1.34, 2.70], [0.12, 1.33, 2.54], smooth(k)));
+    camera.lookAt(-0.30, 1.10, 0.34); camera.position.y += drift(t, a * 2.0) * 0.4; },
+  seller(k, t = 0, a = 1) { camera.position.set(...mix([-0.16, 1.36, 2.10], [-0.10, 1.35, 1.96], smooth(k)));
+    camera.lookAt(-0.36, 1.08, 0.50); camera.position.y += drift(t, a * 1.8) * 0.3; },
+  pregnant(k, t = 0, a = 1) { camera.position.set(...mix([0.82, 1.28, 2.62], [0.86, 1.27, 2.46], smooth(k)));
+    camera.lookAt(0.86, 1.00, 0.12); camera.position.x += drift(t, a * 1.9) * 0.5; },
   ask(k, t = 0, a = 1) { camera.position.set(...mix([1.30, 1.28, 2.45], [1.34, 1.27, 2.30], smooth(k)));
     camera.lookAt(1.35, 1.02, -0.28); camera.position.y += drift(t, a * 1.9) * 0.4; },
   bukti(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.42, 1.24, 1.05], [GX + 0.44, 1.23, 0.92], smooth(k)));
