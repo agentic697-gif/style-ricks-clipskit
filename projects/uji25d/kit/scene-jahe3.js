@@ -432,7 +432,7 @@ const CAM = {
     camera.lookAt(0.80, 1.06, 1.05); camera.position.y += drift(t, a * 2.1) * 0.4; },
   sit(k, t = 0, a = 1) { camera.position.set(...mix([0.24, 1.28, 3.30], [0.18, 1.27, 3.14], smooth(k)));
     camera.lookAt(0.06, 1.12, 0.42); camera.position.y += drift(t, a * 1.9) * 0.4; },
-  organ(k, t = 0, a = 1) { camera.position.set(...mix([1.12, 1.30, 1.72], [1.12, 1.29, 1.60], smooth(k)));
+  organ(k, t = 0, a = 1) { camera.position.set(...mix([1.12, 1.28, 2.02], [1.12, 1.27, 1.90], smooth(k)));
     camera.lookAt(1.12, 1.28, 0.15); camera.position.y += drift(t, a * 2.2) * 0.3; },
   stall(k, t = 0, a = 1) { camera.position.set(...mix([-0.30, 1.34, 2.62], [-0.24, 1.33, 2.46], smooth(k)));
     camera.lookAt(-0.55, 1.10, 0.34); camera.position.y += drift(t, a * 2.0) * 0.4; },
@@ -464,7 +464,7 @@ const stage = (o = {}) => {
   if (o.tatang) putTatang(o.tx ?? 1.45, o.tz ?? -0.30, o.fT || 'shock', null);
   if (o.seated) { lastri.position.set(-2.42, 0.76, 0.92); setTex(lastri, sitTex('lastri', lastriLook, lastriDeco, o.fL || 'tired')); }
   if (o.bukti) { bukti.visible = true; buktiCap.visible = true; }
-  if (o.organ) { organ.visible = true; organ.scale.set(1.7, 1.7, 1); organ.position.set(1.12, 1.30, 0.15); }
+  if (o.organ) { organ.visible = true; organ.scale.set(1.42, 1.42, 1); organ.position.set(1.12, 1.26, 0.15); }
   followFoot(sari, footS); followFoot(lastri, footL); followFoot(rina, footR); followFoot(tatang, tatangFoot);
 };
 const pourStage = (t, o = {}) => {
