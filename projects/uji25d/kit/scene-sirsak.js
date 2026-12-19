@@ -199,9 +199,9 @@ for (let i = 0; i < 6; i++) {
 const BUNDLE = {x: -0.05, z: -0.74};
 for (let i = 0; i < 5; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
-    [BUNDLE.x + (rnd() - 0.5) * 0.10, COUNT.top + 0.06, BUNDLE.z + (rnd() - 0.5) * 0.10],
-    [1.45, rnd() * 0.5, (rnd() - 0.5) * 0.3]);
-  m.scale.set(0.56, 0.56, 0.56);
+    [BUNDLE.x + (rnd() - 0.5) * 0.10, COUNT.top + 0.10, BUNDLE.z + (rnd() - 0.5) * 0.08],
+    [0.35 + rnd() * 0.35, (rnd() - 0.5) * 1.2, (rnd() - 0.5) * 0.5]);
+  m.scale.set(0.60, 0.60, 0.60);
 }
 
 const JAR = {x: 0.52, z: -0.82};
@@ -392,13 +392,13 @@ const cam = (pos, look, t = 0, a = 1.8) => {
 };
 const CAM = {
   wide(k, t) { cam(mix([0.10, 1.58, 4.10], [0.05, 1.56, 3.82], smooth(k)), [-0.20, 1.14, -0.90], t, 1.6); },
-  counter(k, t) { cam(mix([0.22, 1.12, 0.46], [0.20, 1.11, 0.34], smooth(k)), [-0.08, 0.98, -0.74], t, 1.9); },
+  counter(k, t) { cam(mix([0.86, 1.14, 0.52], [0.82, 1.13, 0.40], smooth(k)), [-0.06, 0.99, -0.73], t, 1.9); },
   shelf(k, t) { cam(mix([0.10, 1.52, -0.05], [0.10, 1.51, -0.18], smooth(k)), [0.15, 1.50, -2.25], t, 1.9); },
   sachets(k, t) { cam(mix([0.32, 1.30, -0.42], [0.32, 1.29, -0.55], smooth(k)), [0.34, 1.22, -2.00], t, 2.0); },
   basket(k, t) { cam(mix([-0.44, 1.22, 0.52], [-0.46, 1.21, 0.40], smooth(k)), [-0.62, 0.94, -0.80], t, 2.0); },
   handover(k, t) { cam(mix([0.20, 1.50, 3.35], [0.15, 1.49, 3.10], smooth(k)), [-0.10, 1.04, -0.95], t, 1.8); },
   sariTH(k, t) { cam(mix([1.30, 1.58, 3.70], [1.26, 1.57, 3.44], smooth(k)), [0.95, 1.36, 0.35], t, 1.9); },
-  jar(k, t) { cam(mix([0.56, 1.06, 0.34], [0.56, 1.05, 0.24], smooth(k)), [0.50, 0.94, -0.80], t, 2.0); },
+  jar(k, t) { cam(mix([0.42, 1.02, 0.06], [0.42, 1.01, -0.04], smooth(k)), [0.50, 0.94, -0.80], t, 2.0); },
   money(k, t) { cam(mix([0.16, 1.34, 1.34], [0.14, 1.33, 1.18], smooth(k)), [-0.14, 1.02, -0.80], t, 1.9); },
   exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
@@ -474,7 +474,7 @@ stage.W7 = (t, k) => { useSet('warung'); clearStage();
   person('sari', 0.95, 0.35, 'smirk', {lean: 2, tilt: 2});
   CAM.sariTH(k, t); };
 stage.W8 = (t, k) => { useSet('warung'); clearStage();
-  person('yati', -0.02, 0.06, 'smirk', {lean: 6, tilt: 3, reachWorld: [0.52, 1.02, -0.80]});
+  person('bagas', 0.34, -1.10, 'smirk', {lean: 7, tilt: 3, reachWorld: [0.52, 0.98, -0.80]});
   CAM.jar(k, t); };
 stage.W9 = (t, k) => { useSet('warung'); clearStage();
   person('yati', -0.40, 0.28, 'smirk', {lean: 3, tilt: 2, reachWorld: [0.02, 1.00, -0.72]});
