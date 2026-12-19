@@ -251,7 +251,7 @@ for (const lx of [-0.75, 0.75]) {
 
 // ---------------------------------------------------------------- SET 2: dapur Indonesia (x = 24)
 const DX = 24;
-const KIT = {x: DX - 0.60, z: -1.62, top: 0.90};      // the cooking counter
+const KIT = {x: DX - 0.60, z: -1.62, top: 0.90, surf: 0.94};      // the cooking counter
 const TAB = {x: DX + 1.05, z: 0.35, top: 0.74};       // the eating table
 const tileFloorTex = tex(512, 512, (g, w, h) => {
   g.fillStyle = '#9a9184'; g.fillRect(0, 0, w, h);
@@ -322,23 +322,23 @@ add(new THREE.TorusGeometry(0.045, 0.005, 6, 20), paint({color: '#f2fbfd', rough
 add(new THREE.CylinderGeometry(0.041, 0.041, 0.008, 18), paint({color: '#3f2a19', roughness: 0.3}), [GLASS.x, KIT.top + 0.115, GLASS.z]);
 add(new THREE.CylinderGeometry(0.039, 0.034, 0.085, 18), paint({color: '#4a3320', roughness: 0.4}), [GLASS.x, KIT.top + 0.05, GLASS.z]);
 const SEEDPLATE = {x: KIT.x + 0.95, z: KIT.z + 0.10};
-add(new THREE.CylinderGeometry(0.135, 0.105, 0.040, 24, 1, true), paint({color: '#efe8d4', roughness: 0.65}), [SEEDPLATE.x, KIT.top + 0.020, SEEDPLATE.z]);
-add(new THREE.CylinderGeometry(0.120, 0.120, 0.008, 24), paint({color: '#fbf7ea', roughness: 0.6}), [SEEDPLATE.x, KIT.top + 0.012, SEEDPLATE.z]);
-contact(SEEDPLATE.x, KIT.top + 0.030, SEEDPLATE.z, 0.115, 0.115, 0.35);
-add(new THREE.TorusGeometry(0.133, 0.009, 8, 26), paint({color: '#f2ecdb', roughness: 0.6}), [SEEDPLATE.x, KIT.top + 0.040, SEEDPLATE.z], [Math.PI / 2, 0, 0]);
+add(new THREE.CylinderGeometry(0.135, 0.105, 0.040, 24, 1, true), paint({color: '#efe8d4', roughness: 0.65}), [SEEDPLATE.x, KIT.surf + 0.020, SEEDPLATE.z]);
+add(new THREE.CylinderGeometry(0.120, 0.120, 0.008, 24), paint({color: '#fbf7ea', roughness: 0.6}), [SEEDPLATE.x, KIT.surf + 0.012, SEEDPLATE.z]);
+contact(SEEDPLATE.x, KIT.surf + 0.030, SEEDPLATE.z, 0.115, 0.115, 0.35);
+add(new THREE.TorusGeometry(0.133, 0.009, 8, 26), paint({color: '#f2ecdb', roughness: 0.6}), [SEEDPLATE.x, KIT.surf + 0.040, SEEDPLATE.z], [Math.PI / 2, 0, 0]);
 // sirsak seeds: dark brown, flat, teardrop, about 1.5 cm, some with white fibre still on them
 const seedMat = paint({color: '#3a2416', roughness: 0.30, metalness: 0.05});
 const fibreMat = paint({color: '#f2efe0', roughness: 0.9});
 for (let i = 0; i < 6; i++) {
   const a = i * 1.9, rr = 0.030 + (i % 3) * 0.018;
   const sd = add(new THREE.CapsuleGeometry(0.0085, 0.019, 6, 10), seedMat,
-    [SEEDPLATE.x + Math.cos(a) * rr, KIT.top + 0.030, SEEDPLATE.z + Math.sin(a) * rr], [1.45 + (i % 2) * 0.15, a, 0.15]);
+    [SEEDPLATE.x + Math.cos(a) * rr, KIT.surf + 0.030, SEEDPLATE.z + Math.sin(a) * rr], [1.45 + (i % 2) * 0.15, a, 0.15]);
   sd.scale.set(1.0, 1.0, 0.72);
   add(new THREE.ConeGeometry(0.0085, 0.012, 8), seedMat,
-    [SEEDPLATE.x + Math.cos(a) * rr + Math.sin(a) * 0.024, KIT.top + 0.030, SEEDPLATE.z + Math.sin(a) * rr + Math.cos(a) * 0.024], [0, a, Math.PI / 2]);
+    [SEEDPLATE.x + Math.cos(a) * rr + Math.sin(a) * 0.024, KIT.surf + 0.030, SEEDPLATE.z + Math.sin(a) * rr + Math.cos(a) * 0.024], [0, a, Math.PI / 2]);
   if (i % 2 === 0) {
     const fb = add(new THREE.SphereGeometry(0.007, 8, 6), fibreMat,
-      [SEEDPLATE.x + Math.cos(a) * rr + 0.006, KIT.top + 0.032, SEEDPLATE.z + Math.sin(a) * rr + 0.004]);
+      [SEEDPLATE.x + Math.cos(a) * rr + 0.006, KIT.surf + 0.032, SEEDPLATE.z + Math.sin(a) * rr + 0.004]);
     fb.scale.set(0.9, 0.6, 1.1);
   }
 }
@@ -367,20 +367,28 @@ for (const cx of [-0.72, 0.06, 0.82]) {
 }
 const PLATE = {x: TAB.x - 0.26, z: TAB.z - 0.04};
 add(new THREE.CylinderGeometry(0.15, 0.15, 0.018, 22), M.cream, [PLATE.x, TAB.top + 0.012, PLATE.z]);
-for (let i = 0; i < 6; i++) {
-  const px = PLATE.x + (rnd() - 0.5) * 0.20, pz = PLATE.z + (rnd() - 0.5) * 0.16;
-  const pc = add(new THREE.IcosahedronGeometry(0.045, 1), paint({color: i % 2 ? '#f6f4ea' : '#efeada', roughness: 0.95}),
-    [px, TAB.top + 0.030, pz], [rnd() * 0.5, rnd() * 3, rnd() * 0.4]);
-  pc.scale.set(1.0 + rnd() * 0.6, 0.16 + rnd() * 0.08, 1.0 + rnd() * 0.7);
-  for (let k = 0; k < 3; k++) {                       // white fibres running through the flesh
-    const fb = add(new THREE.CapsuleGeometry(0.0035, 0.030 + rnd() * 0.020, 4, 6), paint({color: '#fbf8ee', roughness: 0.9}),
-      [px + (rnd() - 0.5) * 0.07, TAB.top + 0.036, pz + (rnd() - 0.5) * 0.06], [1.45, rnd() * 3, rnd() * 0.8]);
+// the flesh is painted on the cut face: white, fibrous, seeds sitting in it
+const fleshTex = tex(256, 256, (g, w, h) => {
+  g.fillStyle = '#f7f4e6'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 200; i++) {                     // fibres
+    g.strokeStyle = ['rgba(226,220,196,0.9)', 'rgba(255,255,255,0.9)', 'rgba(214,208,182,0.8)'][i % 3];
+    g.lineWidth = 1 + rnd() * 2;
+    const x = rnd() * w, y = rnd() * h, a = rnd() * 3.14, L = 8 + rnd() * 26;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke();
   }
-  for (let k = 0; k < 3; k++) {                       // seeds showing through the flesh
-    const sd = add(new THREE.SphereGeometry(0.011, 10, 8), seedMat,
-      [px + (rnd() - 0.5) * 0.07, TAB.top + 0.034 + rnd() * 0.010, pz + (rnd() - 0.5) * 0.06], [1.4, rnd() * 3, 0.2]);
-    sd.scale.set(0.75, 0.34, 1.35);
+  for (let i = 0; i < 7; i++) {                       // seeds set in the flesh
+    const x = 24 + rnd() * (w - 48), y = 24 + rnd() * (h - 48);
+    g.save(); g.translate(x, y); g.rotate(rnd() * 3);
+    g.fillStyle = '#2f1d10'; g.beginPath(); g.ellipse(0, 0, 7, 4.5, 0, 0, 7); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(-2, -1.5, 2.4, 1.4, 0, 0, 7); g.fill();
+    g.restore();
   }
+});
+for (let i = 0; i < 4; i++) {
+  const px = PLATE.x + (rnd() - 0.5) * 0.16, pz = PLATE.z + (rnd() - 0.5) * 0.13;
+  const slice = add(new THREE.CylinderGeometry(0.048 + rnd() * 0.012, 0.048, 0.016, 16),
+    paint({map: fleshTex, roughness: 0.9}), [px, TAB.top + 0.024, pz], [0, rnd() * 3, (rnd() - 0.5) * 0.3]);
+  slice.scale.set(1, 1, 0.78 + rnd() * 0.3);
 }
 const TGLASS = {x: TAB.x + 0.36, z: TAB.z + 0.08};
 add(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 18), M.glass, [TGLASS.x, TAB.top + 0.075, TGLASS.z]);
@@ -573,7 +581,7 @@ const CAM = {
   pot(k, t) { cam(mix([DX + 1.75, 1.56, 2.90], [DX + 1.68, 1.54, 2.62], smooth(k)), [DX - 1.05, 0.98, -1.25], t, 1.7); },
   sip(k, t) { cam(mix([DX + 0.35, 1.52, 2.30], [DX + 0.31, 1.51, 2.06], smooth(k)), [DX - 0.52, 1.22, -1.10], t, 1.8); },
   dregs(k, t) { cam(mix([GLASS.x + 0.20, 1.16, GLASS.z + 0.78], [GLASS.x + 0.18, 1.15, GLASS.z + 0.66], smooth(k)), [GLASS.x, KIT.top + 0.07, GLASS.z], t, 2.0); },
-  seeds(k, t) { cam(mix([SEEDPLATE.x + 0.10, 1.20, SEEDPLATE.z + 0.62], [SEEDPLATE.x + 0.09, 1.19, SEEDPLATE.z + 0.52], smooth(k)), [SEEDPLATE.x, KIT.top + 0.04, SEEDPLATE.z], t, 2.0); },
+  seeds(k, t) { cam(mix([SEEDPLATE.x + 0.10, 1.20, SEEDPLATE.z + 0.62], [SEEDPLATE.x + 0.09, 1.19, SEEDPLATE.z + 0.52], smooth(k)), [SEEDPLATE.x, KIT.surf + 0.04, SEEDPLATE.z], t, 2.0); },
   pills(k, t) { cam(mix([TAB.x + 0.26, 1.10, TAB.z + 0.92], [TAB.x + 0.25, 1.09, TAB.z + 0.80], smooth(k)), [TAB.x + 0.24, TAB.top + 0.09, TAB.z + 0.16], t, 2.0); },
   family(k, t) { cam(mix([TAB.x + 0.10, 1.56, TAB.z + 3.30], [TAB.x + 0.10, 1.54, TAB.z + 3.04], smooth(k)), [TAB.x, 1.02, TAB.z - 0.20], t, 1.7); },
   plate(k, t) { cam(mix([PLATE.x + 0.06, 1.08, PLATE.z + 0.66], [PLATE.x + 0.06, 1.07, PLATE.z + 0.54], smooth(k)), [PLATE.x, TAB.top + 0.05, PLATE.z], t, 2.0); },
