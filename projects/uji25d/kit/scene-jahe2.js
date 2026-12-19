@@ -124,7 +124,7 @@ add(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 10), M.chrome, [GX - 0.44, TOP 
 const steam = L.dust(18, [GX - 0.34, TOP + 0.20, GZ], [GX - 0.16, TOP + 0.62, GZ + 0.1], '#fff6e0', 0.05, 0.3);
 const glass = add(new THREE.CylinderGeometry(0.045, 0.035, 0.12, 18), paint({color: '#dfeef2', roughness: 0.2}), [GX + 0.02, TOP + 0.05, GZ + 0.10]);
 const ladle = add(new THREE.CylinderGeometry(0.015, 0.015, 0.19, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, 0.5]);
-const ladleBowl = add(new THREE.SphereGeometry(0.125, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
+const ladleBowl = add(new THREE.SphereGeometry(0.095, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
 ladleBowl.scale.set(1, 0.66, 1);
 
 
@@ -364,13 +364,13 @@ L.play({
        const pour = Math.min(1, Math.max(0, (t - 3.4) / 1.2));
        lastri.position.set(-0.86, 0.94, 0.36);
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1206, 1068], reachL: [1022, 1231]}));
-       glass.position.set(-0.740, 0.780, 0.52);
+       glass.position.set(-0.740, 0.700, 0.52);
        glass.scale.set(1.35, 1.35, 1.35);
        ladle.rotation.z = 0.60 - 0.30 * pour;
-       ladle.position.set(-0.700, 0.860, 0.52);
-       ladleBowl.position.set(-0.755, 0.930, 0.52);
+       ladle.position.set(-0.700, 0.782, 0.52);
+       ladleBowl.position.set(-0.752, 0.855, 0.52);
        ladleBowl.rotation.z = 2.30 - 0.45 * pour;
-       gripGlass.position.set(-0.678, 0.782, 0.52);
+       gripGlass.position.set(-0.678, 0.702, 0.52);
        gripLadle.visible = false;
        }},
     {from: 6.0, to: 9.0, zoom: {start: 1.04, punches: [[6.0, 0.10]]}, focusOn: () => [1.60, 1.05, 0.62],
