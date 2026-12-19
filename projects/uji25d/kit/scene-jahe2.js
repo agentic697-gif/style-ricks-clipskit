@@ -367,9 +367,9 @@ L.play({
        glass.position.set(-0.740, 0.700, 0.52);
        glass.scale.set(1.35, 1.35, 1.35);
        ladle.rotation.z = 0.60 - 0.30 * pour;
-       ladle.position.set(-0.700, 0.782, 0.52);
-       ladleBowl.position.set(-0.752, 0.855, 0.52);
-       ladleBowl.rotation.z = 2.30 - 0.45 * pour;
+       ladle.position.set(-0.692, 0.702, 0.52);
+       ladleBowl.position.set(-0.652, 0.766, 0.52);
+       ladleBowl.rotation.z = 2.10 - 0.35 * pour;
        gripGlass.position.set(-0.678, 0.702, 0.52);
        gripLadle.visible = false;
        }},
