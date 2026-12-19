@@ -460,8 +460,6 @@ add(new THREE.CylinderGeometry(0.15, 0.15, 0.04, 24), paint({color: '#f4efe2', r
 add(new THREE.CylinderGeometry(0.012, 0.012, 0.14, 8), paint({color: '#2b2b2b', roughness: 0.7}), [KX + 0.70, 2.33, -2.04], [0, 0, 0.4]);
 const glassK = add(new THREE.CylinderGeometry(0.038, 0.032, 0.10, 16), M.glass, [BED.x + 0.30, 0.92, BED.z + 0.46]);
 glassK.visible = false;
-const noteK = add(new THREE.PlaneGeometry(0.14, 0.09), paint({color: '#f8f5ea', roughness: 0.9}), [DESK.x + 0.10, DESK.top + 0.10, DESK.z + 0.24]);
-noteK.visible = false;
 // ---------------------------------------------------------------- SET 4: klinik (x = 72)
 const CX = 72;
 const DESK = {x: CX - 0.20, z: -0.60, top: 0.76};
@@ -493,6 +491,8 @@ const FOLDER = {x: DESK.x + 0.34, z: DESK.z + 0.10};
 box(0.30, 0.02, 0.22, paint({color: '#c9a227', roughness: 0.85}), [FOLDER.x, DESK.top + 0.045, FOLDER.z], 0.004);
 box(0.28, 0.01, 0.20, paint({color: '#f8f5ea', roughness: 0.9}), [FOLDER.x, DESK.top + 0.062, FOLDER.z], 0.003);
 box(0.02, 0.01, 0.16, paint({color: '#2f4d7a', roughness: 0.8}), [FOLDER.x - 0.06, DESK.top + 0.070, FOLDER.z], 0.002);
+const noteK = add(new THREE.PlaneGeometry(0.14, 0.09), paint({color: '#f8f5ea', roughness: 0.9}), [DESK.x + 0.10, DESK.top + 0.10, DESK.z + 0.24]);
+noteK.visible = false;
 // the examination bed and a chair
 box(0.90, 0.52, 1.85, paint({color: '#e8ece6', roughness: 0.6}), [CX + 1.75, 0.26, -0.90], 0.04);
 box(0.94, 0.10, 1.90, paint({color: '#7fa8b8', roughness: 0.9}), [CX + 1.75, 0.56, -0.90], 0.05);
