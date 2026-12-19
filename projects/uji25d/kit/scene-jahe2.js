@@ -151,8 +151,8 @@ box(0.44, 0.32, 0.03, paint({map: boardTex, roughness: 0.9}), [-2.42, 1.42, -4.8
 
 // a bunch of ginger hung up to dry, on the back wall
 box(0.012, 0.60, 0.012, M.navy, [0.98, 2.18, -4.74], 0.002);
-for (let i = 0; i < 6; i++) add(new THREE.CapsuleGeometry(0.024, 0.075, 6, 10), M.ginger,
-  [0.98 + (rnd() - 0.5) * 0.16, 1.80 + rnd() * 0.14, -4.74 + (rnd() - 0.5) * 0.06], [rnd() * 0.6, rnd() * 3, 0.9 + rnd() * 0.5]);
+for (let i = 0; i < 8; i++) add(new THREE.CapsuleGeometry(0.032, 0.10, 6, 10), M.ginger,
+  [0.98 + (rnd() - 0.5) * 0.22, 1.76 + rnd() * 0.18, -4.74 + (rnd() - 0.5) * 0.07], [rnd() * 0.6, rnd() * 3, 0.9 + rnd() * 0.5]);
 add(new THREE.CylinderGeometry(0.055, 0.045, 0.05, 14), paint({color: '#8a6b42', roughness: 0.9}), [0.98, 1.95, -4.74]);
 // wooden shelves on the far wall, stocked with jars and bottles that have labels and caps
 for (const sy of [1.46, 1.90]) {
@@ -368,8 +368,8 @@ L.play({
        lastri.position.set(0.62, 0.94, 1.02);
        sari.visible = false; rina.visible = false;
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1043, 1170]}));
-       glass.scale.set(1.5, 1.5, 1.5);
-       glass.position.set(0.76 + 0.02 * p, 0.92 + 0.02 * p, 1.08 + 0.04 * p);
+       glass.scale.set(1.3, 1.3, 1.3);
+       glass.position.set(0.655 + 0.02 * p, 0.925 + 0.02 * p, 1.06 + 0.04 * p);
 }},
     {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1);
