@@ -210,7 +210,7 @@ const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra 
 };
 const RIGS = {
   halaman: rig([TX + 3.4, 4.6, 3.6], [TX, 1.2, TZ], '#ffe6bd', '#fff6e2', '#6d5a3c', 0.92, 1.65,
-    [['#ffd9a0', 1.6, [TBL.x - 0.4, 2.1, 1.6], 6.0], ['#cfe3ff', 0.5, [TX - 1.2, 1.6, -0.6], 4.0]]),
+    [['#ffd9a0', 1.0, [TBL.x - 1.5, 2.4, 2.9], 7.0], ['#cfe3ff', 0.4, [TX - 1.2, 1.7, -1.4], 4.0]]),
 };
 const MOOD = {
   halaman: {sky: '#aec3c4', fog: '#c3cfc4', density: 0.012},
