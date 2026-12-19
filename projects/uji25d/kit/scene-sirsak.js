@@ -322,20 +322,24 @@ add(new THREE.TorusGeometry(0.045, 0.005, 6, 20), paint({color: '#f2fbfd', rough
 add(new THREE.CylinderGeometry(0.041, 0.041, 0.008, 18), paint({color: '#3f2a19', roughness: 0.3}), [GLASS.x, KIT.top + 0.115, GLASS.z]);
 add(new THREE.CylinderGeometry(0.039, 0.034, 0.085, 18), paint({color: '#4a3320', roughness: 0.4}), [GLASS.x, KIT.top + 0.05, GLASS.z]);
 const SEEDPLATE = {x: KIT.x + 0.95, z: KIT.z + 0.10};
-box(0.26, 0.016, 0.26, paint({color: '#f8f3e2', roughness: 0.7}), [SEEDPLATE.x, KIT.top + 0.022, SEEDPLATE.z], 0.05);
-box(0.26, 0.020, 0.03, paint({color: '#ece5d0', roughness: 0.7}), [SEEDPLATE.x, KIT.top + 0.032, SEEDPLATE.z + 0.115], 0.012);
+add(new THREE.CylinderGeometry(0.135, 0.105, 0.040, 24, 1, true), paint({color: '#efe8d4', roughness: 0.65}), [SEEDPLATE.x, KIT.top + 0.020, SEEDPLATE.z]);
+add(new THREE.CylinderGeometry(0.120, 0.120, 0.008, 24), paint({color: '#fbf7ea', roughness: 0.6}), [SEEDPLATE.x, KIT.top + 0.012, SEEDPLATE.z]);
+contact(SEEDPLATE.x, KIT.top + 0.030, SEEDPLATE.z, 0.115, 0.115, 0.35);
+add(new THREE.TorusGeometry(0.133, 0.009, 8, 26), paint({color: '#f2ecdb', roughness: 0.6}), [SEEDPLATE.x, KIT.top + 0.040, SEEDPLATE.z], [Math.PI / 2, 0, 0]);
 // sirsak seeds: dark brown, flat, teardrop, about 1.5 cm, some with white fibre still on them
-const seedMat = paint({color: '#3a2416', roughness: 0.72});
+const seedMat = paint({color: '#3a2416', roughness: 0.30, metalness: 0.05});
 const fibreMat = paint({color: '#f2efe0', roughness: 0.9});
 for (let i = 0; i < 6; i++) {
   const a = i * 1.9, rr = 0.030 + (i % 3) * 0.018;
-  const sd = add(new THREE.SphereGeometry(0.011, 10, 8), seedMat,
-    [SEEDPLATE.x + Math.cos(a) * rr, KIT.top + 0.042, SEEDPLATE.z + Math.sin(a) * rr], [1.45 + (i % 2) * 0.15, a, 0.2]);
-  sd.scale.set(0.75, 0.34, 1.35);
+  const sd = add(new THREE.CapsuleGeometry(0.0085, 0.019, 6, 10), seedMat,
+    [SEEDPLATE.x + Math.cos(a) * rr, KIT.top + 0.030, SEEDPLATE.z + Math.sin(a) * rr], [1.45 + (i % 2) * 0.15, a, 0.15]);
+  sd.scale.set(1.0, 1.0, 0.72);
+  add(new THREE.ConeGeometry(0.0085, 0.012, 8), seedMat,
+    [SEEDPLATE.x + Math.cos(a) * rr + Math.sin(a) * 0.024, KIT.top + 0.030, SEEDPLATE.z + Math.sin(a) * rr + Math.cos(a) * 0.024], [0, a, Math.PI / 2]);
   if (i % 2 === 0) {
-    const fb = add(new THREE.SphereGeometry(0.008, 8, 6), fibreMat,
-      [SEEDPLATE.x + Math.cos(a) * rr + 0.006, KIT.top + 0.043, SEEDPLATE.z + Math.sin(a) * rr + 0.004]);
-    fb.scale.set(0.8, 0.4, 1.1);
+    const fb = add(new THREE.SphereGeometry(0.007, 8, 6), fibreMat,
+      [SEEDPLATE.x + Math.cos(a) * rr + 0.006, KIT.top + 0.032, SEEDPLATE.z + Math.sin(a) * rr + 0.004]);
+    fb.scale.set(0.9, 0.6, 1.1);
   }
 }
 // open wooden shelves with glasses and jars, no cabinet doors
@@ -365,16 +369,16 @@ const PLATE = {x: TAB.x - 0.26, z: TAB.z - 0.04};
 add(new THREE.CylinderGeometry(0.15, 0.15, 0.018, 22), M.cream, [PLATE.x, TAB.top + 0.012, PLATE.z]);
 for (let i = 0; i < 6; i++) {
   const px = PLATE.x + (rnd() - 0.5) * 0.20, pz = PLATE.z + (rnd() - 0.5) * 0.16;
-  const pc = add(new THREE.IcosahedronGeometry(0.040, 1), paint({color: i % 2 ? '#f4f2e6' : '#eeead6', roughness: 0.9}),
-    [px, TAB.top + 0.040, pz], [rnd() * 0.6, rnd() * 3, rnd() * 0.5]);
-  pc.scale.set(0.9 + rnd() * 0.7, 0.30 + rnd() * 0.16, 0.9 + rnd() * 0.6);
+  const pc = add(new THREE.IcosahedronGeometry(0.045, 1), paint({color: i % 2 ? '#f6f4ea' : '#efeada', roughness: 0.95}),
+    [px, TAB.top + 0.030, pz], [rnd() * 0.5, rnd() * 3, rnd() * 0.4]);
+  pc.scale.set(1.0 + rnd() * 0.6, 0.16 + rnd() * 0.08, 1.0 + rnd() * 0.7);
   for (let k = 0; k < 3; k++) {                       // white fibres running through the flesh
     const fb = add(new THREE.CapsuleGeometry(0.0035, 0.030 + rnd() * 0.020, 4, 6), paint({color: '#fbf8ee', roughness: 0.9}),
-      [px + (rnd() - 0.5) * 0.07, TAB.top + 0.052, pz + (rnd() - 0.5) * 0.06], [1.4, rnd() * 3, rnd() * 0.8]);
+      [px + (rnd() - 0.5) * 0.07, TAB.top + 0.036, pz + (rnd() - 0.5) * 0.06], [1.45, rnd() * 3, rnd() * 0.8]);
   }
   for (let k = 0; k < 3; k++) {                       // seeds showing through the flesh
     const sd = add(new THREE.SphereGeometry(0.011, 10, 8), seedMat,
-      [px + (rnd() - 0.5) * 0.07, TAB.top + 0.048 + rnd() * 0.014, pz + (rnd() - 0.5) * 0.06], [1.4, rnd() * 3, 0.2]);
+      [px + (rnd() - 0.5) * 0.07, TAB.top + 0.034 + rnd() * 0.010, pz + (rnd() - 0.5) * 0.06], [1.4, rnd() * 3, 0.2]);
     sd.scale.set(0.75, 0.34, 1.35);
   }
 }
