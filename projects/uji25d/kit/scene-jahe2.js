@@ -201,7 +201,7 @@ for (const [bx, bz] of [[GX + 0.45, GZ + 0.12], [GX + 0.78, GZ - 0.06]]) contact
 // what sits on the shelves and the floor
 for (let i = 0; i < 9; i++) { const sy = i % 2 ? 1.90 : 1.46; contact(-0.72 + i * 0.34, sy + 0.047, -4.92, 0.090, 0.075, 0.55); }
 for (const [bx, bz] of [[-2.05, -4.35], [-1.62, -4.28], [2.35, -4.32]]) contact(bx, 0.008, bz, 0.24, 0.24, 0.45);
-contact(SX, 0.008, SZ - 0.12, 0.28, 0.26, 0.45);                              // the stool
+contact(-2.45, 0.008, 0.83, 0.28, 0.26, 0.45);                              // the stool
 // a contact shadow that travels with each character
 const foot = (w) => contact(0, 0.010, 0, w, w * 0.55, 0.42);
 const footS = foot(0.30), footL = foot(0.30), footR = foot(0.30);
