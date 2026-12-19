@@ -95,7 +95,7 @@ const M = {
   bottle: paint({map: bottleTex, roughness: 0.14, metalness: 0.0}), poster: paint({map: posterTex, roughness: 0.8}),
   card: new THREE.MeshBasicMaterial({map: organTex, toneMapped: false}),
   navy: paint({color: '#1f2340', roughness: 0.75}), cream: paint({color: '#f2ece0', roughness: 0.85}),
-  chrome: paint({color: '#c3c8cc', metalness: 0.70, roughness: 0.22}),
+  chrome: paint({color: '#cfd4d8', metalness: 0.50, roughness: 0.30}),
   mustard: paint({color: '#ecad40', roughness: 0.8}),
   ginger: paint({color: '#d8a15c', roughness: 0.8}),
   sack: paint({color: '#d9c9a8', roughness: 0.95}),
@@ -131,7 +131,7 @@ add(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 10), M.chrome, [GX - 0.44, TOP 
 const steam = L.dust(18, [GX - 0.34, TOP + 0.20, GZ], [GX - 0.16, TOP + 0.62, GZ + 0.1], '#fff6e0', 0.05, 0.3);
 const glass = add(new THREE.CylinderGeometry(0.045, 0.035, 0.12, 18), paint({color: '#dfeef2', roughness: 0.07, metalness: 0.15}), [GX + 0.02, TOP + 0.05, GZ + 0.10]);
 const ladle = add(new THREE.CylinderGeometry(0.015, 0.015, 0.12, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, -0.375]);
-const ladleBowl = add(new THREE.SphereGeometry(0.095, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
+const ladleBowl = add(new THREE.SphereGeometry(0.072, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
 ladleBowl.scale.set(1, 0.66, 1);
 
 
@@ -211,12 +211,10 @@ const followFoot = (mesh, sh) => { sh.position.x = mesh.position.x; sh.position.
 const gripMat = paint({color: '#e8b98c', roughness: 0.85});
 const makeGrip = () => {
   const g = new THREE.Group();
-  const palm = new THREE.Mesh(new THREE.SphereGeometry(0.050, 16, 12), gripMat);
-  palm.scale.set(0.95, 1.05, 0.85); g.add(palm);
-  for (let i = 0; i < 3; i++) {
-    const f = new THREE.Mesh(new THREE.CapsuleGeometry(0.010, 0.050, 6, 8), gripMat);
-    f.rotation.z = Math.PI / 2; f.position.set(-0.020, 0.030 - i * 0.030, 0.042); g.add(f);
-  }
+  const palm = new THREE.Mesh(new THREE.SphereGeometry(0.040, 16, 12), gripMat);
+  palm.scale.set(1.05, 1.15, 0.92); g.add(palm);
+  const crease = new THREE.Mesh(new THREE.CapsuleGeometry(0.006, 0.040, 6, 8), paint({color: '#b9835a', roughness: 0.9}));
+  crease.rotation.z = Math.PI / 2; crease.position.set(0, -0.004, 0.036); g.add(crease);
   return g;
 };
 const gripGlass = makeGrip(), gripLadle = makeGrip();
@@ -267,12 +265,13 @@ const decorate = (canvas, o = {}) => {
     g.strokeStyle = 'rgba(67,41,28,0.45)'; g.lineWidth = 9;
     g.beginPath(); g.ellipse(700, 878, 240, 214, 0, 0, 7); g.stroke();
   }
-  if (o.glasses) {
-    g.strokeStyle = '#2b2118'; g.lineWidth = 11;
-    for (const s of [-1, 1]) { g.beginPath(); g.ellipse(700 + s * 70, 892, 58, 46, 0, 0, 7); g.stroke(); }
-    g.beginPath(); g.moveTo(642, 888); g.lineTo(758, 888); g.stroke();
-    g.beginPath(); g.moveTo(582, 880); g.lineTo(536, 872); g.stroke();
-    g.beginPath(); g.moveTo(818, 880); g.lineTo(864, 872); g.stroke();
+  if (o.glasses && !canvas.__g) {
+    canvas.__g = 1;
+    const S2 = canvas.width / 1400, cx = 700 * S2, cy = 890 * S2, rx = 56 * S2, ry = 48 * S2, sep = 64 * S2;
+    g.strokeStyle = '#2b2118'; g.lineWidth = 11 * S2; g.lineCap = 'round';
+    for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(cx + sd * sep, cy, rx, ry, 0, 0, 7); g.stroke(); }
+    g.beginPath(); g.moveTo(cx - sep + rx, cy); g.lineTo(cx + sep - rx, cy); g.stroke();            // bridge
+    for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(cx + sd * (sep + rx), cy - 4 * S2); g.lineTo(cx + sd * (sep + rx + 46 * S2), cy - 12 * S2); g.stroke(); }
   }
   if (o.bump) {
     g.save(); g.beginPath(); g.ellipse(700, 1320, 196, 148, 0, 0, 7); g.fillStyle = o.bump; g.fill(); g.clip();
@@ -300,6 +299,7 @@ const rina = L.person(Object.assign({}, rinaLook), [1.05, 0.92, 0.10], 2.02, 0.2
 const paintDeco = (mesh, deco) => {
   const t = mesh.material.map;
   if (!t || !t.image || !t.image.getContext) return;
+  delete t.image.__g;
   decorate(t.image, deco);
   t.needsUpdate = true;
   if (mesh.userData.depthMat) mesh.userData.depthMat.uniforms.map.value = t;
@@ -308,6 +308,11 @@ const DECO = new Map();
 const actD = (mesh, pose) => { L.act(mesh, pose); paintDeco(mesh, DECO.get(mesh) || {}); };
 const onceSeen = new Set();
 const once = (key, fn) => { if (!onceSeen.has(key)) { onceSeen.add(key); fn(); } };
+const canvasPt = (mesh, h, w) => {
+  const meshH = h * 2100 / 2000, meshW = h * 1400 / 2000;
+  const gy = mesh.position.y - meshH / 2;
+  return [((w[0] - mesh.position.x) / meshW + 0.5) * 1400, (1 - (w[1] - gy) / meshH) * 2100];
+};
 const faceCache = new Map();
 const faceOf = (who, looks, deco, face) => {
   const key = `${who}-${face}`;
@@ -390,7 +395,10 @@ L.play({
        lastri.position.set(-0.28, 0.94, 0.48);
        sari.position.set(0.52, 0.94, 0.28);
        sariFace('shock'); lastriFace('smirk'); rinaFace('tired');
-       once('s1', () => actD(sari, {face: 'shock', lean: 3, tilt: -2})); }},
+       const w = Math.min(1, Math.max(0, (t - 0.2) / 1.5));
+       sari.position.set(-0.10 + w * 0.62, 0.94, 0.28);
+       actD(sari, {face: 'shock', lean: 3, tilt: -2, walk: w < 0.98 ? t * 7 : null,
+                   bob: w < 0.98 ? -8 * Math.abs(Math.sin(t * 7)) : 0}); }},
     {from: 3.0, to: 6.0, zoom: {start: 1.05, punches: [[3.0, 0.10]]}, focusOn: () => [GX - 0.2, 1.1, GZ],
      camera(t, k) { CAM.pour(k, t, 1);
        lastriFace('smirk');
@@ -411,12 +419,16 @@ L.play({
        sariFace('smirk'); lastriFace('smirk');
        const p = Math.min(1, Math.max(0, (t - 6.2) / 1.4));
        lastri.position.set(0.62, 0.94, 1.02);
-       sari.visible = false; rina.visible = false;
-       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [1043, 1170]}));
+       sari.visible = true; rina.visible = false;
+       sari.position.set(0.10, 0.94, 1.26);
        glass.scale.set(1.3, 1.3, 1.3);
        glass.position.set(0.885 + 0.02 * p, 0.905 + 0.02 * p, 1.14 + 0.04 * p);
-       gripGlass.position.set(glass.position.x + 0.052, glass.position.y + 0.005, glass.position.z);
-       gripLadle.visible = false;
+       const gp = [0.905, 0.907, 1.18];
+       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: canvasPt(lastri, 2.06, [gp[0] - 0.035, gp[1], gp[2]])}));
+       setTex(sari, poseTex('sari', sariLook, sariDeco, 'smirk', {reach: canvasPt(sari, 2.06, [gp[0] + 0.035, gp[1] - 0.01, gp[2]])}));
+       gripGlass.position.set(glass.position.x - 0.030, glass.position.y + 0.004, glass.position.z);
+       gripLadle.visible = true;
+       gripLadle.position.set(glass.position.x + 0.030, glass.position.y - 0.006, glass.position.z);
 }},
   ],
   world(t) {
