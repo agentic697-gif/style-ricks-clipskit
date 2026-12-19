@@ -442,6 +442,7 @@ const stage = (o = {}) => {
   if (o.tatang) putTatang(o.tx ?? 1.45, o.tz ?? -0.30, o.fT || 'shock', null);
   if (o.seated) { lastri.position.set(-2.42, 0.76, 0.92); setTex(lastri, sitTex('lastri', lastriLook, lastriDeco, o.fL || 'tired')); }
   if (o.bukti) { bukti.visible = true; buktiCap.visible = true; }
+  if (o.organ) organ.visible = true;
   followFoot(sari, footS); followFoot(lastri, footL); followFoot(rina, footR); followFoot(tatang, tatangFoot);
 };
 const pourStage = (t, o = {}) => {
@@ -567,11 +568,11 @@ L.play({
     {from: 10.04, to: 12.05, zoom: {start: 1.03, punches: [[10.04, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.4); stage({fS: 'tired'}); }},
     {from: 12.05, to: 14.05, zoom: {start: 1.03, punches: [[12.05, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.organ(k, t, 1.0); stage({fS: 'smirk'}); }},
+     camera(t, k) { CAM.organ(k, t, 1.0); stage({fS: 'smirk', organ: true}); }},
     {from: 14.05, to: 16.06, zoom: {start: 1.03, punches: [[14.05, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.2); stage({fS: 'smirk', pS: '{lean: 3, tilt: 4}'}); }},
     {from: 16.06, to: 18.07, zoom: {start: 1.03, punches: [[16.06, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.organ(k, t, 1.4); stage({fS: 'smirk'}); }},
+     camera(t, k) { CAM.organ(k, t, 1.4); stage({fS: 'smirk', organ: true}); }},
     {from: 18.07, to: 20.08, zoom: {start: 1.03, punches: [[18.07, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.0); stage({fS: 'shock'}); }},
     {from: 20.08, to: 22.09, zoom: {start: 1.03, punches: [[20.08, 0.08]]}, focusOn: () => sari.position.toArray(),
@@ -583,7 +584,7 @@ L.play({
     {from: 26.10, to: 28.11, zoom: {start: 1.03, punches: [[26.10, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.2); stage({fS: 'smirk', fL: 'tired'}); }},
     {from: 28.11, to: 30.12, zoom: {start: 1.03, punches: [[28.11, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.organ(k, t, 1.4); stage({fS: 'tired', fL: 'tired'}); }},
+     camera(t, k) { CAM.organ(k, t, 1.4); stage({fS: 'tired', fL: 'tired', organ: true}); }},
     {from: 30.12, to: 32.12, zoom: {start: 1.03, punches: [[30.12, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.wide(k, t, 1.0); stage({fS: 'tired'}); }},
     {from: 32.12, to: 34.13, zoom: {start: 1.03, punches: [[32.12, 0.08]]}, focusOn: () => sari.position.toArray(),
@@ -603,7 +604,7 @@ L.play({
     {from: 46.18, to: 48.19, zoom: {start: 1.03, punches: [[46.18, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.4); stage({fS: 'shock'}); }},
     {from: 48.19, to: 50.19, zoom: {start: 1.03, punches: [[48.19, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.organ(k, t, 1.0); stage({fS: 'smirk', fL: 'tired'}); }},
+     camera(t, k) { CAM.organ(k, t, 1.0); stage({fS: 'smirk', fL: 'tired', organ: true}); }},
     {from: 50.19, to: 52.20, zoom: {start: 1.03, punches: [[50.19, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.2); stage({fS: 'smirk', fL: 'tired'}); }},
     {from: 52.20, to: 54.21, zoom: {start: 1.03, punches: [[52.20, 0.08]]}, focusOn: () => sari.position.toArray(),
