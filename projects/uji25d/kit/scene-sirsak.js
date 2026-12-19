@@ -65,22 +65,23 @@ leafShape.quadraticCurveTo(0.34, -0.14, 0.075, 0.32);
 leafShape.quadraticCurveTo(0.02, 0.46, 0, 0.52);
 leafShape.quadraticCurveTo(-0.02, 0.46, -0.055, 0.34);
 leafShape.quadraticCurveTo(-0.34, -0.14, 0, -0.5);
-const leafGeo = new THREE.ExtrudeGeometry(leafShape, {depth: 0.010, bevelEnabled: false, curveSegments: 7});
+const leafGeo = new THREE.SphereGeometry(0.5, 14, 8);
+leafGeo.scale(0.60, 0.09, 1.0);          // baked: 0.60 wide, 1.0 long, thin, so uniform scale keeps the leaf shape
 
 const leafTexA = tex(128, 256, (g, w, h) => {
-  g.fillStyle = '#35602c'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#4d8038'; g.fillRect(0, 0, w, h);
   const grd = g.createLinearGradient(0, 0, w, 0);
   grd.addColorStop(0, 'rgba(126,170,88,0.55)'); grd.addColorStop(0.5, 'rgba(0,0,0,0)'); grd.addColorStop(1, 'rgba(126,170,88,0.55)');
   g.fillStyle = grd; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#1f3d1c'; g.lineWidth = 6; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
+  g.strokeStyle = '#2c5326'; g.lineWidth = 6; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
   g.lineWidth = 2;
   for (let y = 24; y < h - 20; y += 20) for (const sd of [-1, 1]) {
     g.beginPath(); g.moveTo(w / 2, y); g.quadraticCurveTo(w / 2 + sd * 24, y + 8, w / 2 + sd * 46, y + 22); g.stroke();
   }
 });
 const leafTexB = tex(128, 256, (g, w, h) => {
-  g.fillStyle = '#2f5626'; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#22401e'; g.lineWidth = 6; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
+  g.fillStyle = '#427034'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#2a4b24'; g.lineWidth = 6; g.beginPath(); g.moveTo(w / 2, 6); g.lineTo(w / 2, h - 6); g.stroke();
   g.lineWidth = 2;
   for (let y = 20; y < h - 20; y += 22) for (const sd of [-1, 1]) {
     g.beginPath(); g.moveTo(w / 2, y); g.quadraticCurveTo(w / 2 + sd * 22, y + 8, w / 2 + sd * 44, y + 20); g.stroke();
@@ -196,7 +197,7 @@ for (let i = 0; i < 6; i++) {
   m.scale.set(0.54, 0.54, 0.54);
 }
 
-const BUNDLE = {x: -0.05, z: -0.74};
+const BUNDLE = {x: -0.18, z: -0.70};
 // the bundle: a neat overlapping pile, all face-up, so it never reads as crossed blades
 for (let i = 0; i < 8; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
@@ -399,7 +400,7 @@ const CAM = {
   basket(k, t) { cam(mix([-0.44, 1.22, 0.52], [-0.46, 1.21, 0.40], smooth(k)), [-0.62, 0.94, -0.80], t, 2.0); },
   handover(k, t) { cam(mix([0.20, 1.50, 3.35], [0.15, 1.49, 3.10], smooth(k)), [-0.10, 1.04, -0.95], t, 1.8); },
   sariTH(k, t) { cam(mix([1.30, 1.58, 3.70], [1.26, 1.57, 3.44], smooth(k)), [0.95, 1.36, 0.35], t, 1.9); },
-  jar(k, t) { cam(mix([0.30, 1.00, -0.10], [0.30, 0.99, -0.18], smooth(k)), [0.56, 0.94, -0.84], t, 2.0); },
+  jar(k, t) { cam(mix([0.38, 1.00, -0.08], [0.38, 0.99, -0.16], smooth(k)), [0.58, 0.94, -0.84], t, 2.0); },
   money(k, t) { cam(mix([0.16, 1.34, 1.34], [0.14, 1.33, 1.18], smooth(k)), [-0.14, 1.02, -0.80], t, 1.9); },
   exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
