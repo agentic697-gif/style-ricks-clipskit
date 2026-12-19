@@ -55,6 +55,11 @@ const clothTex = tex(512, 512, (g, w, h) => {
 const bottleTex = tex(256, 512, (g, w, h) => {
   g.fillStyle = '#8a5a2b'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#f4e6c8'; g.fillRect(w * 0.12, h * 0.3, w * 0.76, h * 0.34);
+  // wet glass: a sharp highlight up the left side and a thin one on the right
+  const hi = g.createLinearGradient(w * 0.1, 0, w * 0.34, 0);
+  hi.addColorStop(0, 'rgba(255,255,255,0)'); hi.addColorStop(0.55, 'rgba(255,250,232,0.85)'); hi.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = hi; g.fillRect(w * 0.08, h * 0.06, w * 0.26, h * 0.88);
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(w * 0.78, h * 0.12, w * 0.045, h * 0.72);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#8a5a2b';
   g.font = `900 52px ${F}`; g.fillText('JAMU', w / 2, h * 0.47);
 });
@@ -82,13 +87,15 @@ const organTex = tex(512, 640, (g, w, h) => {
 
 // ---------- materials ----------
 const M = {
-  floor: paint({map: floorTex, roughness: 0.6}), los: paint({map: losTex, roughness: 0.9}),
+  floor: new THREE.MeshPhysicalMaterial({map: floorTex, roughness: 0.40, metalness: 0.0, clearcoat: 0.35, clearcoatRoughness: 0.35}),
+  los: paint({map: losTex, roughness: 0.9}),
   sky: new THREE.MeshBasicMaterial({map: skyTex, toneMapped: false}),
-  wood: paint({map: woodTex, roughness: 0.65}), cloth: paint({map: clothTex, roughness: 0.9}),
-  bottle: paint({map: bottleTex, roughness: 0.5}), poster: paint({map: posterTex, roughness: 0.8}),
+  wood: new THREE.MeshPhysicalMaterial({map: woodTex, roughness: 0.44, metalness: 0.0, clearcoat: 0.55, clearcoatRoughness: 0.30}),
+  cloth: paint({map: clothTex, roughness: 0.9}),
+  bottle: paint({map: bottleTex, roughness: 0.14, metalness: 0.0}), poster: paint({map: posterTex, roughness: 0.8}),
   card: new THREE.MeshBasicMaterial({map: organTex, toneMapped: false}),
   navy: paint({color: '#1f2340', roughness: 0.75}), cream: paint({color: '#f2ece0', roughness: 0.85}),
-  chrome: paint({color: '#c3c8cc', metalness: 0.45, roughness: 0.3}),
+  chrome: paint({color: '#cfd4d8', metalness: 0.50, roughness: 0.30}),
   mustard: paint({color: '#ecad40', roughness: 0.8}),
   ginger: paint({color: '#d8a15c', roughness: 0.8}),
   sack: paint({color: '#d9c9a8', roughness: 0.95}),
@@ -98,7 +105,7 @@ const M = {
 add(new THREE.PlaneGeometry(14, 16), M.floor, [0, 0, -3], [-Math.PI / 2, 0, 0], false);
 box(11, 3.4, 0.2, M.los, [0, 1.7, -5.2], 0.01);                 // the far row of stalls
 add(new THREE.PlaneGeometry(11, 2.2), M.sky, [0, 4.3, -5.4], [0, 0, 0], false);   // morning sky above it
-box(0.58, 0.29, 0.03, M.poster, [-1.55, 2.55, -5.08], 0.012);    // the channel poster, far wall
+box(0.58, 0.29, 0.03, M.poster, [-1.15, 2.55, -5.08], 0.012);    // the channel poster, far wall
 
 // the gerobak: counter with a painted front, awning over it, posts
 const GX = -0.95, GZ = -0.45, TOP = 0.95;
@@ -122,9 +129,9 @@ for (const [bx, bz] of [[GX + 0.45, GZ + 0.12], [GX + 0.78, GZ - 0.06]]) {
 const kettle = add(new THREE.CylinderGeometry(0.10, 0.11, 0.20, 20), M.chrome, [GX - 0.30, TOP + 0.10, GZ + 0.02]);
 add(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 10), M.chrome, [GX - 0.44, TOP + 0.12, GZ + 0.02], [0, 0, 0.7]);
 const steam = L.dust(18, [GX - 0.34, TOP + 0.20, GZ], [GX - 0.16, TOP + 0.62, GZ + 0.1], '#fff6e0', 0.05, 0.3);
-const glass = add(new THREE.CylinderGeometry(0.045, 0.035, 0.12, 18), paint({color: '#dfeef2', roughness: 0.2}), [GX + 0.02, TOP + 0.05, GZ + 0.10]);
-const ladle = add(new THREE.CylinderGeometry(0.015, 0.015, 0.19, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, 0.5]);
-const ladleBowl = add(new THREE.SphereGeometry(0.095, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
+const glass = add(new THREE.CylinderGeometry(0.045, 0.035, 0.12, 18), paint({color: '#dfeef2', roughness: 0.07, metalness: 0.15}), [GX + 0.02, TOP + 0.05, GZ + 0.10]);
+const ladle = add(new THREE.CylinderGeometry(0.015, 0.015, 0.12, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, -0.375]);
+const ladleBowl = add(new THREE.SphereGeometry(0.072, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
 ladleBowl.scale.set(1, 0.66, 1);
 
 
@@ -177,16 +184,37 @@ for (const lx of [GX - 0.55, GX + 0.55]) {
 }
 
 
+// ---------- gloss + contact: props catch the light, faces stay matte ----------
+const contactTex = tex(256, 128, (g, w, h) => {
+  const r = g.createRadialGradient(w / 2, h / 2, 3, w / 2, h / 2, w / 2);
+  r.addColorStop(0, 'rgba(24,12,8,0.62)'); r.addColorStop(0.55, 'rgba(24,12,8,0.28)'); r.addColorStop(1, 'rgba(24,12,8,0)');
+  g.fillStyle = r; g.fillRect(0, 0, w, h);
+});
+const contactMat = (op) => new THREE.MeshBasicMaterial({map: contactTex, transparent: true, opacity: op, depthWrite: false});
+const contact = (x, y, z, rx, rz = rx, op = 0.5) =>
+  add(new THREE.PlaneGeometry(rx * 2, rz * 2), contactMat(op), [x, y, z], [-Math.PI / 2, 0, 0], false);
+// what sits on the counter
+contact(GX, 0.008, GZ + 0.02, 1.02, 0.56, 0.34);                              // the gerobak on the floor
+for (let i = 0; i < 5; i++) contact(GX - 0.72 + i * 0.16, TOP + 0.002, GZ + 0.05, 0.060, 0.055, 0.55);
+contact(GX - 0.30, TOP + 0.002, GZ + 0.02, 0.115, 0.115, 0.5);                // the kettle
+for (const [bx, bz] of [[GX + 0.45, GZ + 0.12], [GX + 0.78, GZ - 0.06]]) contact(bx, TOP + 0.002, bz, 0.17, 0.17, 0.45);
+// what sits on the shelves and the floor
+for (let i = 0; i < 9; i++) { const sy = i % 2 ? 1.90 : 1.46; contact(-0.72 + i * 0.34, sy + 0.047, -4.92, 0.090, 0.075, 0.55); }
+for (const [bx, bz] of [[-2.05, -4.35], [-1.62, -4.28], [2.35, -4.32]]) contact(bx, 0.008, bz, 0.24, 0.24, 0.45);
+contact(-2.45, 0.008, 0.83, 0.28, 0.26, 0.45);                              // the stool
+// a contact shadow that travels with each character
+const foot = (w) => contact(0, 0.010, 0, w, w * 0.55, 0.42);
+const footS = foot(0.30), footL = foot(0.30), footR = foot(0.30);
+const followFoot = (mesh, sh) => { sh.position.x = mesh.position.x; sh.position.z = mesh.position.z; sh.visible = mesh.visible; };
+
 // a hand that actually grips: a palm on the side of the glass with fingers across the front
 const gripMat = paint({color: '#e8b98c', roughness: 0.85});
 const makeGrip = () => {
   const g = new THREE.Group();
-  const palm = new THREE.Mesh(new THREE.SphereGeometry(0.050, 16, 12), gripMat);
-  palm.scale.set(0.95, 1.05, 0.85); g.add(palm);
-  for (let i = 0; i < 3; i++) {
-    const f = new THREE.Mesh(new THREE.CapsuleGeometry(0.010, 0.050, 6, 8), gripMat);
-    f.rotation.z = Math.PI / 2; f.position.set(-0.020, 0.030 - i * 0.030, 0.042); g.add(f);
-  }
+  const palm = new THREE.Mesh(new THREE.SphereGeometry(0.040, 16, 12), gripMat);
+  palm.scale.set(1.05, 1.15, 0.92); g.add(palm);
+  const crease = new THREE.Mesh(new THREE.CapsuleGeometry(0.006, 0.040, 6, 8), paint({color: '#b9835a', roughness: 0.9}));
+  crease.rotation.z = Math.PI / 2; crease.position.set(0, -0.004, 0.036); g.add(crease);
   return g;
 };
 const gripGlass = makeGrip(), gripLadle = makeGrip();
@@ -237,12 +265,18 @@ const decorate = (canvas, o = {}) => {
     g.strokeStyle = 'rgba(67,41,28,0.45)'; g.lineWidth = 9;
     g.beginPath(); g.ellipse(700, 878, 240, 214, 0, 0, 7); g.stroke();
   }
-  if (o.glasses) {
-    g.strokeStyle = '#2b2118'; g.lineWidth = 11;
-    for (const s of [-1, 1]) { g.beginPath(); g.ellipse(700 + s * 70, 892, 58, 46, 0, 0, 7); g.stroke(); }
-    g.beginPath(); g.moveTo(642, 888); g.lineTo(758, 888); g.stroke();
-    g.beginPath(); g.moveTo(582, 880); g.lineTo(536, 872); g.stroke();
-    g.beginPath(); g.moveTo(818, 880); g.lineTo(864, 872); g.stroke();
+  if (o.glasses && !canvas.__g) {
+    canvas.__g = 1;
+    const S2 = canvas.width / 1400, cx = 700 * S2, cy = 890 * S2, rx = 56 * S2, ry = 48 * S2, sep = 64 * S2;
+    g.strokeStyle = '#2b2118'; g.lineWidth = 11 * S2; g.lineCap = 'round';
+    for (const sd of [-1, 1]) {
+      g.beginPath(); g.ellipse(cx + sd * sep, cy, rx, ry, 0, 0, 7);      // clear the eye ring, then the lens rim
+      g.fillStyle = '#efc9a4'; g.fill();
+      g.stroke();
+      g.beginPath(); g.arc(cx + sd * sep, cy, 10 * S2, 0, 7); g.fillStyle = '#2b2118'; g.fill();   // pupil
+    }
+    g.beginPath(); g.moveTo(cx - sep + rx, cy); g.lineTo(cx + sep - rx, cy); g.stroke();            // bridge
+    for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(cx + sd * (sep + rx), cy - 4 * S2); g.lineTo(cx + sd * (sep + rx + 46 * S2), cy - 12 * S2); g.stroke(); }
   }
   if (o.bump) {
     g.save(); g.beginPath(); g.ellipse(700, 1320, 196, 148, 0, 0, 7); g.fillStyle = o.bump; g.fill(); g.clip();
@@ -270,12 +304,20 @@ const rina = L.person(Object.assign({}, rinaLook), [1.05, 0.92, 0.10], 2.02, 0.2
 const paintDeco = (mesh, deco) => {
   const t = mesh.material.map;
   if (!t || !t.image || !t.image.getContext) return;
+  delete t.image.__g;
   decorate(t.image, deco);
   t.needsUpdate = true;
   if (mesh.userData.depthMat) mesh.userData.depthMat.uniforms.map.value = t;
 };
 const DECO = new Map();
 const actD = (mesh, pose) => { L.act(mesh, pose); paintDeco(mesh, DECO.get(mesh) || {}); };
+const onceSeen = new Set();
+const once = (key, fn) => { if (!onceSeen.has(key)) { onceSeen.add(key); fn(); } };
+const canvasPt = (mesh, h, w) => {
+  const meshH = h * 2100 / 2000, meshW = h * 1400 / 2000;
+  const gy = mesh.position.y - meshH / 2;
+  return [((w[0] - mesh.position.x) / meshW + 0.5) * 1400, (1 - (w[1] - gy) / meshH) * 2100];
+};
 const faceCache = new Map();
 const faceOf = (who, looks, deco, face) => {
   const key = `${who}-${face}`;
@@ -329,6 +371,21 @@ const organ = add(new THREE.PlaneGeometry(0.46, 0.575), M.card, [1.15, 1.42, 0.1
 organ.visible = false;
 
 
+// ---------- the recurring asker: the young neighbour in a cap ----------
+const tatangLook = {seed: 109, hat: true, hair: '#241a14', top: '#3a5a8c', topShade: '#2a4269', apron: null, buttons: false, zip: false, collar: null, holding: 'none'};
+const tatangDeco = {skin: '#d9a878'};
+const tatang = L.person(Object.assign({}, tatangLook), [1.45, 0.92, -0.30], 2.02, 0.24);
+DECO.set(tatang, tatangDeco); paintDeco(tatang, tatangDeco);
+const tatangFoot = contact(0, 0.010, 0, 0.30, 0.17, 0.42);
+const putTatang = (x, z, face, pose) => { tatang.position.set(x, 0.92, z);
+  setTex(tatang, pose ? poseTex('tatang', tatangLook, tatangDeco, face, pose) : faceOf('tatang', tatangLook, tatangDeco, face)); };
+tatang.visible = false;
+
+// ---------- benda bukti: the bottle the claim hangs on ----------
+const bukti = add(new THREE.CylinderGeometry(0.062, 0.066, 0.24, 18), M.bottle, [GX + 0.30, TOP + 0.12, GZ + 0.16]);
+const buktiCap = add(new THREE.CylinderGeometry(0.030, 0.030, 0.05, 12), M.navy, [GX + 0.30, TOP + 0.265, GZ + 0.16]);
+bukti.visible = false; buktiCap.visible = false;
+
 // ---------- cameras ----------
 const drift = (t, a) => Math.sin(t * a) * 0.006;
 const CAM = {
@@ -352,6 +409,10 @@ const CAM = {
     camera.lookAt(-0.30, 1.08, 0.50); camera.position.y += drift(t, a * 1.8) * 0.3; },
   pregnant(k, t = 0, a = 1) { camera.position.set(...mix([1.02, 1.26, 2.40], [1.06, 1.25, 2.24], smooth(k)));
     camera.lookAt(1.05, 1.00, 0.12); camera.position.x += drift(t, a * 1.9) * 0.5; },
+  ask(k, t = 0, a = 1) { camera.position.set(...mix([1.30, 1.28, 2.45], [1.34, 1.27, 2.30], smooth(k)));
+    camera.lookAt(1.35, 1.02, -0.28); camera.position.y += drift(t, a * 1.9) * 0.4; },
+  bukti(k, t = 0, a = 1) { camera.position.set(...mix([GX + 0.95, 1.16, 1.55], [GX + 0.98, 1.15, 1.42], smooth(k)));
+    camera.lookAt(GX + 0.30, 1.06, GZ + 0.16); camera.position.y += drift(t, a * 2.0) * 0.3; },
 };
 
 // ---------- staging helpers ----------
@@ -360,43 +421,54 @@ const put = (who, name, looks, deco, x, y, z, face, pose) => {
   setTex(who, pose ? poseTex(name, looks, deco, face, pose) : faceOf(name, looks, deco, face));
 };
 const hideProps = () => { organ.visible = false; glass.visible = false; gripGlass.visible = false;
-  ladle.visible = false; ladleBowl.visible = false; gripLadle.visible = false; };
+  ladle.visible = false; ladleBowl.visible = false; gripLadle.visible = false;
+  bukti.visible = false; buktiCap.visible = false; };
 const stage = (o = {}) => {
   hideProps();
   sari.visible = o.sari !== false; lastri.visible = o.lastri !== false; rina.visible = !!o.rina;
+  tatang.visible = !!o.tatang;
   put(sari, 'sari', sariLook, sariDeco, o.sx ?? 0.52, 0.94, o.sz ?? 0.28, o.fS || 'smirk', o.pS || {lean: 2, tilt: 2});
   put(lastri, 'lastri', lastriLook, lastriDeco, o.lx ?? -0.28, o.ly ?? 0.94, o.lz ?? 0.48, o.fL || 'smirk', o.pL || null);
   if (o.rina) put(rina, 'rina', rinaLook, rinaDeco, o.rx ?? 1.05, 0.92, o.rz ?? 0.10, o.fR || 'tired', o.pR || {lean: -2, tilt: 2});
+  if (o.tatang) putTatang(o.tx ?? 1.45, o.tz ?? -0.30, o.fT || 'shock', null);
   if (o.seated) { lastri.position.set(-2.42, 0.76, 0.92); setTex(lastri, sitTex('lastri', lastriLook, lastriDeco, o.fL || 'tired')); }
+  if (o.bukti) { bukti.visible = true; buktiCap.visible = true; }
+  followFoot(sari, footS); followFoot(lastri, footL); followFoot(rina, footR); followFoot(tatang, tatangFoot);
 };
 const pourStage = (t, o = {}) => {
   hideProps();
-  sari.visible = false; rina.visible = false; lastri.visible = true;
+  sari.visible = false; rina.visible = false; tatang.visible = false; lastri.visible = true;
   const pour = Math.min(1, Math.max(0, (t - (o.t0 ?? 4.5)) / 1.2));
   lastri.position.set(-0.86, 0.94, 0.36);
-  setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, o.fL || 'smirk', {reach: [965, 1287], reachL: [760, 1330]}));
+  setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, o.fL || 'smirk', {reach: [965, 1287], armL: 22}));
   glass.visible = true; gripGlass.visible = true;
   glass.position.set(-0.740, 0.700, 0.52); glass.scale.set(1.35, 1.35, 1.35);
   gripGlass.position.set(-0.678, 0.702, 0.52);
-  ladle.visible = true; ladleBowl.visible = true; gripLadle.visible = true;
-  ladle.rotation.z = 0.60 - 0.30 * pour;
-  ladle.position.set(-0.692, 0.702, 0.52);
+  ladle.visible = true; ladleBowl.visible = true; gripLadle.visible = false;
+  ladle.rotation.z = -0.375 - 0.10 * pour;
+  ladle.position.set(-0.665, 0.733, 0.52);
   ladleBowl.position.set(-0.652, 0.766, 0.52);
   ladleBowl.rotation.z = 2.10 - 0.35 * pour;
 };
 const handoffStage = (t, o = {}) => {
   hideProps();
-  sari.visible = false; rina.visible = false; lastri.visible = true;
+  rina.visible = false; tatang.visible = false; lastri.visible = true; sari.visible = true;
   const p = Math.min(1, Math.max(0, (t - (o.t0 ?? 24.3)) / 1.4));
-  lastri.position.set(0.62, 0.94, 1.02);
-  setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, o.fL || 'smirk', {reach: [1043, 1170]}));
-  glass.visible = true; gripGlass.visible = true; glass.scale.set(1.3, 1.3, 1.3);
-  glass.position.set(0.885 + 0.02 * p, 0.905 + 0.02 * p, 1.14 + 0.04 * p);
-  gripGlass.position.set(glass.position.x + 0.052, glass.position.y + 0.005, glass.position.z);
+  lastri.position.set(1.02, 0.94, 1.02);
+  sari.position.set(0.46, 0.94, 1.26);
+  glass.visible = true; gripGlass.visible = true; gripLadle.visible = true; glass.scale.set(1.3, 1.3, 1.3);
+  glass.position.set(0.800 + 0.02 * p, 0.905 + 0.02 * p, 1.16 + 0.03 * p);
+  const gp = [0.820, 0.907, 1.19];
+  setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: canvasPt(lastri, 2.06, [gp[0] - 0.035, gp[1], gp[2]])}));
+  setTex(sari, poseTex('sari', sariLook, sariDeco, 'smirk', {reach: canvasPt(sari, 2.06, [gp[0] + 0.035, gp[1] - 0.01, gp[2]])}));
+  gripGlass.position.set(glass.position.x - 0.030, glass.position.y + 0.004, glass.position.z);
+  gripLadle.position.set(glass.position.x + 0.030, glass.position.y - 0.006, glass.position.z);
+  followFoot(sari, footS); followFoot(lastri, footL); followFoot(rina, footR); followFoot(tatang, tatangFoot);
 };
 
 // ---------- the Short: full episode, retimed to the 72.28 s VO ----------
 L.play({
+  fade: 0,
   seconds: 72.28,
   fps: 24,
   captions: [
@@ -474,7 +546,7 @@ L.play({
   ],
   shots: [
     {from: 0.00, to: 2.01, zoom: {start: 1.03, punches: [[0.00, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.wide(k, t, 1.0); stage({fS: 'shock', pS: {lean: 3, tilt: -2}}); }},
+     camera(t, k) { CAM.wide(k, t, 1.0); stage({fS: 'shock', pS: '{lean: 3, tilt: -2}'}); }},
     {from: 2.01, to: 4.02, zoom: {start: 1.03, punches: [[2.01, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.2); stage({fS: 'smirk'}); }},
     {from: 4.02, to: 6.02, zoom: {start: 1.03, punches: [[4.02, 0.08]]}, focusOn: () => sari.position.toArray(),
@@ -490,11 +562,11 @@ L.play({
     {from: 14.05, to: 16.06, zoom: {start: 1.03, punches: [[14.05, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.medium(k, t, 1.2); stage({fS: 'smirk', pS: '{lean: 3, tilt: 4}'}); }},
     {from: 16.06, to: 18.07, zoom: {start: 1.03, punches: [[16.06, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.organ(k, t, 1.4); stage({fS: 'smirk'}); }},
+     camera(t, k) { CAM.organ(k, t, 1.4); stage({fS: 'smirk', tatang: true, fT: 'shock'}); }},
     {from: 18.07, to: 20.08, zoom: {start: 1.03, punches: [[18.07, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.0); stage({fS: 'shock'}); }},
     {from: 20.08, to: 22.09, zoom: {start: 1.03, punches: [[20.08, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.medium(k, t, 1.2); stage({fS: 'shock', pS: '{lean: 3, tilt: -4}'}); }},
+     camera(t, k) { CAM.ask(k, t, 1.2); stage({fS: 'shock', tatang: true, fT: 'shock'}); }},
     {from: 22.09, to: 24.09, zoom: {start: 1.03, punches: [[22.09, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.pregnant(k, t, 1.4); stage({fS: 'smirk', rina: true, fR: 'tired'}); }},
     {from: 24.09, to: 26.10, zoom: {start: 1.03, punches: [[24.09, 0.08]]}, focusOn: () => sari.position.toArray(),
@@ -516,9 +588,9 @@ L.play({
     {from: 40.16, to: 42.16, zoom: {start: 1.03, punches: [[40.16, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.4); stage({fS: 'smirk'}); }},
     {from: 42.16, to: 44.17, zoom: {start: 1.03, punches: [[42.16, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.medium(k, t, 1.0); stage({fS: 'smirk'}); }},
+     camera(t, k) { CAM.medium(k, t, 1.0); stage({fS: 'smirk', bukti: true}); }},
     {from: 44.17, to: 46.18, zoom: {start: 1.03, punches: [[44.17, 0.08]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.wide(k, t, 1.2); stage({fS: 'tired'}); }},
+     camera(t, k) { CAM.bukti(k, t, 1.2); stage({fS: 'tired', bukti: true}); }},
     {from: 46.18, to: 48.19, zoom: {start: 1.03, punches: [[46.18, 0.08]]}, focusOn: () => sari.position.toArray(),
      camera(t, k) { CAM.face(k, t, 1.4); stage({fS: 'shock'}); }},
     {from: 48.19, to: 50.19, zoom: {start: 1.03, punches: [[48.19, 0.08]]}, focusOn: () => sari.position.toArray(),
@@ -548,5 +620,6 @@ L.play({
   ],
   world(t) {
     air.position.y = t * 0.02; air.rotation.y = t * 0.015;
+    followFoot(sari, footS); followFoot(lastri, footL); followFoot(rina, footR); followFoot(tatang, tatangFoot);
   },
 });
