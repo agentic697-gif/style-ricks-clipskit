@@ -55,6 +55,11 @@ const clothTex = tex(512, 512, (g, w, h) => {
 const bottleTex = tex(256, 512, (g, w, h) => {
   g.fillStyle = '#8a5a2b'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#f4e6c8'; g.fillRect(w * 0.12, h * 0.3, w * 0.76, h * 0.34);
+  // wet glass: a sharp highlight up the left side and a thin one on the right
+  const hi = g.createLinearGradient(w * 0.1, 0, w * 0.34, 0);
+  hi.addColorStop(0, 'rgba(255,255,255,0)'); hi.addColorStop(0.55, 'rgba(255,250,232,0.85)'); hi.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = hi; g.fillRect(w * 0.08, h * 0.06, w * 0.26, h * 0.88);
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(w * 0.78, h * 0.12, w * 0.045, h * 0.72);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#8a5a2b';
   g.font = `900 52px ${F}`; g.fillText('JAMU', w / 2, h * 0.47);
 });
@@ -82,13 +87,15 @@ const organTex = tex(512, 640, (g, w, h) => {
 
 // ---------- materials ----------
 const M = {
-  floor: paint({map: floorTex, roughness: 0.6}), los: paint({map: losTex, roughness: 0.9}),
+  floor: new THREE.MeshPhysicalMaterial({map: floorTex, roughness: 0.40, metalness: 0.0, clearcoat: 0.35, clearcoatRoughness: 0.35}),
+  los: paint({map: losTex, roughness: 0.9}),
   sky: new THREE.MeshBasicMaterial({map: skyTex, toneMapped: false}),
-  wood: paint({map: woodTex, roughness: 0.65}), cloth: paint({map: clothTex, roughness: 0.9}),
-  bottle: paint({map: bottleTex, roughness: 0.5}), poster: paint({map: posterTex, roughness: 0.8}),
+  wood: new THREE.MeshPhysicalMaterial({map: woodTex, roughness: 0.44, metalness: 0.0, clearcoat: 0.55, clearcoatRoughness: 0.30}),
+  cloth: paint({map: clothTex, roughness: 0.9}),
+  bottle: paint({map: bottleTex, roughness: 0.14, metalness: 0.0}), poster: paint({map: posterTex, roughness: 0.8}),
   card: new THREE.MeshBasicMaterial({map: organTex, toneMapped: false}),
   navy: paint({color: '#1f2340', roughness: 0.75}), cream: paint({color: '#f2ece0', roughness: 0.85}),
-  chrome: paint({color: '#c3c8cc', metalness: 0.45, roughness: 0.3}),
+  chrome: paint({color: '#c3c8cc', metalness: 0.95, roughness: 0.13}),
   mustard: paint({color: '#ecad40', roughness: 0.8}),
   ginger: paint({color: '#d8a15c', roughness: 0.8}),
   sack: paint({color: '#d9c9a8', roughness: 0.95}),
@@ -122,7 +129,7 @@ for (const [bx, bz] of [[GX + 0.45, GZ + 0.12], [GX + 0.78, GZ - 0.06]]) {
 const kettle = add(new THREE.CylinderGeometry(0.10, 0.11, 0.20, 20), M.chrome, [GX - 0.30, TOP + 0.10, GZ + 0.02]);
 add(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 10), M.chrome, [GX - 0.44, TOP + 0.12, GZ + 0.02], [0, 0, 0.7]);
 const steam = L.dust(18, [GX - 0.34, TOP + 0.20, GZ], [GX - 0.16, TOP + 0.62, GZ + 0.1], '#fff6e0', 0.05, 0.3);
-const glass = add(new THREE.CylinderGeometry(0.045, 0.035, 0.12, 18), paint({color: '#dfeef2', roughness: 0.2}), [GX + 0.02, TOP + 0.05, GZ + 0.10]);
+const glass = add(new THREE.CylinderGeometry(0.045, 0.035, 0.12, 18), paint({color: '#dfeef2', roughness: 0.07, metalness: 0.15}), [GX + 0.02, TOP + 0.05, GZ + 0.10]);
 const ladle = add(new THREE.CylinderGeometry(0.015, 0.015, 0.19, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, 0.5]);
 const ladleBowl = add(new THREE.SphereGeometry(0.095, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
 ladleBowl.scale.set(1, 0.66, 1);
@@ -176,6 +183,29 @@ for (const lx of [GX - 0.55, GX + 0.55]) {
   add(new THREE.SphereGeometry(0.05, 12, 10), paint({color: '#f6e2b4', roughness: 0.6}), [lx, 2.31, GZ + 0.30]);
 }
 
+
+// ---------- gloss + contact: props catch the light, faces stay matte ----------
+const contactTex = tex(256, 128, (g, w, h) => {
+  const r = g.createRadialGradient(w / 2, h / 2, 3, w / 2, h / 2, w / 2);
+  r.addColorStop(0, 'rgba(24,12,8,0.62)'); r.addColorStop(0.55, 'rgba(24,12,8,0.28)'); r.addColorStop(1, 'rgba(24,12,8,0)');
+  g.fillStyle = r; g.fillRect(0, 0, w, h);
+});
+const contactMat = (op) => new THREE.MeshBasicMaterial({map: contactTex, transparent: true, opacity: op, depthWrite: false});
+const contact = (x, y, z, rx, rz = rx, op = 0.5) =>
+  add(new THREE.PlaneGeometry(rx * 2, rz * 2), contactMat(op), [x, y, z], [-Math.PI / 2, 0, 0], false);
+// what sits on the counter
+contact(GX, 0.008, GZ + 0.02, 1.02, 0.56, 0.34);                              // the gerobak on the floor
+for (let i = 0; i < 5; i++) contact(GX - 0.72 + i * 0.16, TOP + 0.002, GZ + 0.05, 0.060, 0.055, 0.55);
+contact(GX - 0.30, TOP + 0.002, GZ + 0.02, 0.115, 0.115, 0.5);                // the kettle
+for (const [bx, bz] of [[GX + 0.45, GZ + 0.12], [GX + 0.78, GZ - 0.06]]) contact(bx, TOP + 0.002, bz, 0.17, 0.17, 0.45);
+// what sits on the shelves and the floor
+for (let i = 0; i < 9; i++) { const sy = i % 2 ? 1.90 : 1.46; contact(-0.72 + i * 0.34, sy + 0.047, -4.92, 0.090, 0.075, 0.55); }
+for (const [bx, bz] of [[-2.05, -4.35], [-1.62, -4.28], [2.35, -4.32]]) contact(bx, 0.008, bz, 0.24, 0.24, 0.45);
+contact(SX, 0.008, SZ - 0.12, 0.28, 0.26, 0.45);                              // the stool
+// a contact shadow that travels with each character
+const foot = (w) => contact(0, 0.010, 0, w, w * 0.55, 0.42);
+const footS = foot(0.30), footL = foot(0.30), footR = foot(0.30);
+const followFoot = (mesh, sh) => { sh.position.x = mesh.position.x; sh.position.z = mesh.position.z; sh.visible = mesh.visible; };
 
 // a hand that actually grips: a palm on the side of the glass with fingers across the front
 const gripMat = paint({color: '#e8b98c', roughness: 0.85});
@@ -396,6 +426,7 @@ L.play({
     ladle.visible = t > 3.0 && t < 6.05; ladleBowl.visible = ladle.visible;
     glass.visible = t > 2.5; gripGlass.visible = glass.visible;
     if (t > 3.0 && t < 6.05) gripLadle.visible = true;
+    followFoot(sari, footS); followFoot(lastri, footL); followFoot(rina, footR);
     air.position.y = t * 0.02; air.rotation.y = t * 0.015;
   },
 });
