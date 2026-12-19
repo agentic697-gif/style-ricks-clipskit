@@ -269,7 +269,12 @@ const decorate = (canvas, o = {}) => {
     canvas.__g = 1;
     const S2 = canvas.width / 1400, cx = 700 * S2, cy = 890 * S2, rx = 56 * S2, ry = 48 * S2, sep = 64 * S2;
     g.strokeStyle = '#2b2118'; g.lineWidth = 11 * S2; g.lineCap = 'round';
-    for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(cx + sd * sep, cy, rx, ry, 0, 0, 7); g.stroke(); }
+    for (const sd of [-1, 1]) {
+      g.beginPath(); g.ellipse(cx + sd * sep, cy, rx, ry, 0, 0, 7);      // clear the eye ring, then the lens rim
+      g.fillStyle = '#efc9a4'; g.fill();
+      g.stroke();
+      g.beginPath(); g.arc(cx + sd * sep, cy, 10 * S2, 0, 7); g.fillStyle = '#2b2118'; g.fill();   // pupil
+    }
     g.beginPath(); g.moveTo(cx - sep + rx, cy); g.lineTo(cx + sep - rx, cy); g.stroke();            // bridge
     for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(cx + sd * (sep + rx), cy - 4 * S2); g.lineTo(cx + sd * (sep + rx + 46 * S2), cy - 12 * S2); g.stroke(); }
   }
@@ -405,7 +410,7 @@ L.play({
        lastriFace('smirk');
        const pour = Math.min(1, Math.max(0, (t - 3.4) / 1.2));
        lastri.position.set(-0.86, 0.94, 0.36);
-       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [965, 1287]}));
+       setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [965, 1287], armL: 22}));
        glass.position.set(-0.740, 0.700, 0.52);
        glass.scale.set(1.35, 1.35, 1.35);
        ladle.rotation.z = -0.375 - 0.10 * pour;
