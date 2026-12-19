@@ -173,9 +173,9 @@ const posterTex = tex(512, 256, (g, w, h) => {
   L.line(g, 6, 6, w - 6, 6, 10); L.line(g, w - 6, 6, w - 6, h - 6, 12); L.line(g, w - 6, h - 6, 6, h - 6, 12); L.line(g, 6, h - 6, 6, 6, 10);
 });
 box(0.66, 0.34, 0.03, paint({map: posterTex, roughness: 0.85}), [1.55, 2.10, -2.33], 0.008, [0.04, -0.22, 0.02]);
-box(0.014, 0.55, 0.014, M.navy, [-1.15, 2.20, -0.28], 0.003);
+box(0.014, 0.55, 0.014, M.navy, [-1.95, 2.20, -0.30], 0.003);
 for (let i = 0; i < 5; i++) {
-  const m = add(leafGeo, i % 2 ? M.leafA : M.leafB, [-1.15 + (rnd() - 0.5) * 0.12, 1.86 - rnd() * 0.16, -0.28 + (rnd() - 0.5) * 0.12], [2.6 + rnd() * 0.5, rnd() * 3, 0]);
+  const m = add(leafGeo, i % 2 ? M.leafA : M.leafB, [-1.95 + (rnd() - 0.5) * 0.12, 1.86 - rnd() * 0.16, -0.30 + (rnd() - 0.5) * 0.12], [2.6 + rnd() * 0.5, rnd() * 3, 0]);
   m.scale.set(0.48, 0.48, 0.48);
 }
 // two stacked baskets on the floor by the counter
@@ -191,8 +191,8 @@ add(new THREE.CylinderGeometry(0.16, 0.16, 0.03, 18), M.basket, [BASKET.x, COUNT
 add(new THREE.TorusGeometry(0.19, 0.014, 8, 20), M.basket, [BASKET.x, COUNT.top + 0.20, BASKET.z], [Math.PI / 2, 0, 0]);
 for (let i = 0; i < 6; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
-    [BASKET.x + (rnd() - 0.5) * 0.26, COUNT.top + 0.16 + rnd() * 0.06, BASKET.z + (rnd() - 0.5) * 0.26],
-    [1.1 + rnd() * 0.6, rnd() * 3, 0]);
+    [BASKET.x + (rnd() - 0.5) * 0.26, COUNT.top + 0.15 + rnd() * 0.05, BASKET.z + (rnd() - 0.5) * 0.26],
+    [1.57 + (rnd() - 0.5) * 0.5, rnd() * 3, 0]);
   m.scale.set(0.54, 0.54, 0.54);
 }
 
@@ -200,7 +200,7 @@ const BUNDLE = {x: -0.05, z: -0.74};
 for (let i = 0; i < 9; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [BUNDLE.x + (rnd() - 0.5) * 0.12, COUNT.top + 0.055, BUNDLE.z + (rnd() - 0.5) * 0.10],
-    [1.35 + rnd() * 0.3, (rnd() - 0.5) * 1.4, (rnd() - 0.5) * 0.4]);
+    [1.57 + (rnd() - 0.5) * 0.16, (rnd() - 0.5) * 1.6, 0]);
   m.scale.set(0.60, 0.60, 0.60);
 }
 
@@ -224,7 +224,7 @@ contact(0.34, COUNT.top + 0.004, -0.62, 0.12, 0.10, 0.45);
 box(0.55, 0.40, 0.42, M.sack, [1.55, 0.20, -1.55], 0.05);
 for (let i = 0; i < 4; i++) {
   const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
-    [1.55 + (rnd() - 0.5) * 0.3, 0.42, -1.55 + (rnd() - 0.5) * 0.24], [1.4, rnd() * 3, 0]);
+    [1.55 + (rnd() - 0.5) * 0.3, 0.42, -1.55 + (rnd() - 0.5) * 0.24], [1.57 + (rnd() - 0.5) * 0.4, rnd() * 3, 0]);
   m.scale.set(0.52, 0.52, 0.52);
 }
 box(1.1, 0.08, 0.34, M.wood, [-1.75, 0.44, 0.55], 0.01);
