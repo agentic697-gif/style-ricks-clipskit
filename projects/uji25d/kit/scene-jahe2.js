@@ -377,7 +377,8 @@ const CAM = {
 
 // ---------- the Short: preview timing, retimed to the VO once it lands ----------
 L.play({
-  seconds: 12.0,
+  fade: 0,
+  seconds: 9.0,
   fps: 24,
   captions: [],
   shots: [
@@ -387,7 +388,7 @@ L.play({
        lastri.position.set(-0.28, 0.94, 0.48);
        sari.position.set(0.52, 0.94, 0.28);
        sariFace('shock'); lastriFace('smirk'); rinaFace('tired');
-       actD(sari, {face: 'shock', lean: 1 + 2 * k, tilt: -2 + 3 * Math.sin(t * 2.6)}); }},
+       setTex(sari, poseTex('sari', sariLook, sariDeco, 'shock', {lean: 3, tilt: -2})); }},
     {from: 3.0, to: 6.0, zoom: {start: 1.05, punches: [[3.0, 0.10]]}, focusOn: () => [GX - 0.2, 1.1, GZ],
      camera(t, k) { CAM.pour(k, t, 1);
        lastriFace('smirk');
@@ -415,11 +416,6 @@ L.play({
        gripGlass.position.set(glass.position.x + 0.052, glass.position.y + 0.005, glass.position.z);
        gripLadle.visible = false;
 }},
-    {from: 9.0, to: 12.0, zoom: {start: 1.03, punches: [[9.0, 0.09]]}, focusOn: () => sari.position.toArray(),
-     camera(t, k) { CAM.medium(k, t, 1);
-       sari.visible = true; rina.visible = true;
-       sariFace('smirk'); lastriFace('smirk');
-       actD(sari, {face: 'smirk', lean: 1 + 2 * k, tilt: 2 * Math.sin(t * 2)}); }},
   ],
   world(t) {
     organ.visible = t > 0.5 && t < 1.2;
