@@ -59,6 +59,14 @@ const sachetTex = tex(256, 320, (g, w, h) => {
   g.strokeStyle = '#1f4a30'; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12);
 });
 
+const leafShape = new THREE.Shape();
+leafShape.moveTo(0, -0.5);
+leafShape.quadraticCurveTo(0.24, -0.16, 0.055, 0.34);
+leafShape.quadraticCurveTo(0.02, 0.46, 0, 0.52);
+leafShape.quadraticCurveTo(-0.02, 0.46, -0.055, 0.34);
+leafShape.quadraticCurveTo(-0.24, -0.16, 0, -0.5);
+const leafGeo = new THREE.ExtrudeGeometry(leafShape, {depth: 0.010, bevelEnabled: false, curveSegments: 7});
+
 const leafTexA = tex(128, 256, (g, w, h) => {
   g.fillStyle = '#3f6f34'; g.fillRect(0, 0, w, h);
   const grd = g.createLinearGradient(0, 0, w, 0);
@@ -149,8 +157,9 @@ const boardTex = tex(256, 180, (g, w, h) => {
 });
 box(0.50, 0.36, 0.03, paint({map: boardTex, roughness: 0.9}), [-1.85, 2.05, -2.32], 0.006, [0.05, 0.18, -0.03]);
 for (let i = 0; i < 10; i++) {
-  const m = add(new THREE.PlaneGeometry(0.13, 0.30), i % 2 ? M.leafA : M.leafB,
+  const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [1.35 + (i % 4) * 0.05, 1.95 - Math.floor(i / 4) * 0.16, -2.16], [0.15, 0.4, 0.1 + (i % 3) * 0.12]);
+  m.scale.set(0.36, 0.36, 0.36);
 }
 
 // what sits on the counter: a basket of leaves, a tied bundle, a jar of capsules, a bottle, a sachet
@@ -158,22 +167,28 @@ const BASKET = {x: -0.62, z: -0.80};
 add(new THREE.CylinderGeometry(0.19, 0.16, 0.20, 18, 1, true), M.basket, [BASKET.x, COUNT.top + 0.10, BASKET.z]);
 add(new THREE.CylinderGeometry(0.16, 0.16, 0.03, 18), M.basket, [BASKET.x, COUNT.top + 0.015, BASKET.z]);
 add(new THREE.TorusGeometry(0.19, 0.014, 8, 20), M.basket, [BASKET.x, COUNT.top + 0.20, BASKET.z], [Math.PI / 2, 0, 0]);
-for (let i = 0; i < 10; i++)
-  add(new THREE.PlaneGeometry(0.14, 0.34), i % 2 ? M.leafA : M.leafB,
+for (let i = 0; i < 12; i++) {
+  const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [BASKET.x + (rnd() - 0.5) * 0.26, COUNT.top + 0.16 + rnd() * 0.06, BASKET.z + (rnd() - 0.5) * 0.26],
     [1.1 + rnd() * 0.6, rnd() * 3, 0]);
+  m.scale.set(0.42, 0.42, 0.42);
+}
 
 const BUNDLE = {x: -0.05, z: -0.74};
-for (let i = 0; i < 7; i++)
-  add(new THREE.PlaneGeometry(0.15, 0.40), i % 2 ? M.leafA : M.leafB,
+for (let i = 0; i < 9; i++) {
+  const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [BUNDLE.x + (rnd() - 0.5) * 0.10, COUNT.top + 0.06, BUNDLE.z + (rnd() - 0.5) * 0.10],
     [1.45, rnd() * 0.5, (rnd() - 0.5) * 0.3]);
+  m.scale.set(0.44, 0.44, 0.44);
+}
 add(new THREE.CylinderGeometry(0.012, 0.012, 0.14, 8), paint({color: '#c8b48c', roughness: 0.9}), [BUNDLE.x, COUNT.top + 0.06, BUNDLE.z], [0, 0, Math.PI / 2]);
 
 const JAR = {x: 0.52, z: -0.82};
-add(new THREE.CylinderGeometry(0.085, 0.085, 0.20, 18), paint({color: '#cfe3e6', roughness: 0.12, metalness: 0.1}), [JAR.x, COUNT.top + 0.10, JAR.z]);
-add(new THREE.CylinderGeometry(0.090, 0.090, 0.04, 18), M.navy, [JAR.x, COUNT.top + 0.215, JAR.z]);
-add(new THREE.CylinderGeometry(0.075, 0.075, 0.10, 16), paint({color: '#e6dcc0', roughness: 0.9}), [JAR.x, COUNT.top + 0.06, JAR.z]);
+add(new THREE.CylinderGeometry(0.075, 0.075, 0.17, 18, 1, true), paint({color: '#dcebee', roughness: 0.10, metalness: 0.12, transparent: true, opacity: 0.55}), [JAR.x, COUNT.top + 0.095, JAR.z]);
+add(new THREE.CylinderGeometry(0.078, 0.078, 0.03, 18), M.navy, [JAR.x, COUNT.top + 0.195, JAR.z]);
+for (let i = 0; i < 9; i++)
+  add(new THREE.CapsuleGeometry(0.014, 0.030, 4, 8), paint({color: i % 2 ? '#e6dcc0' : '#cfc4a4', roughness: 0.85}),
+    [JAR.x + (rnd() - 0.5) * 0.075, COUNT.top + 0.035 + Math.floor(i / 3) * 0.032, JAR.z + (rnd() - 0.5) * 0.075], [rnd(), rnd(), rnd()]);
 add(new THREE.CylinderGeometry(0.070, 0.070, 0.26, 16), M.bottle, [0.86, COUNT.top + 0.13, -0.86]);
 add(new THREE.CylinderGeometry(0.032, 0.032, 0.05, 12), M.navy, [0.86, COUNT.top + 0.28, -0.86]);
 for (let i = 0; i < 3; i++) box(0.20, 0.08, 0.12, M.sachet, [0.22 + i * 0.02, COUNT.top + 0.05 + i * 0.085, -0.95], 0.004);
@@ -186,9 +201,11 @@ contact(0.34, COUNT.top + 0.004, -0.62, 0.12, 0.10, 0.45);
 
 // a sack of leaves on the floor, a bench, and the awning over the counter
 box(0.55, 0.40, 0.42, M.sack, [1.55, 0.20, -1.55], 0.05);
-for (let i = 0; i < 6; i++)
-  add(new THREE.PlaneGeometry(0.13, 0.30), i % 2 ? M.leafA : M.leafB,
+for (let i = 0; i < 7; i++) {
+  const m = add(leafGeo, i % 2 ? M.leafA : M.leafB,
     [1.55 + (rnd() - 0.5) * 0.3, 0.42, -1.55 + (rnd() - 0.5) * 0.24], [1.4, rnd() * 3, 0]);
+  m.scale.set(0.40, 0.40, 0.40);
+}
 box(1.1, 0.08, 0.34, M.wood, [-1.75, 0.44, 0.55], 0.01);
 for (const sx of [-1, 1]) box(0.07, 0.44, 0.28, M.wood, [-1.75 + sx * 0.45, 0.22, 0.55], 0.008);
 box(3.2, 0.06, 1.9, M.cloth, [0.05, 2.55, -0.35], 0.008, [-0.12, 0, 0]);
@@ -351,14 +368,14 @@ const cam = (pos, look, t = 0, a = 1.8) => {
   camera.lookAt(look[0], look[1], look[2]);
 };
 const CAM = {
-  wide(k, t) { cam(mix([0.60, 1.60, 3.70], [0.55, 1.58, 3.44], smooth(k)), [-0.05, 1.18, -0.90], t, 1.6); },
-  counter(k, t) { cam(mix([-0.40, 1.34, 0.86], [-0.44, 1.33, 0.74], smooth(k)), [-0.50, 0.96, -0.78], t, 1.9); },
+  wide(k, t) { cam(mix([0.10, 1.58, 4.10], [0.05, 1.56, 3.82], smooth(k)), [-0.20, 1.14, -0.90], t, 1.6); },
+  counter(k, t) { cam(mix([0.34, 1.26, 0.30], [0.32, 1.25, 0.20], smooth(k)), [-0.22, 0.96, -0.78], t, 1.9); },
   shelf(k, t) { cam(mix([0.10, 1.52, -0.05], [0.10, 1.51, -0.18], smooth(k)), [0.15, 1.50, -2.25], t, 1.9); },
   sachets(k, t) { cam(mix([0.32, 1.30, -0.42], [0.32, 1.29, -0.55], smooth(k)), [0.34, 1.22, -2.00], t, 2.0); },
   basket(k, t) { cam(mix([-0.44, 1.22, 0.52], [-0.46, 1.21, 0.40], smooth(k)), [-0.62, 0.94, -0.80], t, 2.0); },
-  handover(k, t) { cam(mix([0.42, 1.46, 2.45], [0.38, 1.45, 2.24], smooth(k)), [0.00, 1.08, -0.95], t, 1.8); },
-  sariTH(k, t) { cam(mix([1.22, 1.56, 3.35], [1.18, 1.55, 3.12], smooth(k)), [0.95, 1.36, 0.35], t, 1.9); },
-  jar(k, t) { cam(mix([0.54, 1.14, -0.08], [0.54, 1.13, -0.20], smooth(k)), [0.50, 0.98, -0.82], t, 2.0); },
+  handover(k, t) { cam(mix([0.55, 1.52, 3.05], [0.50, 1.51, 2.80], smooth(k)), [0.00, 1.06, -0.95], t, 1.8); },
+  sariTH(k, t) { cam(mix([1.30, 1.58, 3.70], [1.26, 1.57, 3.44], smooth(k)), [0.95, 1.36, 0.35], t, 1.9); },
+  jar(k, t) { cam(mix([0.60, 1.12, 0.10], [0.60, 1.11, 0.00], smooth(k)), [0.52, 0.96, -0.80], t, 2.0); },
   money(k, t) { cam(mix([0.16, 1.34, 1.34], [0.14, 1.33, 1.18], smooth(k)), [-0.14, 1.02, -0.80], t, 1.9); },
   exitWide(k, t) { cam(mix([0.78, 1.64, 4.20], [0.72, 1.62, 3.92], smooth(k)), [0.20, 1.12, -0.70], t, 1.6); },
 };
@@ -417,7 +434,7 @@ stage.W0 = (t, k) => { useSet('warung'); clearStage();
   person('bagas', 0.34, -1.42, 'smirk', {lean: 2, tilt: 2, reachWorld: [-0.02, 1.06, -0.72]});
   CAM.wide(k, t); };
 stage.W1 = (t, k) => { useSet('warung'); clearStage();
-  person('yati', -0.46, 0.34, 'smirk', {lean: 2, tilt: 2, reachWorld: [-0.05, 1.02, -0.70]});
+  person('yati', -0.98, 0.10, 'smirk', {lean: 4, tilt: 3, reachWorld: [-0.12, 1.02, -0.74]});
   CAM.counter(k, t); };
 stage.W2 = (t, k) => { useSet('warung'); clearStage(); CAM.shelf(k, t); };
 stage.W3 = (t, k) => { useSet('warung'); clearStage(); CAM.sachets(k, t); };
