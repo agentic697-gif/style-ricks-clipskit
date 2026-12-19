@@ -95,7 +95,7 @@ const M = {
   bottle: paint({map: bottleTex, roughness: 0.14, metalness: 0.0}), poster: paint({map: posterTex, roughness: 0.8}),
   card: new THREE.MeshBasicMaterial({map: organTex, toneMapped: false}),
   navy: paint({color: '#1f2340', roughness: 0.75}), cream: paint({color: '#f2ece0', roughness: 0.85}),
-  chrome: paint({color: '#c3c8cc', metalness: 0.95, roughness: 0.13}),
+  chrome: paint({color: '#c3c8cc', metalness: 0.70, roughness: 0.22}),
   mustard: paint({color: '#ecad40', roughness: 0.8}),
   ginger: paint({color: '#d8a15c', roughness: 0.8}),
   sack: paint({color: '#d9c9a8', roughness: 0.95}),
@@ -105,7 +105,7 @@ const M = {
 add(new THREE.PlaneGeometry(14, 16), M.floor, [0, 0, -3], [-Math.PI / 2, 0, 0], false);
 box(11, 3.4, 0.2, M.los, [0, 1.7, -5.2], 0.01);                 // the far row of stalls
 add(new THREE.PlaneGeometry(11, 2.2), M.sky, [0, 4.3, -5.4], [0, 0, 0], false);   // morning sky above it
-box(0.58, 0.29, 0.03, M.poster, [-1.55, 2.55, -5.08], 0.012);    // the channel poster, far wall
+box(0.58, 0.29, 0.03, M.poster, [-1.15, 2.55, -5.08], 0.012);    // the channel poster, far wall
 
 // the gerobak: counter with a painted front, awning over it, posts
 const GX = -0.95, GZ = -0.45, TOP = 0.95;
@@ -130,7 +130,7 @@ const kettle = add(new THREE.CylinderGeometry(0.10, 0.11, 0.20, 20), M.chrome, [
 add(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 10), M.chrome, [GX - 0.44, TOP + 0.12, GZ + 0.02], [0, 0, 0.7]);
 const steam = L.dust(18, [GX - 0.34, TOP + 0.20, GZ], [GX - 0.16, TOP + 0.62, GZ + 0.1], '#fff6e0', 0.05, 0.3);
 const glass = add(new THREE.CylinderGeometry(0.045, 0.035, 0.12, 18), paint({color: '#dfeef2', roughness: 0.07, metalness: 0.15}), [GX + 0.02, TOP + 0.05, GZ + 0.10]);
-const ladle = add(new THREE.CylinderGeometry(0.015, 0.015, 0.19, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, 0.5]);
+const ladle = add(new THREE.CylinderGeometry(0.015, 0.015, 0.12, 12), M.chrome, [GX - 0.16, TOP + 0.26, GZ + 0.02], [0, 0, -0.375]);
 const ladleBowl = add(new THREE.SphereGeometry(0.095, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), M.chrome, [GX - 0.24, TOP + 0.16, GZ + 0.02]);
 ladleBowl.scale.set(1, 0.66, 1);
 
@@ -396,8 +396,8 @@ L.play({
        setTex(lastri, poseTex('lastri', lastriLook, lastriDeco, 'smirk', {reach: [965, 1287], reachL: [760, 1330]}));
        glass.position.set(-0.740, 0.700, 0.52);
        glass.scale.set(1.35, 1.35, 1.35);
-       ladle.rotation.z = 0.60 - 0.30 * pour;
-       ladle.position.set(-0.692, 0.702, 0.52);
+       ladle.rotation.z = -0.375 - 0.10 * pour;
+       ladle.position.set(-0.665, 0.733, 0.52);
        ladleBowl.position.set(-0.652, 0.766, 0.52);
        ladleBowl.rotation.z = 2.10 - 0.35 * pour;
        gripGlass.position.set(-0.678, 0.702, 0.52);
