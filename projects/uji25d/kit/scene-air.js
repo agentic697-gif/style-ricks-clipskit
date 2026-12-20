@@ -385,7 +385,7 @@ add(new THREE.CylinderGeometry(0.15, 0.11, 0.12, 18), paint({color: '#8fa3a8', r
 // ---------------------------------------------------------------- ep17 props: eight glasses, the 1945 page, a spilled glass
 const ROW = {x: KIT.x + 0.46, z: KIT.z + 0.30};
 for (let i = 0; i < 8; i++) {
-  const x = ROW.x + (i - 3.5) * 0.098;
+  const x = ROW.x + (i - 3.5) * 0.072;
   add(new THREE.CylinderGeometry(0.031, 0.027, 0.110, 14), M.glass, [x, KIT.top + 0.057, ROW.z]);
   add(new THREE.CylinderGeometry(0.027, 0.025, 0.082, 14),
       paint({color: '#cfe6f2', roughness: 0.18, transparent: true, opacity: 0.55}), [x, KIT.top + 0.044, ROW.z]);
@@ -859,12 +859,12 @@ const cWIDE = (t, k) => shot([DX + 0.95, 1.60, 4.35], [DX + 0.42, 1.28, 0.55], t
 stage.T1 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('smirk', {reachWorld: [DX + 0.36, 1.34, 0.66]});
   shot([DX + 0.50, 1.54, 2.45], [DX + 0.31, 1.42, 0.55], t, k, 1.35); };
 stage.T2 = (t, k) => { useSet('dapur'); clearStage(); hideCard();
-  shot([ROW.x, 1.40, ROW.z + 1.42], [ROW.x, KIT.top + 0.04, ROW.z], t, k, 1.7); };
+  shot([ROW.x, 1.38, ROW.z + 1.30], [ROW.x, KIT.top + 0.05, ROW.z], t, k, 1.6); };
 stage.T3 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('down', {tilt: 3}); cMED(t, k); };
 stage.T4 = (t, k) => { useSet('dapur'); clearStage(); hideCard();
   shot([DOC45.x + 0.02, 1.30, DOC45.z + 0.80], [DOC45.x, TAB.top + 0.02, DOC45.z], t, k, 1.5); };
 stage.T5 = (t, k) => { useSet('dapur'); clearStage(); hideCard();
-  shot([DOC45.x, 1.18, DOC45.z + 0.54], [DOC45.x, TAB.top + 0.02, DOC45.z], t, k, 1.55); };
+  shot([DOC45.x, 1.22, DOC45.z + 0.72], [DOC45.x, TAB.top + 0.02, DOC45.z], t, k, 1.6); };
 stage.T6 = (t, k) => { useSet('dapur'); clearStage(); hideCard();
   sariD('down', {tilt: 6});
   shot([DX + 0.40, 1.40, 2.35], [DX + 0.26, 1.18, 0.30], t, k, 1.6); };
@@ -900,7 +900,7 @@ stage.T22 = (t, k) => { useSet('warung'); clearStage(); hideCard();
 stage.T23 = (t, k) => { useSet('warung'); clearStage(); showCard('urin'); CAM.card(k, t); };
 stage.T24 = (t, k) => { useSet('warung'); clearStage(); hideCard();
   person('ratna', 0.30, 0.66, 'down', {lean: 4, tilt: 3});
-  shot([0.40, 1.62, 3.45], [0.26, 1.30, 0.46], t, k, 1.9); };
+  shot([0.40, 1.46, 3.10], [0.26, 1.24, 0.46], t, k, 1.85); };
 stage.T25 = (t, k) => { useSet('dapur'); clearStage(); hideCard();
   shot([SPILL.x + 0.06, 1.34, SPILL.z + 0.82], [SPILL.x - 0.06, TAB.top + 0.04, SPILL.z], t, k, 1.5); };
 stage.T26 = (t, k) => { useSet('warung'); clearStage(); showCard('na'); CAM.card(k, t); };
