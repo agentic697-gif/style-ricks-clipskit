@@ -367,9 +367,10 @@ const PLATE = {x: TAB.x - 0.26, z: TAB.z - 0.04};
 const TGLASS = {x: TAB.x + 0.36, z: TAB.z + 0.08};
 add(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 18), M.glass, [TGLASS.x, TAB.top + 0.075, TGLASS.z]);
 const PILL = {x: TAB.x + 0.12, z: TAB.z + 0.22};
-add(new THREE.CylinderGeometry(0.045, 0.045, 0.13, 16), paint({color: '#e8e2d2', roughness: 0.6}), [PILL.x, TAB.top + 0.075, PILL.z]);
-add(new THREE.CylinderGeometry(0.048, 0.048, 0.025, 16), M.navy, [PILL.x, TAB.top + 0.152, PILL.z]);
-box(0.13, 0.09, 0.02, M.cream, [PILL.x, TAB.top + 0.075, PILL.z + 0.047], 0.003);
+const pillA = add(new THREE.CylinderGeometry(0.045, 0.045, 0.13, 16), paint({color: '#e8e2d2', roughness: 0.6}), [PILL.x, TAB.top + 0.075, PILL.z]);
+const pillB = add(new THREE.CylinderGeometry(0.048, 0.048, 0.025, 16), M.navy, [PILL.x, TAB.top + 0.152, PILL.z]);
+const pillC = box(0.13, 0.09, 0.02, M.cream, [PILL.x, TAB.top + 0.075, PILL.z + 0.047], 0.003);
+const showPill = (on) => { pillA.visible = pillB.visible = pillC.visible = on; };
 // a rattan basket of leaves, a mat, and a plastic chair
 const DBASKET = {x: DX - 1.95, z: -0.70};
 add(new THREE.CylinderGeometry(0.21, 0.18, 0.22, 18, 1, true), M.basket, [DBASKET.x, 0.11, DBASKET.z]);
@@ -419,10 +420,10 @@ const spillPuddle = add(new THREE.CylinderGeometry(0.085, 0.085, 0.002, 24), pai
 const showDoc = (on) => { docMesh.visible = docBase.visible = on; };
 const showSpill = (on) => { spillGlass.visible = spillPuddle.visible = on; };
 // the meal: a bowl of soup, an orange, and a glass of tea, around the rice plate
-const SOUP = {x: TAB.x + 0.04, z: TAB.z + 0.18};
+const SOUP = {x: TAB.x - 0.14, z: TAB.z + 0.06};
 add(new THREE.CylinderGeometry(0.078, 0.062, 0.058, 20), paint({color: '#e8dcc4', roughness: 0.7}), [SOUP.x, TAB.top + 0.036, SOUP.z]);
 add(new THREE.CylinderGeometry(0.070, 0.070, 0.004, 20), paint({color: '#c9a24a', roughness: 0.35}), [SOUP.x, TAB.top + 0.058, SOUP.z]);
-const ORANGE = {x: TAB.x - 0.04, z: TAB.z - 0.22};
+const ORANGE = {x: TAB.x + 0.02, z: TAB.z + 0.26};
 add(new THREE.SphereGeometry(0.040, 14, 12), paint({color: '#e08a2a', roughness: 0.55}), [ORANGE.x, TAB.top + 0.042, ORANGE.z]);
 add(new THREE.SphereGeometry(0.038, 14, 12), paint({color: '#7ba23a', roughness: 0.6}), [ORANGE.x + 0.075, TAB.top + 0.040, ORANGE.z + 0.03]);
 // a rice plate and a bowl of vegetables for the food shot
@@ -430,7 +431,7 @@ const RICEPLATE = {x: TAB.x - 0.30, z: TAB.z + 0.26};
 add(new THREE.CylinderGeometry(0.115, 0.100, 0.016, 24), M.cream, [RICEPLATE.x, TAB.top + 0.010, RICEPLATE.z]);
 const riceMound = add(new THREE.SphereGeometry(0.086, 18, 12, 0, 6.3, 0, Math.PI / 2), paint({color: '#f0ead6', roughness: 0.92}), [RICEPLATE.x, TAB.top + 0.020, RICEPLATE.z]);
 riceMound.scale.set(1, 0.42, 1);
-const VEGBOWL = {x: TAB.x + 0.34, z: TAB.z - 0.26};
+const VEGBOWL = {x: TAB.x + 0.18, z: TAB.z - 0.04};
 add(new THREE.CylinderGeometry(0.095, 0.075, 0.070, 20), paint({color: '#e8dcc4', roughness: 0.7}), [VEGBOWL.x, TAB.top + 0.040, VEGBOWL.z]);
 for (const [dx, dz, c] of [[-0.02, 0.01, '#4f7a3a'], [0.03, -0.02, '#6b8f3f'], [0.00, 0.04, '#3f6630']])
   add(new THREE.SphereGeometry(0.026, 10, 8), paint({color: c, roughness: 0.8}), [VEGBOWL.x + dx, TAB.top + 0.070, VEGBOWL.z + dz]);
@@ -893,8 +894,8 @@ stage.T13 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); showDoc(true)
 stage.T14 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); showDoc(true); showSpill(true);
   shot([TGLASS.x + 0.10, 1.20, TGLASS.z + 0.54], [TGLASS.x, TAB.top + 0.06, TGLASS.z], t, k, 1.45); };
 stage.T15 = (t, k) => { useSet('warung'); clearStage(); showCard('porsi8020'); CAM.card(k, t); };
-stage.T16 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); showDoc(false); showSpill(false);
-  shot([TAB.x + 0.04, 1.44, TAB.z + 1.02], [TAB.x + 0.04, TAB.top + 0.03, TAB.z + 0.02], t, k, 1.5); };
+stage.T16 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); showDoc(false); showSpill(false); showPill(false);
+  shot([TAB.x - 0.06, 1.52, TAB.z + 0.74], [TAB.x - 0.06, TAB.top + 0.02, TAB.z + 0.06], t, k, 1.45); };
 stage.T17 = (t, k) => { useSet('warung'); clearStage(); showCard('akg'); CAM.card(k, t); };
 stage.T18 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('down', {tilt: 2}); cTH(t, k); };
 stage.T19 = (t, k) => { useSet('warung'); clearStage(); showCard('satukolom'); CAM.card(k, t); };
