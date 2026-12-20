@@ -363,17 +363,7 @@ for (const cx of [-0.72, 0.06, 0.82]) {
   box(0.38, 0.42, 0.05, M.wood, [TAB.x + cx, 0.62, TAB.z - 0.80], 0.01);
   for (const dx2 of [-1, 1]) for (const dz2 of [-1, 1]) box(0.05, 0.40, 0.05, M.wood, [TAB.x + cx + dx2 * 0.15, 0.20, TAB.z - 0.62 + dz2 * 0.14], 0.006);
 }
-// ep15: two spoons side by side on a small plate, salt and MSG, for the sodium line
 const PLATE = {x: TAB.x - 0.26, z: TAB.z - 0.04};
-add(new THREE.CylinderGeometry(0.13, 0.11, 0.016, 22), M.cream, [PLATE.x, TAB.top + 0.011, PLATE.z]);
-const SPOON_L = {x: PLATE.x - 0.055, z: PLATE.z};
-const SPOON_R = {x: PLATE.x + 0.055, z: PLATE.z};
-for (const [SP, col] of [[SPOON_L, '#f7f7f2'], [SPOON_R, '#fbfaf4']]) {
-  add(new THREE.SphereGeometry(0.030, 14, 10, 0, 6.3, 0, 1.9), paint({color: '#d9dde0', roughness: 0.35, metalness: 0.35}), [SP.x, TAB.top + 0.022, SP.z]);
-  add(new THREE.CylinderGeometry(0.006, 0.008, 0.10, 8), paint({color: '#d9dde0', roughness: 0.35, metalness: 0.35}), [SP.x, TAB.top + 0.026, SP.z - 0.075], [Math.PI / 2, 0, 0]);
-  const heap = add(new THREE.ConeGeometry(0.026, 0.022, 16), paint({color: col, roughness: 0.75}), [SP.x, TAB.top + 0.044, SP.z]);
-  heap.scale.set(1, 1, 1);
-}
 const TGLASS = {x: TAB.x + 0.36, z: TAB.z + 0.08};
 add(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 18), M.glass, [TGLASS.x, TAB.top + 0.075, TGLASS.z]);
 const PILL = {x: TAB.x + 0.12, z: TAB.z + 0.22};
@@ -552,9 +542,9 @@ const cardCanvas = (draw) => { const c = document.createElement('canvas'); c.wid
 const CARD = {
   batas300: L.texture(cardCanvas(g => {
     g.fillStyle = '#7ee0ff'; g.font = `900 40px ${F}`; g.fillText('BATAS LAMA', 256, 62);
-    g.fillStyle = '#f2ece0'; g.font = `900 96px ${F}`; g.fillText('300', 210, 200);
-    g.fillStyle = '#f2ece0'; g.font = `900 34px ${F}`; g.fillText('mg/hari', 360, 200);
-    g.strokeStyle = '#e05a4a'; g.lineWidth = 12; g.beginPath(); g.moveTo(80, 160); g.lineTo(430, 230); g.stroke();
+    g.fillStyle = '#f2ece0'; g.font = `900 96px ${F}`; g.fillText('300', 256, 190);
+    g.fillStyle = '#f2ece0'; g.font = `900 32px ${F}`; g.fillText('miligram sehari', 256, 240);
+    g.strokeStyle = '#e05a4a'; g.lineWidth = 12; g.beginPath(); g.moveTo(84, 150); g.lineTo(428, 226); g.stroke();
     g.fillStyle = '#e0a83e'; g.font = `900 30px ${F}`; g.fillText('dicabut 2015', 256, 300);
     g.fillStyle = '#8d93b0'; g.font = `900 24px ${F}`; g.fillText('Dietary Guidelines for Americans', 256, 360);
   })),
