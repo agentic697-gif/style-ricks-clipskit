@@ -59,6 +59,25 @@ const sachetTex = tex(256, 320, (g, w, h) => {
   g.strokeStyle = '#1f4a30'; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12);
 });
 
+const sachet15Tex = tex(256, 320, (g, w, h) => {
+  g.fillStyle = '#2f7a4a'; g.fillRect(0, 0, w, h);
+  L.brush(g, w, h, '#3f9660', 40, 60, 0.30);
+  g.fillStyle = '#f6efdc'; g.fillRect(22, 96, w - 44, 96);
+  g.fillStyle = '#2f7a4a'; g.font = `900 34px ${F}`; g.textAlign = 'center';
+  g.fillText('PENYEDAP', w / 2, 140);
+  g.font = `900 26px ${F}`; g.fillText('RASA', w / 2, 174);
+  g.fillStyle = '#e0a83e'; g.fillRect(22, 236, w - 44, 34);
+  g.fillStyle = '#1f3a2a'; g.font = `900 20px ${F}`; g.fillText('250 g', w / 2, 261);
+});
+const chipTex = tex(256, 320, (g, w, h) => {
+  g.fillStyle = '#c8402e'; g.fillRect(0, 0, w, h);
+  L.brush(g, w, h, '#e0a83e', 40, 60, 0.35);
+  g.fillStyle = '#f6efdc'; g.font = `900 40px ${F}`; g.textAlign = 'center';
+  g.fillText('KERIPIK', w / 2, 120);
+  g.fillStyle = '#2f2a24'; g.font = `900 24px ${F}`; g.fillText('gurih', w / 2, 160);
+  g.fillStyle = '#f6efdc'; g.fillRect(24, 200, w - 48, 60);
+  g.fillStyle = '#c8402e'; g.font = `900 22px ${F}`; g.fillText('75 g', w / 2, 238);
+});
 const leafShape = new THREE.Shape();
 leafShape.moveTo(0, -0.5);
 leafShape.quadraticCurveTo(0.34, -0.14, 0.075, 0.32);
@@ -227,9 +246,9 @@ add(new THREE.CylinderGeometry(0.070, 0.070, 0.26, 16), M.bottle, [0.86, COUNT.t
 add(new THREE.CylinderGeometry(0.032, 0.032, 0.05, 12), M.navy, [0.86, COUNT.top + 0.28, -0.86]);
 for (let i = 0; i < 3; i++) box(0.20, 0.08, 0.12, M.sachet, [-0.28 + i * 0.02, COUNT.top + 0.05 + i * 0.085, -0.96], 0.004);
 // a sirsak fruit in the basket, and one on the counter as a sample
-const FRUIT1 = add(new THREE.BoxGeometry(0.20, 0.055, 0.14), paint({map: sachetTex, roughness: 0.7}), [BASKET.x + 0.06, COUNT.top + 0.19, BASKET.z + 0.02], [0, 0.25, 0.06]);
+const FRUIT1 = add(new THREE.BoxGeometry(0.20, 0.055, 0.14), paint({map: chipTex, roughness: 0.7}), [BASKET.x + 0.06, COUNT.top + 0.19, BASKET.z + 0.02], [0, 0.25, 0.06]);
 FRUIT1.scale.set(1, 1.3, 1);
-const FRUIT2 = add(new THREE.BoxGeometry(0.19, 0.05, 0.13), paint({map: sachetTex, roughness: 0.7}), [0.34, COUNT.top + 0.13, -0.62], [0, -0.35, 0.04]);
+const FRUIT2 = add(new THREE.BoxGeometry(0.19, 0.05, 0.13), paint({map: chipTex, roughness: 0.7}), [0.34, COUNT.top + 0.13, -0.62], [0, -0.35, 0.04]);
 FRUIT2.scale.set(1, 1.25, 1);
 contact(0.34, COUNT.top + 0.004, -0.62, 0.12, 0.10, 0.45);
 
@@ -397,10 +416,10 @@ for (const sx of [-1, 1]) box(0.03, 0.52, 0.03, paint({color: '#4a4f57', roughne
 for (let r = 0; r < 3; r++) {
   box(0.48, 0.02, 0.03, paint({color: '#4a4f57', roughness: 0.6, metalness: 0.3}), [RACK.x, COUNT.top + 0.12 + r * 0.16, RACK.z], 0.004);
   for (let i = 0; i < 3; i++)
-    add(new THREE.PlaneGeometry(0.11, 0.13), paint({map: sachetTex, roughness: 0.8, side: THREE.DoubleSide}), [RACK.x - 0.14 + i * 0.14, COUNT.top + 0.06 + r * 0.16, RACK.z + 0.03], [0, 0, 0], false);
+    add(new THREE.PlaneGeometry(0.11, 0.13), paint({map: sachet15Tex, roughness: 0.8, side: THREE.DoubleSide}), [RACK.x - 0.14 + i * 0.14, COUNT.top + 0.06 + r * 0.16, RACK.z + 0.03], [0, 0, 0], false);
 }
 // the MSG packet in hand
-const msgSachet = add(new THREE.PlaneGeometry(0.15, 0.20), paint({map: sachetTex, roughness: 0.8, side: THREE.DoubleSide}), [KIT.x + 0.05, KIT.surf + 0.30, KIT.z + 0.52], [0, 0.2, 0]);
+const msgSachet = add(new THREE.PlaneGeometry(0.15, 0.20), paint({map: sachet15Tex, roughness: 0.8, side: THREE.DoubleSide}), [KIT.x + 0.05, KIT.surf + 0.30, KIT.z + 0.52], [0, 0.2, 0]);
 msgSachet.visible = false;
 
 // ---------------------------------------------------------------- SET 3: kamar (x = 48)
