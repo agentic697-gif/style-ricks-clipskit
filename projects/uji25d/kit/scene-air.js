@@ -900,6 +900,18 @@ stage.T29 = (t, k) => { useSet('warung'); clearStage(); hideCard();
   shot([0.02, 1.58, 3.95], [-0.02, 1.34, -0.10], t, k, 1.75); };
 
 
+const SECONDS = 141.68;
+const shot = (pos, look, t, k, a = 1.9) => cam(mix(pos, [pos[0], pos[1] - 0.02, pos[2] - 0.12], smooth(k)), look, t, a);
+const THD = [DX + 0.32, 0.55], THC = [CX + 0.52, 0.55];
+const stage = {};
+const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet('warung'); clearStage(); CAM.wide(k, t); } };
+const sariD = (face, pose = {}) => person('sari', THD[0], THD[1], face, Object.assign({lean: 2, tilt: 2}, pose));
+const ratnaW = (face = 'smirk', pose = {}) => person('ratna', -0.28, 0.62, face, Object.assign({lean: 5, tilt: 4}, pose));
+const cCU = (t, k) => shot([DX + 0.44, 1.58, 1.92], [DX + 0.31, 1.50, 0.55], t, k, 1.2);
+const cMED = (t, k) => shot([DX + 0.50, 1.54, 2.85], [DX + 0.33, 1.36, 0.55], t, k, 1.6);
+const cTH = (t, k) => shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], t, k);
+const cWIDE = (t, k) => shot([DX + 0.95, 1.60, 4.35], [DX + 0.42, 1.28, 0.55], t, k, 1.7);
+
 // ---------------------------------------------------------------- the 29 shots, retimed to the 141.68 s VO
 const CAPTIONS = [
   [0.24, 2.16, "Minum delapan gelas air sehari."],
