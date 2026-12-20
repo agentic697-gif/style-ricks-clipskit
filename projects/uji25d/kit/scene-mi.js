@@ -389,21 +389,21 @@ const pgrp = (name, mesh) => { (P[name] = P[name] || []).push(mesh); mesh.visibl
 const pshow = (...names) => { for (const n of Object.keys(P)) for (const m of P[n]) m.visible = names.includes(n); };
 
 const packFrontTex = tex(384, 512, (g, w, h) => {
-  g.fillStyle = '#c8371f'; g.fillRect(0, 0, w, h);
-  L.brush(g, w, h, '#d94a2c', 40, 60, 0.3);
-  g.fillStyle = '#f2c33c'; g.fillRect(0, h * 0.60, w, h * 0.13);
+  g.fillStyle = '#1d3566'; g.fillRect(0, 0, w, h);
+  L.brush(g, w, h, '#25427c', 40, 60, 0.3);
+  g.fillStyle = '#f4f1e6'; g.fillRect(0, h * 0.60, w, h * 0.10);
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = '#fdf3dc'; g.font = `900 66px ${F}`; g.fillText('MI', w / 2, 86);
-  g.fillText('GORENG', w / 2, 152);
-  g.strokeStyle = '#f7d98a'; g.lineWidth = 13; g.beginPath();
-  for (let x = 44; x < w - 44; x += 6) { const y = 300 + Math.sin(x / 24) * 30; if (x === 44) g.moveTo(x, y); else g.lineTo(x, y); }
+  g.fillStyle = '#f7f4ea'; g.font = `900 58px ${F}`; g.fillText('MI', w / 2, 92);
+  g.fillText('INSTAN', w / 2, 158);
+  g.strokeStyle = '#9fb4d8'; g.lineWidth = 11; g.beginPath();
+  for (let x = 44; x < w - 44; x += 6) { const y = 300 + Math.sin(x / 24) * 28; if (x === 44) g.moveTo(x, y); else g.lineTo(x, y); }
   g.stroke();
-  g.fillStyle = '#2a1a12'; g.font = `900 30px ${F}`; g.fillText('RASA AYAM BAWANG', w / 2, h * 0.665);
-  g.fillStyle = '#fdf3dc'; g.font = `900 24px ${F}`; g.fillText('80 g', w / 2, h * 0.88);
-  g.strokeStyle = '#8f2214'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
+  g.fillStyle = '#1d3566'; g.font = `900 26px ${F}`; g.fillText('RASA ORIENTAL', w / 2, h * 0.655);
+  g.fillStyle = '#f7f4ea'; g.font = `900 22px ${F}`; g.fillText('80 g', w / 2, h * 0.86);
+  g.strokeStyle = '#3f5f96'; g.lineWidth = 9; g.strokeRect(5, 5, w - 10, h - 10);
 });
 const packBackTex = tex(420, 520, (g, w, h) => {
-  g.fillStyle = '#efe7d6'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#e8eef6'; g.fillRect(0, 0, w, h);
   g.textAlign = 'left'; g.textBaseline = 'middle';
   g.fillStyle = '#2a2620'; g.font = `900 30px ${F}`; g.fillText('KOMPOSISI', 24, 44);
   g.fillStyle = '#5d564a'; g.font = `900 21px ${F}`;
@@ -413,7 +413,7 @@ const packBackTex = tex(420, 520, (g, w, h) => {
   g.fillStyle = '#5d564a'; g.font = `900 20px ${F}`;
   g.fillText('Lemak total      13 g', 24, 400);
   g.fillText('Natrium         1.070 mg', 24, 434);
-  g.strokeStyle = '#c8371f'; g.lineWidth = 6; g.strokeRect(16, 76, w - 32, 246);
+  g.strokeStyle = '#1d3566'; g.lineWidth = 6; g.strokeRect(16, 76, w - 32, 246);
 });
 const codexTex = tex(512, 384, (g, w, h) => {
   g.fillStyle = '#efe7d2'; g.fillRect(0, 0, w, h);
@@ -433,8 +433,13 @@ const codexTex = tex(512, 384, (g, w, h) => {
 });
 
 const NPK = {x: TAB.x - 0.04, z: TAB.z + 0.04};
-pgrp('pkg', box(0.20, 0.27, 0.045, paint({map: packFrontTex, roughness: 0.55}), [NPK.x, TAB.top + 0.145, NPK.z], 0.008, [0, 0.16, 0]));
-pgrp('pkg', box(0.19, 0.26, 0.045, paint({color: '#8f2214', roughness: 0.7}), [NPK.x + 0.012, TAB.top + 0.140, NPK.z - 0.055], 0.008, [0, 0.16, 0]));
+pgrp('pkg', box(0.20, 0.26, 0.042, paint({map: packFrontTex, roughness: 0.6}), [NPK.x, TAB.top + 0.142, NPK.z], 0.010, [0, 0.16, 0]));
+pgrp('pkg', box(0.21, 0.020, 0.050, paint({color: '#c9d4e4', roughness: 0.55}), [NPK.x + 0.001, TAB.top + 0.274, NPK.z], 0.004, [0, 0.16, 0]));
+pgrp('pkg', box(0.21, 0.018, 0.048, paint({color: '#c9d4e4', roughness: 0.55}), [NPK.x - 0.001, TAB.top + 0.010, NPK.z], 0.004, [0, 0.16, 0]));
+pgrp('pkg', box(0.18, 0.24, 0.040, paint({color: '#16284d', roughness: 0.7}), [NPK.x + 0.010, TAB.top + 0.132, NPK.z - 0.050], 0.010, [0, 0.16, 0]));
+pgrp('pkgBack', box(0.20, 0.26, 0.042, paint({map: packBackTex, roughness: 0.7}), [NPK.x, TAB.top + 0.142, NPK.z + 0.02], 0.010, [0, -0.14, 0]));
+pgrp('pkgBack', box(0.21, 0.020, 0.050, paint({color: '#c9d4e4', roughness: 0.55}), [NPK.x, TAB.top + 0.274, NPK.z + 0.02], 0.004, [0, -0.14, 0]));
+pgrp('pkgBack', box(0.21, 0.018, 0.048, paint({color: '#c9d4e4', roughness: 0.55}), [NPK.x, TAB.top + 0.010, NPK.z + 0.02], 0.004, [0, -0.14, 0]));
 pgrp('sheet', box(0.24, 0.005, 0.31, paint({map: packBackTex, roughness: 0.85}), [TAB.x - 0.02, TAB.top + 0.007, TAB.z + 0.30], 0.002, [0, 0.10, 0]));
 pgrp('doc', box(0.31, 0.005, 0.23, paint({map: codexTex, roughness: 0.9}), [TAB.x - 0.01, TAB.top + 0.007, TAB.z + 0.20], 0.002, [0, -0.07, 0]));
 const NB = {x: TAB.x - 0.17, z: TAB.z - 0.09};
@@ -470,11 +475,11 @@ for (const [dx, dz, c] of [[-0.02, 0.01, '#4f7a3a'], [0.03, -0.02, '#6b8f3f'], [
 const OPK = {x: TAB.x + 0.02, z: TAB.z + 0.02};
 pgrp('open', box(0.22, 0.045, 0.27, paint({map: packFrontTex, roughness: 0.6}), [OPK.x, TAB.top + 0.024, OPK.z], 0.008, [0, 0.06, 0]));
 pgrp('open', box(0.17, 0.05, 0.17, paint({color: '#f0e0b8', roughness: 0.95}), [OPK.x, TAB.top + 0.062, OPK.z - 0.02], 0.014, [0, 0.10, 0]));
-pgrp('open', box(0.225, 0.075, 0.012, paint({color: '#b8321f', roughness: 0.6}), [OPK.x, TAB.top + 0.062, OPK.z - 0.145], 0.003, [0, 0.06, 0]));
-pgrp('open', box(0.225, 0.075, 0.012, paint({color: '#b8321f', roughness: 0.6}), [OPK.x, TAB.top + 0.062, OPK.z + 0.105], 0.003, [0, 0.06, 0]));
-pgrp('open', box(0.012, 0.075, 0.26, paint({color: '#b8321f', roughness: 0.6}), [OPK.x - 0.107, TAB.top + 0.062, OPK.z - 0.02], 0.003, [0, 0.06, 0]));
-pgrp('open', box(0.012, 0.075, 0.26, paint({color: '#b8321f', roughness: 0.6}), [OPK.x + 0.107, TAB.top + 0.062, OPK.z - 0.02], 0.003, [0, 0.06, 0]));
-pgrp('open', box(0.21, 0.008, 0.10, paint({color: '#c8371f', roughness: 0.65}), [OPK.x, TAB.top + 0.062, OPK.z + 0.15], 0.004, [0.55, 0.06, 0]));
+pgrp('open', box(0.225, 0.075, 0.012, paint({color: '#16284d', roughness: 0.6}), [OPK.x, TAB.top + 0.062, OPK.z - 0.145], 0.003, [0, 0.06, 0]));
+pgrp('open', box(0.225, 0.075, 0.012, paint({color: '#16284d', roughness: 0.6}), [OPK.x, TAB.top + 0.062, OPK.z + 0.105], 0.003, [0, 0.06, 0]));
+pgrp('open', box(0.012, 0.075, 0.26, paint({color: '#16284d', roughness: 0.6}), [OPK.x - 0.107, TAB.top + 0.062, OPK.z - 0.02], 0.003, [0, 0.06, 0]));
+pgrp('open', box(0.012, 0.075, 0.26, paint({color: '#16284d', roughness: 0.6}), [OPK.x + 0.107, TAB.top + 0.062, OPK.z - 0.02], 0.003, [0, 0.06, 0]));
+pgrp('open', box(0.21, 0.008, 0.10, paint({color: '#1d3566', roughness: 0.65}), [OPK.x, TAB.top + 0.062, OPK.z + 0.15], 0.004, [0.55, 0.06, 0]));
 pgrp('scale', box(0.18, 0.036, 0.15, paint({color: '#d8dde2', roughness: 0.5}), [TAB.x + 0.24, TAB.top + 0.019, TAB.z + 0.16], 0.006));
 pgrp('scale', add(new THREE.CylinderGeometry(0.048, 0.048, 0.006, 20), paint({color: '#f4f6f8', roughness: 0.4}), [TAB.x + 0.24, TAB.top + 0.040, TAB.z + 0.16]));
 pgrp('wbowl', add(new THREE.CylinderGeometry(0.13, 0.11, 0.016, 24), M.cream, [0.40, COUNT.top + 0.010, -0.44]));
@@ -883,22 +888,21 @@ const cTH = (t, k) => shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], t, 
 const cWIDE = (t, k) => shot([DX + 0.95, 1.60, 4.35], [DX + 0.42, 1.28, 0.55], t, k, 1.7);
 
 stage.T1 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('pkg');
-  shot([NPK.x + 0.16, TAB.top + 0.34, NPK.z + 0.44], [NPK.x, TAB.top + 0.13, NPK.z], t, k, 1.5); };
+  shot([NPK.x + 0.14, TAB.top + 0.36, NPK.z + 0.46], [NPK.x, TAB.top + 0.15, NPK.z], t, k, 1.5); };
 stage.T2 = (t, k) => { useSet('warung'); clearStage(); hideCard();
   person('sari', 0.30, 0.62, 'smirk', {lean: 3, tilt: 3});
   shot([0.40, 1.58, 3.05], [0.28, 1.34, 0.50], t, k, 1.85); };
-stage.T3 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('pkg', 'sheet');
-  shot([TAB.x + 0.20, TAB.top + 0.40, TAB.z + 0.72], [TAB.x - 0.02, TAB.top + 0.05, TAB.z + 0.18], t, k, 1.4); };
+stage.T3 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('pkgBack');
+  shot([NPK.x + 0.16, TAB.top + 0.38, NPK.z + 0.46], [NPK.x, TAB.top + 0.14, NPK.z + 0.02], t, k, 1.5); };
 stage.T4 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('doc');
   shot([TAB.x + 0.10, TAB.top + 0.42, TAB.z + 0.50], [TAB.x - 0.01, TAB.top + 0.01, TAB.z + 0.19], t, k, 1.4); };
 stage.T5 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('open');
   shot([OPK.x + 0.14, TAB.top + 0.40, OPK.z + 0.42], [OPK.x, TAB.top + 0.06, OPK.z], t, k, 1.4); };
-stage.T6 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('open');
-  sariD('smirk', {tilt: 4, reachWorld: [OPK.x - 0.06, TAB.top + 0.16, OPK.z + 0.10]});
-  shot([DX + 0.74, 1.50, 2.10], [DX + 0.50, 1.20, 0.60], t, k, 1.45); };
+stage.T6 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('smirk', {tilt: 4});
+  shot([DX + 0.50, 1.54, 2.85], [DX + 0.33, 1.36, 0.55], t, k, 1.6); };
 stage.T7 = (t, k) => { useSet('warung'); clearStage(); showCard('lemak'); CAM.card(k, t); };
-stage.T8 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('pkg');
-  shot([NPK.x - 0.16, TAB.top + 0.34, NPK.z + 0.40], [NPK.x, TAB.top + 0.12, NPK.z], t, k, 1.4); };
+stage.T8 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('doc');
+  shot([TAB.x + 0.02, TAB.top + 0.26, TAB.z + 0.34], [TAB.x - 0.01, TAB.top + 0.02, TAB.z + 0.22], t, k, 1.4); };
 stage.T9 = (t, k) => { useSet('dapur'); clearStage(); hideCard();
   sariD('down', {tilt: 5});
   shot([DX + 0.52, 1.58, 2.30], [DX + 0.32, 1.42, 0.55], t, k, 1.3); };
@@ -906,19 +910,21 @@ stage.T10 = (t, k) => { useSet('warung'); clearStage(); showCard('kilap'); CAM.c
 stage.T11 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('water');
   shot([WT.x + 0.01, TAB.top + 0.28, WT.z + 0.22], [WT.x, TAB.top + 0.07, WT.z], t, k, 1.4); };
 stage.T12 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('down', {tilt: 3});
-  shot([DX + 0.50, 1.54, 2.85], [DX + 0.33, 1.36, 0.55], t, k, 1.6); };
-stage.T13 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('pkg');
-  shot([NPK.x + 0.04, TAB.top + 0.34, NPK.z + 0.46], [NPK.x, TAB.top + 0.13, NPK.z], t, k, 1.4); };
+  shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], t, k); };
+stage.T13 = (t, k) => { useSet('warung'); clearStage(); hideCard();
+  person('ratna', -0.28, 0.62, 'smirk', {lean: 5, tilt: 4});
+  shot([-0.18, 1.58, 2.95], [-0.30, 1.32, 0.50], t, k, 1.85); };
 stage.T14 = (t, k) => { useSet('warung'); clearStage(); hideCard();
   person('sari', 0.30, 0.62, 'down', {lean: 3, tilt: 2});
   shot([0.34, 1.54, 2.28], [0.28, 1.44, 0.58], t, k, 1.3); };
 stage.T15 = (t, k) => { useSet('warung'); clearStage(); showCard('natrium'); CAM.card(k, t); };
-stage.T16 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('open');
-  shot([OPK.x + 0.20, TAB.top + 0.32, OPK.z + 0.34], [OPK.x + 0.02, TAB.top + 0.05, OPK.z], t, k, 1.4); };
-stage.T17 = (t, k) => { useSet('warung'); clearStage(); showCard('akg'); CAM.card(k, t); };
-stage.T18 = (t, k) => { useSet('warung'); clearStage(); hideCard();
+stage.T16 = (t, k) => { useSet('warung'); clearStage(); hideCard();
   person('sari', 0.30, 0.62, 'smirk', {lean: 2, tilt: 3});
   shot([0.36, 1.56, 2.62], [0.28, 1.40, 0.54], t, k, 1.6); };
+stage.T17 = (t, k) => { useSet('warung'); clearStage(); showCard('akg'); CAM.card(k, t); };
+stage.T18 = (t, k) => { useSet('warung'); clearStage(); hideCard();
+  person('sari', 0.30, 0.62, 'down', {lean: 2, tilt: 2});
+  shot([0.32, 1.50, 2.02], [0.27, 1.40, 0.58], t, k, 1.25); };
 stage.T19 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('pkg', 'meal');
   shot([TAB.x - 0.08, TAB.top + 0.68, TAB.z + 0.84], [TAB.x - 0.05, TAB.top + 0.04, TAB.z - 0.02], t, k, 1.5); };
 stage.T20 = (t, k) => { useSet('warung'); clearStage(); showCard('korea'); CAM.card(k, t); };
