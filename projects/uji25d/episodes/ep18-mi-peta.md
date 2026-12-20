@@ -1,4 +1,4 @@
-# EP18 - peta baris ke gambar (25 baris)
+# EP18 - peta baris ke gambar (24 baris)
 
 Aturan yang berlaku:
 - Tidak ada bungkus mi instan yang menyerupai merek asli. Bungkus dibuat netral: warna dan bentuk sendiri, tanpa nama merek, tanpa logo, tanpa maskot yang mirip. Kalau perlu teks di bungkus, hanya kata umum seperti "MI INSTAN" atau "MI GORENG".
@@ -23,18 +23,17 @@ Aturan yang berlaku:
 | 11 | Air rebusan pertama keruh | Dapur: mangkuk air rebusan keruh, dari atas |
 | 12 | Membuang air rebusan pertama | Tangan menuang air rebusan pertama ke wastafel, uap |
 | 13 | Itu boleh, bukan karena lilin | Sari di dapur, mengangkat bahu kecil, ekspresi datar |
-| 14 | Cerita ini sudah tua, sejak 2000 | Kartu: tahun 2000, pesan berantai |
-| 15 | Tidak ada sumber yang menyebut lilin | Meja: daftar bahan di kertas, kolom lilin kosong, jari menunjuk baris kosong |
-| 16 | Yang perlu kamu tahu: natrium | Sari di warung, close-up, serius |
-| 17 | Natrium median 1.294 mg | Kartu: 1.294 mg per 100 gram, produk kemasan Indonesia |
-| 18 | Satu bungkus sekitar seribu miligram | Dapur: satu bungkus netral, bumbu di sebelahnya, timbangan dapur |
-| 19 | AKG 1.500 mg sehari | Kartu: 1.500 mg, dua pertiga terisi |
-| 20 | Belum lemak jenuh dan tambahanmu | Dapur: bumbu dituang ke mangkuk, minyak di wajan |
-| 21 | Mi instan menggeser makanan lain | Warung: meja dengan mi instan dan piring nasi-sayur, dua pilihan |
-| 22 | Studi Korea: dua kali seminggu | Kartu: dua kali seminggu, sindrom metabolik, perempuan |
-| 23 | Dimakan hampir semua orang di sini | Warung: tiga orang makan mi bersama, suasana biasa, bukan sedih |
-| 24 | Bukan beracun, tapi juga bukan makanan | Sari di warung, close-up, senyum kecil di kalimat terakhir |
-| 25 | Penutup kanal | Warung: Sari dan Yati berdampingan, wide |
+| 14 | Cerita ini sudah tua, sejak 2000, tidak ada sumber yang menyebut lilin | Kartu: tahun 2000, pesan berantai; di depannya daftar bahan di kertas dengan kolom lilin kosong |
+| 15 | Yang perlu kamu tahu: natrium | Sari di warung, close-up, serius |
+| 16 | Natrium median 1.294 mg | Kartu: 1.294 mg per 100 gram, produk kemasan Indonesia |
+| 17 | Satu bungkus sekitar seribu miligram | Dapur: satu bungkus netral, bumbu di sebelahnya, timbangan dapur |
+| 18 | AKG 1.500 mg sehari | Kartu: 1.500 mg, dua pertiga terisi |
+| 19 | Belum lemak jenuh dan tambahanmu | Dapur: bumbu dituang ke mangkuk, minyak di wajan |
+| 20 | Mi instan menggeser makanan lain | Warung: meja dengan mi instan dan piring nasi-sayur, dua pilihan |
+| 21 | Studi Korea: dua kali seminggu | Kartu: dua kali seminggu, sindrom metabolik, perempuan |
+| 22 | Dimakan hampir semua orang di sini | Warung: tiga orang makan mi bersama, suasana biasa, bukan sedih |
+| 23 | Bukan beracun, tapi juga bukan makanan | Sari di warung, close-up, senyum kecil di kalimat terakhir |
+| 24 | Penutup kanal | Warung: Sari dan Yati berdampingan, wide |
 
 ## Prop baru yang harus dibikin
 - Bungkus mi instan netral (depan dan belakang), warna sendiri, tanpa merek.
