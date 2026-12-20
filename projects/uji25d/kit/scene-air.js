@@ -448,8 +448,8 @@ const mbox = (w, h, d, mat, pos, r, rot) => { const m = box(w, h, d, mat, pos, r
 const showMeal = (on) => { for (const m of MEAL) m.visible = on; };
 const MEALX = TAB.x, MEALZ = TAB.z + 0.02;
 // back row: the two glasses, kopi and teh
-const KOPI = {x: MEALX - 0.075, z: MEALZ - 0.27};
-const TEH = {x: MEALX + 0.060, z: MEALZ - 0.25};
+const KOPI = {x: MEALX - 0.200, z: MEALZ - 0.06};
+const TEH = {x: MEALX + 0.185, z: MEALZ - 0.05};
 const cup = (p, liquid, surface) => {
   madd(new THREE.CylinderGeometry(0.046, 0.038, 0.132, 20), paint({color: liquid, roughness: 0.35}), [p.x, TAB.top + 0.068, p.z]);
   madd(new THREE.CylinderGeometry(0.048, 0.048, 0.012, 20), paint({color: surface, roughness: 0.25}), [p.x, TAB.top + 0.134, p.z]);
@@ -457,40 +457,15 @@ const cup = (p, liquid, surface) => {
 };
 cup(KOPI, '#3a2210', '#6b4222');
 cup(TEH, '#b5732a', '#d3934a');
-// vegetables, a bowl of leafy greens
-const VEG2 = {x: MEALX - 0.045, z: MEALZ - 0.08};
-madd(new THREE.CylinderGeometry(0.102, 0.074, 0.078, 24), paint({color: '#e8dcc4', roughness: 0.7}), [VEG2.x, TAB.top + 0.041, VEG2.z]);
-for (const [dx, dz, ry, c, w, d, yy] of [[-0.030, 0.022, 0.4, '#3f6b32', 0.052, 0.034, 0.086], [0.026, -0.016, 1.1, '#5c8a3a', 0.046, 0.030, 0.090], [0.030, 0.028, -0.6, '#2f5a2a', 0.050, 0.032, 0.088], [-0.010, 0.046, 0.9, '#6f9a44', 0.042, 0.028, 0.092], [-0.040, -0.026, -1.2, '#4a7a35', 0.048, 0.030, 0.087], [0.006, 0.004, 0.2, '#568636', 0.054, 0.036, 0.098], [-0.020, 0.010, -0.3, '#67923c', 0.044, 0.028, 0.101], [0.014, 0.038, 1.5, '#39632e', 0.040, 0.026, 0.095], [0.034, -0.038, 0.7, '#7aa64c', 0.038, 0.024, 0.086], [-0.044, 0.006, -1.8, '#456f30', 0.042, 0.026, 0.092]])
-  mbox(w, 0.010, d, paint({color: c, roughness: 0.85}), [VEG2.x + dx, TAB.top + yy, VEG2.z + dz], 0.004, [0.22 + yy * 1.2, ry, 0.16]);
-contact(VEG2.x, TAB.top + 0.002, VEG2.z, 0.20, 0.20, 0.3);
-// fruit on a small plate
-const FRUIT = {x: MEALX + 0.085, z: MEALZ + 0.06};
-madd(new THREE.CylinderGeometry(0.084, 0.072, 0.016, 22), M.cream, [FRUIT.x, TAB.top + 0.010, FRUIT.z]);
-madd(new THREE.SphereGeometry(0.054, 18, 14), paint({color: '#e08a2a', roughness: 0.78}), [FRUIT.x - 0.020, TAB.top + 0.064, FRUIT.z + 0.008]);
-madd(new THREE.SphereGeometry(0.042, 16, 12), paint({color: '#c2452f', roughness: 0.72}), [FRUIT.x + 0.044, TAB.top + 0.050, FRUIT.z - 0.020]);
-contact(FRUIT.x, TAB.top + 0.002, FRUIT.z, 0.17, 0.17, 0.3);
-// soup, broth with something in it
-const SOUP2 = {x: MEALX - 0.080, z: MEALZ + 0.19};
-madd(new THREE.CylinderGeometry(0.090, 0.068, 0.072, 24), paint({color: '#e8dcc4', roughness: 0.7}), [SOUP2.x, TAB.top + 0.039, SOUP2.z]);
-madd(new THREE.CylinderGeometry(0.080, 0.080, 0.008, 24), paint({color: '#c07d22', roughness: 0.3}), [SOUP2.x, TAB.top + 0.076, SOUP2.z]);
-for (const [dx, dz, ry] of [[-0.030, 0.020, 0.5], [0.026, -0.020, 1.2], [0.010, 0.038, -0.4], [-0.034, -0.030, 0.9]])
-  mbox(0.024, 0.010, 0.022, paint({color: '#ecdcb6', roughness: 0.85}), [SOUP2.x + dx, TAB.top + 0.081, SOUP2.z + dz], 0.003, [0.1, ry, 0.1]);
-for (const [dx, dz, ry] of [[0.032, 0.030, 0.9], [-0.008, -0.046, 0.2], [0.044, -0.006, -0.7]])
-  mbox(0.020, 0.008, 0.018, paint({color: '#3f6b32', roughness: 0.85}), [SOUP2.x + dx, TAB.top + 0.082, SOUP2.z + dz], 0.003, [0.1, ry, 0.1]);
-contact(SOUP2.x, TAB.top + 0.002, SOUP2.z, 0.19, 0.19, 0.3);
 // the rice plate, front
-const RICE2 = {x: MEALX + 0.045, z: MEALZ + 0.34};
-madd(new THREE.CylinderGeometry(0.128, 0.108, 0.020, 28), M.cream, [RICE2.x, TAB.top + 0.012, RICE2.z]);
-madd(new THREE.TorusGeometry(0.120, 0.011, 8, 28), paint({color: '#3f6d6a', roughness: 0.6}), [RICE2.x, TAB.top + 0.023, RICE2.z], [Math.PI / 2, 0, 0]);
-const riceM2 = madd(new THREE.SphereGeometry(0.100, 22, 16, 0, 6.3, 0, Math.PI / 2), paint({color: '#f6f0dd', roughness: 1.0}), [RICE2.x, TAB.top + 0.026, RICE2.z]);
+const RICE2 = {x: MEALX - 0.005, z: MEALZ + 0.05};
+madd(new THREE.CylinderGeometry(0.150, 0.126, 0.022, 32), M.cream, [RICE2.x, TAB.top + 0.013, RICE2.z]);
+madd(new THREE.TorusGeometry(0.142, 0.012, 8, 32), paint({color: '#3f6d6a', roughness: 0.6}), [RICE2.x, TAB.top + 0.025, RICE2.z], [Math.PI / 2, 0, 0]);
+// the mound: one solid dome, flattened on top, sitting just inside the rim
+const riceM2 = madd(new THREE.SphereGeometry(0.124, 26, 18, 0, 6.3, 0, Math.PI / 2), paint({color: '#efe6cc', roughness: 1.0}), [RICE2.x, TAB.top + 0.030, RICE2.z]);
 riceM2.scale.set(1, 0.80, 1);
-for (let i = 0; i < 26; i++) {
-  const a = i * 2.399, rr = 0.014 + 0.072 * Math.sqrt((i % 13) / 12.5);
-  const dx = Math.cos(a) * rr, dz = Math.sin(a) * rr;
-  const grain = madd(new THREE.SphereGeometry(0.016, 8, 6), paint({color: i % 3 ? '#efe6cf' : '#fbf6e6', roughness: 1.0}),
-    [RICE2.x + dx, TAB.top + 0.030 + 0.076 * Math.sqrt(Math.max(0.05, 1 - (rr / 0.100) ** 2)) * 0.86, RICE2.z + dz]);
-  grain.scale.set(1, 0.42, 0.72); grain.rotation.y = a * 1.7;
-}
+const riceTop = madd(new THREE.SphereGeometry(0.090, 24, 16, 0, 6.3, 0, Math.PI / 2), paint({color: '#fcf8ea', roughness: 1.0}), [RICE2.x, TAB.top + 0.072, RICE2.z]);
+riceTop.scale.set(1, 0.52, 1);
 contact(RICE2.x, TAB.top + 0.002, RICE2.z, 0.26, 0.26, 0.3);
 
 // ---------------------------------------------------------------- SET 3: kamar (x = 48)
@@ -953,7 +928,7 @@ stage.T14 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); showDoc(true)
 stage.T15 = (t, k) => { useSet('warung'); clearStage(); showCard('porsi8020'); CAM.card(k, t); };
 stage.T16 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); showDoc(false); showSpill(false); showPill(false);
   showOldMeal(false); showMeal(true);
-  shot([TAB.x + 0.02, TAB.top + 1.06, TAB.z + 0.84], [TAB.x - 0.01, TAB.top + 0.02, TAB.z + 0.03], t, k, 1.5); };
+  shot([TAB.x + 0.01, TAB.top + 0.95, TAB.z + 0.88], [TAB.x - 0.01, TAB.top + 0.03, TAB.z + 0.15], t, k, 1.5); };
 stage.T17 = (t, k) => { useSet('warung'); clearStage(); showCard('akg'); CAM.card(k, t); };
 stage.T18 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('down', {tilt: 2}); cTH(t, k); };
 stage.T19 = (t, k) => { useSet('warung'); clearStage(); showCard('satukolom'); CAM.card(k, t); };
