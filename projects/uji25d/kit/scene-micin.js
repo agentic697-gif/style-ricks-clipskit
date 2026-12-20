@@ -918,7 +918,7 @@ const camTHD = (t, k) => shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], 
 const camCUD = (t, k) => shot([DX + 0.44, 1.58, 1.92], [DX + 0.31, 1.50, 0.55], t, k, 1.2);
 const camTHW = (t, k) => shot([1.24, 1.56, 3.70], [0.96, 1.34, 0.35], t, k);
 const camTHC = (t, k) => shot([CX + 0.54, 1.56, 3.92], [CX + 0.52, 1.34, 0.55], t, k);
-const camTWO = (t, k) => shot([CX - 0.02, 1.50, 2.62], [CX - 0.02, 1.10, -0.74], t, k, 1.8);
+const camTWO = (t, k) => shot([CX - 0.10, 1.50, 2.72], [CX - 0.10, 1.12, -0.75], t, k, 1.8);
 const camSPOON = (t, k) => shot([PLATE.x + 0.02, 1.08, PLATE.z + 0.62], [PLATE.x, TAB.top + 0.05, PLATE.z], t, k, 1.4);
 const camPAGE = (t, k) => shot([FOLDER.x + 0.04, 1.24, FOLDER.z + 0.52], [FOLDER.x, DESK.top + 0.06, FOLDER.z], t, k, 1.4);
 
@@ -928,7 +928,7 @@ stage.N1 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); msgSachet.visi
 stage.N2 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
 // L3 generasi micin: the products the label attaches to, then the face
 stage.N3 = (t, k) => { useSet('warung'); clearStage();
-  shot([0.16, 1.26, 0.32], [-0.16, 0.96, -0.80], t, k, 1.5); };
+  shot([0.58, 1.18, 0.16], [0.50, 0.96, -0.84], t, k, 1.4); };
 stage.N4 = (t, k) => { useSet('warung'); clearStage(); sariW({tilt: 3}); camTHW(t, k); };
 // L4 the letter itself
 stage.N5 = (t, k) => { useSet('klinik'); clearStage(); showCard('surat'); CAM.card(k, t); };
@@ -954,7 +954,8 @@ stage.N14 = (t, k) => { useSet('dapur'); clearStage();
 stage.N15 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
 // L11 the status in America and at the UN body: faces only, nothing visual proves a status
 stage.N16 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
-stage.N17 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna(); sariC({lean: 1, tilt: 3}); camTWO(t, k); };
+stage.N17 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna();
+  person('sari', CX + 0.30, -0.15, 'smirk', {lean: 2, tilt: 3}); camTWO(t, k); };
 stage.N18 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 3}); camTHD(t, k); };
 // L12 the strictest limit is Europe's
 stage.N19 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 3}); camTHD(t, k); };
@@ -963,7 +964,7 @@ stage.N20 = (t, k) => { useSet('klinik'); clearStage(); showCard('suntik'); CAM.
 stage.N21 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
 // L14 injected, not eaten: the lab bench
 stage.N22 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  shot([MICRO.x + 0.34, 1.16, MICRO.z + 0.80], [MICRO.x + 0.02, 0.94, MICRO.z], t, k, 1.4); };
+  shot([MICRO.x + 0.58, 1.30, MICRO.z + 1.05], [MICRO.x + 0.02, 0.98, MICRO.z], t, k, 1.4); };
 // L15 the blood brain barrier: face
 stage.N23 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC({tilt: 3}); camTHC(t, k); };
 // L16 what is eaten: the glass, then the face
@@ -973,7 +974,8 @@ stage.N25 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
 // L17 the trial: 130 people
 stage.N26 = (t, k) => { useSet('klinik'); clearStage(); showCard('seratus'); CAM.card(k, t); };
 // L18 five grams and a placebo: two people at the desk, then the face
-stage.N27 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna(); sariC({lean: 1, tilt: 3}); camTWO(t, k); };
+stage.N27 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna();
+  person('sari', CX + 0.30, -0.15, 'smirk', {lean: 2, tilt: 3}); camTWO(t, k); };
 stage.N28 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
 // L19 the result was not consistent
 stage.N29 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC({tilt: 4}); camTHC(t, k); };
