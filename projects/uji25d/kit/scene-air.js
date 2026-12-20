@@ -426,13 +426,13 @@ add(new THREE.CylinderGeometry(0.072, 0.072, 0.006, 20), paint({color: '#cf9c3e'
 const ORANGE = {x: TAB.x + 0.02, z: TAB.z + 0.30};
 const TEAGLASS = {x: TAB.x + 0.22, z: TAB.z + 0.16};
 add(new THREE.CylinderGeometry(0.038, 0.033, 0.105, 16), M.glass, [TEAGLASS.x, TAB.top + 0.055, TEAGLASS.z]);
-add(new THREE.CylinderGeometry(0.035, 0.035, 0.006, 16), paint({color: '#a9621f', roughness: 0.2}), [TEAGLASS.x, TAB.top + 0.062, TEAGLASS.z]);
+add(new THREE.CylinderGeometry(0.034, 0.034, 0.005, 16), paint({color: '#8a4b12', roughness: 0.2}), [TEAGLASS.x, TAB.top + 0.104, TEAGLASS.z]);
 
 // a rice plate and a bowl of vegetables for the food shot
 const RICEPLATE = {x: TAB.x - 0.26, z: TAB.z - 0.12};
 add(new THREE.CylinderGeometry(0.115, 0.100, 0.016, 24), M.cream, [RICEPLATE.x, TAB.top + 0.010, RICEPLATE.z]);
-const riceMound = add(new THREE.SphereGeometry(0.086, 18, 12, 0, 6.3, 0, Math.PI / 2), paint({color: '#f7f3e6', roughness: 0.95}), [RICEPLATE.x, TAB.top + 0.022, RICEPLATE.z]);
-riceMound.scale.set(1, 0.66, 1);
+const riceMound = add(new THREE.SphereGeometry(0.094, 20, 14, 0, 6.3, 0, Math.PI / 2), paint({color: '#ffffff', roughness: 1.0}), [RICEPLATE.x, TAB.top + 0.018, RICEPLATE.z]);
+riceMound.scale.set(1, 0.78, 1);
 const VEGBOWL = {x: TAB.x + 0.18, z: TAB.z - 0.04};
 add(new THREE.CylinderGeometry(0.095, 0.075, 0.070, 20), paint({color: '#e8dcc4', roughness: 0.7}), [VEGBOWL.x, TAB.top + 0.040, VEGBOWL.z]);
 for (const [dx, dz, c] of [[-0.02, 0.01, '#4f7a3a'], [0.03, -0.02, '#6b8f3f'], [0.00, 0.04, '#3f6630']])
@@ -897,7 +897,7 @@ stage.T14 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); showDoc(true)
   shot([TGLASS.x + 0.10, 1.20, TGLASS.z + 0.54], [TGLASS.x, TAB.top + 0.06, TGLASS.z], t, k, 1.45); };
 stage.T15 = (t, k) => { useSet('warung'); clearStage(); showCard('porsi8020'); CAM.card(k, t); };
 stage.T16 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); showDoc(false); showSpill(false); showPill(false);
-  shot([TAB.x + 0.00, 1.64, TAB.z + 0.96], [TAB.x + 0.00, TAB.top + 0.03, TAB.z + 0.08], t, k, 1.55); };
+  shot([TAB.x - 0.04, 1.66, TAB.z + 0.98], [TAB.x - 0.02, TAB.top + 0.04, TAB.z + 0.08], t, k, 1.55); };
 stage.T17 = (t, k) => { useSet('warung'); clearStage(); showCard('akg'); CAM.card(k, t); };
 stage.T18 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('down', {tilt: 2}); cTH(t, k); };
 stage.T19 = (t, k) => { useSet('warung'); clearStage(); showCard('satukolom'); CAM.card(k, t); };
