@@ -54,6 +54,15 @@ Semua angka di bawah ini punya sumber. Tidak ada statistik Indonesia yang saya k
     Kemenkes Keslan menyebut bahan baku tetes tebu yang difermentasi.
     https://keslan.kemkes.go.id/view_artikel/611/amankah-pemakaian-msgmonosodium-glutamat
 
+10b. "Regulator malah tidak memakai satu angka: FDA menyebutnya GRAS, JECFA menyebut ADI not specified, baru EFSA yang memberi batas."
+    FDA: MSG "generally recognized as safe" (GRAS), tanpa ADI numerik.
+    https://www.fda.gov/food/food-additives-petitions/questions-and-answers-monosodium-glutamate-msg
+    JECFA: evaluasi terakhir 1987, ADI "NOT SPECIFIED", sebagai group ADI untuk L-glutamic acid dan garam-garamnya (TRS 759-JECFA 31/29).
+    https://www.inchem.org/documents/jecfa/jeceval/jec_1671.htm
+    EFSA (2017) satu-satunya yang menetapkan angka: 30 mg/kg berat badan per hari.
+    https://www.efsa.europa.eu/en/press/news/170712
+    Catatan: "ADI not specified" bukan berarti tidak dievaluasi; artinya komite menilai toksisitasnya rendah sehingga tidak perlu angka batas harian.
+
 11. "Lalu cerita bikin bodoh dari mana? Dari penelitian yang menyuntik tikus bayi." / 12. "Dua sampai delapan gram per kilo, disuntik, bukan dimakan."
     Olney JW, "Brain lesions, obesity, and other disturbances in mice treated with monosodium glutamate", Science 1969;164(3880):719.
     https://www.science.org/doi/10.1126/science.164.3880.719
