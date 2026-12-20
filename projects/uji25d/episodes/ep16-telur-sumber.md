@@ -1,6 +1,6 @@
 # ep16 telur dan kolesterol: sumber per kalimat
 
-Naskah: `ep16-telur.txt` (268 kata, perkiraan 112-120 detik pada tempo ep15: 292 kata = 137,12 detik).
+Naskah: `ep16-telur.txt` (24 baris, 270 kata). VO: 124,240 detik, 24 kHz mono.
 Semua angka punya sumber. Tidak ada angka Indonesia yang saya karang.
 
 1-4. "Batas kolesterol tiga ratus miligram sehari itu sudah dibuang... Komite pedoman mereka sendiri... tidak menunjukkan hubungan yang jelas."
@@ -24,8 +24,9 @@ Semua angka punya sumber. Tidak ada angka Indonesia yang saya karang.
    Konsistensi respons individual juga ditunjukkan Katan dkk., Am J Epidemiol 1986;123(2):221-34.
    https://pubmed.ncbi.nlm.nih.gov/3946372/
 
-14. "Tidak ada tesnya di puskesmas."
-   Bukan klaim medis, tapi kenyataan layanan: yang tersedia adalah pemeriksaan profil lipid, bukan tes respons terhadap kolesterol makanan. Saya tidak menemukan sumber yang menyebut tes hiperresponder sebagai layanan rutin, jadi kalimatnya saya batasi ke "tanpa periksa lipid".
+14. "Tidak ada tes khusus untuk tahu kamu yang mana. Yang bisa diperiksa cuma kolesterol darahmu, lewat tes lipid."
+   Versi awal naskah salah: tes lipid ada dan bisa diminta. Yang tidak ada adalah tes yang menentukan status hiperresponder. Yang tersedia hanya profil lipid (kolesterol total, LDL, HDL, trigliserida). Dasar: Endotext 2024 menyebut status hiperresponder ditentukan dari respons individual terhadap diet, bukan dari satu pemeriksaan rutin.
+   https://www.ncbi.nlm.nih.gov/books/NBK570127/
 
 15-16. "Diabetes dan penyakit jantung... membatasi kolesterol masih masuk akal."
    National Lipid Association (dikutip di advisory AHA 2019) menganjurkan batas kolesterol makanan <200 mg/hari untuk orang dengan hiperkolesterolemia.
