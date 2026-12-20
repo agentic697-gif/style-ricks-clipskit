@@ -951,7 +951,7 @@ const sCU = (face, t, k) => { sariD(face, {tilt: 3}); shot([DX + 0.44, 1.58, 1.9
 const sMED = (face, t, k) => { sariD(face); shot([DX + 0.50, 1.54, 2.85], [DX + 0.33, 1.36, 0.55], t, k, 1.6); };
 const sTH = (face, t, k) => { sariD(face); shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], t, k); };
 const sWIDE = (face, t, k) => { sariD(face, {lean: 1}); shot([DX + 0.95, 1.60, 4.35], [DX + 0.42, 1.28, 0.55], t, k, 1.7); };
-const cCU = (face, t, k) => { sariC(face, {tilt: 3}); shot([CX + 0.60, 1.58, 2.05], [CX + 0.52, 1.50, 0.55], t, k, 1.2); };
+const cCU = (face, t, k) => { sariC(face, {tilt: 3}); shot([CX + 1.02, 1.54, 2.05], [CX + 0.52, 1.46, 0.55], t, k, 1.2); };
 const cMED = (face, t, k) => { sariC(face); shot([CX + 0.58, 1.54, 2.90], [CX + 0.52, 1.36, 0.55], t, k, 1.6); };
 
 // L1 the claim: a face that does not laugh at the viewer
@@ -976,10 +976,12 @@ stage.P8 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   ratna('down', {reachWorld: [FOLDER.x - 0.02, DESK.top + 0.16, FOLDER.z]});
   shot([CX - 0.10, 1.50, 2.36], [CX - 0.34, 1.06, -0.70], t, k, 1.8); };
 stage.P9 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  shot([FOLDER.x + 0.06, 1.22, FOLDER.z + 0.50], [FOLDER.x, DESK.top + 0.06, FOLDER.z], t, k, 1.4); };
+  ratna('down', {reachWorld: [FOLDER.x + 0.02, DESK.top + 0.10, FOLDER.z]});
+  shot([FOLDER.x + 0.14, 1.14, FOLDER.z + 0.40], [FOLDER.x + 0.02, DESK.top + 0.05, FOLDER.z], t, k, 1.2); };
 // L6 the page that named a disease: low angle on the page
 stage.P10 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  shot([FOLDER.x - 0.06, 1.02, FOLDER.z + 0.40], [FOLDER.x, DESK.top + 0.05, FOLDER.z], t, k, 1.3); };
+  ratna('down');
+  shot([CX - 0.62, 1.44, 2.10], [CX - 0.46, 1.16, -0.70], t, k, 1.6); };
 // L7 it was only a guess: Sari, medium
 stage.P11 = (t, k) => { useSet('dapur'); clearStage(); sMED('down', t, k); };
 // L8 what MSG is: the crystals, then Sari
@@ -999,7 +1001,8 @@ stage.P17 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   ratna('smirk', {reachWorld: [FOLDER.x, DESK.top + 0.14, FOLDER.z]});
   shot([CX + 0.20, 1.50, 2.48], [CX - 0.36, 1.10, -0.62], t, k, 1.8); };
 stage.P18 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  shot([CX + 2.05, 1.34, 1.35], [CX - 0.30, 1.12, -1.10], t, k, 1.4); };
+  ratna('smirk', {reachWorld: [FOLDER.x, DESK.top + 0.12, FOLDER.z]});
+  shot([CX + 1.55, 1.40, 1.05], [CX - 0.34, 1.12, -1.05], t, k, 1.4); };
 stage.P19 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   shot([DESK.x + 0.10, 1.16, DESK.z + 0.62], [DESK.x + 0.04, DESK.top + 0.05, DESK.z + 0.14], t, k, 1.3); };
 // L12 the strictest limit is Europe's: Sari, wide, side
@@ -1040,9 +1043,9 @@ stage.P33 = (t, k) => { useSet('dapur'); clearStage(); sMED('smirk', t, k); };
 // L22 sodium, not glutamate: the two spoons from a low side angle, then Ratna
 stage.P34 = (t, k) => { useSet('dapur'); clearStage();
   shot([PLATE.x + 0.34, 1.00, PLATE.z + 0.34], [PLATE.x, TAB.top + 0.06, PLATE.z], t, k, 1.4); };
-stage.P35 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  ratna('smirk');
-  shot([CX - 0.24, 1.44, 2.30], [CX - 0.40, 1.10, -0.68], t, k, 1.7); };
+stage.P35 = (t, k) => { useSet('dapur'); clearStage();
+  person('yati', TAB.x - 0.05, TAB.z + 0.58, 'smirk', {lean: 4, tilt: 4, reachWorld: [PLATE.x + 0.05, TAB.top + 0.14, PLATE.z]});
+  shot([PLATE.x + 0.22, 1.16, PLATE.z + 0.50], [PLATE.x + 0.02, TAB.top + 0.08, PLATE.z], t, k, 1.3); };
 // L23 the packet of chips, then Bagas handing one over
 stage.P36 = (t, k) => { useSet('warung'); clearStage();
   shot([0.30, 1.16, -0.18], [0.30, COUNT.top + 0.13, -0.72], t, k, 1.4); };
@@ -1053,13 +1056,14 @@ stage.P37 = (t, k) => { useSet('warung'); clearStage();
 // L24 cut the salt: salt into a saucer, not the wok
 stage.P38 = (t, k) => { useSet('dapur'); clearStage();
   person('yati', TAB.x - 0.30, TAB.z + 0.62, 'smirk', {lean: 4, tilt: 5, reachWorld: [SAUCER.x, TAB.top + 0.10, SAUCER.z]});
-  shot([SAUCER.x + 0.20, 1.18, SAUCER.z + 0.46], [SAUCER.x, TAB.top + 0.04, SAUCER.z], t, k, 1.4); };
+  shot([SAUCER.x + 0.26, 1.26, SAUCER.z + 0.56], [SAUCER.x - 0.02, TAB.top + 0.06, SAUCER.z], t, k, 1.4); };
 // L25 the close: the warung wide, then Sari close
 stage.P39 = (t, k) => { useSet('warung'); clearStage();
   person('yati', -0.46, 0.34, 'smirk', {lean: 2, tilt: 2});
   bagas('smirk', {lean: 2, tilt: 2});
   CAM.wide(k, t); };
-stage.P40 = (t, k) => { useSet('dapur'); clearStage(); sCU('smirk', t, k); };
+stage.P40 = (t, k) => { useSet('dapur'); clearStage();
+  sariD('smirk', {tilt: 3}); shot([DX + 0.36, 1.34, 1.98], [DX + 0.31, 1.48, 0.55], t, k, 1.2); };
 
 const SHOTS = SHOT_AT.map(([key, from, to]) => ({
   from, to,
