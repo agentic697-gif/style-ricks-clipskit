@@ -422,7 +422,7 @@ const showSpill = (on) => { spillGlass.visible = spillPuddle.visible = on; };
 // the meal: a bowl of soup, an orange, and a glass of tea, around the rice plate
 const SOUP = {x: TAB.x - 0.14, z: TAB.z + 0.06};
 add(new THREE.CylinderGeometry(0.078, 0.062, 0.058, 20), paint({color: '#e8dcc4', roughness: 0.7}), [SOUP.x, TAB.top + 0.036, SOUP.z]);
-add(new THREE.CylinderGeometry(0.070, 0.070, 0.004, 20), paint({color: '#c9a24a', roughness: 0.35}), [SOUP.x, TAB.top + 0.058, SOUP.z]);
+add(new THREE.CylinderGeometry(0.072, 0.072, 0.006, 20), paint({color: '#cf9c3e', roughness: 0.3}), [SOUP.x, TAB.top + 0.068, SOUP.z]);
 const ORANGE = {x: TAB.x + 0.02, z: TAB.z + 0.26};
 add(new THREE.SphereGeometry(0.040, 14, 12), paint({color: '#e08a2a', roughness: 0.55}), [ORANGE.x, TAB.top + 0.042, ORANGE.z]);
 add(new THREE.SphereGeometry(0.038, 14, 12), paint({color: '#7ba23a', roughness: 0.6}), [ORANGE.x + 0.075, TAB.top + 0.040, ORANGE.z + 0.03]);
@@ -895,7 +895,7 @@ stage.T14 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); showDoc(true)
   shot([TGLASS.x + 0.10, 1.20, TGLASS.z + 0.54], [TGLASS.x, TAB.top + 0.06, TGLASS.z], t, k, 1.45); };
 stage.T15 = (t, k) => { useSet('warung'); clearStage(); showCard('porsi8020'); CAM.card(k, t); };
 stage.T16 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); showDoc(false); showSpill(false); showPill(false);
-  shot([TAB.x - 0.06, 1.52, TAB.z + 0.74], [TAB.x - 0.06, TAB.top + 0.02, TAB.z + 0.06], t, k, 1.45); };
+  shot([TAB.x - 0.06, 1.66, TAB.z + 1.00], [TAB.x - 0.06, TAB.top + 0.02, TAB.z + 0.06], t, k, 1.55); };
 stage.T17 = (t, k) => { useSet('warung'); clearStage(); showCard('akg'); CAM.card(k, t); };
 stage.T18 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('down', {tilt: 2}); cTH(t, k); };
 stage.T19 = (t, k) => { useSet('warung'); clearStage(); showCard('satukolom'); CAM.card(k, t); };
