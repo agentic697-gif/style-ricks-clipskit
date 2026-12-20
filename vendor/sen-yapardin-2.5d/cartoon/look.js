@@ -290,10 +290,10 @@ composer.addPass(new OutputPass());
 // ---------- the caption: white heavy rounded letters, thin dark outline, soft shadow, 70% of the way down ----------
 const out = document.createElement('canvas'); out.id = 'frame'; window.FRAME = out; out.width = W; out.height = H;
 const og = out.getContext('2d');
-function caption(text) {
+function caption(text, sizeIn) {
   const fam = '"Arial Rounded MT Bold", "Nunito", "Arial Black", "Segoe UI Black", "DejaVu Sans", sans-serif';
   const maxW = W * 0.84;                                       // keep every caption inside the safe width
-  let size = 92, lines = [text];
+  let size = sizeIn || 92, lines = [text];
   og.font = `900 ${size}px ${fam}`;
   if (og.measureText(text).width > maxW) {
     size = Math.max(60, Math.floor(size * maxW / og.measureText(text).width));
@@ -321,7 +321,7 @@ function caption(text) {
 
 
   let passes = 0;                                             // a cross-fade draws two pictures for one frame
-  async function render(text) {
+  async function render(text, sizeIn) {
     camera.layers.enable(PEOPLE); camera.layers.enable(AIR);
     for (const m of people) if (!m.userData.turned) { m.lookAt(camera.position.x, m.position.y, camera.position.z); m.userData.turned = true; }
     if (window.PASS) await window.PASS(window.FRAME_NOW, passes++);      // Blender's turn (handoff.js): take this picture's set, or bring its light
@@ -337,7 +337,7 @@ function caption(text) {
     if (lit.enabled) drawAir(); else drawMirrors();
     composer.render();
     og.drawImage(renderer.domElement, 0, 0);
-    if (text) caption(text);
+    if (text) caption(text, sizeIn);
   }
   const setFocus = d => { dof.uniforms.focus.value = d; };
   // zoom: the camera's lens, 1 = normal, 1.5 = half again closer (shots mix a slow creep with quick punch-ins)
@@ -383,13 +383,13 @@ function caption(text) {
   }
   // a cross-fade: the picture from shot A, then shot B over it (k: 0 = all A, 1 = all B)
   const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; const tg = tmp.getContext('2d');
-  async function renderMix(a, b, k, text) {
-    if (k <= 0) { a(); return render(text); }
-    if (k >= 1) { b(); return render(text); }
+  async function renderMix(a, b, k, text, sizeIn) {
+    if (k <= 0) { a(); return render(text, sizeIn); }
+    if (k >= 1) { b(); return render(text, sizeIn); }
     a(); await render(null); tg.drawImage(out, 0, 0);
     b(); await render(null);
     og.globalAlpha = 1 - k; og.drawImage(tmp, 0, 0); og.globalAlpha = 1;
-    if (text) caption(text);
+    if (text) caption(text, sizeIn);
   }
 
   // ---------- the clip: shots, cross-fades, zooms and captions ----------
@@ -421,7 +421,7 @@ function caption(text) {
       let i = shots.findIndex(s => t < s.to); if (i < 0) i = shots.length - 1;
       const shot = shots[i], next = shots[i + 1];
       const kk = next ? at(t, shot.to - (shot.fade ?? fade), shot.to) : 0;
-      return renderMix(() => run(shot, t), () => next && run(next, t), kk, cap ? cap[2] : null);
+      return renderMix(() => run(shot, t), () => next && run(next, t), kk, cap ? cap[2] : null, cap ? cap[3] : 0);
     };
     document.fonts.ready.then(() => { window.READY = true; });
   }

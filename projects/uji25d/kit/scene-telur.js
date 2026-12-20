@@ -976,7 +976,8 @@ stage.T19 = (t, k) => { useSet('klinik'); clearStage(); showCard('responden'); C
 stage.T20 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   shot([MICRO.x + 0.58, 1.30, MICRO.z + 1.05], [MICRO.x + 0.02, 0.98, MICRO.z], t, k, 1.4); };
 stage.T21 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  shot([DESK.x + 0.10, 1.16, DESK.z + 0.62], [DESK.x + 0.04, DESK.top + 0.05, DESK.z + 0.14], t, k, 1.3); };
+  ratna('smirk', {reachWorld: [FOLDER.x, DESK.top + 0.12, FOLDER.z]});
+  shot([CX + 0.12, 1.50, 2.34], [CX - 0.34, 1.18, -0.62], t, k, 1.8); };
 // L15 diabetes and heart disease
 stage.T22 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna('smirk'); hasan('down');
   shot([CX + 0.10, 1.46, 2.85], [CX - 0.10, 1.12, -0.72], t, k, 1.7); };
@@ -989,14 +990,16 @@ stage.T25 = (t, k) => { useSet('dapur'); clearStage();
   person('yati', KIT.x + 0.10, KIT.z + 0.62, 'smirk', {lean: 4, tilt: 4, reachWorld: [STOVE.x - 0.10, KIT.surf + 0.22, STOVE.z + 0.06]});
   shot([STOVE.x + 0.34, 1.32, STOVE.z + 1.02], [STOVE.x - 0.05, KIT.surf + 0.16, STOVE.z], t, k, 1.6); };
 stage.T26 = (t, k) => { useSet('dapur'); clearStage();
-  shot([STOVE.x + 0.16, 1.16, STOVE.z + 0.72], [STOVE.x - 0.02, KIT.surf + 0.20, STOVE.z + 0.04], t, k, 1.4); };
+  shot([STOVE.x - 0.20, 1.20, STOVE.z + 0.84], [STOVE.x + 0.04, KIT.surf + 0.18, STOVE.z], t, k, 1.35); };
 // L18 swapping saturated for unsaturated
 stage.T27 = (t, k) => { useSet('dapur'); clearStage(); oi1(t, k); };
-stage.T28 = (t, k) => { useSet('dapur'); clearStage(); oi3(t, k); };
+stage.T28 = (t, k) => { useSet('dapur'); clearStage();
+  shot([OIL_A.x - 0.22, 1.16, OIL_A.z + 0.46], [OIL_A.x + 0.02, TAB.top + 0.10, OIL_A.z], t, k, 1.35); };
 // L19 two sources in Indonesia
 stage.T29 = (t, k) => { useSet('dapur'); clearStage(); sa1(t, k); };
 stage.T30 = (t, k) => { useSet('dapur'); clearStage();
-  shot([TAB.x + 0.10, 1.42, TAB.z + 1.05], [TAB.x + 0.10, TAB.top + 0.10, TAB.z - 0.10], t, k, 1.5); };
+  yatiT('smirk', {reachWorld: [TAB.x + 0.02, TAB.top + 0.10, TAB.z]});
+  shot([TAB.x - 0.16, 1.46, TAB.z + 1.22], [TAB.x - 0.10, 1.20, TAB.z], t, k, 1.6); };
 // L20 palm and coconut oil, and coconut milk
 stage.T31 = (t, k) => { useSet('dapur'); clearStage(); sa2(t, k); };
 stage.T32 = (t, k) => { useSet('dapur'); clearStage(); oi2(t, k); };
@@ -1030,5 +1033,6 @@ const SHOTS = SHOT_AT.map(([key, from, to]) => ({
   focusOn() { return lastLook; },
 }));
 
-L.play({fade: 0, seconds: SECONDS, fps: 24, shots: SHOTS, captions: CAPTIONS, world: () => {}});
+const CAPFIT = CAPTIONS.map(([a, b, tx]) => [a, b, tx, tx.length <= 36 ? 92 : Math.max(54, Math.round(92 * 36 / tx.length))]);
+L.play({fade: 0, seconds: SECONDS, fps: 24, shots: SHOTS, captions: CAPFIT, world: () => {}});
 console.log('scene-telur: ' + SHOTS.length + ' shots, ' + SECONDS.toFixed(2) + ' s, ' + Math.round(SECONDS * 24) + ' frames');
