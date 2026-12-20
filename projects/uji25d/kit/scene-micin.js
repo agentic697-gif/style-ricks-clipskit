@@ -393,13 +393,24 @@ box(0.34, 0.02, 0.30, paint({color: '#b8493a', roughness: 0.9}), [KIT.x + 1.34, 
 add(new THREE.CylinderGeometry(0.15, 0.11, 0.12, 18), paint({color: '#8fa3a8', roughness: 0.5}), [KIT.x + 1.34, KIT.top + 0.13, KIT.z - 0.22]);
 
 // ---------------------------------------------------------------- ep15 props
-// a jar of molasses on the cooking counter, for the fermentation line
+// an open bowl of palm syrup and a wooden spoon: fermentation, not an appliance
 const MOLASSES = {x: KIT.x + 0.30, z: KIT.z + 0.46};
-add(new THREE.CylinderGeometry(0.085, 0.078, 0.20, 18, 1, true), paint({color: '#e8f0f2', roughness: 0.08, metalness: 0.05, transparent: true, opacity: 0.35}), [MOLASSES.x, KIT.surf + 0.10, MOLASSES.z]);
-add(new THREE.CylinderGeometry(0.075, 0.070, 0.15, 18), paint({color: '#4a2a10', roughness: 0.35}), [MOLASSES.x, KIT.surf + 0.085, MOLASSES.z]);
-add(new THREE.CylinderGeometry(0.088, 0.088, 0.022, 18), paint({color: '#8d1f1f', roughness: 0.6}), [MOLASSES.x, KIT.surf + 0.215, MOLASSES.z]);
-box(0.10, 0.07, 0.005, paint({color: '#f6efdc', roughness: 0.9}), [MOLASSES.x, KIT.surf + 0.09, MOLASSES.z + 0.078], 0.002);
-contact(MOLASSES.x, KIT.surf + 0.008, MOLASSES.z, 0.10, 0.10, 0.4);
+add(new THREE.CylinderGeometry(0.115, 0.085, 0.075, 22, 1, true), paint({color: '#e6dcc8', roughness: 0.7}), [MOLASSES.x, KIT.surf + 0.038, MOLASSES.z]);
+add(new THREE.CylinderGeometry(0.100, 0.100, 0.012, 22), paint({color: '#3a1e08', roughness: 0.25}), [MOLASSES.x, KIT.surf + 0.052, MOLASSES.z]);
+add(new THREE.TorusGeometry(0.112, 0.008, 6, 24), paint({color: '#f2ece0', roughness: 0.6}), [MOLASSES.x, KIT.surf + 0.076, MOLASSES.z], [Math.PI / 2, 0, 0]);
+add(new THREE.CylinderGeometry(0.011, 0.014, 0.20, 8), paint({color: '#a9743f', roughness: 0.8}), [MOLASSES.x + 0.02, KIT.surf + 0.10, MOLASSES.z - 0.10], [1.15, 0, 0.25]);
+box(0.075, 0.055, 0.075, paint({color: '#8a5a2a', roughness: 0.55}), [MOLASSES.x + 0.19, KIT.surf + 0.028, MOLASSES.z + 0.06], 0.008);
+contact(MOLASSES.x, KIT.surf + 0.006, MOLASSES.z, 0.14, 0.14, 0.4);
+// papers on the eating table, for the line about research that was never done
+const PAPERS = {x: TAB.x - 0.52, z: TAB.z + 0.52};
+for (let i = 0; i < 3; i++)
+  box(0.21, 0.004, 0.29, paint({color: i === 1 ? '#f0ece0' : '#f8f5ea', roughness: 0.95}), [PAPERS.x + i * 0.012, TAB.top + 0.008 + i * 0.005, PAPERS.z - i * 0.008], 0.002, [0, 0.05 + i * 0.04, 0]);
+add(new THREE.CylinderGeometry(0.005, 0.005, 0.15, 6), paint({color: '#2f4d7a', roughness: 0.7}), [PAPERS.x + 0.10, TAB.top + 0.020, PAPERS.z + 0.10], [0, 0, Math.PI / 2]);
+// one standing packet of chips on the counter
+add(new THREE.PlaneGeometry(0.17, 0.25), paint({map: chipTex, roughness: 0.8, side: THREE.DoubleSide}), [0.30, COUNT.top + 0.135, -0.72], [0, -0.25, 0]);
+// a saucer for the salt
+const SAUCER = {x: TAB.x + 0.14, z: TAB.z - 0.12};
+add(new THREE.CylinderGeometry(0.075, 0.062, 0.016, 20), M.cream, [SAUCER.x, TAB.top + 0.010, SAUCER.z]);
 // produce on the eating table: tomato, cheese, soy sauce, dried fish
 const TRAY = {x: TAB.x - 0.58, z: TAB.z + 0.06};
 add(new THREE.CylinderGeometry(0.17, 0.15, 0.020, 22), M.cream, [TRAY.x, TAB.top + 0.010, TRAY.z]);
@@ -881,149 +892,174 @@ const CAPTIONS = [
 ];
 
 const SHOT_AT = [
-  ['N1', 0.000, 1.893],
-  ['N2', 1.893, 7.221],
-  ['N3', 7.221, 8.620],
-  ['N4', 8.620, 10.018],
-  ['N5', 10.018, 19.226],
-  ['N6', 19.226, 21.988],
-  ['N7', 21.988, 24.750],
-  ['N8', 24.750, 28.898],
-  ['N9', 28.898, 33.047],
-  ['N10', 33.047, 37.470],
-  ['N11', 37.470, 41.062],
-  ['N12', 41.062, 44.655],
-  ['N13', 44.655, 49.931],
-  ['N14', 49.931, 52.575],
-  ['N15', 52.575, 55.218],
-  ['N16', 55.218, 58.188],
-  ['N17', 58.188, 61.159],
-  ['N18', 61.159, 64.129],
-  ['N19', 64.129, 68.322],
-  ['N20', 68.322, 71.136],
-  ['N21', 71.136, 73.951],
-  ['N22', 73.951, 78.410],
-  ['N23', 78.410, 82.930],
-  ['N24', 82.930, 85.788],
-  ['N25', 85.788, 88.647],
-  ['N26', 88.647, 93.339],
-  ['N27', 93.339, 96.871],
-  ['N28', 96.871, 100.403],
-  ['N29', 100.403, 102.872],
-  ['N30', 102.872, 105.475],
-  ['N31', 105.475, 109.117],
-  ['N32', 109.117, 112.758],
-  ['N33', 112.758, 116.400],
-  ['N34', 116.400, 121.030],
-  ['N35', 121.030, 125.659],
-  ['N36', 125.659, 128.278],
-  ['N37', 128.278, 130.896],
-  ['N38', 130.896, 133.615],
-  ['N39', 133.615, 135.368],
-  ['N40', 135.368, 137.120]
+  ['P1', 0.000, 1.893],
+  ['P2', 1.893, 3.669],
+  ['P3', 3.669, 5.445],
+  ['P4', 5.445, 7.221],
+  ['P5', 7.221, 8.620],
+  ['P6', 8.620, 10.018],
+  ['P7', 10.018, 19.226],
+  ['P8', 19.226, 21.988],
+  ['P9', 21.988, 24.750],
+  ['P10', 24.750, 33.047],
+  ['P11', 33.047, 37.470],
+  ['P12', 37.470, 41.062],
+  ['P13', 41.062, 44.655],
+  ['P14', 44.655, 49.931],
+  ['P15', 49.931, 52.575],
+  ['P16', 52.575, 55.218],
+  ['P17', 55.218, 58.188],
+  ['P18', 58.188, 61.159],
+  ['P19', 61.159, 64.129],
+  ['P20', 64.129, 68.322],
+  ['P21', 68.322, 73.951],
+  ['P22', 73.951, 78.410],
+  ['P23', 78.410, 82.930],
+  ['P24', 82.930, 85.788],
+  ['P25', 85.788, 88.647],
+  ['P26', 88.647, 93.339],
+  ['P27', 93.339, 95.694],
+  ['P28', 95.694, 98.048],
+  ['P29', 98.048, 100.403],
+  ['P30', 100.403, 102.872],
+  ['P31', 102.872, 105.475],
+  ['P32', 105.475, 110.938],
+  ['P33', 110.938, 116.400],
+  ['P34', 116.400, 121.030],
+  ['P35', 121.030, 125.659],
+  ['P36', 125.659, 128.278],
+  ['P37', 128.278, 130.896],
+  ['P38', 130.896, 133.615],
+  ['P39', 133.615, 135.368],
+  ['P40', 135.368, 137.120]
 ];
 const SECONDS = 137.12;
 
-// mapping first: each shot proves the line above it, or the line stands on a face alone
+// rule for this cut: Sari in nine shots only, never twice in a row, never twice at the same size.
+// everything else is a hand, a prop, another character, or another angle of the same set.
 const shot = (pos, look, t, k, a = 1.9) => cam(mix(pos, [pos[0], pos[1] - 0.02, pos[2] - 0.12], smooth(k)), look, t, a);
 const THD = [DX + 0.32, 0.55], THW = [0.95, 0.35], THC = [CX + 0.52, 0.55];
 const stage = {};
 const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet('warung'); clearStage(); CAM.wide(k, t); } };
-const sariD = (pose = {}) => person('sari', THD[0], THD[1], 'smirk', Object.assign({lean: 2, tilt: 2}, pose));
-const sariW = (pose = {}) => person('sari', THW[0], THW[1], 'smirk', Object.assign({lean: 2, tilt: 2}, pose));
-const sariC = (pose = {}) => person('sari', THC[0], THC[1], 'smirk', Object.assign({lean: 2, tilt: 2}, pose));
-const ratna = (pose = {}) => person('ratna', DESK.x - 0.42, DESK.z - 0.62, 'smirk', Object.assign({lean: 5, tilt: 4}, pose));
-const camTHD = (t, k) => shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], t, k);
-const camCUD = (t, k) => shot([DX + 0.44, 1.58, 1.92], [DX + 0.31, 1.50, 0.55], t, k, 1.2);
-const camTHW = (t, k) => shot([1.24, 1.56, 3.70], [0.96, 1.34, 0.35], t, k);
-const camTHC = (t, k) => shot([CX + 0.54, 1.56, 3.92], [CX + 0.52, 1.34, 0.55], t, k);
-const camTWO = (t, k) => shot([CX - 0.10, 1.50, 2.72], [CX - 0.10, 1.12, -0.75], t, k, 1.8);
-const camSPOON = (t, k) => shot([PLATE.x + 0.02, 1.08, PLATE.z + 0.62], [PLATE.x, TAB.top + 0.05, PLATE.z], t, k, 1.4);
-const camPAGE = (t, k) => shot([FOLDER.x + 0.04, 1.24, FOLDER.z + 0.52], [FOLDER.x, DESK.top + 0.06, FOLDER.z], t, k, 1.4);
+const sariD = (face, pose = {}) => person('sari', THD[0], THD[1], face, Object.assign({lean: 2, tilt: 2}, pose));
+const sariC = (face, pose = {}) => person('sari', THC[0], THC[1], face, Object.assign({lean: 2, tilt: 2}, pose));
+const ratna = (face = 'smirk', pose = {}) => person('ratna', DESK.x - 0.42, DESK.z - 0.62, face, Object.assign({lean: 5, tilt: 4}, pose));
+const bagas = (face = 'smirk', pose = {}) => person('bagas', 0.10, -1.32, face, Object.assign({lean: 3, tilt: 3}, pose));
+const yatiD = (face = 'smirk', pose = {}) => person('yati', KIT.x + 0.06, KIT.z + 0.62, face, Object.assign({lean: 4, tilt: 4}, pose));
+// Sari at four sizes, never repeated back to back
+const sCU = (face, t, k) => { sariD(face, {tilt: 3}); shot([DX + 0.44, 1.58, 1.92], [DX + 0.31, 1.50, 0.55], t, k, 1.2); };
+const sMED = (face, t, k) => { sariD(face); shot([DX + 0.50, 1.54, 2.85], [DX + 0.33, 1.36, 0.55], t, k, 1.6); };
+const sTH = (face, t, k) => { sariD(face); shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], t, k); };
+const sWIDE = (face, t, k) => { sariD(face, {lean: 1}); shot([DX + 0.95, 1.60, 4.35], [DX + 0.42, 1.28, 0.55], t, k, 1.7); };
+const cCU = (face, t, k) => { sariC(face, {tilt: 3}); shot([CX + 0.60, 1.58, 2.05], [CX + 0.52, 1.50, 0.55], t, k, 1.2); };
+const cMED = (face, t, k) => { sariC(face); shot([CX + 0.58, 1.54, 2.90], [CX + 0.52, 1.36, 0.55], t, k, 1.6); };
 
-// L1 the claim, face, frame zero
-stage.N1 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); msgSachet.visible = false; sariD({tilt: 3}); camCUD(t, k); };
-// L2 an absence of research: face only, no prop can prove it
-stage.N2 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
-// L3 generasi micin: the products the label attaches to, then the face
-stage.N3 = (t, k) => { useSet('warung'); clearStage();
+// L1 the claim: a face that does not laugh at the viewer
+stage.P1 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); msgSachet.visible = false; sCU('down', t, k); };
+// L2 no research on humans: papers on the table, then the kitchen from the side, then the papers close
+stage.P2 = (t, k) => { useSet('dapur'); clearStage();
+  shot([PAPERS.x + 0.06, 1.24, PAPERS.z + 0.52], [PAPERS.x, TAB.top + 0.02, PAPERS.z], t, k, 1.5); };
+stage.P3 = (t, k) => { useSet('dapur'); clearStage();
+  shot([DX + 2.10, 1.30, 1.40], [DX - 0.40, 1.10, -1.20], t, k, 1.4); };            // side angle of the kitchen
+stage.P4 = (t, k) => { useSet('dapur'); clearStage();
+  shot([PAPERS.x + 0.02, 1.10, PAPERS.z + 0.34], [PAPERS.x, TAB.top + 0.02, PAPERS.z], t, k, 1.3); };
+// L3 the label: the packets, then Yati reading one
+stage.P5 = (t, k) => { useSet('warung'); clearStage();
   shot([RACK.x + 0.26, 1.20, RACK.z + 0.92], [RACK.x, COUNT.top + 0.22, RACK.z], t, k, 1.5); };
-stage.N4 = (t, k) => { useSet('warung'); clearStage(); sariW({tilt: 3}); camTHW(t, k); };
-// L4 the letter itself
-stage.N5 = (t, k) => { useSet('klinik'); clearStage(); showCard('surat'); CAM.card(k, t); };
-// L5 a doctor asking a question
-stage.N6 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  ratna({reachWorld: [FOLDER.x - 0.02, DESK.top + 0.16, FOLDER.z]});
+stage.P6 = (t, k) => { useSet('warung'); clearStage();
+  person('yati', -0.20, 0.30, 'down', {lean: 2, tilt: 4, reachWorld: [-0.30, 1.02, -0.70]});
+  shot([0.16, 1.52, 3.60], [-0.22, 1.30, 0.20], t, k, 1.7); };
+// L4 the letter
+stage.P7 = (t, k) => { useSet('klinik'); clearStage(); showCard('surat'); CAM.card(k, t); };
+// L5 the doctor asking
+stage.P8 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  ratna('down', {reachWorld: [FOLDER.x - 0.02, DESK.top + 0.16, FOLDER.z]});
   shot([CX - 0.10, 1.50, 2.36], [CX - 0.34, 1.06, -0.70], t, k, 1.8); };
-stage.N7 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
-// L6 one letter became the name of a disease: the printed page
-stage.N8 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); camPAGE(t, k); };
-stage.N9 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 3}); camTHD(t, k); };
-// L7 it was only a guess: face, close
-stage.N10 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 4}); camCUD(t, k); };
-// L8 what MSG is: the crystals on the spoon, then the face
-stage.N11 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
-stage.N12 = (t, k) => { useSet('dapur'); clearStage(); camSPOON(t, k); };
-// L9 the same savouriness in real food
-stage.N13 = (t, k) => { useSet('dapur'); clearStage();
+stage.P9 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  shot([FOLDER.x + 0.06, 1.22, FOLDER.z + 0.50], [FOLDER.x, DESK.top + 0.06, FOLDER.z], t, k, 1.4); };
+// L6 the page that named a disease: low angle on the page
+stage.P10 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  shot([FOLDER.x - 0.06, 1.02, FOLDER.z + 0.40], [FOLDER.x, DESK.top + 0.05, FOLDER.z], t, k, 1.3); };
+// L7 it was only a guess: Sari, medium
+stage.P11 = (t, k) => { useSet('dapur'); clearStage(); sMED('down', t, k); };
+// L8 what MSG is: the crystals, then Sari
+stage.P12 = (t, k) => { useSet('dapur'); clearStage();
+  shot([PLATE.x + 0.02, 1.08, PLATE.z + 0.60], [PLATE.x, TAB.top + 0.05, PLATE.z], t, k, 1.3); };
+stage.P13 = (t, k) => { useSet('dapur'); clearStage(); sTH('smirk', t, k); };
+// L9 the same savouriness in food
+stage.P14 = (t, k) => { useSet('dapur'); clearStage();
   shot([TRAY.x + 0.02, 1.14, TRAY.z + 0.74], [TRAY.x, TAB.top + 0.05, TRAY.z], t, k, 1.4); };
-// L10 fermented molasses, then the face
-stage.N14 = (t, k) => { useSet('dapur'); clearStage();
-  shot([MOLASSES.x + 0.04, 1.10, MOLASSES.z + 0.68], [MOLASSES.x, KIT.surf + 0.10, MOLASSES.z], t, k, 1.4); };
-stage.N15 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
-// L11 the status in America and at the UN body: faces only, nothing visual proves a status
-stage.N16 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
-stage.N17 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna();
-  person('sari', CX + 0.30, -0.15, 'smirk', {lean: 2, tilt: 3}); camTWO(t, k); };
-stage.N18 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 3}); camTHD(t, k); };
-// L12 the strictest limit is Europe's
-stage.N19 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 3}); camTHD(t, k); };
-// L13 where the stupid story came from: the mouse card
-stage.N20 = (t, k) => { useSet('klinik'); clearStage(); showCard('suntik'); CAM.card(k, t); };
-stage.N21 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
-// L14 injected, not eaten: the lab bench
-stage.N22 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  shot([MICRO.x + 0.58, 1.30, MICRO.z + 1.05], [MICRO.x + 0.02, 0.98, MICRO.z], t, k, 1.4); };
-// L15 the blood brain barrier: face
-stage.N23 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC({tilt: 3}); camTHC(t, k); };
-// L16 what is eaten: the glass, then the face
-stage.N24 = (t, k) => { useSet('dapur'); clearStage();
+// L10 fermented palm syrup: the bowl from above, then the kitchen from the other side
+stage.P15 = (t, k) => { useSet('dapur'); clearStage();
+  shot([MOLASSES.x + 0.02, 1.22, MOLASSES.z + 0.44], [MOLASSES.x, KIT.surf + 0.05, MOLASSES.z], t, k, 1.4); };
+stage.P16 = (t, k) => { useSet('dapur'); clearStage();
+  shot([DX - 1.85, 1.24, 0.95], [DX - 0.30, 1.06, -1.30], t, k, 1.4); };
+// L11 the status abroad: Ratna, the clinic from the side, Ratna again
+stage.P17 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  ratna('smirk', {reachWorld: [FOLDER.x, DESK.top + 0.14, FOLDER.z]});
+  shot([CX + 0.20, 1.50, 2.48], [CX - 0.36, 1.10, -0.62], t, k, 1.8); };
+stage.P18 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  shot([CX + 2.05, 1.34, 1.35], [CX - 0.30, 1.12, -1.10], t, k, 1.4); };
+stage.P19 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  shot([DESK.x + 0.10, 1.16, DESK.z + 0.62], [DESK.x + 0.04, DESK.top + 0.05, DESK.z + 0.14], t, k, 1.3); };
+// L12 the strictest limit is Europe's: Sari, wide, side
+stage.P20 = (t, k) => { useSet('dapur'); clearStage(); sWIDE('down', t, k); };
+// L13 where the story came from
+stage.P21 = (t, k) => { useSet('klinik'); clearStage(); showCard('suntik'); CAM.card(k, t); };
+// L14 injected, not eaten: the lab bench, from low
+stage.P22 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  shot([MICRO.x + 0.52, 1.06, MICRO.z + 0.92], [MICRO.x + 0.02, 0.96, MICRO.z], t, k, 1.4); };
+// L15 the barrier: Sari, medium in the clinic
+stage.P23 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); cMED('down', t, k); };
+// L16 what is eaten: the glass, then Yati holding it
+stage.P24 = (t, k) => { useSet('dapur'); clearStage();
   shot([GLASS.x + 0.12, 1.22, GLASS.z + 0.82], [GLASS.x, KIT.surf + 0.09, GLASS.z], t, k, 1.5); };
-stage.N25 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
-// L17 the trial: 130 people
-stage.N26 = (t, k) => { useSet('klinik'); clearStage(); showCard('seratus'); CAM.card(k, t); };
-// L18 five grams and a placebo: two people at the desk, then the face
-stage.N27 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna();
-  person('sari', CX + 0.30, -0.15, 'smirk', {lean: 2, tilt: 3}); camTWO(t, k); };
-stage.N28 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
-// L19 the result was not consistent
-stage.N29 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC({tilt: 4}); camTHC(t, k); };
-// L20 aman sepenuhnya? tidak
-stage.N30 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 4}); camTHD(t, k); };
-// L21 the EFSA number: the card, then faces
-stage.N31 = (t, k) => { useSet('klinik'); clearStage(); showCard('batas'); CAM.card(k, t); };
-stage.N32 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
-stage.N33 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 3}); camTHD(t, k); };
-// L22 sodium, not glutamate: salt and MSG side by side
-stage.N34 = (t, k) => { useSet('dapur'); clearStage(); camSPOON(t, k); };
-stage.N35 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
-// L23 the packet of chips, not the pinch
-stage.N36 = (t, k) => { useSet('warung'); clearStage();
-  shot([RACK.x + 0.02, 1.16, RACK.z + 0.74], [RACK.x, COUNT.top + 0.20, RACK.z], t, k, 1.4); };
-stage.N37 = (t, k) => { useSet('warung'); clearStage();
-  person('bagas', 0.10, -1.32, 'smirk', {lean: 3, tilt: 3, reachWorld: [-0.06, 1.00, -0.72]});
+stage.P25 = (t, k) => { useSet('dapur'); clearStage();
+  yatiD('smirk', {reachWorld: [GLASS.x, KIT.surf + 0.14, GLASS.z]});
+  shot([KIT.x + 0.95, 1.48, 1.85], [KIT.x + 0.30, 1.16, -1.20], t, k, 1.6); };
+// L17 the trial
+stage.P26 = (t, k) => { useSet('klinik'); clearStage(); showCard('seratus'); CAM.card(k, t); };
+// L18 five grams and a placebo: a participant at the desk, then the pair
+stage.P27 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('hasan', CX + 0.16, -0.18, 'down', {lean: 3, tilt: 3, reachWorld: [CX - 0.02, 1.00, -0.60]});
+  shot([CX + 0.34, 1.42, 2.20], [CX - 0.04, 1.10, -0.66], t, k, 1.7); };
+stage.P28 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  ratna('smirk'); person('hasan', CX + 0.16, -0.18, 'down', {lean: 3, tilt: 3});
+  shot([CX + 0.10, 1.46, 2.85], [CX - 0.10, 1.12, -0.72], t, k, 1.7); };
+stage.P29 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  shot([DESK.x + 0.30, 1.06, DESK.z + 0.70], [DESK.x + 0.26, DESK.top + 0.05, DESK.z + 0.16], t, k, 1.3); };
+// L19 the result was not consistent: Sari, close
+stage.P30 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); cCU('down', t, k); };
+// L20 aman sepenuhnya? tidak: the seller's face
+stage.P31 = (t, k) => { useSet('warung'); clearStage();
+  bagas('down', {reachWorld: [-0.06, 1.00, -0.72]});
+  shot([0.30, 1.50, 3.05], [0.10, 1.28, -1.10], t, k, 1.7); };
+// L21 the number: the card, then Sari medium in the kitchen
+stage.P32 = (t, k) => { useSet('klinik'); clearStage(); showCard('batas'); CAM.card(k, t); };
+stage.P33 = (t, k) => { useSet('dapur'); clearStage(); sMED('smirk', t, k); };
+// L22 sodium, not glutamate: the two spoons from a low side angle, then Ratna
+stage.P34 = (t, k) => { useSet('dapur'); clearStage();
+  shot([PLATE.x + 0.34, 1.00, PLATE.z + 0.34], [PLATE.x, TAB.top + 0.06, PLATE.z], t, k, 1.4); };
+stage.P35 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  ratna('smirk');
+  shot([CX - 0.24, 1.44, 2.30], [CX - 0.40, 1.10, -0.68], t, k, 1.7); };
+// L23 the packet of chips, then Bagas handing one over
+stage.P36 = (t, k) => { useSet('warung'); clearStage();
+  shot([0.30, 1.16, -0.18], [0.30, COUNT.top + 0.13, -0.72], t, k, 1.4); };
+stage.P37 = (t, k) => { useSet('warung'); clearStage();
+  bagas('smirk', {reachWorld: [-0.06, 1.00, -0.72]});
   person('yati', -0.46, 0.36, 'smirk', {lean: 2, tilt: 3, reachWorld: [-0.02, 1.00, -0.72]});
   CAM.money(k, t); };
-// L24 cut the salt and the packaged food: the hand pouring salt
-stage.N38 = (t, k) => { useSet('dapur'); clearStage();
-  person('yati', KIT.x + 0.08, KIT.z + 0.62, 'smirk', {lean: 5, tilt: 5, reachWorld: [STOVE.x - 0.02, KIT.surf + 0.26, STOVE.z + 0.10]});
-  shot([STOVE.x + 0.40, 1.34, STOVE.z + 1.02], [STOVE.x - 0.04, KIT.surf + 0.16, STOVE.z], t, k, 1.6); };
-// L25 the close
-stage.N39 = (t, k) => { useSet('warung'); clearStage();
+// L24 cut the salt: salt into a saucer, not the wok
+stage.P38 = (t, k) => { useSet('dapur'); clearStage();
+  person('yati', TAB.x - 0.30, TAB.z + 0.62, 'smirk', {lean: 4, tilt: 5, reachWorld: [SAUCER.x, TAB.top + 0.10, SAUCER.z]});
+  shot([SAUCER.x + 0.20, 1.18, SAUCER.z + 0.46], [SAUCER.x, TAB.top + 0.04, SAUCER.z], t, k, 1.4); };
+// L25 the close: the warung wide, then Sari close
+stage.P39 = (t, k) => { useSet('warung'); clearStage();
   person('yati', -0.46, 0.34, 'smirk', {lean: 2, tilt: 2});
-  person('bagas', 0.34, -1.42, 'smirk', {lean: 2, tilt: 2});
+  bagas('smirk', {lean: 2, tilt: 2});
   CAM.wide(k, t); };
-stage.N40 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 4}); camCUD(t, k); };
+stage.P40 = (t, k) => { useSet('dapur'); clearStage(); sCU('smirk', t, k); };
 
 const SHOTS = SHOT_AT.map(([key, from, to]) => ({
   from, to,
