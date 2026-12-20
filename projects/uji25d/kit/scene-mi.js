@@ -429,9 +429,23 @@ const codexTex = tex(512, 384, (g, w, h) => {
   g.fillStyle = '#3a352c'; g.font = `900 20px ${F}`; g.fillText('3.1.1 ESSENTIAL INGREDIENTS', 26, 234);
   g.fillStyle = '#1f4a30'; g.font = `900 19px ${F}`;
   g.fillText('(a) flour      (b) water', 26, 268);
-  g.fillStyle = '#8a8272'; g.font = `900 16px ${F}`; g.fillText('dehydration: frying or other methods', 26, 330);
+  g.fillStyle = '#1f4a30'; g.font = `900 30px ${F}`; g.fillText('dehydration:', 26, 306);
+  g.fillText('frying or other methods', 26, 344);
 });
 
+const quoteTex = tex(560, 380, (g, w, h) => {
+  g.fillStyle = '#efe7d2'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#c9bfa6'; g.fillRect(0, 0, w, 12);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#2a2620'; g.font = `900 34px ${F}`; g.fillText('CODEX STAN 249-2006', w / 2, 62);
+  g.fillStyle = '#6b6250'; g.font = `900 22px ${F}`; g.fillText('2. DESCRIPTION', w / 2, 108);
+  g.fillStyle = '#1f4a30'; g.font = `900 40px ${F}`;
+  g.fillText('dehydration', w / 2, 182);
+  g.fillText('either by frying', w / 2, 236);
+  g.fillText('or by other methods', w / 2, 290);
+  g.fillStyle = '#8a8272'; g.font = `900 18px ${F}`; g.fillText('standard for instant noodles', w / 2, 342);
+});
+pgrp('quote', box(0.34, 0.005, 0.23, paint({map: quoteTex, roughness: 0.9}), [TAB.x + 0.01, TAB.top + 0.008, TAB.z + 0.18], 0.002, [0, 0.0, 0]));
 const NPK = {x: TAB.x - 0.04, z: TAB.z + 0.04};
 pgrp('pkg', box(0.20, 0.26, 0.042, paint({map: packFrontTex, roughness: 0.6}), [NPK.x, TAB.top + 0.142, NPK.z], 0.010, [0, 0.16, 0]));
 pgrp('pkg', box(0.21, 0.020, 0.050, paint({color: '#c9d4e4', roughness: 0.55}), [NPK.x + 0.001, TAB.top + 0.274, NPK.z], 0.004, [0, 0.16, 0]));
@@ -457,6 +471,19 @@ for (const [b, col] of [[BW1, '#f0e0b8'], [BW2, '#e2c483']]) {
   pgrp('bowls', add(new THREE.CylinderGeometry(0.095, 0.074, 0.078, 22, 1, true), M.cream, [b.x, TAB.top + 0.039, b.z]));
   pgrp('bowls', add(new THREE.CylinderGeometry(0.086, 0.086, 0.008, 22), paint({color: col, roughness: 0.85}), [b.x, TAB.top + 0.066, b.z]));
 }
+const GLW = {x: TAB.x - 0.04, z: TAB.z + 0.20};
+const glassClear = paint({color: '#eaf4f6', roughness: 0.05, transparent: true, opacity: 0.20});
+glassClear.depthWrite = false;
+// cloudy cooking water inside the glass
+pgrp('glass', add(new THREE.CylinderGeometry(0.048, 0.043, 0.128, 24), paint({color: '#a8915f', roughness: 0.30}), [GLW.x, TAB.top + 0.066, GLW.z]));
+pgrp('glass', add(new THREE.CylinderGeometry(0.0485, 0.0485, 0.007, 24), paint({color: '#c8b98f', roughness: 0.08}), [GLW.x, TAB.top + 0.131, GLW.z]));
+for (const [fx, fz, rr] of [[-0.016, 0.012, 0.009], [0.013, -0.015, 0.008], [0.018, 0.016, 0.007], [-0.021, -0.010, 0.010], [0.003, 0.023, 0.008], [0.025, -0.002, 0.006], [-0.006, -0.025, 0.007], [0.009, 0.004, 0.006], [-0.028, 0.006, 0.006]])
+  pgrp('glass', add(new THREE.SphereGeometry(rr, 10, 8), paint({color: '#f4ecd6', roughness: 0.55}), [GLW.x + fx, TAB.top + 0.126, GLW.z + fz]));
+// glass wall: see-through shell, rim, base and a highlight
+pgrp('glass', add(new THREE.CylinderGeometry(0.054, 0.047, 0.165, 24, 1, true), glassClear, [GLW.x, TAB.top + 0.084, GLW.z]));
+pgrp('glass', add(new THREE.TorusGeometry(0.054, 0.0022, 8, 26), paint({color: '#cfdde0', roughness: 0.2}), [GLW.x, TAB.top + 0.166, GLW.z], [Math.PI / 2, 0, 0]));
+pgrp('glass', add(new THREE.TorusGeometry(0.047, 0.0022, 8, 26), paint({color: '#cfdde0', roughness: 0.2}), [GLW.x, TAB.top + 0.003, GLW.z], [Math.PI / 2, 0, 0]));
+pgrp('glass', box(0.006, 0.15, 0.006, paint({color: '#ffffff', roughness: 0.05, transparent: true, opacity: 0.55}), [GLW.x - 0.036, TAB.top + 0.084, GLW.z + 0.030], 0.001, [0, 0.5, 0.06]));
 const WT = {x: TAB.x - 0.03, z: TAB.z + 0.17};
 pgrp('water', add(new THREE.CylinderGeometry(0.102, 0.080, 0.082, 22, 1, true), M.cream, [WT.x, TAB.top + 0.041, WT.z]));
 pgrp('water', add(new THREE.CylinderGeometry(0.094, 0.094, 0.007, 22), paint({color: '#b6a888', roughness: 0.08}), [WT.x, TAB.top + 0.068, WT.z]));
@@ -901,14 +928,14 @@ stage.T5 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('open');
 stage.T6 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('smirk', {tilt: 4});
   shot([DX + 0.50, 1.54, 2.85], [DX + 0.33, 1.36, 0.55], t, k, 1.6); };
 stage.T7 = (t, k) => { useSet('warung'); clearStage(); showCard('lemak'); CAM.card(k, t); };
-stage.T8 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('doc');
-  shot([TAB.x + 0.02, TAB.top + 0.26, TAB.z + 0.34], [TAB.x - 0.01, TAB.top + 0.02, TAB.z + 0.22], t, k, 1.4); };
+stage.T8 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('quote');
+  shot([TAB.x + 0.01, TAB.top + 0.66, TAB.z + 0.72], [TAB.x + 0.01, TAB.top + 0.01, TAB.z + 0.215], t, k, 1.4); };
 stage.T9 = (t, k) => { useSet('dapur'); clearStage(); hideCard();
   sariD('down', {tilt: 5});
   shot([DX + 0.52, 1.58, 2.30], [DX + 0.32, 1.42, 0.55], t, k, 1.3); };
 stage.T10 = (t, k) => { useSet('warung'); clearStage(); showCard('kilap'); CAM.card(k, t); };
-stage.T11 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('water');
-  shot([WT.x + 0.01, TAB.top + 0.28, WT.z + 0.22], [WT.x, TAB.top + 0.07, WT.z], t, k, 1.4); };
+stage.T11 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('glass');
+  shot([GLW.x + 0.13, TAB.top + 0.245, GLW.z + 0.27], [GLW.x, TAB.top + 0.095, GLW.z], t, k, 1.4); };
 stage.T12 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('down', {tilt: 3});
   shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], t, k); };
 stage.T13 = (t, k) => { useSet('warung'); clearStage(); hideCard();
