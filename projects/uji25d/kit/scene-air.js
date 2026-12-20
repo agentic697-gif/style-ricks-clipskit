@@ -464,8 +464,16 @@ madd(new THREE.TorusGeometry(0.142, 0.012, 8, 32), paint({color: '#3f6d6a', roug
 // the mound: one solid dome, flattened on top, sitting just inside the rim
 const riceM2 = madd(new THREE.SphereGeometry(0.124, 26, 18, 0, 6.3, 0, Math.PI / 2), paint({color: '#efe6cc', roughness: 1.0}), [RICE2.x, TAB.top + 0.030, RICE2.z]);
 riceM2.scale.set(1, 0.80, 1);
-const riceTop = madd(new THREE.SphereGeometry(0.090, 24, 16, 0, 6.3, 0, Math.PI / 2), paint({color: '#fcf8ea', roughness: 1.0}), [RICE2.x, TAB.top + 0.072, RICE2.z]);
-riceTop.scale.set(1, 0.52, 1);
+const riceTop = madd(new THREE.SphereGeometry(0.090, 24, 16, 0, 6.3, 0, Math.PI / 2), paint({color: '#fcf8ea', roughness: 1.0}), [RICE2.x + 0.012, TAB.top + 0.072, RICE2.z - 0.006]);
+riceTop.scale.set(1.06, 0.50, 1.02);
+// the surface is not a perfect dome: four small rises, and one side pressed flatter
+for (const [dx, dz, r, hh] of [[-0.030, 0.026, 0.030, 0.020], [0.038, 0.018, 0.026, 0.017], [-0.010, -0.040, 0.028, 0.015], [0.052, -0.026, 0.022, 0.013]]) {
+  const bump = madd(new THREE.SphereGeometry(r, 14, 10), paint({color: '#f3e9cf', roughness: 1.0}), [RICE2.x + dx, TAB.top + 0.088, RICE2.z + dz]);
+  bump.scale.set(1, hh / r, 0.86);
+}
+// a spoon standing in the rice, handle out to the right: the fastest sign that this is rice
+madd(new THREE.SphereGeometry(0.042, 18, 14), paint({color: '#c3c8d0', roughness: 0.3}), [RICE2.x + 0.020, TAB.top + 0.082, RICE2.z - 0.036]).scale.set(1.0, 0.22, 0.66);
+mbox(0.125, 0.008, 0.017, paint({color: '#c3c8d0', roughness: 0.3}), [RICE2.x + 0.088, TAB.top + 0.116, RICE2.z - 0.036], 0.003, [0, 0, 0.46]);
 contact(RICE2.x, TAB.top + 0.002, RICE2.z, 0.26, 0.26, 0.3);
 
 // ---------------------------------------------------------------- SET 3: kamar (x = 48)
