@@ -1002,7 +1002,7 @@ stage.P17 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   shot([CX + 0.20, 1.50, 2.48], [CX - 0.36, 1.10, -0.62], t, k, 1.8); };
 stage.P18 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   ratna('smirk', {reachWorld: [FOLDER.x, DESK.top + 0.12, FOLDER.z]});
-  shot([CX + 1.55, 1.40, 1.05], [CX - 0.34, 1.12, -1.05], t, k, 1.4); };
+  shot([CX + 1.30, 1.40, 0.80], [CX - 0.55, 1.12, -1.05], t, k, 1.4); };
 stage.P19 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   shot([DESK.x + 0.10, 1.16, DESK.z + 0.62], [DESK.x + 0.04, DESK.top + 0.05, DESK.z + 0.14], t, k, 1.3); };
 // L12 the strictest limit is Europe's: Sari, wide, side
@@ -1056,7 +1056,7 @@ stage.P37 = (t, k) => { useSet('warung'); clearStage();
 // L24 cut the salt: salt into a saucer, not the wok
 stage.P38 = (t, k) => { useSet('dapur'); clearStage();
   person('yati', TAB.x - 0.30, TAB.z + 0.62, 'smirk', {lean: 4, tilt: 5, reachWorld: [SAUCER.x, TAB.top + 0.10, SAUCER.z]});
-  shot([SAUCER.x + 0.26, 1.26, SAUCER.z + 0.56], [SAUCER.x - 0.02, TAB.top + 0.06, SAUCER.z], t, k, 1.4); };
+  shot([SAUCER.x + 0.30, 1.34, SAUCER.z + 0.80], [SAUCER.x - 0.18, TAB.top + 0.12, SAUCER.z], t, k, 1.4); };
 // L25 the close: the warung wide, then Sari close
 stage.P39 = (t, k) => { useSet('warung'); clearStage();
   person('yati', -0.46, 0.34, 'smirk', {lean: 2, tilt: 2});
