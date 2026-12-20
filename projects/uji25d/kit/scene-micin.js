@@ -1004,7 +1004,8 @@ stage.P18 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   ratna('smirk', {reachWorld: [FOLDER.x, DESK.top + 0.12, FOLDER.z]});
   shot([CX + 1.30, 1.40, 0.80], [CX - 0.55, 1.12, -1.05], t, k, 1.4); };
 stage.P19 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  shot([DESK.x + 0.10, 1.16, DESK.z + 0.62], [DESK.x + 0.04, DESK.top + 0.05, DESK.z + 0.14], t, k, 1.3); };
+  ratna('smirk', {reachWorld: [FOLDER.x, DESK.top + 0.12, FOLDER.z]});
+  shot([CX - 0.46, 1.44, 2.16], [CX - 0.44, 1.12, -0.66], t, k, 1.6); };
 // L12 the strictest limit is Europe's: Sari, wide, side
 stage.P20 = (t, k) => { useSet('dapur'); clearStage(); sWIDE('down', t, k); };
 // L13 where the story came from
