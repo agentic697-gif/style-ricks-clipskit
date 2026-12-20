@@ -399,7 +399,7 @@ const packFrontTex = tex(384, 512, (g, w, h) => {
   for (let x = 44; x < w - 44; x += 6) { const y = 300 + Math.sin(x / 24) * 30; if (x === 44) g.moveTo(x, y); else g.lineTo(x, y); }
   g.stroke();
   g.fillStyle = '#2a1a12'; g.font = `900 30px ${F}`; g.fillText('RASA AYAM BAWANG', w / 2, h * 0.665);
-  g.fillStyle = '#fdf3dc'; g.font = `900 24px ${F}`; g.fillText('75 g', w / 2, h * 0.88);
+  g.fillStyle = '#fdf3dc'; g.font = `900 24px ${F}`; g.fillText('80 g', w / 2, h * 0.88);
   g.strokeStyle = '#8f2214'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
 });
 const packBackTex = tex(420, 520, (g, w, h) => {
@@ -455,17 +455,35 @@ for (const [b, col] of [[BW1, '#f0e0b8'], [BW2, '#e2c483']]) {
 const WT = {x: TAB.x - 0.03, z: TAB.z + 0.17};
 pgrp('water', add(new THREE.CylinderGeometry(0.102, 0.080, 0.082, 22, 1, true), M.cream, [WT.x, TAB.top + 0.041, WT.z]));
 pgrp('water', add(new THREE.CylinderGeometry(0.094, 0.094, 0.007, 22), paint({color: '#b6a888', roughness: 0.08}), [WT.x, TAB.top + 0.068, WT.z]));
+for (const [fx, fz] of [[-0.03, 0.02], [0.02, -0.03], [0.04, 0.03], [-0.05, -0.02], [0.0, 0.05], [0.05, -0.01]])
+  pgrp('water', add(new THREE.CylinderGeometry(0.012, 0.012, 0.002, 8), paint({color: '#efe6cf', roughness: 0.4}), [WT.x + fx, TAB.top + 0.073, WT.z + fz]));
 pgrp('pour', add(new THREE.CylinderGeometry(0.102, 0.080, 0.082, 22, 1, true), M.cream, [WT.x + 0.10, TAB.top + 0.10, WT.z], [0, 0, 0.9]));
 pgrp('pour', box(0.016, 0.014, 0.16, paint({color: '#cfc2a6', roughness: 0.1}), [WT.x + 0.20, TAB.top + 0.02, WT.z], 0.004, [0, 0, 0.9]));
+const RPL = {x: TAB.x - 0.26, z: TAB.z - 0.10};
+pgrp('meal', add(new THREE.CylinderGeometry(0.125, 0.105, 0.018, 26), M.cream, [RPL.x, TAB.top + 0.011, RPL.z]));
+const riceM = add(new THREE.SphereGeometry(0.104, 22, 16, 0, 6.3, 0, Math.PI / 2), paint({color: '#f6f0dd', roughness: 1.0}), [RPL.x, TAB.top + 0.020, RPL.z]);
+riceM.scale.set(1, 0.55, 1); P.meal.push(riceM); riceM.visible = false;
+const VGB = {x: TAB.x + 0.22, z: TAB.z - 0.06};
+pgrp('meal', add(new THREE.CylinderGeometry(0.098, 0.076, 0.072, 22, 1, true), M.cream, [VGB.x, TAB.top + 0.038, VGB.z]));
+for (const [dx, dz, c] of [[-0.02, 0.01, '#4f7a3a'], [0.03, -0.02, '#6b8f3f'], [0.00, 0.04, '#3f6630'], [-0.04, -0.03, '#5c8a3a']])
+  pgrp('meal', add(new THREE.SphereGeometry(0.030, 12, 10), paint({color: c, roughness: 0.85}), [VGB.x + dx, TAB.top + 0.072, VGB.z + dz]));
+const OPK = {x: TAB.x + 0.02, z: TAB.z + 0.02};
+pgrp('open', box(0.22, 0.045, 0.27, paint({map: packFrontTex, roughness: 0.6}), [OPK.x, TAB.top + 0.024, OPK.z], 0.008, [0, 0.06, 0]));
+pgrp('open', box(0.17, 0.05, 0.17, paint({color: '#f0e0b8', roughness: 0.95}), [OPK.x, TAB.top + 0.062, OPK.z - 0.02], 0.014, [0, 0.10, 0]));
+pgrp('open', box(0.225, 0.075, 0.012, paint({color: '#b8321f', roughness: 0.6}), [OPK.x, TAB.top + 0.062, OPK.z - 0.145], 0.003, [0, 0.06, 0]));
+pgrp('open', box(0.225, 0.075, 0.012, paint({color: '#b8321f', roughness: 0.6}), [OPK.x, TAB.top + 0.062, OPK.z + 0.105], 0.003, [0, 0.06, 0]));
+pgrp('open', box(0.012, 0.075, 0.26, paint({color: '#b8321f', roughness: 0.6}), [OPK.x - 0.107, TAB.top + 0.062, OPK.z - 0.02], 0.003, [0, 0.06, 0]));
+pgrp('open', box(0.012, 0.075, 0.26, paint({color: '#b8321f', roughness: 0.6}), [OPK.x + 0.107, TAB.top + 0.062, OPK.z - 0.02], 0.003, [0, 0.06, 0]));
+pgrp('open', box(0.21, 0.008, 0.10, paint({color: '#c8371f', roughness: 0.65}), [OPK.x, TAB.top + 0.062, OPK.z + 0.15], 0.004, [0.55, 0.06, 0]));
 pgrp('scale', box(0.18, 0.036, 0.15, paint({color: '#d8dde2', roughness: 0.5}), [TAB.x + 0.24, TAB.top + 0.019, TAB.z + 0.16], 0.006));
 pgrp('scale', add(new THREE.CylinderGeometry(0.048, 0.048, 0.006, 20), paint({color: '#f4f6f8', roughness: 0.4}), [TAB.x + 0.24, TAB.top + 0.040, TAB.z + 0.16]));
-pgrp('wbowl', add(new THREE.CylinderGeometry(0.13, 0.11, 0.016, 24), M.cream, [0.40, COUNT.top + 0.010, -0.60]));
-pgrp('wbowl', add(new THREE.SphereGeometry(0.10, 20, 14, 0, 6.3, 0, Math.PI / 2), paint({color: '#f6f0dd', roughness: 1.0}), [0.40, COUNT.top + 0.018, -0.60]));
-pgrp('wbowl', add(new THREE.CylinderGeometry(0.10, 0.085, 0.05, 20, 1, true), M.cream, [0.66, COUNT.top + 0.026, -0.56]));
-pgrp('wbowl', add(new THREE.CylinderGeometry(0.092, 0.092, 0.012, 20), paint({color: '#4f7a3a', roughness: 0.85}), [0.66, COUNT.top + 0.052, -0.56]));
+pgrp('wbowl', add(new THREE.CylinderGeometry(0.13, 0.11, 0.016, 24), M.cream, [0.40, COUNT.top + 0.010, -0.44]));
+pgrp('wbowl', add(new THREE.SphereGeometry(0.10, 20, 14, 0, 6.3, 0, Math.PI / 2), paint({color: '#f6f0dd', roughness: 1.0}), [0.40, COUNT.top + 0.018, -0.44]));
+pgrp('wbowl', add(new THREE.CylinderGeometry(0.10, 0.085, 0.05, 20, 1, true), M.cream, [0.66, COUNT.top + 0.026, -0.40]));
+pgrp('wbowl', add(new THREE.CylinderGeometry(0.092, 0.092, 0.012, 20), paint({color: '#4f7a3a', roughness: 0.85}), [0.66, COUNT.top + 0.052, -0.40]));
 for (const dx of [-0.42, 0.02, 0.44]) {
-  pgrp('wbowl', add(new THREE.CylinderGeometry(0.095, 0.074, 0.078, 20, 1, true), M.cream, [dx, COUNT.top + 0.040, -0.62]));
-  pgrp('wbowl', add(new THREE.CylinderGeometry(0.088, 0.088, 0.007, 20), paint({color: '#e8cf96', roughness: 0.8}), [dx, COUNT.top + 0.066, -0.62]));
+  pgrp('wbowl', add(new THREE.CylinderGeometry(0.095, 0.074, 0.078, 20, 1, true), M.cream, [dx, COUNT.top + 0.040, -0.46]));
+  pgrp('wbowl', add(new THREE.CylinderGeometry(0.088, 0.088, 0.007, 20), paint({color: '#e8cf96', roughness: 0.8}), [dx, COUNT.top + 0.066, -0.46]));
 }
 
 // ---------------------------------------------------------------- SET 3: kamar (x = 48)
@@ -591,7 +609,7 @@ const cardCanvas = (draw) => { const c = document.createElement('canvas'); c.wid
   g.fillStyle = '#1f2340'; g.fillRect(0, 0, 512, 640);
   L.brush(g, 512, 640, '#2a3055', 26, 80, 0.35);
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  draw(g);
+  g.save(); g.scale(1, 0.76); draw(g); g.restore();
   return c;
 };
 const CARD = {
@@ -604,15 +622,14 @@ const CARD = {
     g.fillStyle = '#f2ece0'; g.font = `900 28px ${F}`; g.fillText('selisihnya minyak', 256, 508);
     g.fillStyle = '#8d93b0'; g.font = `900 22px ${F}`; g.fillText('bukan lilin', 256, 556);
   })),
-  tahun: L.texture(cardCanvas(g => {
-    g.fillStyle = '#7ee0ff'; g.font = `900 34px ${F}`; g.fillText('CERITA INI TUA', 256, 60);
-    g.fillStyle = '#f2ece0'; g.font = `900 130px ${F}`; g.fillText('2000', 256, 210);
-    g.fillStyle = '#8d93b0'; g.font = `900 28px ${F}`; g.fillText('pesan berantai', 256, 286);
-    g.fillStyle = '#e0a83e'; g.font = `900 30px ${F}`;
-    g.fillText('sampai hari ini', 256, 386);
-    g.fillStyle = '#f2ece0'; g.font = `900 30px ${F}`; g.fillText('tidak ada sumber', 256, 438);
-    g.fillText('yang menyebut lilin', 256, 480);
-    g.fillStyle = '#8d93b0'; g.font = `900 22px ${F}`; g.fillText('sebagai bahan', 256, 530);
+  kilap: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 34px ${F}`; g.fillText('YANG BERKILAP', 256, 58);
+    g.fillStyle = '#f2ece0'; g.font = `900 58px ${F}`; g.fillText('MINYAK', 256, 158);
+    g.fillStyle = '#8d93b0'; g.font = `900 26px ${F}`; g.fillText('dari penggorengan', 256, 208);
+    g.fillStyle = '#e0a83e'; g.font = `900 30px ${F}`; g.fillText('permukaan mengembang', 256, 300);
+    g.fillText('kena panas tinggi', 256, 342);
+    g.fillStyle = '#f2ece0'; g.font = `900 34px ${F}`; g.fillText('kelihatan seperti lilin', 256, 424);
+    g.fillStyle = '#8d93b0'; g.font = `900 22px ${F}`; g.fillText('tetapi bukan lilin', 256, 486);
   })),
   natrium: L.texture(cardCanvas(g => {
     g.fillStyle = '#7ee0ff'; g.font = `900 32px ${F}`; g.fillText('NATRIUM MI INSTAN', 256, 56);
@@ -873,47 +890,46 @@ stage.T2 = (t, k) => { useSet('warung'); clearStage(); hideCard();
 stage.T3 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('pkg', 'sheet');
   shot([TAB.x + 0.20, TAB.top + 0.40, TAB.z + 0.72], [TAB.x - 0.02, TAB.top + 0.05, TAB.z + 0.18], t, k, 1.4); };
 stage.T4 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('doc');
-  shot([TAB.x + 0.10, TAB.top + 0.40, TAB.z + 0.52], [TAB.x - 0.01, TAB.top + 0.01, TAB.z + 0.19], t, k, 1.4); };
-stage.T5 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('block', 'glossy', 'wok', 'rack');
-  shot([TAB.x + 0.08, TAB.top + 0.80, TAB.z + 0.78], [TAB.x + 0.05, TAB.top + 0.05, TAB.z - 0.12], t, k, 1.5); };
-stage.T6 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('wok', 'lift');
-  shot([WOK.x + 0.26, TAB.top + 0.40, WOK.z + 0.50], [WOK.x + 0.02, TAB.top + 0.17, WOK.z], t, k, 1.5); };
+  shot([TAB.x + 0.10, TAB.top + 0.42, TAB.z + 0.50], [TAB.x - 0.01, TAB.top + 0.01, TAB.z + 0.19], t, k, 1.4); };
+stage.T5 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('open');
+  shot([OPK.x + 0.14, TAB.top + 0.40, OPK.z + 0.42], [OPK.x, TAB.top + 0.06, OPK.z], t, k, 1.4); };
+stage.T6 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('open');
+  sariD('smirk', {tilt: 4, reachWorld: [OPK.x - 0.06, TAB.top + 0.16, OPK.z + 0.10]});
+  shot([DX + 0.74, 1.50, 2.10], [DX + 0.50, 1.20, 0.60], t, k, 1.45); };
 stage.T7 = (t, k) => { useSet('warung'); clearStage(); showCard('lemak'); CAM.card(k, t); };
-stage.T8 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('bowls');
-  shot([TAB.x - 0.02, TAB.top + 0.40, TAB.z + 0.62], [TAB.x - 0.02, TAB.top + 0.07, TAB.z + 0.20], t, k, 1.5); };
-stage.T9 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('glossy');
-  shot([TAB.x + 0.28, TAB.top + 0.26, TAB.z + 0.16], [TAB.x + 0.15, TAB.top + 0.05, TAB.z - 0.09], t, k, 1.4); };
-stage.T10 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('bowls');
-  sariD('smirk', {tilt: 4, reachWorld: [TAB.x - 0.12, TAB.top + 0.18, TAB.z + 0.18]});
-  shot([DX + 0.72, 1.44, 1.95], [DX + 0.52, 1.10, 0.60], t, k, 1.45); };
+stage.T8 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('pkg');
+  shot([NPK.x - 0.16, TAB.top + 0.34, NPK.z + 0.40], [NPK.x, TAB.top + 0.12, NPK.z], t, k, 1.4); };
+stage.T9 = (t, k) => { useSet('dapur'); clearStage(); hideCard();
+  sariD('down', {tilt: 5});
+  shot([DX + 0.52, 1.58, 2.30], [DX + 0.32, 1.42, 0.55], t, k, 1.3); };
+stage.T10 = (t, k) => { useSet('warung'); clearStage(); showCard('kilap'); CAM.card(k, t); };
 stage.T11 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('water');
-  shot([WT.x + 0.02, TAB.top + 0.38, WT.z + 0.30], [WT.x, TAB.top + 0.05, WT.z], t, k, 1.4); };
-stage.T12 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('pour', 'water');
-  shot([WT.x + 0.28, TAB.top + 0.36, WT.z + 0.36], [WT.x + 0.10, TAB.top + 0.08, WT.z], t, k, 1.4); };
-stage.T13 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('down', {tilt: 3});
+  shot([WT.x + 0.01, TAB.top + 0.28, WT.z + 0.22], [WT.x, TAB.top + 0.07, WT.z], t, k, 1.4); };
+stage.T12 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('down', {tilt: 3});
   shot([DX + 0.50, 1.54, 2.85], [DX + 0.33, 1.36, 0.55], t, k, 1.6); };
-stage.T14 = (t, k) => { useSet('warung'); clearStage(); showCard('tahun'); CAM.card(k, t); };
-stage.T15 = (t, k) => { useSet('warung'); clearStage(); hideCard();
+stage.T13 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('pkg');
+  shot([NPK.x + 0.04, TAB.top + 0.34, NPK.z + 0.46], [NPK.x, TAB.top + 0.13, NPK.z], t, k, 1.4); };
+stage.T14 = (t, k) => { useSet('warung'); clearStage(); hideCard();
   person('sari', 0.30, 0.62, 'down', {lean: 3, tilt: 2});
   shot([0.34, 1.54, 2.28], [0.28, 1.44, 0.58], t, k, 1.3); };
-stage.T16 = (t, k) => { useSet('warung'); clearStage(); showCard('natrium'); CAM.card(k, t); };
-stage.T17 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('pkg', 'scale');
-  shot([TAB.x + 0.30, TAB.top + 0.48, TAB.z + 0.60], [TAB.x + 0.08, TAB.top + 0.08, TAB.z + 0.08], t, k, 1.5); };
-stage.T18 = (t, k) => { useSet('warung'); clearStage(); showCard('akg'); CAM.card(k, t); };
-stage.T19 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('bowls', 'wok');
-  shot([TAB.x + 0.34, TAB.top + 0.50, TAB.z + 0.56], [TAB.x + 0.04, TAB.top + 0.08, TAB.z + 0.02], t, k, 1.5); };
-stage.T20 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('wbowl');
-  shot([0.20, 1.24, 0.30], [0.20, COUNT.top + 0.05, -0.60], t, k, 1.7); };
-stage.T21 = (t, k) => { useSet('warung'); clearStage(); showCard('korea'); CAM.card(k, t); };
-stage.T22 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('wbowl');
-  person('sari', 0.34, 0.52, 'smirk', {lean: 2, tilt: 2});
+stage.T15 = (t, k) => { useSet('warung'); clearStage(); showCard('natrium'); CAM.card(k, t); };
+stage.T16 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('open');
+  shot([OPK.x + 0.20, TAB.top + 0.32, OPK.z + 0.34], [OPK.x + 0.02, TAB.top + 0.05, OPK.z], t, k, 1.4); };
+stage.T17 = (t, k) => { useSet('warung'); clearStage(); showCard('akg'); CAM.card(k, t); };
+stage.T18 = (t, k) => { useSet('warung'); clearStage(); hideCard();
+  person('sari', 0.30, 0.62, 'smirk', {lean: 2, tilt: 3});
+  shot([0.36, 1.56, 2.62], [0.28, 1.40, 0.54], t, k, 1.6); };
+stage.T19 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); pshow('pkg', 'meal');
+  shot([TAB.x - 0.08, TAB.top + 0.68, TAB.z + 0.84], [TAB.x - 0.05, TAB.top + 0.04, TAB.z - 0.02], t, k, 1.5); };
+stage.T20 = (t, k) => { useSet('warung'); clearStage(); showCard('korea'); CAM.card(k, t); };
+stage.T21 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('wbowl');
   person('yati', -0.30, 0.60, 'smirk', {lean: 3, tilt: 3});
   person('ratna', 0.02, 0.78, 'smirk', {lean: 4, tilt: 2});
-  shot([0.02, 1.60, 3.30], [0.02, 1.30, -0.30], t, k, 1.7); };
-stage.T23 = (t, k) => { useSet('warung'); clearStage(); hideCard();
+  shot([0.02, 1.52, 2.55], [0.02, 1.14, -0.42], t, k, 1.7); };
+stage.T22 = (t, k) => { useSet('warung'); clearStage(); hideCard();
   person('sari', 0.30, 0.62, 'smirk', {lean: 2, tilt: 2});
   shot([0.34, 1.52, 2.05], [0.28, 1.42, 0.58], t, k, 1.25); };
-stage.T24 = (t, k) => { useSet('warung'); clearStage(); hideCard();
+stage.T23 = (t, k) => { useSet('warung'); clearStage(); hideCard();
   person('sari', 0.28, 0.58, 'smirk', {lean: 2, tilt: 2});
   person('yati', -0.32, 0.50, 'smirk', {lean: 3, tilt: 3});
   shot([0.02, 1.60, 3.95], [-0.02, 1.34, -0.10], t, k, 1.75); };
@@ -960,18 +976,16 @@ const SHOT_AT = [
   ['T12', 53.837, 59.760],
   ['T13', 59.760, 63.000],
   ['T14', 63.000, 76.880],
-  ['T15', 76.880, 81.580],
-  ['T16', 81.580, 92.350],
-  ['T17', 92.350, 96.970],
-  ['T18', 96.970, 102.870],
-  ['T19', 102.870, 108.183],
-  ['T20', 108.183, 113.702],
-  ['T21', 113.702, 124.911],
-  ['T22', 124.911, 130.686],
-  ['T23', 130.686, 137.050],
-  ['T24', 137.050, 141.300],
-];
-const SHOTS = SHOT_AT.map(([key, from, to]) => ({
+  ['T15', 76.880, 92.350],
+  ['T16', 92.350, 96.970],
+  ['T17', 96.970, 102.870],
+  ['T18', 102.870, 108.183],
+  ['T19', 108.183, 113.702],
+  ['T20', 113.702, 124.911],
+  ['T21', 124.911, 130.686],
+  ['T22', 130.686, 137.050],
+  ['T23', 137.050, 141.300],
+];const SHOTS = SHOT_AT.map(([key, from, to]) => ({
   from, to,
   zoom: {start: 1.03, punches: [[from, 0.06]]},
   camera(t, k) { run(key, t, k); },
