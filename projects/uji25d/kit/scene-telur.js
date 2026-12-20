@@ -919,7 +919,7 @@ const cTH = (t, k) => shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], t, 
 const cWIDE = (t, k) => shot([DX + 0.95, 1.60, 4.35], [DX + 0.42, 1.28, 0.55], t, k, 1.7);
 const eg1 = (t, k) => shot([EGGPLATE.x + 0.02, 1.20, EGGPLATE.z + 0.50], [EGGPLATE.x, TAB.top + 0.05, EGGPLATE.z], t, k, 1.3);
 const eg2 = (t, k) => shot([EGGPLATE.x + 0.02, 1.34, EGGPLATE.z + 0.30], [EGGPLATE.x, TAB.top + 0.04, EGGPLATE.z], t, k, 1.4);
-const bo1 = (t, k) => shot([BOILED.x + 0.06, 1.16, BOILED.z + 0.46], [BOILED.x, TAB.top + 0.05, BOILED.z], t, k, 1.3);
+const bo1 = (t, k) => shot([BOILED.x + 0.10, 1.28, BOILED.z + 0.60], [BOILED.x, TAB.top + 0.06, BOILED.z], t, k, 1.4);
 const oi1 = (t, k) => shot([OIL_A.x + 0.06, 1.22, OIL_A.z + 0.56], [OIL_A.x + 0.06, TAB.top + 0.12, OIL_A.z], t, k, 1.3);
 const oi2 = (t, k) => shot([OIL_B.x + 0.24, 1.10, OIL_B.z + 0.40], [OIL_A.x + 0.08, TAB.top + 0.10, OIL_A.z - 0.06], t, k, 1.3);
 const oi3 = (t, k) => shot([OIL_A.x + 0.02, 1.34, OIL_A.z + 0.54], [OIL_A.x + 0.08, TAB.top + 0.14, OIL_A.z], t, k, 1.3);
