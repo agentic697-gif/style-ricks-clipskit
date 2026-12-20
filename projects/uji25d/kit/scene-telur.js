@@ -873,163 +873,233 @@ const CAPTIONS = [
   [135.07, 137.08, "Besok ada lagi yang lebih aneh."],
 ];
 
-const SHOT_AT = [
-  ['T1', 0.000, 1.893],
-  ['T2', 1.893, 4.557],
-  ['T3', 4.557, 7.221],
-  ['T4', 7.221, 10.018],
-  ['T5', 10.018, 14.622],
-  ['T6', 14.622, 19.226],
-  ['T7', 19.226, 24.750],
-  ['T8', 24.750, 28.898],
-  ['T9', 28.898, 33.047],
-  ['T10', 33.047, 35.258],
-  ['T11', 35.258, 37.470],
-  ['T12', 37.470, 44.655],
-  ['T13', 44.655, 49.931],
-  ['T14', 49.931, 52.575],
-  ['T15', 52.575, 55.218],
-  ['T16', 55.218, 59.674],
-  ['T17', 59.674, 64.129],
-  ['T18', 64.129, 68.322],
-  ['T19', 68.322, 73.951],
-  ['T20', 73.951, 76.180],
-  ['T21', 76.180, 78.410],
-  ['T22', 78.410, 80.670],
-  ['T23', 80.670, 82.930],
-  ['T24', 82.930, 88.647],
-  ['T25', 88.647, 90.993],
-  ['T26', 90.993, 93.339],
-  ['T27', 93.339, 96.871],
-  ['T28', 96.871, 100.403],
-  ['T29', 100.403, 101.638],
-  ['T30', 101.638, 102.872],
-  ['T31', 102.872, 105.475],
-  ['T32', 105.475, 110.938],
-  ['T33', 110.938, 116.400],
-  ['T34', 116.400, 125.659],
-  ['T35', 125.659, 128.278],
-  ['T36', 128.278, 130.896],
-  ['T37', 130.896, 132.255],
-  ['T38', 132.255, 133.615],
-  ['T39', 133.615, 135.368],
-  ['T40', 135.368, 137.120]
+const CAPTIONS = [
+  [0.00, 2.17, "Telur bikin kolesterol."],
+  [2.21, 4.85, "Itu yang kita dengar puluhan tahun."],
+  [4.89, 6.62, "Dan sekarang angka yang"],
+  [6.66, 8.76, "jadi dasarnya sudah dibuang."],
+  [8.80, 10.49, "Batas tiga ratus miligram"],
+  [10.53, 12.28, "sehari dipakai hampir lima"],
+  [12.32, 13.79, "puluh tahun, dan tidak"],
+  [13.83, 15.72, "ada lagi di pedoman Amerika."],
+  [15.76, 18.37, "Yang membuangnya bukan pabrik telur."],
+  [18.41, 20.59, "Komite pedoman mereka sendiri."],
+  [20.63, 22.16, "Alasannya: bukti yang ada"],
+  [22.20, 24.11, "tidak menunjukkan hubungan yang"],
+  [24.15, 26.05, "jelas antara kolesterol makanan"],
+  [26.09, 27.37, "dan kolesterol darah."],
+  [27.41, 29.00, "Tapi kalimat itu sering"],
+  [29.04, 30.83, "dipotong jadi telur bebas."],
+  [30.87, 32.24, "Itu salah, dan bukan"],
+  [32.28, 34.21, "itu yang dikatakan buktinya."],
+  [34.25, 35.79, "Kolesterol yang kamu makan"],
+  [35.83, 38.20, "tidak langsung jadi kolesterol di darah."],
+  [38.24, 40.22, "Hati memproduksi sendiri sekitar"],
+  [40.26, 42.61, "delapan puluh persen kolesterol tubuh."],
+  [42.65, 44.24, "Kalau asupan dari makanan"],
+  [44.28, 46.72, "naik, produksi di hati biasanya turun."],
+  [46.76, 48.45, "Karena itu, pada sebagian"],
+  [48.49, 50.38, "besar orang, telur menaikkan"],
+  [50.42, 52.45, "kolesterol darah sedikit saja."],
+  [52.49, 56.79, "Tapi ada kelompok yang berbeda. Namanya hiperresponder."],
+  [56.83, 58.79, "Pada mereka, kolesterol dari"],
+  [58.83, 61.30, "makanan menaikkan LDL cukup banyak."],
+  [61.34, 63.47, "Perkiraannya lima belas sampai"],
+  [63.51, 65.49, "dua puluh lima persen orang."],
+  [65.53, 66.92, "Tidak ada tes khusus"],
+  [66.96, 68.77, "untuk tahu kamu yang mana."],
+  [68.81, 70.47, "Yang bisa diperiksa cuma"],
+  [70.51, 73.03, "kolesterol darahmu, lewat tes lipid."],
+  [73.07, 74.75, "Yang juga perlu hati-hati:"],
+  [74.79, 76.66, "penderita diabetes, dan orang"],
+  [76.70, 78.25, "dengan penyakit jantung."],
+  [78.29, 80.22, "Untuk kelompok ini, membatasi"],
+  [80.26, 82.13, "kolesterol masih masuk akal."],
+  [82.17, 83.76, "Yang lebih penting: yang"],
+  [83.80, 85.52, "paling menaikkan LDL bukan"],
+  [85.56, 87.22, "kolesterol di telur, tapi"],
+  [87.26, 88.98, "lemak jenuh di sekitarnya."],
+  [89.02, 90.78, "Mengganti lemak jenuh dengan"],
+  [90.82, 92.46, "lemak tak jenuh menurunkan"],
+  [92.50, 94.07, "LDL lebih banyak daripada"],
+  [94.11, 95.81, "cuma mengurangi kolesterol."],
+  [95.85, 97.60, "Di Indonesia, lemak jenuh"],
+  [97.64, 99.25, "datang dari dua tempat:"],
+  [99.29, 101.05, "minyak goreng dan santan."],
+  [101.09, 102.73, "Minyak sawit dan minyak"],
+  [102.77, 105.59, "kelapa tinggi lemak jenuh. Santan juga."],
+  [105.63, 106.68, "Satu butir telur: seratus"],
+  [106.72, 107.86, "delapan puluh enam miligram"],
+  [107.90, 109.39, "kolesterol, tujuh puluh dua kalori."],
+  [109.44, 111.00, "Yang perlu dikurangi bukan"],
+  [111.04, 113.42, "telurnya, tapi minyaknya dan santannya."],
+  [113.46, 115.65, "Kalau kamu punya diabetes"],
+  [115.69, 118.15, "atau sakit jantung, tanyakan"],
+  [118.19, 120.39, "jumlah telurmu ke dokter."],
+  [120.43, 121.97, "Eh, kok bisa? Ya bisa."],
+  [122.01, 124.20, "Besok ada lagi yang lebih aneh."],
 ];
-const SECONDS = 137.12;
 
-// ep16 blocking. Timing here is a placeholder copied from ep15 until the ep16 VO arrives;
-// the shot order follows ep16-telur-peta.md line by line.
+const SHOT_AT = [
+  ['T1', 0.000, 2.208],
+  ['T2', 2.208, 5.506],
+  ['T3', 5.506, 8.804],
+  ['T4', 8.804, 15.760],
+  ['T5', 15.760, 18.193],
+  ['T6', 18.193, 20.626],
+  ['T7', 20.626, 24.020],
+  ['T8', 24.020, 27.413],
+  ['T9', 27.413, 34.254],
+  ['T10', 34.254, 36.248],
+  ['T11', 36.248, 38.243],
+  ['T12', 38.243, 42.647],
+  ['T13', 42.647, 44.704],
+  ['T14', 44.704, 46.762],
+  ['T15', 46.762, 49.624],
+  ['T16', 49.624, 52.486],
+  ['T17', 52.486, 56.830],
+  ['T18', 56.830, 61.340],
+  ['T19', 61.340, 65.534],
+  ['T20', 65.534, 69.304],
+  ['T21', 69.304, 73.074],
+  ['T22', 73.074, 75.681],
+  ['T23', 75.681, 78.288],
+  ['T24', 78.288, 82.170],
+  ['T25', 82.170, 85.594],
+  ['T26', 85.594, 89.018],
+  ['T27', 89.018, 92.432],
+  ['T28', 92.432, 95.846],
+  ['T29', 95.846, 98.467],
+  ['T30', 98.467, 101.088],
+  ['T31', 101.088, 103.358],
+  ['T32', 103.358, 105.629],
+  ['T33', 105.629, 109.435],
+  ['T34', 109.435, 111.447],
+  ['T35', 111.447, 113.458],
+  ['T36', 113.458, 116.944],
+  ['T37', 116.944, 120.429],
+  ['T38', 120.429, 121.699],
+  ['T39', 121.699, 122.970],
+  ['T40', 122.970, 124.240]
+];
+const SECONDS = 124.24;
+
+// ep16 blocking, timed to the 124,24 s VO. Shot order follows ep16-telur-peta.md.
 const shot = (pos, look, t, k, a = 1.9) => cam(mix(pos, [pos[0], pos[1] - 0.02, pos[2] - 0.12], smooth(k)), look, t, a);
-const THD = [DX + 0.32, 0.55], THW = [0.95, 0.35], THC = [CX + 0.52, 0.55];
+const THD = [DX + 0.32, 0.55], THC = [CX + 0.52, 0.55];
 const stage = {};
 const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet('warung'); clearStage(); CAM.wide(k, t); } };
 const sariD = (face, pose = {}) => person('sari', THD[0], THD[1], face, Object.assign({lean: 2, tilt: 2}, pose));
-const sariC = (face, pose = {}) => person('sari', THC[0], THC[1], face, Object.assign({lean: 2, tilt: 2}, pose));
 const ratna = (face = 'smirk', pose = {}) => person('ratna', DESK.x - 0.42, DESK.z - 0.62, face, Object.assign({lean: 5, tilt: 4}, pose));
 const hasan = (face = 'down', pose = {}) => person('hasan', CX + 0.16, -0.18, face, Object.assign({lean: 3, tilt: 3}, pose));
-const yatiD = (face = 'smirk', pose = {}) => person('yati', TAB.x - 0.34, TAB.z + 0.60, face, Object.assign({lean: 4, tilt: 4}, pose));
-const camTHD = (t, k) => shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], t, k);
-const camCUD = (t, k) => shot([DX + 0.44, 1.58, 1.92], [DX + 0.31, 1.50, 0.55], t, k, 1.2);
-const camMED = (t, k) => shot([DX + 0.50, 1.54, 2.85], [DX + 0.33, 1.36, 0.55], t, k, 1.6);
-const camWIDE = (t, k) => shot([DX + 0.95, 1.60, 4.35], [DX + 0.42, 1.28, 0.55], t, k, 1.7);
-const camTHC = (t, k) => shot([CX + 0.54, 1.56, 3.92], [CX + 0.52, 1.34, 0.55], t, k);
-const camEGGS = (t, k) => shot([EGGPLATE.x + 0.02, 1.20, EGGPLATE.z + 0.50], [EGGPLATE.x, TAB.top + 0.05, EGGPLATE.z], t, k, 1.3);
-const camEGGTOP = (t, k) => shot([EGGPLATE.x + 0.02, 1.34, EGGPLATE.z + 0.30], [EGGPLATE.x, TAB.top + 0.04, EGGPLATE.z], t, k, 1.4);
-const camOILS = (t, k) => shot([OIL_A.x + 0.06, 1.22, OIL_A.z + 0.56], [OIL_A.x + 0.06, TAB.top + 0.12, OIL_A.z], t, k, 1.3);
-const camOILS2 = (t, k) => shot([OIL_B.x + 0.24, 1.10, OIL_B.z + 0.40], [OIL_A.x + 0.08, TAB.top + 0.10, OIL_A.z - 0.06], t, k, 1.3);
-const camSANTAN = (t, k) => shot([SANTAN.x + 0.02, 1.16, SANTAN.z + 0.52], [SANTAN.x, TAB.top + 0.05, SANTAN.z], t, k, 1.3);
+const yatiT = (face = 'smirk', pose = {}) => person('yati', TAB.x - 0.34, TAB.z + 0.60, face, Object.assign({lean: 4, tilt: 4}, pose));
+const cCU = (t, k) => shot([DX + 0.44, 1.58, 1.92], [DX + 0.31, 1.50, 0.55], t, k, 1.2);
+const cMED = (t, k) => shot([DX + 0.50, 1.54, 2.85], [DX + 0.33, 1.36, 0.55], t, k, 1.6);
+const cTH = (t, k) => shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], t, k);
+const cWIDE = (t, k) => shot([DX + 0.95, 1.60, 4.35], [DX + 0.42, 1.28, 0.55], t, k, 1.7);
+const eg1 = (t, k) => shot([EGGPLATE.x + 0.02, 1.20, EGGPLATE.z + 0.50], [EGGPLATE.x, TAB.top + 0.05, EGGPLATE.z], t, k, 1.3);
+const eg2 = (t, k) => shot([EGGPLATE.x + 0.02, 1.34, EGGPLATE.z + 0.30], [EGGPLATE.x, TAB.top + 0.04, EGGPLATE.z], t, k, 1.4);
+const bo1 = (t, k) => shot([BOILED.x + 0.06, 1.16, BOILED.z + 0.46], [BOILED.x, TAB.top + 0.05, BOILED.z], t, k, 1.3);
+const oi1 = (t, k) => shot([OIL_A.x + 0.06, 1.22, OIL_A.z + 0.56], [OIL_A.x + 0.06, TAB.top + 0.12, OIL_A.z], t, k, 1.3);
+const oi2 = (t, k) => shot([OIL_B.x + 0.24, 1.10, OIL_B.z + 0.40], [OIL_A.x + 0.08, TAB.top + 0.10, OIL_A.z - 0.06], t, k, 1.3);
+const oi3 = (t, k) => shot([OIL_A.x + 0.02, 1.34, OIL_A.z + 0.54], [OIL_A.x + 0.08, TAB.top + 0.14, OIL_A.z], t, k, 1.3);
+const sa1 = (t, k) => shot([SANTAN.x + 0.02, 1.16, SANTAN.z + 0.52], [SANTAN.x, TAB.top + 0.05, SANTAN.z], t, k, 1.3);
+const sa2 = (t, k) => shot([SANTAN.x + 0.30, 1.06, SANTAN.z + 0.34], [SANTAN.x + 0.06, TAB.top + 0.10, SANTAN.z], t, k, 1.3);
 
-// L1 the old number, crossed out
-stage.T1 = (t, k) => { useSet('klinik'); clearStage(); showCard('batas300'); CAM.card(k, t); };
-// L2 fifty years, now gone: a face, then the guideline card
-stage.T2 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('down'); camMED(t, k); };
-stage.T3 = (t, k) => { useSet('klinik'); clearStage(); showCard('pedoman'); CAM.card(k, t); };
-// L3 the committee, not the egg industry
-stage.T4 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna('down'); shot([CX - 0.10, 1.50, 2.36], [CX - 0.34, 1.06, -0.70], t, k, 1.8); };
-// L4 the evidence was not clear: a face and a close
-stage.T5 = (t, k) => { useSet('dapur'); clearStage(); sariD('down', {tilt: 3}); camCUD(t, k); };
-stage.T6 = (t, k) => { useSet('dapur'); clearStage(); camEGGS(t, k); };
-// L5 "eggs are free" is wrong: a hand lifting one egg
-stage.T7 = (t, k) => { useSet('dapur'); clearStage();
-  yatiD('down', {reachWorld: [EGGPLATE.x - 0.02, TAB.top + 0.12, EGGPLATE.z]});
-  shot([EGGPLATE.x + 0.22, 1.18, EGGPLATE.z + 0.46], [EGGPLATE.x - 0.02, TAB.top + 0.10, EGGPLATE.z], t, k, 1.3); };
-// L6 what actually happens: the eggs again, from above
-stage.T8 = (t, k) => { useSet('dapur'); clearStage(); camEGGTOP(t, k); };
+// L1 the claim the viewer holds
+stage.T1 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('down', {tilt: 3}); cCU(t, k); };
+// L2 what we heard for decades: the egg itself
+stage.T2 = (t, k) => { useSet('dapur'); clearStage(); eg1(t, k); };
+stage.T3 = (t, k) => { useSet('dapur'); clearStage(); bo1(t, k); };
+// L3 the number, crossed out
+stage.T4 = (t, k) => { useSet('klinik'); clearStage(); showCard('batas300'); CAM.card(k, t); };
+// L4 not the egg industry: Sari, then the doctor
+stage.T5 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); sariD('down'); cMED(t, k); };
+stage.T6 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna('down');
+  shot([CX - 0.10, 1.50, 2.36], [CX - 0.34, 1.06, -0.70], t, k, 1.8); };
+// L5 the evidence: the folder and the page
+stage.T7 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  ratna('down', {reachWorld: [FOLDER.x, DESK.top + 0.12, FOLDER.z]});
+  shot([CX + 0.20, 1.50, 2.48], [CX - 0.36, 1.10, -0.62], t, k, 1.8); };
+stage.T8 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  ratna('down', {reachWorld: [FOLDER.x + 0.02, DESK.top + 0.10, FOLDER.z]});
+  shot([FOLDER.x + 0.14, 1.14, FOLDER.z + 0.40], [FOLDER.x + 0.02, DESK.top + 0.05, FOLDER.z], t, k, 1.2); };
+// L6 "eggs are free" is wrong: a hand lifting one egg
 stage.T9 = (t, k) => { useSet('dapur'); clearStage();
-  shot([BOILED.x + 0.06, 1.16, BOILED.z + 0.46], [BOILED.x, TAB.top + 0.05, BOILED.z], t, k, 1.3); };
-// L7 eaten cholesterol is not blood cholesterol
-stage.T10 = (t, k) => { useSet('dapur'); clearStage(); camEGGS(t, k); };
-stage.T11 = (t, k) => { useSet('dapur'); clearStage();
-  yatiD('smirk', {reachWorld: [EGGPLATE.x + 0.06, TAB.top + 0.10, EGGPLATE.z + 0.06]});
-  shot([TAB.x + 0.20, 1.42, TAB.z + 1.10], [TAB.x - 0.10, 1.10, TAB.z - 0.10], t, k, 1.6); };
+  yatiT('down', {reachWorld: [EGGPLATE.x - 0.02, TAB.top + 0.12, EGGPLATE.z]});
+  shot([EGGPLATE.x + 0.22, 1.18, EGGPLATE.z + 0.46], [EGGPLATE.x - 0.02, TAB.top + 0.10, EGGPLATE.z], t, k, 1.3); };
+// L7 eaten is not blood: the eggs again, two framings
+stage.T10 = (t, k) => { useSet('dapur'); clearStage(); eg2(t, k); };
+stage.T11 = (t, k) => { useSet('dapur'); clearStage(); bo1(t, k); };
 // L8 the liver makes most of it
 stage.T12 = (t, k) => { useSet('klinik'); clearStage(); showCard('hati'); CAM.card(k, t); };
-// L9 when intake rises, production falls: a hand putting an egg down
+// L9 intake up, production down: a hand putting an egg down
 stage.T13 = (t, k) => { useSet('dapur'); clearStage(); hideCard();
-  yatiD('smirk', {reachWorld: [EGGPLATE.x + 0.02, TAB.top + 0.09, EGGPLATE.z + 0.02]});
+  yatiT('smirk', {reachWorld: [EGGPLATE.x + 0.02, TAB.top + 0.09, EGGPLATE.z + 0.02]});
   shot([EGGPLATE.x + 0.26, 1.24, EGGPLATE.z + 0.44], [EGGPLATE.x, TAB.top + 0.08, EGGPLATE.z], t, k, 1.3); };
+stage.T14 = (t, k) => { useSet('dapur'); clearStage();
+  yatiT('smirk', {reachWorld: [EGGPLATE.x + 0.10, TAB.top + 0.08, EGGPLATE.z - 0.02]});
+  shot([EGGPLATE.x - 0.18, 1.30, EGGPLATE.z + 0.40], [EGGPLATE.x + 0.04, TAB.top + 0.06, EGGPLATE.z], t, k, 1.3); };
 // L10 for most people the rise is small
-stage.T14 = (t, k) => { useSet('dapur'); clearStage(); sariD('smirk'); camTHD(t, k); };
-stage.T15 = (t, k) => { useSet('dapur'); clearStage(); camMED(t, k); };
-// L11 there is another group: hyperresponders
-stage.T16 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+stage.T15 = (t, k) => { useSet('dapur'); clearStage(); sariD('smirk'); cTH(t, k); };
+stage.T16 = (t, k) => { useSet('dapur'); clearStage(); cMED(t, k); };
+// L11 another group exists
+stage.T17 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   ratna('smirk', {reachWorld: [FOLDER.x, DESK.top + 0.12, FOLDER.z]});
   shot([CX + 0.20, 1.50, 2.48], [CX - 0.36, 1.10, -0.62], t, k, 1.8); };
-stage.T17 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); camTHC(t, k); };
-// L12 in them LDL rises a lot: the patient at the desk
+// L12 in them LDL rises a lot: the patient
 stage.T18 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); hasan('down');
   shot([CX + 0.34, 1.42, 2.20], [CX - 0.04, 1.10, -0.66], t, k, 1.7); };
 // L13 fifteen to twenty five percent
 stage.T19 = (t, k) => { useSet('klinik'); clearStage(); showCard('responden'); CAM.card(k, t); };
-// L14 no test at the clinic: the lab bench
+// L14 no special test: the lab bench, then the folder
 stage.T20 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   shot([MICRO.x + 0.58, 1.30, MICRO.z + 1.05], [MICRO.x + 0.02, 0.98, MICRO.z], t, k, 1.4); };
 stage.T21 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   shot([DESK.x + 0.10, 1.16, DESK.z + 0.62], [DESK.x + 0.04, DESK.top + 0.05, DESK.z + 0.14], t, k, 1.3); };
-// L15 diabetes and heart disease: the patient, then the pair
-stage.T22 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); hasan('down'); ratna('smirk');
+// L15 diabetes and heart disease
+stage.T22 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna('smirk'); hasan('down');
   shot([CX + 0.10, 1.46, 2.85], [CX - 0.10, 1.12, -0.72], t, k, 1.7); };
 stage.T23 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); hasan('down');
   shot([CX + 0.46, 1.40, 2.10], [CX - 0.02, 1.08, -0.60], t, k, 1.6); };
 // L16 for this group the limit still makes sense
-stage.T24 = (t, k) => { useSet('dapur'); clearStage(); sariD('down'); camMED(t, k); };
-// L17 the more important part: oil into the wok
+stage.T24 = (t, k) => { useSet('dapur'); clearStage(); sariD('down'); cWIDE(t, k); };
+// L17 saturated fat, not the yolk: oil into the wok
 stage.T25 = (t, k) => { useSet('dapur'); clearStage();
   person('yati', KIT.x + 0.10, KIT.z + 0.62, 'smirk', {lean: 4, tilt: 4, reachWorld: [STOVE.x - 0.10, KIT.surf + 0.22, STOVE.z + 0.06]});
   shot([STOVE.x + 0.34, 1.32, STOVE.z + 1.02], [STOVE.x - 0.05, KIT.surf + 0.16, STOVE.z], t, k, 1.6); };
 stage.T26 = (t, k) => { useSet('dapur'); clearStage();
   shot([STOVE.x + 0.16, 1.16, STOVE.z + 0.72], [STOVE.x - 0.02, KIT.surf + 0.20, STOVE.z + 0.04], t, k, 1.4); };
-// L18 saturated fat, not the yolk
-stage.T27 = (t, k) => { useSet('dapur'); clearStage(); camOILS(t, k); };
-stage.T28 = (t, k) => { useSet('dapur'); clearStage();
-  shot([OIL_A.x + 0.10, 1.30, OIL_A.z + 0.62], [OIL_A.x + 0.06, TAB.top + 0.16, OIL_A.z], t, k, 1.3); };
-// L19 swapping saturated for unsaturated does more
-stage.T29 = (t, k) => { useSet('dapur'); clearStage(); camOILS2(t, k); };
+// L18 swapping saturated for unsaturated
+stage.T27 = (t, k) => { useSet('dapur'); clearStage(); oi1(t, k); };
+stage.T28 = (t, k) => { useSet('dapur'); clearStage(); oi3(t, k); };
+// L19 two sources in Indonesia
+stage.T29 = (t, k) => { useSet('dapur'); clearStage(); sa1(t, k); };
 stage.T30 = (t, k) => { useSet('dapur'); clearStage();
-  shot([OIL_B.x + 0.02, 1.34, OIL_B.z + 0.54], [OIL_A.x + 0.08, TAB.top + 0.14, OIL_A.z], t, k, 1.3); };
-// L20 two sources: cooking oil and coconut milk
-stage.T31 = (t, k) => { useSet('dapur'); clearStage(); camSANTAN(t, k); };
-stage.T32 = (t, k) => { useSet('dapur'); clearStage();
   shot([TAB.x + 0.10, 1.42, TAB.z + 1.05], [TAB.x + 0.10, TAB.top + 0.10, TAB.z - 0.10], t, k, 1.5); };
-// L21 palm and coconut oil are high in saturated fat, so is coconut milk
-stage.T33 = (t, k) => { useSet('dapur'); clearStage();
-  shot([SANTAN.x + 0.30, 1.06, SANTAN.z + 0.34], [SANTAN.x + 0.06, TAB.top + 0.10, SANTAN.z], t, k, 1.3); };
-stage.T34 = (t, k) => { useSet('dapur'); clearStage();
-  shot([SANTAN.x + 0.10, 1.26, SANTAN.z + 0.48], [SANTAN.x, TAB.top + 0.07, SANTAN.z], t, k, 1.3); };
-// L22 one egg: 186 mg, 72 calories
-stage.T35 = (t, k) => { useSet('klinik'); clearStage(); showCard('telur'); CAM.card(k, t); };
-// L23 what to cut is the oil and the coconut milk
-stage.T36 = (t, k) => { useSet('dapur'); clearStage(); hideCard();
-  yatiD('smirk', {reachWorld: [OIL_A.x, TAB.top + 0.20, OIL_A.z]});
+// L20 palm and coconut oil, and coconut milk
+stage.T31 = (t, k) => { useSet('dapur'); clearStage(); sa2(t, k); };
+stage.T32 = (t, k) => { useSet('dapur'); clearStage(); oi2(t, k); };
+// L21 one egg: the numbers
+stage.T33 = (t, k) => { useSet('klinik'); clearStage(); showCard('telur'); CAM.card(k, t); };
+// L22 cut the oil and the coconut milk
+stage.T34 = (t, k) => { useSet('dapur'); clearStage(); hideCard();
+  yatiT('smirk', {reachWorld: [OIL_A.x, TAB.top + 0.20, OIL_A.z]});
   shot([OIL_A.x + 0.26, 1.24, OIL_A.z + 0.56], [OIL_A.x - 0.06, TAB.top + 0.12, OIL_A.z], t, k, 1.3); };
-stage.T37 = (t, k) => { useSet('dapur'); clearStage();
-  shot([BOILED.x + 0.04, 1.20, BOILED.z + 0.44], [BOILED.x, TAB.top + 0.05, BOILED.z], t, k, 1.3); };
-// L24 ask your doctor: the pair at the desk
-stage.T38 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna('smirk'); hasan('down');
+stage.T35 = (t, k) => { useSet('dapur'); clearStage(); bo1(t, k); };
+// L23 ask your doctor
+stage.T36 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna('smirk'); hasan('down');
   shot([CX + 0.10, 1.46, 2.85], [CX - 0.10, 1.12, -0.72], t, k, 1.7); };
-stage.T39 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna('smirk');
+stage.T37 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); ratna('smirk');
   shot([CX - 0.24, 1.44, 2.30], [CX - 0.40, 1.10, -0.68], t, k, 1.7); };
-// L25 the close
+// L24 the close
+stage.T38 = (t, k) => { useSet('warung'); clearStage();
+  person('yati', -0.46, 0.34, 'smirk', {lean: 2, tilt: 2});
+  person('bagas', 0.34, -1.42, 'smirk', {lean: 2, tilt: 2});
+  CAM.wide(k, t); };
+stage.T39 = (t, k) => { useSet('warung'); clearStage();
+  person('bagas', 0.10, -1.32, 'smirk', {lean: 3, tilt: 3});
+  shot([0.30, 1.50, 3.05], [0.10, 1.28, -1.10], t, k, 1.7); };
 stage.T40 = (t, k) => { useSet('dapur'); clearStage(); sariD('smirk', {tilt: 3});
   shot([DX + 0.36, 1.34, 1.98], [DX + 0.31, 1.48, 0.55], t, k, 1.2); };
 
@@ -1040,5 +1110,5 @@ const SHOTS = SHOT_AT.map(([key, from, to]) => ({
   focusOn() { return lastLook; },
 }));
 
-L.play({fade: 0, seconds: SECONDS, fps: 24, shots: SHOTS, captions: [], world: () => {}});
-console.log('scene-telur: ' + SHOTS.length + ' shots, ' + SECONDS.toFixed(2) + ' s');
+L.play({fade: 0, seconds: SECONDS, fps: 24, shots: SHOTS, captions: CAPTIONS, world: () => {}});
+console.log('scene-telur: ' + SHOTS.length + ' shots, ' + SECONDS.toFixed(2) + ' s, ' + Math.round(SECONDS * 24) + ' frames');
