@@ -482,9 +482,17 @@ for (let i = 0; i < 3; i++) {
   add(new THREE.CylinderGeometry(0.048, 0.048, 0.016, 18), paint({color: '#eef3f2', roughness: 0.3}), [MICRO.x + 0.44, DESK.top + 0.012 + i * 0.018, MICRO.z - 0.14 + i * 0.01]);
 }
 box(0.14, 0.012, 0.14, paint({color: '#cfd8d4', roughness: 0.7}), [MICRO.x + 0.44, DESK.top + 0.006, MICRO.z - 0.13], 0.006);
+const pageTex = tex(256, 192, (g, w, h) => {
+  g.fillStyle = '#f6f2e4'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#1d2733'; g.font = `900 13px ${F}`; g.fillText('THE NEW ENGLAND', 14, 20);
+  g.fillText('JOURNAL OF MEDICINE', 14, 36);
+  g.fillStyle = '#8d8574';
+  for (let i = 0; i < 9; i++) g.fillRect(14, 56 + i * 13, 150 + (i % 4) * 18, 4);
+  g.fillStyle = '#b8322a'; g.fillRect(14, 168, 90, 5);
+});
 const FOLDER = {x: DESK.x + 0.34, z: DESK.z + 0.10};
 box(0.34, 0.02, 0.26, paint({color: '#c9a227', roughness: 0.85}), [FOLDER.x, DESK.top + 0.045, FOLDER.z], 0.004);
-box(0.32, 0.01, 0.24, paint({color: '#f8f5ea', roughness: 0.9}), [FOLDER.x, DESK.top + 0.062, FOLDER.z], 0.003);
+box(0.32, 0.01, 0.24, paint({map: pageTex, roughness: 0.9}), [FOLDER.x, DESK.top + 0.062, FOLDER.z], 0.003);
 box(0.02, 0.01, 0.16, paint({color: '#2f4d7a', roughness: 0.8}), [FOLDER.x - 0.06, DESK.top + 0.070, FOLDER.z], 0.002);
 const noteK = add(new THREE.PlaneGeometry(0.20, 0.13), paint({color: '#f8f5ea', roughness: 0.9}), [DESK.x + 0.10, DESK.top + 0.10, DESK.z + 0.24]);
 noteK.visible = false;
@@ -910,9 +918,9 @@ const camTHD = (t, k) => shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], 
 const camCUD = (t, k) => shot([DX + 0.44, 1.58, 1.92], [DX + 0.31, 1.50, 0.55], t, k, 1.2);
 const camTHW = (t, k) => shot([1.24, 1.56, 3.70], [0.96, 1.34, 0.35], t, k);
 const camTHC = (t, k) => shot([CX + 0.54, 1.56, 3.92], [CX + 0.52, 1.34, 0.55], t, k);
-const camTWO = (t, k) => shot([CX - 0.16, 1.50, 2.58], [CX - 0.16, 1.10, -0.74], t, k, 1.8);
+const camTWO = (t, k) => shot([CX - 0.02, 1.50, 2.62], [CX - 0.02, 1.10, -0.74], t, k, 1.8);
 const camSPOON = (t, k) => shot([PLATE.x + 0.02, 1.08, PLATE.z + 0.62], [PLATE.x, TAB.top + 0.05, PLATE.z], t, k, 1.4);
-const camPAGE = (t, k) => shot([FOLDER.x + 0.02, 1.16, FOLDER.z + 0.62], [FOLDER.x, DESK.top + 0.07, FOLDER.z], t, k, 1.4);
+const camPAGE = (t, k) => shot([FOLDER.x + 0.04, 1.24, FOLDER.z + 0.52], [FOLDER.x, DESK.top + 0.06, FOLDER.z], t, k, 1.4);
 
 // L1 the claim, face, frame zero
 stage.N1 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); msgSachet.visible = false; sariD({tilt: 3}); camCUD(t, k); };
@@ -920,7 +928,7 @@ stage.N1 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); msgSachet.visi
 stage.N2 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
 // L3 generasi micin: the products the label attaches to, then the face
 stage.N3 = (t, k) => { useSet('warung'); clearStage();
-  shot([0.06, 1.10, -0.26], [0.06, 0.94, -0.86], t, k, 1.4); };
+  shot([0.16, 1.26, 0.32], [-0.16, 0.96, -0.80], t, k, 1.5); };
 stage.N4 = (t, k) => { useSet('warung'); clearStage(); sariW({tilt: 3}); camTHW(t, k); };
 // L4 the letter itself
 stage.N5 = (t, k) => { useSet('klinik'); clearStage(); showCard('surat'); CAM.card(k, t); };
@@ -955,12 +963,12 @@ stage.N20 = (t, k) => { useSet('klinik'); clearStage(); showCard('suntik'); CAM.
 stage.N21 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
 // L14 injected, not eaten: the lab bench
 stage.N22 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  shot([MICRO.x + 0.28, 1.02, MICRO.z + 0.62], [MICRO.x + 0.02, 0.90, MICRO.z], t, k, 1.4); };
+  shot([MICRO.x + 0.34, 1.16, MICRO.z + 0.80], [MICRO.x + 0.02, 0.94, MICRO.z], t, k, 1.4); };
 // L15 the blood brain barrier: face
 stage.N23 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC({tilt: 3}); camTHC(t, k); };
 // L16 what is eaten: the glass, then the face
 stage.N24 = (t, k) => { useSet('dapur'); clearStage();
-  shot([GLASS.x + 0.14, 1.12, GLASS.z + 0.70], [GLASS.x, KIT.surf + 0.06, GLASS.z], t, k, 1.5); };
+  shot([GLASS.x + 0.12, 1.22, GLASS.z + 0.82], [GLASS.x, KIT.surf + 0.09, GLASS.z], t, k, 1.5); };
 stage.N25 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
 // L17 the trial: 130 people
 stage.N26 = (t, k) => { useSet('klinik'); clearStage(); showCard('seratus'); CAM.card(k, t); };
