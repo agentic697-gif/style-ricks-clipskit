@@ -543,9 +543,9 @@ const CARD = {
     g.beginPath(); g.moveTo(190, 250); g.lineTo(214, 250); g.stroke();
     g.fillStyle = '#8d93b0'; g.fillRect(96, 240, 70, 20);
     // spoon
-    g.beginPath(); g.ellipse(346, 236, 30, 20, 0, 0, 7); g.stroke();
-    g.beginPath(); g.moveTo(346, 256); g.lineTo(346, 300); g.stroke();
-    g.fillStyle = '#f2ece0'; g.font = `900 26px ${F}`; g.fillText('2-8 g/kg', 142, 306); g.fillText('sejumput', 370, 306);
+    g.beginPath(); g.ellipse(346, 226, 28, 18, 0, 0, 7); g.stroke();
+    g.beginPath(); g.moveTo(346, 244); g.lineTo(346, 282); g.stroke();
+    g.fillStyle = '#f2ece0'; g.font = `900 26px ${F}`; g.fillText('2-8 g/kg', 142, 318); g.fillText('sejumput', 370, 318);
     g.fillStyle = '#e0a83e'; g.font = `900 28px ${F}`; g.fillText('tikus bayi', 256, 392);
     g.fillStyle = '#e05a4a'; g.font = `900 26px ${F}`; g.fillText('sawar darah otak belum matang', 256, 440);
     g.fillStyle = '#8d93b0'; g.font = `900 24px ${F}`; g.fillText('bukan uji pada manusia', 256, 500);
@@ -782,200 +782,229 @@ const CAM = {
 };
 
 // ---------------------------------------------------------------- the 40 shots, retimed to the 105.76 s VO
+const CAPTIONS = [
+  [0.00, 1.85, "Micin bikin bodoh."],
+  [1.89, 3.85, "Setengah abad keyakinan itu"],
+  [3.89, 5.41, "jalan, tanpa satu pun"],
+  [5.45, 7.18, "penelitian pada manusia."],
+  [7.22, 8.86, "Di Indonesia julukannya generasi micin."],
+  [8.90, 9.98, "Label itu bukan diagnosis."],
+  [10.02, 11.66, "Semua mulai dari satu"],
+  [11.70, 13.26, "surat pembaca di New"],
+  [13.30, 15.50, "England Journal of Medicine,"],
+  [15.54, 17.66, "tahun seribu sembilan ratus"],
+  [17.70, 19.19, "enam puluh delapan."],
+  [19.23, 20.82, "Seorang dokter di Maryland"],
+  [20.86, 22.76, "bertanya, kenapa badannya lemas"],
+  [22.80, 24.71, "setelah makan di restoran Cina."],
+  [24.75, 26.88, "Surat itu terbit dengan"],
+  [26.92, 30.08, "judul Chinese Restaurant Syndrome."],
+  [30.12, 33.01, "Satu surat, jadi nama penyakit."],
+  [33.05, 34.04, "Isinya cuma dugaan."],
+  [34.08, 35.41, "Dia sendiri menyebut tiga"],
+  [35.45, 37.43, "kemungkinan, dan micin salah satunya."],
+  [37.47, 38.60, "Micin itu apa?"],
+  [38.64, 41.36, "Garam natrium dari asam glutamat."],
+  [41.40, 43.11, "Asam amino yang sudah"],
+  [43.15, 44.62, "ada di tubuh kita."],
+  [44.66, 46.64, "Rasa gurih yang sama"],
+  [46.68, 49.89, "ada di tomat, keju, ikan, kecap."],
+  [49.93, 52.05, "Dibuatnya dari fermentasi tetes"],
+  [52.09, 53.44, "tebu, cara yang sama"],
+  [53.48, 55.18, "seperti yoghurt dan cuka."],
+  [55.22, 57.23, "Di Amerika, micin berstatus"],
+  [57.27, 59.37, "GRAS, artinya dianggap aman."],
+  [59.41, 61.27, "Badan pengawas pangan PBB"],
+  [61.31, 64.09, "bahkan tidak memasang batas angkanya."],
+  [64.13, 65.84, "Batas paling ketat justru"],
+  [65.88, 67.16, "dari Eropa, dan itu"],
+  [67.20, 68.28, "yang kita pakai."],
+  [68.32, 70.80, "Lalu cerita bikin bodoh dari mana?"],
+  [70.84, 73.91, "Dari penelitian yang menyuntik tikus bayi."],
+  [73.95, 75.71, "Dua sampai delapan gram"],
+  [75.75, 78.37, "per kilo, disuntik, bukan dimakan."],
+  [78.41, 80.03, "Tikus bayi belum punya"],
+  [80.07, 81.31, "sawar darah otak."],
+  [81.35, 82.89, "Manusia dewasa punya."],
+  [82.93, 84.85, "Kalau dimakan, glutamat di"],
+  [84.89, 86.28, "darah naik sedikit."],
+  [86.32, 88.61, "Di otak, hampir tidak bergerak."],
+  [88.65, 91.11, "Ujinya begini. Seratus tiga puluh orang"],
+  [91.15, 93.30, "yang yakin dirinya sensitif micin."],
+  [93.34, 95.55, "Diberi lima gram tanpa"],
+  [95.59, 97.70, "makanan, dan plasebo."],
+  [97.74, 100.36, "Tanpa tahu mana yang mana."],
+  [100.40, 101.57, "Hasilnya tidak konsisten."],
+  [101.61, 102.83, "Diulang, reaksinya hilang."],
+  [102.87, 105.43, "Jadi aman sepenuhnya? Tidak. Batasnya ada."],
+  [105.47, 108.15, "EFSA, tahun dua ribu tujuh belas."],
+  [108.19, 110.03, "Tiga puluh miligram per"],
+  [110.08, 112.01, "kilo berat badan sehari."],
+  [112.05, 113.81, "Untuk enam puluh kilo,"],
+  [113.85, 116.36, "sekitar satu koma delapan gram."],
+  [116.40, 120.37, "Masalah nyata bukan glutamatnya, tapi natriumnya."],
+  [120.41, 122.18, "Micin dua belas persen"],
+  [122.22, 125.62, "natrium, garam tiga puluh sembilan persen."],
+  [125.66, 127.29, "Yang bikin masalah bukan"],
+  [127.33, 128.90, "sejumput di sayur, tapi"],
+  [128.94, 130.86, "sebungkus keripik tiap hari."],
+  [130.90, 133.58, "Kurangi garam dan makanan kemasan dulu."],
+  [133.62, 135.03, "Eh, kok bisa? Ya bisa."],
+  [135.07, 137.08, "Besok ada lagi yang lebih aneh."],
+];
+
 const SHOT_AT = [
-  ['M1', 0.000, 1.893],
-  ['M2', 1.893, 4.557],
-  ['M3', 4.557, 7.221],
-  ['M4', 7.221, 10.018],
-  ['M5', 10.018, 14.622],
-  ['M6', 14.622, 19.226],
-  ['M7', 19.226, 21.988],
-  ['M8', 21.988, 24.750],
-  ['M9', 24.750, 28.898],
-  ['M10', 28.898, 33.047],
-  ['M11', 33.047, 37.470],
-  ['M12', 37.470, 41.062],
-  ['M13', 41.062, 44.655],
-  ['M14', 44.655, 47.293],
-  ['M15', 47.293, 49.931],
-  ['M16', 49.931, 52.575],
-  ['M17', 52.575, 55.218],
-  ['M18', 55.218, 59.674],
-  ['M19', 59.674, 64.129],
-  ['M20', 64.129, 68.322],
-  ['M21', 68.322, 71.136],
-  ['M22', 71.136, 73.951],
-  ['M23', 73.951, 78.410],
-  ['M24', 78.410, 82.930],
-  ['M25', 82.930, 85.788],
-  ['M26', 85.788, 88.647],
-  ['M27', 88.647, 90.993],
-  ['M28', 90.993, 93.339],
-  ['M29', 93.339, 96.871],
-  ['M30', 96.871, 100.403],
-  ['M31', 100.403, 102.872],
-  ['M32', 102.872, 105.475],
-  ['M33', 105.475, 110.938],
-  ['M34', 110.938, 116.400],
-  ['M35', 116.400, 121.030],
-  ['M36', 121.030, 125.659],
-  ['M37', 125.659, 128.278],
-  ['M38', 128.278, 130.896],
-  ['M39', 130.896, 133.615],
-  ['M40', 133.615, 137.120]
+  ['N1', 0.000, 1.893],
+  ['N2', 1.893, 4.557],
+  ['N3', 4.557, 7.221],
+  ['N4', 7.221, 10.018],
+  ['N5', 10.018, 14.622],
+  ['N6', 14.622, 19.226],
+  ['N7', 19.226, 21.988],
+  ['N8', 21.988, 24.750],
+  ['N9', 24.750, 28.898],
+  ['N10', 28.898, 33.047],
+  ['N11', 33.047, 37.470],
+  ['N12', 37.470, 41.062],
+  ['N13', 41.062, 44.655],
+  ['N14', 44.655, 49.931],
+  ['N15', 49.931, 52.575],
+  ['N16', 52.575, 55.218],
+  ['N17', 55.218, 59.674],
+  ['N18', 59.674, 64.129],
+  ['N19', 64.129, 68.322],
+  ['N20', 68.322, 71.136],
+  ['N21', 71.136, 73.951],
+  ['N22', 73.951, 78.410],
+  ['N23', 78.410, 82.930],
+  ['N24', 82.930, 85.788],
+  ['N25', 85.788, 88.647],
+  ['N26', 88.647, 93.339],
+  ['N27', 93.339, 96.871],
+  ['N28', 96.871, 100.403],
+  ['N29', 100.403, 102.872],
+  ['N30', 102.872, 105.475],
+  ['N31', 105.475, 110.938],
+  ['N32', 110.938, 116.400],
+  ['N33', 116.400, 119.486],
+  ['N34', 119.486, 122.573],
+  ['N35', 122.573, 125.659],
+  ['N36', 125.659, 128.278],
+  ['N37', 128.278, 130.896],
+  ['N38', 130.896, 133.615],
+  ['N39', 133.615, 135.368],
+  ['N40', 135.368, 137.120]
 ];
 const SECONDS = 137.12;
 
-// rough blocking: positions and cameras are first-pass, the VO will decide the final lengths
+// blocking: every camera sits in front of its subject (camera z greater than the person's z),
+// talking heads at 3.3-3.6 m, inserts at 1.2-1.6 m, cards at 1.7 m
 const shot = (pos, look, t, k, a = 1.9) => cam(mix(pos, [pos[0], pos[1] - 0.02, pos[2] - 0.12], smooth(k)), look, t, a);
+const THD = [DX + 0.32, 0.55];      // Sari in the kitchen
+const THW = [0.95, 0.35];           // Sari in the warung
+const THC = [CX + 0.52, 0.55];      // Sari in the clinic
 const stage = {};
 const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet('warung'); clearStage(); CAM.wide(k, t); } };
-const SARI_D = [DX + 0.32, 0.55];
+const sariD = (pose = {}) => person('sari', THD[0], THD[1], 'smirk', Object.assign({lean: 2, tilt: 2}, pose));
+const sariW = (pose = {}) => person('sari', THW[0], THW[1], 'smirk', Object.assign({lean: 2, tilt: 2}, pose));
+const sariC = (pose = {}) => person('sari', THC[0], THC[1], 'smirk', Object.assign({lean: 2, tilt: 2}, pose));
+const ratna = (pose = {}) => person('ratna', DESK.x - 0.42, DESK.z - 0.62, 'smirk', Object.assign({lean: 5, tilt: 4}, pose));
+const camTHD = (t, k) => shot([DX + 0.58, 1.56, 3.90], [DX + 0.34, 1.34, 0.55], t, k);
+const camCUD = (t, k) => shot([DX + 0.44, 1.58, 1.92], [DX + 0.31, 1.50, 0.55], t, k, 1.2);
+const camTHW = (t, k) => shot([1.24, 1.56, 3.70], [0.96, 1.34, 0.35], t, k);
+const camTHC = (t, k) => shot([CX + 0.54, 1.56, 3.92], [CX + 0.52, 1.34, 0.55], t, k);
+const camTWO = (t, k) => shot([CX - 0.16, 1.50, 2.58], [CX - 0.16, 1.10, -0.74], t, k, 1.8);
 
-// 1: frame zero, close on Sari, dark kitchen wall behind, no window, no white
-stage.M1 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); msgSachet.visible = false;
-  person('sari', SARI_D[0], SARI_D[1], 'smirk', {lean: 2, tilt: 2});
-  shot([DX + 0.46, 1.62, 1.95], [DX + 0.34, 1.50, 0.55], t, k, 1.2); };
-// 2: talking head
-stage.M2 = (t, k) => { useSet('dapur'); clearStage();
-  person('sari', SARI_D[0], SARI_D[1], 'smirk', {lean: 2, tilt: 2});
-  shot([DX + 0.52, 1.58, 3.95], [DX + 0.34, 1.34, 0.55], t, k); };
-// 3: the warung shelf
-stage.M3 = (t, k) => { useSet('warung'); clearStage(); CAM.sachets(k, t); };
-// 4: Yati pours a pinch of MSG into the wok
-stage.M4 = (t, k) => { useSet('dapur'); clearStage();
-  person('yati', KIT.x + 0.10, KIT.z + 0.62, 'smirk', {lean: 4, tilt: 4, reachWorld: [STOVE.x - 0.10, KIT.surf + 0.22, STOVE.z + 0.06]});
-  shot([STOVE.x + 0.30, 1.34, STOVE.z + 1.10], [STOVE.x - 0.05, KIT.surf + 0.16, STOVE.z], t, k); };
-// 5: Sari in front of the shelf
-stage.M5 = (t, k) => { useSet('warung'); clearStage();
-  person('sari', 0.95, 0.35, 'smirk', {lean: 2, tilt: 2});
-  CAM.sariTH(k, t); };
-// 6: card 1968
-stage.M6 = (t, k) => { useSet('klinik'); clearStage(); showCard('surat'); CAM.card(k, t); };
-// 7: Ratna opens the folder
-stage.M7 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  person('ratna', DESK.x - 0.42, DESK.z - 0.62, 'smirk', {lean: 6, tilt: 4, reachWorld: [FOLDER.x - 0.02, DESK.top + 0.16, FOLDER.z]});
-  shot([CX + 0.05, 1.50, 2.55], [CX - 0.30, 1.08, -0.62], t, k); };
-// 8: tomato, cheese, soy sauce, dried fish on the table
-stage.M8 = (t, k) => { useSet('dapur'); clearStage();
-  shot([TRAY.x + 0.04, 1.16, TRAY.z + 0.80], [TRAY.x, TAB.top + 0.06, TRAY.z + 0.02], t, k, 1.4); };
-// 9: talking head
-stage.M9 = (t, k) => { useSet('dapur'); clearStage();
-  person('sari', SARI_D[0], SARI_D[1], 'smirk', {lean: 2, tilt: 3});
-  shot([DX + 0.52, 1.58, 3.95], [DX + 0.34, 1.34, 0.55], t, k); };
-// 10: salt falling from the hand into the wok
-stage.M10 = (t, k) => { useSet('dapur'); clearStage();
-  person('yati', KIT.x + 0.08, KIT.z + 0.60, 'smirk', {lean: 5, tilt: 5, reachWorld: [STOVE.x - 0.02, KIT.surf + 0.26, STOVE.z + 0.10]});
-  shot([STOVE.x + 0.16, 1.22, STOVE.z + 0.78], [STOVE.x - 0.02, KIT.surf + 0.18, STOVE.z + 0.06], t, k, 1.5); };
-// 11: the jar of molasses
-stage.M11 = (t, k) => { useSet('dapur'); clearStage();
-  shot([MOLASSES.x + 0.06, 1.12, MOLASSES.z + 0.72], [MOLASSES.x, KIT.surf + 0.12, MOLASSES.z], t, k, 1.4); };
-// 12: talking head
-stage.M12 = (t, k) => { useSet('dapur'); clearStage();
-  person('sari', SARI_D[0], SARI_D[1], 'smirk', {lean: 2, tilt: 2});
-  shot([DX + 0.52, 1.58, 3.95], [DX + 0.34, 1.34, 0.55], t, k); };
-// 13: card injected vs eaten
-stage.M13 = (t, k) => { useSet('klinik'); clearStage(); showCard('suntik'); CAM.card(k, t); };
-// 14: Ratna points at the dose line
-stage.M14 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  person('ratna', DESK.x - 0.42, DESK.z - 0.62, 'smirk', {lean: 7, tilt: 5, reachWorld: [FOLDER.x - 0.04, DESK.top + 0.20, FOLDER.z]});
-  shot([CX + 0.02, 1.40, 2.30], [CX - 0.34, 1.02, -0.60], t, k); };
-// 15: talking head, clinic
-stage.M15 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  person('sari', CX + 0.52, 0.55, 'smirk', {lean: 2, tilt: 2});
-  CAM.thSari(k, t); };
-// 16: a glass of water, drop by drop
-stage.M16 = (t, k) => { useSet('dapur'); clearStage(); CAM.dregs(k, t); };
-// 17: Ratna and Sari at the desk, folder open between them
-stage.M17 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  person('ratna', DESK.x - 0.42, DESK.z - 0.62, 'smirk', {lean: 5, tilt: 4});
-  person('sari', CX + 0.50, -0.30, 'smirk', {lean: 2, tilt: 3});
-  CAM.folder(k, t); };
-// 18: card 130 people, 5 grams
-stage.M18 = (t, k) => { useSet('klinik'); clearStage(); showCard('seratus'); CAM.card(k, t); };
-// 19: talking head
-stage.M19 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  person('sari', CX + 0.52, 0.55, 'smirk', {lean: 2, tilt: 2});
-  CAM.thSari(k, t); };
-// 20: Bagas weighs and hands over a packet
-stage.M20 = (t, k) => { useSet('warung'); clearStage();
-  person('bagas', 0.10, -1.30, 'smirk', {lean: 5, tilt: 3, reachWorld: [-0.05, 0.98, -0.74]});
-  CAM.counter(k, t); };
-// 21: talking head
-stage.M21 = (t, k) => { useSet('dapur'); clearStage();
-  person('sari', SARI_D[0], SARI_D[1], 'smirk', {lean: 2, tilt: 3});
-  shot([DX + 0.52, 1.58, 3.95], [DX + 0.34, 1.34, 0.55], t, k); };
-// 22: card the limit
-stage.M22 = (t, k) => { useSet('klinik'); clearStage(); showCard('batas'); CAM.card(k, t); };
-// 23: the microscope and the dish
-stage.M23 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); CAM.micro(k, t); };
-// 24: two spoons, salt and MSG
-stage.M24 = (t, k) => { useSet('dapur'); clearStage();
-  shot([PLATE.x + 0.03, 1.10, PLATE.z + 0.62], [PLATE.x, TAB.top + 0.05, PLATE.z], t, k, 1.4); };
-// 25: talking head
-stage.M25 = (t, k) => { useSet('dapur'); clearStage();
-  person('sari', SARI_D[0], SARI_D[1], 'smirk', {lean: 2, tilt: 2});
-  shot([DX + 0.52, 1.58, 3.95], [DX + 0.34, 1.34, 0.55], t, k); };
-// 26: the rack of snack packets
-stage.M26 = (t, k) => { useSet('warung'); clearStage();
-  shot([RACK.x + 0.02, 1.22, RACK.z + 0.78], [RACK.x, COUNT.top + 0.20, RACK.z], t, k, 1.5); };
-// 27: a buyer takes a big bag of chips, Bagas takes the money
-stage.M27 = (t, k) => { useSet('warung'); clearStage();
+// L1 frame zero: close on Sari, dark kitchen wall, text and voice together
+stage.N1 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); msgSachet.visible = false;
+  sariD({tilt: 3}); camCUD(t, k); };
+// L2
+stage.N2 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
+stage.N3 = (t, k) => { useSet('warung'); clearStage();
+  shot([0.06, 1.12, -0.28], [0.06, 0.94, -0.86], t, k, 1.4); };          // the counter: jars, packets
+// L3
+stage.N4 = (t, k) => { useSet('warung'); clearStage(); sariW({tilt: 3}); camTHW(t, k); };
+// L4
+stage.N5 = (t, k) => { useSet('klinik'); clearStage(); showCard('surat'); CAM.card(k, t); };
+stage.N6 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
+// L5
+stage.N7 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  ratna({reachWorld: [FOLDER.x - 0.02, DESK.top + 0.16, FOLDER.z]});
+  shot([CX - 0.10, 1.50, 2.36], [CX - 0.34, 1.06, -0.70], t, k, 1.8); };
+stage.N8 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
+// L6
+stage.N9 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 3}); camTHD(t, k); };
+stage.N10 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  ratna({reachWorld: [FOLDER.x - 0.04, DESK.top + 0.20, FOLDER.z]});
+  shot([CX + 0.02, 1.42, 2.30], [CX - 0.34, 1.04, -0.60], t, k, 1.8); };
+// L7
+stage.N11 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 4}); camCUD(t, k); };
+// L8
+stage.N12 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
+stage.N13 = (t, k) => { useSet('dapur'); clearStage();
+  shot([PLATE.x + 0.02, 1.08, PLATE.z + 0.62], [PLATE.x, TAB.top + 0.05, PLATE.z], t, k, 1.4); };
+// L9
+stage.N14 = (t, k) => { useSet('dapur'); clearStage();
+  shot([TRAY.x + 0.02, 1.14, TRAY.z + 0.74], [TRAY.x, TAB.top + 0.05, TRAY.z], t, k, 1.4); };
+// L10
+stage.N15 = (t, k) => { useSet('dapur'); clearStage();
+  shot([MOLASSES.x + 0.04, 1.10, MOLASSES.z + 0.68], [MOLASSES.x, KIT.surf + 0.10, MOLASSES.z], t, k, 1.4); };
+stage.N16 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
+// L11
+stage.N17 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
+stage.N18 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  ratna(); sariC({lean: 1, tilt: 3}); camTWO(t, k); };
+// L12
+stage.N19 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 3}); camTHD(t, k); };
+// L13
+stage.N20 = (t, k) => { useSet('klinik'); clearStage(); showCard('suntik'); CAM.card(k, t); };
+stage.N21 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
+// L14
+stage.N22 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  shot([MICRO.x + 0.28, 1.02, MICRO.z + 0.62], [MICRO.x + 0.02, 0.90, MICRO.z], t, k, 1.4); };
+// L15
+stage.N23 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC({tilt: 3}); camTHC(t, k); };
+// L16
+stage.N24 = (t, k) => { useSet('dapur'); clearStage();
+  shot([GLASS.x + 0.14, 1.12, GLASS.z + 0.70], [GLASS.x, KIT.surf + 0.06, GLASS.z], t, k, 1.5); };
+stage.N25 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
+// L17
+stage.N26 = (t, k) => { useSet('klinik'); clearStage(); showCard('seratus'); CAM.card(k, t); };
+// L18
+stage.N27 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  ratna(); sariC({lean: 1, tilt: 3}); camTWO(t, k); };
+stage.N28 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC(); camTHC(t, k); };
+// L19
+stage.N29 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); sariC({tilt: 4}); camTHC(t, k); };
+// L20
+stage.N30 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 4}); camTHD(t, k); };
+// L21
+stage.N31 = (t, k) => { useSet('klinik'); clearStage(); showCard('batas'); CAM.card(k, t); };
+stage.N32 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  ratna({reachWorld: [FOLDER.x, DESK.top + 0.14, FOLDER.z]});
+  shot([CX + 0.20, 1.50, 2.48], [CX - 0.36, 1.10, -0.62], t, k, 1.8); };
+// L22
+stage.N33 = (t, k) => { useSet('dapur'); clearStage();
+  shot([PLATE.x + 0.02, 1.08, PLATE.z + 0.62], [PLATE.x, TAB.top + 0.05, PLATE.z], t, k, 1.4); };
+stage.N34 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 3}); camTHD(t, k); };
+stage.N35 = (t, k) => { useSet('dapur'); clearStage();
+  person('yati', KIT.x + 0.08, KIT.z + 0.62, 'smirk', {lean: 5, tilt: 5, reachWorld: [STOVE.x - 0.02, KIT.surf + 0.26, STOVE.z + 0.10]});
+  shot([STOVE.x + 0.40, 1.34, STOVE.z + 1.02], [STOVE.x - 0.04, KIT.surf + 0.16, STOVE.z], t, k, 1.6); };
+// L23
+stage.N36 = (t, k) => { useSet('warung'); clearStage();
+  shot([RACK.x + 0.02, 1.16, RACK.z + 0.74], [RACK.x, COUNT.top + 0.20, RACK.z], t, k, 1.4); };
+stage.N37 = (t, k) => { useSet('warung'); clearStage();
   person('bagas', 0.10, -1.32, 'smirk', {lean: 3, tilt: 3, reachWorld: [-0.06, 1.00, -0.72]});
   person('yati', -0.46, 0.36, 'smirk', {lean: 2, tilt: 3, reachWorld: [-0.02, 1.00, -0.72]});
   CAM.money(k, t); };
-// 28: talking head
-stage.M28 = (t, k) => { useSet('dapur'); clearStage();
-  person('sari', SARI_D[0], SARI_D[1], 'smirk', {lean: 2, tilt: 3});
-  shot([DX + 0.52, 1.58, 3.95], [DX + 0.34, 1.34, 0.55], t, k); };
-// 29: Yati cooks without MSG: onion, stock, a little salt
-stage.M29 = (t, k) => { useSet('dapur'); clearStage();
-  person('yati', KIT.x - 0.05, KIT.z + 0.58, 'smirk', {lean: 5, tilt: 4, reachWorld: [STOVE.x + 0.06, KIT.surf + 0.20, STOVE.z + 0.04]});
-  shot([STOVE.x + 0.60, 1.42, STOVE.z + 1.05], [STOVE.x - 0.02, KIT.surf + 0.16, STOVE.z], t, k); };
-// 30: talking head, clinic
-stage.M30 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  person('sari', CX + 0.52, 0.55, 'smirk', {lean: 2, tilt: 2});
-  CAM.thSari(k, t); };
-// 31: the pot on the stove, steam, no flavour packet near it
-stage.M31 = (t, k) => { useSet('dapur'); clearStage(); CAM.pot(k, t); };
-// 32: first wide, the warung
-stage.M32 = (t, k) => { useSet('warung'); clearStage();
+// L24
+stage.N38 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
+// L25
+stage.N39 = (t, k) => { useSet('warung'); clearStage();
   person('yati', -0.46, 0.34, 'smirk', {lean: 2, tilt: 2});
   person('bagas', 0.34, -1.42, 'smirk', {lean: 2, tilt: 2});
   CAM.wide(k, t); };
-// 33: Bagas serves, Yati across the table
-stage.M33 = (t, k) => { useSet('warung'); clearStage();
-  person('yati', -0.46, 0.34, 'smirk', {lean: 2, tilt: 2});
-  person('bagas', 0.34, -1.42, 'smirk', {lean: 1, tilt: 3});
-  CAM.handover(k, t); };
-// 34: talking head
-stage.M34 = (t, k) => { useSet('dapur'); clearStage();
-  person('sari', SARI_D[0], SARI_D[1], 'smirk', {lean: 2, tilt: 3});
-  shot([DX + 0.52, 1.58, 3.95], [DX + 0.34, 1.34, 0.55], t, k); };
-// 35: Ratna closes the folder and nods
-stage.M35 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  person('ratna', DESK.x - 0.42, DESK.z - 0.62, 'smirk', {lean: 4, tilt: 4, reachWorld: [FOLDER.x, DESK.top + 0.14, FOLDER.z]});
-  shot([CX + 0.20, 1.50, 2.50], [CX - 0.36, 1.10, -0.62], t, k); };
-// 36: the MSG packet in hand, put back on the shelf
-stage.M36 = (t, k) => { useSet('dapur'); clearStage(); msgSachet.visible = true;
-  shot([KIT.x + 0.14, 1.14, KIT.z + 1.20], [KIT.x + 0.05, KIT.surf + 0.26, KIT.z + 0.52], t, k, 1.4); };
-// 37: talking head, warung
-stage.M37 = (t, k) => { useSet('warung'); clearStage();
-  person('sari', 0.95, 0.35, 'smirk', {lean: 2, tilt: 2});
-  CAM.sariTH(k, t); };
-// 38: Sari walks out of the warung
-stage.M38 = (t, k) => { useSet('warung'); clearStage();
-  person('sari', 0.55 + 0.60 * Math.min(1, (t - 101.6) / 2.4), 0.55, 'smirk', {walk: (t - 101.6) * 2.6});
-  CAM.exitWide(k, t); };
-// 39: wide, the warung small
-stage.M39 = (t, k) => { useSet('warung'); clearStage();
-  person('sari', 1.35, 0.55, 'smirk', {lean: 2, tilt: 2});
-  person('bagas', 0.34, -1.42, 'smirk', {lean: 2, tilt: 2});
-  CAM.wide(k, t); };
-// 40: close again, the closing line
-stage.M40 = (t, k) => { useSet('dapur'); clearStage(); msgSachet.visible = false;
-  person('sari', SARI_D[0], SARI_D[1], 'smirk', {lean: 2, tilt: 3});
-  shot([DX + 0.46, 1.62, 1.95], [DX + 0.34, 1.50, 0.55], t, k, 1.2); };
+stage.N40 = (t, k) => { useSet('dapur'); clearStage(); sariD({tilt: 4}); camCUD(t, k); };
 
 const SHOTS = SHOT_AT.map(([key, from, to]) => ({
   from, to,
@@ -985,75 +1014,6 @@ const SHOTS = SHOT_AT.map(([key, from, to]) => ({
 }));
 
 L.play({fade: 0, seconds: SECONDS, fps: 24, shots: SHOTS,
-  captions: [
-    [0.00, 1.85, "Micin bikin bodoh."],
-    [1.89, 3.85, "Setengah abad keyakinan itu"],
-    [3.89, 5.41, "jalan, tanpa satu pun"],
-    [5.45, 7.18, "penelitian pada manusia."],
-    [7.22, 8.86, "Di Indonesia julukannya generasi micin."],
-    [8.90, 9.98, "Label itu bukan diagnosis."],
-    [10.02, 11.66, "Semua mulai dari satu"],
-    [11.70, 13.26, "surat pembaca di New"],
-    [13.30, 15.50, "England Journal of Medicine,"],
-    [15.54, 17.66, "tahun seribu sembilan ratus"],
-    [17.70, 19.19, "enam puluh delapan."],
-    [19.23, 20.82, "Seorang dokter di Maryland"],
-    [20.86, 22.76, "bertanya, kenapa badannya lemas"],
-    [22.80, 24.71, "setelah makan di restoran Cina."],
-    [24.75, 26.88, "Surat itu terbit dengan"],
-    [26.92, 30.08, "judul Chinese Restaurant Syndrome."],
-    [30.12, 33.01, "Satu surat, jadi nama penyakit."],
-    [33.05, 34.04, "Isinya cuma dugaan."],
-    [34.08, 35.41, "Dia sendiri menyebut tiga"],
-    [35.45, 37.43, "kemungkinan, dan micin salah satunya."],
-    [37.47, 38.60, "Micin itu apa?"],
-    [38.64, 41.36, "Garam natrium dari asam glutamat."],
-    [41.40, 43.11, "Asam amino yang sudah"],
-    [43.15, 44.62, "ada di tubuh kita."],
-    [44.66, 46.64, "Rasa gurih yang sama"],
-    [46.68, 49.89, "ada di tomat, keju, ikan, kecap."],
-    [49.93, 52.05, "Dibuatnya dari fermentasi tetes"],
-    [52.09, 53.44, "tebu, cara yang sama"],
-    [53.48, 55.18, "seperti yoghurt dan cuka."],
-    [55.22, 57.23, "Di Amerika, micin berstatus"],
-    [57.27, 59.37, "GRAS, artinya dianggap aman."],
-    [59.41, 61.27, "Badan pengawas pangan PBB"],
-    [61.31, 64.09, "bahkan tidak memasang batas angkanya."],
-    [64.13, 65.84, "Batas paling ketat justru"],
-    [65.88, 67.16, "dari Eropa, dan itu"],
-    [67.20, 68.28, "yang kita pakai."],
-    [68.32, 70.80, "Lalu cerita bikin bodoh dari mana?"],
-    [70.84, 73.91, "Dari penelitian yang menyuntik tikus bayi."],
-    [73.95, 75.71, "Dua sampai delapan gram"],
-    [75.75, 78.37, "per kilo, disuntik, bukan dimakan."],
-    [78.41, 80.03, "Tikus bayi belum punya"],
-    [80.07, 81.31, "sawar darah otak."],
-    [81.35, 82.89, "Manusia dewasa punya."],
-    [82.93, 84.85, "Kalau dimakan, glutamat di"],
-    [84.89, 86.28, "darah naik sedikit."],
-    [86.32, 88.61, "Di otak, hampir tidak bergerak."],
-    [88.65, 91.11, "Ujinya begini. Seratus tiga puluh orang"],
-    [91.15, 93.30, "yang yakin dirinya sensitif micin."],
-    [93.34, 95.55, "Diberi lima gram tanpa"],
-    [95.59, 97.70, "makanan, dan plasebo."],
-    [97.74, 100.36, "Tanpa tahu mana yang mana."],
-    [100.40, 101.57, "Hasilnya tidak konsisten."],
-    [101.61, 102.83, "Diulang, reaksinya hilang."],
-    [102.87, 105.43, "Jadi aman sepenuhnya? Tidak. Batasnya ada."],
-    [105.47, 108.15, "EFSA, tahun dua ribu tujuh belas."],
-    [108.19, 110.03, "Tiga puluh miligram per"],
-    [110.08, 112.01, "kilo berat badan sehari."],
-    [112.05, 113.81, "Untuk enam puluh kilo,"],
-    [113.85, 116.36, "sekitar satu koma delapan gram."],
-    [116.40, 120.37, "Masalah nyata bukan glutamatnya, tapi natriumnya."],
-    [120.41, 122.18, "Micin dua belas persen"],
-    [122.22, 125.62, "natrium, garam tiga puluh sembilan persen."],
-    [125.66, 127.29, "Yang bikin masalah bukan"],
-    [127.33, 128.90, "sejumput di sayur, tapi"],
-    [128.94, 130.86, "sebungkus keripik tiap hari."],
-    [130.90, 133.58, "Kurangi garam dan makanan kemasan dulu."],
-    [133.62, 135.03, "Eh, kok bisa? Ya bisa."],
-    [135.07, 137.08, "Besok ada lagi yang lebih aneh."],
-  ],
+  captions: CAPTIONS,
   world: () => {}});
 console.log('scene-micin: ' + SHOTS.length + ' shots, ' + SECONDS.toFixed(2) + ' s, ' + Math.round(SECONDS * 24) + ' frames');
