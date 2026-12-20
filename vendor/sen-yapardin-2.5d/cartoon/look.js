@@ -293,21 +293,24 @@ const og = out.getContext('2d');
 function caption(text, sizeIn) {
   const fam = '"Arial Rounded MT Bold", "Nunito", "Arial Black", "Segoe UI Black", "DejaVu Sans", sans-serif';
   const maxW = W * 0.84;                                       // keep every caption inside the safe width
-  let size = sizeIn || 92, lines = [text];
-  og.font = `900 ${size}px ${fam}`;
-  if (og.measureText(text).width > maxW) {
-    size = Math.max(60, Math.floor(size * maxW / og.measureText(text).width));
-    og.font = `900 ${size}px ${fam}`;
-    if (og.measureText(text).width > maxW) {                   // still too wide: break it over two lines
-      const words = text.split(' '); let best = 1, bestDiff = Infinity;
-      for (let i = 1; i < words.length; i++) {
-        const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
-        const d = Math.abs(og.measureText(a).width - og.measureText(b).width);
-        if (d < bestDiff) { bestDiff = d; best = i; }
-      }
-      lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+  const wrapAt = sz => {
+    og.font = `900 ${sz}px ${fam}`;
+    const words = text.split(' '), out = [];
+    let cur = '';
+    for (const w of words) {
+      const t2 = cur ? cur + ' ' + w : w;
+      if (!cur || og.measureText(t2).width <= maxW) cur = t2;
+      else { out.push(cur); cur = w; }
     }
+    out.push(cur);
+    return out;
+  };
+  let size = sizeIn || 92, lines = wrapAt(size);
+  while (size > 46 && (lines.length > 2 || lines.some(l => og.measureText(l).width > maxW))) {
+    size -= 3;
+    lines = wrapAt(size);
   }
+  og.font = `900 ${size}px ${fam}`;
   og.textAlign = 'center'; og.textBaseline = 'middle';
   const x = W / 2, lh = size * 1.12, y0 = H * 0.7 - (lines.length - 1) * lh / 2;
   og.lineWidth = 12; og.strokeStyle = '#141414'; og.lineJoin = 'round';
