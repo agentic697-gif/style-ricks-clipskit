@@ -425,8 +425,8 @@ add(new THREE.CylinderGeometry(0.078, 0.062, 0.058, 20), paint({color: '#e8dcc4'
 add(new THREE.CylinderGeometry(0.072, 0.072, 0.006, 20), paint({color: '#cf9c3e', roughness: 0.3}), [SOUP.x, TAB.top + 0.068, SOUP.z]);
 const ORANGE = {x: TAB.x + 0.02, z: TAB.z + 0.30};
 const TEAGLASS = {x: TAB.x + 0.22, z: TAB.z + 0.16};
-add(new THREE.CylinderGeometry(0.038, 0.033, 0.105, 16), M.glass, [TEAGLASS.x, TAB.top + 0.055, TEAGLASS.z]);
-add(new THREE.CylinderGeometry(0.034, 0.034, 0.005, 16), paint({color: '#8a4b12', roughness: 0.2}), [TEAGLASS.x, TAB.top + 0.104, TEAGLASS.z]);
+add(new THREE.CylinderGeometry(0.040, 0.034, 0.100, 16), paint({color: '#4a2c12', roughness: 0.35}), [TEAGLASS.x, TAB.top + 0.052, TEAGLASS.z]);
+add(new THREE.CylinderGeometry(0.036, 0.036, 0.006, 16), paint({color: '#2a1608', roughness: 0.15}), [TEAGLASS.x, TAB.top + 0.100, TEAGLASS.z]);
 
 // a rice plate and a bowl of vegetables for the food shot
 const RICEPLATE = {x: TAB.x - 0.26, z: TAB.z - 0.12};
