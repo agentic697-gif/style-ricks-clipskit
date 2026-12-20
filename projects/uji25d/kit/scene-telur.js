@@ -999,7 +999,7 @@ stage.T28 = (t, k) => { useSet('dapur'); clearStage();
 stage.T29 = (t, k) => { useSet('dapur'); clearStage(); sa1(t, k); };
 stage.T30 = (t, k) => { useSet('dapur'); clearStage();
   yatiT('smirk', {reachWorld: [TAB.x + 0.02, TAB.top + 0.10, TAB.z]});
-  shot([TAB.x - 0.16, 1.46, TAB.z + 1.22], [TAB.x - 0.10, 1.20, TAB.z], t, k, 1.6); };
+  shot([TAB.x - 0.12, 1.50, TAB.z + 2.15], [TAB.x - 0.08, 1.34, TAB.z + 0.18], t, k, 1.9); };
 // L20 palm and coconut oil, and coconut milk
 stage.T31 = (t, k) => { useSet('dapur'); clearStage(); sa2(t, k); };
 stage.T32 = (t, k) => { useSet('dapur'); clearStage(); oi2(t, k); };
