@@ -420,14 +420,17 @@ const spillPuddle = add(new THREE.CylinderGeometry(0.085, 0.085, 0.002, 24), pai
 const showDoc = (on) => { docMesh.visible = docBase.visible = on; };
 const showSpill = (on) => { spillGlass.visible = spillPuddle.visible = on; };
 // the meal: a bowl of soup, an orange, and a glass of tea, around the rice plate
-const SOUP = {x: TAB.x - 0.14, z: TAB.z + 0.06};
+const SOUP = {x: TAB.x - 0.15, z: TAB.z + 0.14};
 add(new THREE.CylinderGeometry(0.078, 0.062, 0.058, 20), paint({color: '#e8dcc4', roughness: 0.7}), [SOUP.x, TAB.top + 0.036, SOUP.z]);
 add(new THREE.CylinderGeometry(0.072, 0.072, 0.006, 20), paint({color: '#cf9c3e', roughness: 0.3}), [SOUP.x, TAB.top + 0.068, SOUP.z]);
-const ORANGE = {x: TAB.x + 0.02, z: TAB.z + 0.26};
+const ORANGE = {x: TAB.x + 0.02, z: TAB.z + 0.30};
+const TEAGLASS = {x: TAB.x + 0.22, z: TAB.z + 0.16};
+add(new THREE.CylinderGeometry(0.038, 0.033, 0.105, 16), M.glass, [TEAGLASS.x, TAB.top + 0.055, TEAGLASS.z]);
+add(new THREE.CylinderGeometry(0.034, 0.030, 0.070, 16), paint({color: '#b5762e', roughness: 0.25, transparent: true, opacity: 0.8}), [TEAGLASS.x, TAB.top + 0.040, TEAGLASS.z]);
 add(new THREE.SphereGeometry(0.040, 14, 12), paint({color: '#e08a2a', roughness: 0.55}), [ORANGE.x, TAB.top + 0.042, ORANGE.z]);
 add(new THREE.SphereGeometry(0.038, 14, 12), paint({color: '#7ba23a', roughness: 0.6}), [ORANGE.x + 0.075, TAB.top + 0.040, ORANGE.z + 0.03]);
 // a rice plate and a bowl of vegetables for the food shot
-const RICEPLATE = {x: TAB.x - 0.30, z: TAB.z + 0.26};
+const RICEPLATE = {x: TAB.x - 0.26, z: TAB.z - 0.12};
 add(new THREE.CylinderGeometry(0.115, 0.100, 0.016, 24), M.cream, [RICEPLATE.x, TAB.top + 0.010, RICEPLATE.z]);
 const riceMound = add(new THREE.SphereGeometry(0.086, 18, 12, 0, 6.3, 0, Math.PI / 2), paint({color: '#f0ead6', roughness: 0.92}), [RICEPLATE.x, TAB.top + 0.020, RICEPLATE.z]);
 riceMound.scale.set(1, 0.42, 1);
