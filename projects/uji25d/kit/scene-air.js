@@ -633,7 +633,8 @@ const CARD = {
     g.beginPath(); g.moveTo(216, 262); g.lineTo(256, 306); g.lineTo(296, 262); g.stroke();
     g.fillStyle = '#8d93b0'; g.font = `900 24px ${F}`; g.fillText('natrium darah', 256, 350);
   })),
-const cardMesh = add(new THREE.PlaneGeometry(0.66, 0.83), new THREE.MeshBasicMaterial({map: CARD.cawan, toneMapped: false}),
+};
+const cardMesh = add(new THREE.PlaneGeometry(0.66, 0.83), new THREE.MeshBasicMaterial({map: CARD.delapan, toneMapped: false}),
   [0.10, 1.72, -1.05], [0, 0, 0], false);
 const cardBack = box(0.70, 0.87, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [0.10, 1.72, -1.08], 0.008);
 const cardLegs = [];
