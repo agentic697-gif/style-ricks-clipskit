@@ -928,7 +928,7 @@ stage.N1 = (t, k) => { useSet('dapur'); clearStage(); hideCard(); msgSachet.visi
 stage.N2 = (t, k) => { useSet('dapur'); clearStage(); sariD(); camTHD(t, k); };
 // L3 generasi micin: the products the label attaches to, then the face
 stage.N3 = (t, k) => { useSet('warung'); clearStage();
-  shot([0.58, 1.18, 0.16], [0.50, 0.96, -0.84], t, k, 1.4); };
+  shot([RACK.x + 0.26, 1.20, RACK.z + 0.92], [RACK.x, COUNT.top + 0.22, RACK.z], t, k, 1.5); };
 stage.N4 = (t, k) => { useSet('warung'); clearStage(); sariW({tilt: 3}); camTHW(t, k); };
 // L4 the letter itself
 stage.N5 = (t, k) => { useSet('klinik'); clearStage(); showCard('surat'); CAM.card(k, t); };
