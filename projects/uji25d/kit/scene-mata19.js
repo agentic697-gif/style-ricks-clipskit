@@ -907,39 +907,55 @@ const CAM = {
 // --- stage definitions (before SHOT_AT so run() finds them)
 
 // ---------------------------------------------------------------- ep19 props: HP, jam dinding, buku, pensil, kertas
-const PH = {x: 0.42, z: -0.78, y: COUNT.top + 0.052};
+const PH = {x: 0.35, z: -0.53};
 const phoneScreen = (kind) => tex(256, 512, (g, w, h) => {
   g.fillStyle = '#0b1018'; g.fillRect(0, 0, w, h);
   if (kind === 'glow') {
     const r = g.createRadialGradient(w / 2, h * 0.42, 8, w / 2, h * 0.42, w * 0.95);
-    r.addColorStop(0, '#cfeaff'); r.addColorStop(0.5, '#5f9fd8'); r.addColorStop(1, '#101b2c');
+    r.addColorStop(0, '#dff1ff'); r.addColorStop(0.45, '#79b6e6'); r.addColorStop(1, '#0e1a2a');
     g.fillStyle = r; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = `900 26px ${F}`; g.textAlign = 'center';
+    g.fillText('21:14', w / 2, 60);
   } else if (kind === 'chain') {
-    g.fillStyle = '#0f2033'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#1c3c5a'; g.fillRect(0, 0, w, 54);
-    g.fillStyle = '#9fd8ff'; g.font = `900 22px ${F}`; g.textAlign = 'left'; g.fillText('PESAN DITERUSKAN', 16, 34);
-    g.fillStyle = '#e9f2fb'; g.fillRect(14, 78, w - 28, 150);
-    g.fillStyle = '#12222f'; g.font = `900 26px ${F}`;
-    g.fillText('MAIN HP', 26, 118); g.fillText('BIKIN MATA', 26, 152); g.fillText('RUSAK', 26, 186);
-    g.fillStyle = '#e9f2fb'; g.fillRect(14, 248, w - 28, 120);
-    g.fillStyle = '#12222f'; g.font = `900 24px ${F}`;
-    g.fillText('MINUS NAIK', 26, 288); g.fillText('LAMA-LAMA BUTA', 26, 322);
-    g.fillStyle = '#8fb6d8'; g.font = `900 20px ${F}`; g.fillText('sebarkan ke 10 grup', 20, 452);
+    g.fillStyle = '#0b1826'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#12283c'; g.fillRect(0, 0, w, 56);
+    g.fillStyle = '#7fc4ef'; g.font = `900 20px ${F}`; g.textAlign = 'left'; g.fillText('PESAN DITERUSKAN', 14, 36);
+    g.fillStyle = '#e9f2fb'; g.font = `900 34px ${F}`;
+    g.fillText('MAIN HP', 22, 128); g.fillText('BIKIN MATA', 22, 172); g.fillText('RUSAK', 22, 216);
+    g.fillStyle = '#e0a83e'; g.font = `900 30px ${F}`;
+    g.fillText('MINUS NAIK', 22, 292); g.fillText('LAMA-LAMA', 22, 332); g.fillText('BUTA', 22, 372);
+    g.fillStyle = '#6f8ba6'; g.font = `900 20px ${F}`; g.fillText('sebarkan ke 10 grup', 18, 466);
   } else {
     g.fillStyle = '#132a3d'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 7; i++) for (let j = 0; j < 9; j++) {
       g.fillStyle = ['#2ec4b6', '#e0a83e', '#8e3b5a'][(i + j) % 3];
-      g.fillRect(16 + j * 26, 60 + i * 26, 20, 20);
+      g.fillRect(16 + j * 26, 70 + i * 26, 20, 20);
     }
-    g.fillStyle = '#e9f2fb'; g.font = `900 22px ${F}`; g.fillText('SKOR 1240', 16, 480);
+    g.fillStyle = '#e9f2fb'; g.font = `900 24px ${F}`; g.textAlign = 'left'; g.fillText('SKOR 1240', 16, 490);
   }
 });
-const phoneBody = box(0.105, 0.012, 0.215, paint({color: '#1a1f2c', roughness: 0.5}), [PH.x, PH.y, PH.z], 0.006, [0, 0.42, 0]);
-const phoneFace = add(new THREE.PlaneGeometry(0.092, 0.198), paint({map: phoneScreen('glow'), roughness: 0.35}), [PH.x, PH.y + 0.0072, PH.z], [-Math.PI / 2, 0.42, 0]);
-phoneFace.rotation.set(-Math.PI / 2, 0, -0.42);
-const setPhone = (kind) => { phoneFace.material.map = phoneScreen(kind); phoneFace.material.needsUpdate = true; };
-pgrp('hp', phoneBody, phoneFace);
-contact(PH.x, COUNT.top + 0.047, PH.z, 0.075, 0.10, 0.35);
+// one phone model, reused at different angles: dark frame, brighter screen, soft shadow under it
+const phoneG = new THREE.Group();
+scene.add(phoneG);
+const phFrame = new THREE.Mesh(new THREE.BoxGeometry(0.138, 0.017, 0.272), paint({color: '#0c0e13', roughness: 0.38}));
+const phBody = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.019, 0.253), paint({color: '#20242e', roughness: 0.45}));
+phBody.position.y = 0.0015;
+const phScreenMat = new THREE.MeshBasicMaterial({map: phoneScreen('glow'), toneMapped: false});
+const phScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.112, 0.230), phScreenMat);
+phScreen.rotation.x = -Math.PI / 2;
+phScreen.position.y = 0.0130;
+const phShadow = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42), contactMat(0.42));
+phShadow.rotation.x = -Math.PI / 2;
+phShadow.position.y = -0.0075;
+phoneG.add(phFrame, phBody, phScreen, phShadow);
+phoneG.position.set(PH.x, COUNT.top + 0.051, PH.z);
+phoneG.rotation.y = 0.35;
+pgrp('hp', phoneG);
+const setPhone = (kind) => { phScreenMat.map = phoneScreen(kind); phScreenMat.needsUpdate = true; };
+const setPhoneAt = (x, z, rot = 0.35, tilt = 0) => {
+  phoneG.position.set(x, COUNT.top + 0.051, z);
+  phoneG.rotation.set(tilt, rot, 0);
+};
 
 const clockTex = tex(256, 256, (g, w, h) => {
   g.fillStyle = '#f2ece0'; g.beginPath(); g.arc(128, 128, 122, 0, 7); g.fill();
@@ -955,7 +971,7 @@ pgrp('jam', add(new THREE.CylinderGeometry(0.165, 0.165, 0.035, 30), paint({colo
 pgrp('jam', add(new THREE.CircleGeometry(0.152, 30), paint({map: clockTex, roughness: 0.8}), [CLK.x, CLK.y, CLK.z + 0.020]));
 
 // books, pencil, ruler, journal page on the counter
-const BK = {x: -0.42, z: -0.74};
+const BK = {x: 0.58, z: -0.50};
 pgrp('buku', box(0.20, 0.026, 0.145, paint({color: '#8e3b5a', roughness: 0.8}), [BK.x, COUNT.top + 0.062, BK.z], 0.006, [0, 0.20, 0]));
 pgrp('buku', box(0.196, 0.020, 0.140, paint({color: '#f2ece0', roughness: 0.9}), [BK.x, COUNT.top + 0.085, BK.z], 0.005, [0, 0.20, 0]));
 pgrp('buku', box(0.20, 0.026, 0.145, paint({color: '#2f6fb0', roughness: 0.8}), [BK.x + 0.008, COUNT.top + 0.108, BK.z + 0.006], 0.006, [0, 0.16, 0]));
@@ -974,8 +990,8 @@ const journalTex = tex(512, 640, (g, w, h) => {
   g.fillStyle = '#8a8272'; g.font = `900 24px ${F}`; g.fillText('95% CI 0,96-1,08', 54, 476);
   g.fillStyle = '#6b6250'; g.font = `900 22px ${F}`; g.fillText('tidak ada hubungan', 34, 552);
 });
-pgrp('jurnal', box(0.26, 0.004, 0.32, paint({map: journalTex, roughness: 0.9}), [-0.30, COUNT.top + 0.055, -0.62], 0.002, [0, 0.16, 0]));
-pgrp('jurnal', box(0.27, 0.020, 0.33, paint({color: '#d9d2bf', roughness: 0.9}), [-0.30, COUNT.top + 0.042, -0.62], 0.004, [0, 0.16, 0]));
+pgrp('jurnal', box(0.26, 0.004, 0.32, paint({map: journalTex, roughness: 0.9}), [0.70, COUNT.top + 0.055, -0.50], 0.002, [0, 0.16, 0]));
+pgrp('jurnal', box(0.27, 0.020, 0.33, paint({color: '#d9d2bf', roughness: 0.9}), [0.70, COUNT.top + 0.042, -0.50], 0.004, [0, 0.16, 0]));
 
 const quoteTex2 = tex(560, 380, (g, w, h) => {
   g.fillStyle = '#efe7d2'; g.fillRect(0, 0, w, h);
@@ -988,7 +1004,7 @@ const quoteTex2 = tex(560, 380, (g, w, h) => {
   g.fillText('jauh di atas layar', w / 2, 224);
   g.fillStyle = '#6b6250'; g.font = `900 26px ${F}`; g.fillText('tidak ada kaitan dengan kerusakan retina', w / 2, 300);
 });
-pgrp('kutipan', box(0.34, 0.005, 0.23, paint({map: quoteTex2, roughness: 0.9}), [0.02, COUNT.top + 0.050, -0.66], 0.002, [0, -0.05, 0]));
+pgrp('kutipan', box(0.34, 0.005, 0.23, paint({map: quoteTex2, roughness: 0.9}), [0.66, COUNT.top + 0.050, -0.50], 0.002, [0, -0.05, 0]));
 
 // ---------------------------------------------------------------- SET 3: halaman (siang)
 add(new THREE.PlaneGeometry(13, 13), paint({color: '#8fa86a', roughness: 1.0}), [HX, 0, 0], [-Math.PI / 2, 0, 0], false);
@@ -1038,61 +1054,60 @@ const kid = (who, x, z, face = 'smirk', s = 0.60) => {
   return m;
 };
 
-stage.T1 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); pshow('hp');
-  sariW('smirk', {lean: 3, tilt: 2});
-  shot([1.08, 1.58, 3.05], [-0.10, 1.05, -1.15], t, k, 1.6); };
-stage.T2 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('chain'); pshow('hp');
-  sariW('down', {lean: 4, tilt: 3, reachWorld: [0.46, 0.99, -0.72]});
-  shot([0.62, 1.46, -0.16], [0.42, 0.96, -0.78], t, k, 1.5); };
-stage.T3 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); pshow('hp');
+stage.T1 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.55, 0.30); pshow('hp');
+  person('sari', -0.22, -0.30, 'smirk', {lean: 3, tilt: 2});
+  shot([0.96, 1.56, 2.60], [-0.10, 1.02, -1.05], t, k, 1.6); };
+stage.T2 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('chain'); setPhoneAt(0.30, -0.56, 0.14); pshow('hp');
+  shot([0.44, 1.34, 0.30], [0.30, 0.95, -0.58], t, k, 1.5); };
+stage.T3 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.14); pshow('hp');
   sariW('down', {lean: 3, tilt: 5});
-  shot([-0.30, 1.70, 2.05], [-0.34, 1.58, -0.30], t, k, 1.5); };
+  shot([-0.16, 1.48, 2.62], [-0.34, 1.36, -0.30], t, k, 1.5); };
 stage.T4 = (t, k) => { useSet('warung'); clearStage(); showCard('kedip'); CAM.card(k, t); };
-stage.T5 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('game'); pshow('hp');
-  shot([0.56, 1.48, -0.14], [0.42, 0.95, -0.78], t, k, 1.5); };
+stage.T5 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('game'); setPhoneAt(0.28, -0.56, -0.18); pshow('hp');
+  shot([0.36, 1.30, 0.12], [0.28, 0.96, -0.58], t, k, 1.5); };
 stage.T6 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('jam');
   shot([0.62, 1.95, -0.95], [0.55, 2.30, -2.34], t, k, 1.6); };
-stage.T7 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); pshow('hp');
+stage.T7 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.14); pshow('hp');
   sariW('down', {lean: 2, tilt: 3});
-  shot([-0.34, 1.64, 1.42], [-0.50, 1.54, -0.30], t, k, 1.4); };
+  shot([-0.18, 1.46, 2.30], [-0.34, 1.34, -0.30], t, k, 1.5); };
 stage.T8 = (t, k) => { useSet('warung'); clearStage(); showCard('permanen'); CAM.card(k, t); };
 stage.T9 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariW('smirk', {lean: 3, tilt: 6});
   shot([-0.20, 1.56, 2.55], [-0.46, 1.36, -0.30], t, k, 1.7); };
 stage.T10 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('jurnal');
-  shot([-0.24, 1.28, 0.16], [-0.30, 0.94, -0.62], t, k, 1.5); };
+  shot([0.74, 1.26, 0.34], [0.70, 0.95, -0.50], t, k, 1.5); };
 stage.T11 = (t, k) => { useSet('warung'); clearStage(); showCard('miopia'); CAM.card(k, t); };
-stage.T12 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); pshow('hp', 'buku');
-  shot([-0.06, 1.22, -0.02], [-0.14, 0.95, -0.74], t, k, 1.5); };
-stage.T13 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('hp', 'buku');
-  shot([0.02, 1.62, 0.34], [-0.10, 0.95, -0.74], t, k, 1.5); };
+stage.T12 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.26, -0.50, 0.20); pshow('hp', 'buku');
+  shot([0.60, 1.24, 0.30], [0.44, 0.95, -0.50], t, k, 1.5); };
+stage.T13 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.26, -0.50, 0.20); pshow('hp', 'buku');
+  shot([0.52, 1.52, 0.56], [0.44, 0.95, -0.50], t, k, 1.5); };
 stage.T14 = (t, k) => { useSet('warung'); clearStage(); showCard('dekat'); CAM.card(k, t); };
 stage.T15 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariW('smirk', {lean: 2, tilt: 3});
-  shot([-0.20, 1.56, 2.35], [-0.46, 1.36, -0.30], t, k, 1.7); };
+  shot([-0.16, 1.44, 2.40], [-0.40, 1.30, -0.30], t, k, 1.7); };
 stage.T16 = (t, k) => { useSet('halaman'); clearStage(); hideCard(); kid('yati', HX + 0.55, -0.95, 'smirk', 0.62);
   shot([HX - 0.30, 1.55, 2.60], [HX + 0.30, 1.05, -1.60], t, k, 1.7); };
 stage.T17 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
-  kid('yati', HX + 0.50, -1.05, 'smirk', 0.62); kid('ratna', HX + 1.05, -1.05, 'smirk', 0.58);
+  kid('bagas', HX + 0.50, -1.05, 'smirk', 0.50); kid('ratna', HX + 1.05, -1.05, 'smirk', 0.46);
   shot([HX + 0.10, 1.58, 1.90], [HX + 0.72, 1.00, -1.85], t, k, 1.7); };
 stage.T18 = (t, k) => { useSet('halaman'); clearStage(); showCard('guangzhou'); CAM.card(k, t); };
 stage.T19 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
   person('sari', HX - 1.35, -0.55, 'smirk', {lean: 2, tilt: 3});
   shot([HX - 0.30, 1.62, 2.30], [HX - 1.20, 1.36, -0.60], t, k, 1.7); };
 stage.T20 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
-  kid('yati', HX - 0.85, -0.35, 'down', 0.62); kid('ratna', HX - 0.30, -0.32, 'smirk', 0.58);
-  shot([HX - 0.55, 1.30, 1.55], [HX - 0.58, 0.86, -0.40], t, k, 1.6); };
-stage.T21 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('chain'); pshow('hp');
-  sariW('down', {lean: 3, tilt: 3, reachWorld: [0.40, 0.99, -0.72]});
-  shot([0.02, 1.56, 2.45], [-0.28, 1.34, -0.45], t, k, 1.7); };
-stage.T22 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); pshow('hp');
-  shot([0.44, 1.16, 0.44], [0.42, 0.95, -0.78], t, k, 1.5); };
+  kid('bagas', HX - 0.95, -0.30, 'smirk', 0.50); kid('ratna', HX - 0.35, -0.34, 'smirk', 0.46);
+  shot([HX - 0.60, 1.22, 1.45], [HX - 0.62, 0.72, -0.40], t, k, 1.6); };
+stage.T21 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('chain'); setPhoneAt(0.34, -0.55, 0.22); pshow('hp');
+  person('sari', -0.55, -0.28, 'down', {lean: 3, tilt: 3});
+  shot([0.30, 1.50, 2.95], [-0.20, 1.28, -0.45], t, k, 1.7); };
+stage.T22 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.18, -0.56, 0.12); pshow('hp');
+  shot([0.62, 1.24, 0.62], [0.16, 0.96, -0.60], t, k, 1.5); };
 stage.T23 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('kutipan');
-  shot([0.06, 1.30, 0.20], [0.02, 0.94, -0.66], t, k, 1.5); };
+  shot([0.70, 1.28, 0.36], [0.66, 0.95, -0.50], t, k, 1.5); };
 stage.T24 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
-  person('sari', HX - 1.25, 0.30, 'smirk', {lean: 2, tilt: 2});
-  kid('yati', HX - 0.55, 0.35, 'smirk', 0.62); kid('ratna', HX - 0.05, 0.40, 'smirk', 0.58);
-  shot([HX - 0.55, 1.70, 3.10], [HX - 0.70, 1.10, -0.30], t, k, 1.7); };
-stage.T25 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); pshow('hp');
-  shot([0.70, 1.42, 1.30], [0.30, 1.00, -0.90], t, k, 1.6); };
+  person('sari', HX - 1.20, 0.60, 'smirk', {lean: 2, tilt: 2});
+  kid('bagas', HX - 0.45, 0.75, 'smirk', 0.50); kid('ratna', HX + 0.05, 0.66, 'smirk', 0.46);
+  shot([HX - 0.30, 1.80, 4.30], [HX - 0.85, 1.00, -0.60], t, k, 1.7); };
+stage.T25 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.24); pshow('hp');
+  shot([1.05, 1.58, 3.10], [-0.05, 1.02, -1.05], t, k, 1.6); };
 
 const CAPTIONS = [
   [0.000, 2.130, "Main HP bikin mata rusak?"],
