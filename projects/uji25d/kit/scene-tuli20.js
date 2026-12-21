@@ -634,7 +634,7 @@ const posterKlinik = tex(256, 340, (g, w, h) => {
   g.fillStyle = '#2f6fb0'; g.fillRect(28, h * 0.74, w - 56, 8);
   g.fillStyle = '#6b7a80'; g.fillRect(28, h * 0.82, w - 90, 6);
 });
-box(0.50, 0.66, 0.03, paint({map: posterKlinik, roughness: 0.9}), [CX + 1.30, 1.90, -2.16], 0.006);
+const posterWall = box(0.50, 0.66, 0.03, paint({map: posterKlinik, roughness: 0.9}), [CX + 1.30, 1.90, -2.16], 0.006);
 
 // ---------------------------------------------------------------- the seven diagram cards
 const cardCanvas = (draw) => { const c = document.createElement('canvas'); c.width = 512; c.height = 640;
@@ -767,8 +767,12 @@ const setHairState = (mode) => {
     HAIR.tufts.forEach((t, i) => { if (i % 4 === 0) { t.rotation.z = -1.45; t.position.y = 0.035; } else t.rotation.z = -0.55; });
   } else if (mode === 'gone') {
     HAIR.arcs.forEach(a => { a.visible = false; });
-    HAIR.cells.forEach((c, i) => { const dx = c.position.x - SX, dz = c.position.z; if (Math.hypot(dx, dz) < 1.05) c.visible = false; });
-    HAIR.tufts.forEach((t, i) => { const dx = t.position.x - SX, dz = t.position.z; if (Math.hypot(dx, dz) < 1.05) t.visible = false; });
+    let best = -1, bd = 1e9;
+    HAIR.cells.forEach((c, i) => { const dx = c.position.x - (SX + 0.04), dz = c.position.z + 0.30; const d = Math.hypot(dx, dz); if (d < bd) { bd = d; best = i; } });
+    HAIR.cells.forEach((c, i) => { const dx = c.position.x - SX, dz = c.position.z; if (Math.hypot(dx, dz) < 1.15 && i !== best) c.visible = false; });
+    HAIR.tufts.forEach((t, i) => { const dx = t.position.x - SX, dz = t.position.z; if (Math.hypot(dx, dz) < 1.15) t.visible = false; });
+    if (best >= 0) { const c = HAIR.cells[best]; c.scale.set(0.082, 0.094, 0.082); c.position.y = 0.044;
+      HAIR.tufts.forEach(t => { if (Math.hypot(t.position.x - c.position.x, t.position.z - c.position.z) < 0.05) { t.visible = true; t.scale.set(1.45, 1.45, 1.45); t.position.y = 0.155; } }); }
   } else if (mode === 'quiet') {
     HAIR.arcs.forEach(a => { a.visible = false; });
   } else if (mode === 'waves') {
@@ -1216,67 +1220,112 @@ for (let i = 0; i < 7; i++) add(new THREE.BoxGeometry(0.0035, 0.030, 0.0035), pa
 
 
 // --- papan potongan melintang telinga (digambar, bukan primitif)
-const earBoardTex = tex(900, 600, (g, w, h) => {
-  g.fillStyle = '#16323a'; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#c9b48e'; g.lineWidth = 10; g.strokeRect(14, 14, w - 28, h - 28);
-  // daun telinga
-  g.save(); g.translate(200, 300); g.scale(1.55, 1.55);
-  g.beginPath();
-  g.moveTo(0, 78);
-  g.bezierCurveTo(46, 80, 64, 30, 58, -16);
-  g.bezierCurveTo(52, -58, 22, -84, -4, -74);
-  g.bezierCurveTo(-28, -66, -24, -30, -38, -10);
-  g.bezierCurveTo(-56, 12, -50, 58, -16, 74);
-  g.bezierCurveTo(-10, 77, -5, 78, 0, 78);
-  g.closePath();
-  g.fillStyle = '#e8c9a8'; g.fill(); g.strokeStyle = '#8a6a4a'; g.lineWidth = 5; g.stroke();
-  g.beginPath(); g.ellipse(4, 6, 26, 34, 0.1, 0, 7); g.fillStyle = '#d09a90'; g.fill(); g.lineWidth = 4; g.stroke();
+const earBoardTex = tex(700, 900, (g, w, h) => {
+  g.fillStyle = '#12303a'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#c9b48e'; g.lineWidth = 10; g.strokeRect(12, 12, w - 24, h - 24);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const panel = (y0, y1) => {
+    g.fillStyle = '#1b3d47'; g.fillRect(34, y0, 632, y1 - y0);
+    g.strokeStyle = '#8fb0b8'; g.lineWidth = 4; g.strokeRect(34, y0, 632, y1 - y0);
+  };
+  const num = (n, y) => {
+    g.fillStyle = '#c9b48e'; g.beginPath(); g.arc(74, y, 24, 0, 7); g.fill();
+    g.fillStyle = '#12303a'; g.font = 'bold 32px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(String(n), 74, y + 1);
+  };
+  panel(40, 402); panel(446, 868);
+  num(1, 76); num(2, 482);
+  // panah turun antar panel
+  g.strokeStyle = '#c9b48e'; g.lineWidth = 8;
+  g.beginPath(); g.moveTo(350, 408); g.lineTo(350, 430); g.stroke();
+  g.beginPath(); g.moveTo(350, 440); g.lineTo(334, 418); g.moveTo(350, 440); g.lineTo(366, 418); g.stroke();
+  // ---- panel 1: telinga luar, busur terbuka (bukan bentuk tertutup)
+  g.strokeStyle = '#7fc4e8'; g.lineWidth = 8;
+  for (const r0 of [0, 32, 64]) { g.beginPath(); g.arc(150, 214, 40 + r0, -0.85, 0.85); g.stroke(); }
+  g.lineCap = 'round';
+  g.strokeStyle = '#8a6a4a'; g.lineWidth = 44;
+  g.beginPath(); g.arc(360, 206, 106, -2.25, 1.95); g.stroke();
+  g.strokeStyle = '#e2b89e'; g.lineWidth = 33;
+  g.beginPath(); g.arc(360, 206, 106, -2.25, 1.95); g.stroke();
+  g.strokeStyle = '#8a6a4a'; g.lineWidth = 36;
+  g.beginPath(); g.arc(360, 206, 56, -1.95, 1.75); g.stroke();
+  g.strokeStyle = '#d9a992'; g.lineWidth = 26;
+  g.beginPath(); g.arc(360, 206, 56, -1.95, 1.75); g.stroke();
+  g.beginPath(); g.arc(356, 322, 38, 0, 7);
+  g.fillStyle = '#e2b89e'; g.fill(); g.strokeStyle = '#8a6a4a'; g.lineWidth = 7; g.stroke();
+  g.save(); g.translate(452, 206); g.rotate(0.06);
+  g.beginPath(); g.moveTo(0, -28); g.lineTo(186, -28); g.lineTo(186, 28); g.lineTo(0, 28); g.closePath();
+  g.fillStyle = '#d9a992'; g.fill(); g.strokeStyle = '#8a6a4a'; g.lineWidth = 7;
+  g.beginPath(); g.moveTo(0, -28); g.lineTo(186, -28); g.moveTo(0, 28); g.lineTo(186, 28); g.stroke();
   g.restore();
-  // liang telinga
-  g.beginPath(); g.moveTo(228, 268); g.lineTo(452, 268); g.lineTo(452, 332); g.lineTo(228, 332); g.closePath();
-  g.fillStyle = '#e2b89e'; g.fill(); g.strokeStyle = '#8a6a4a'; g.lineWidth = 5; g.stroke();
-  // gendang telinga
-  g.beginPath(); g.ellipse(462, 300, 16, 42, 0, 0, 7); g.fillStyle = '#f8e2cf'; g.fill(); g.lineWidth = 5; g.stroke();
-  // tulang pendengaran
-  for (const [ox, oy, r] of [[506, 272, 15], [536, 300, 13], [564, 322, 11]]) {
-    g.beginPath(); g.arc(ox, oy, r, 0, 7); g.fillStyle = '#f2e6d2'; g.fill(); g.lineWidth = 4; g.stroke();
-  }
-  // rumah siput
-  g.save(); g.translate(720, 300);
+  // ---- panel 2: rumah siput + sel rambut di dalamnya
+  g.save(); g.translate(248, 664);
   g.beginPath();
   for (let i = 0; i <= 720; i += 6) {
-    const a = (i / 720) * Math.PI * 4.2, r = 14 + (i / 720) * 92;
+    const a = (i / 720) * Math.PI * 4.2, r = 14 + (i / 720) * 86;
     const x = Math.cos(a) * r, y = Math.sin(a) * r * 0.92;
     if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
   }
   g.strokeStyle = '#8a6a4a'; g.lineWidth = 34; g.lineCap = 'round'; g.stroke();
-  g.strokeStyle = '#e7b3aa'; g.lineWidth = 24; g.stroke();
+  g.strokeStyle = '#e7b3aa'; g.lineWidth = 23; g.stroke();
   g.strokeStyle = '#d98f86'; g.lineWidth = 10; g.stroke();
-  // sel rambut di dalam
-  g.strokeStyle = '#6b4a34'; g.lineWidth = 3;
-  for (let i = 0; i < 26; i++) {
-    const a = (i / 26) * Math.PI * 4.2, r = 14 + (i / 26) * 92;
+  g.strokeStyle = '#5a3a2c'; g.lineWidth = 4;
+  for (let i = 0; i < 28; i++) {
+    const a = (i / 28) * Math.PI * 4.2, r = 14 + (i / 28) * 86;
     const x = Math.cos(a) * r, y = Math.sin(a) * r * 0.92;
-    g.beginPath(); g.moveTo(x, y); g.lineTo(x + 5, y - 11); g.moveTo(x, y); g.lineTo(x - 5, y - 11); g.stroke();
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6, y - 12); g.moveTo(x, y); g.lineTo(x - 6, y - 12); g.stroke();
   }
   g.restore();
-  // panah suara masuk
-  g.strokeStyle = '#5f9dc4'; g.lineWidth = 8; g.lineCap = 'round';
-  for (const r0 of [0, 26, 52]) {
-    g.beginPath(); g.arc(120, 300, 46 + r0, -0.9, 0.9); g.stroke();
+  // saraf keluar
+  g.strokeStyle = '#c9b48e'; g.lineWidth = 7;
+  g.beginPath(); g.moveTo(340, 700); g.lineTo(408, 742); g.stroke();
+  for (const [bx, by] of [[352, 708], [374, 720], [396, 732]]) { g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + 6, by + 26); g.stroke(); }
+  // inset: satu sel rambut, diperbesar
+  g.fillStyle = '#12303a'; g.fillRect(444, 486, 208, 350);
+  g.strokeStyle = '#8fb0b8'; g.lineWidth = 4; g.strokeRect(444, 486, 208, 350);
+  g.save(); g.translate(548, 690);
+  g.beginPath(); g.ellipse(0, 0, 42, 64, 0, 0, 7);
+  g.fillStyle = '#f2e6d2'; g.fill(); g.strokeStyle = '#8a6a4a'; g.lineWidth = 6; g.stroke();
+  g.beginPath(); g.ellipse(0, -64, 30, 12, 0, 0, 7); g.fillStyle = '#e7b3aa'; g.fill(); g.stroke();
+  g.strokeStyle = '#5a3a2c'; g.lineWidth = 5;
+  for (let i = -3; i <= 3; i++) {
+    const x0 = i * 9;
+    g.beginPath(); g.moveTo(x0, -70); g.quadraticCurveTo(x0 + i * 5, -104, x0 + i * 10, -126); g.stroke();
   }
+  g.beginPath(); g.moveTo(-46, 62); g.lineTo(46, 62); g.strokeStyle = '#8a6a4a'; g.lineWidth = 8; g.stroke();
+  g.restore();
+});
+// tangan menunjuk, potongan datar seperti gaya kit
+const handTex = tex(240, 340, (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const rr = (x, y, ww, hh, r) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, ww, hh, r) : g.rect(x, y, ww, hh); };
+  g.save(); g.translate(120, 168); g.rotate(-0.62);
+  g.fillStyle = '#e9cba9'; g.strokeStyle = '#3a2418'; g.lineWidth = 10;
+  // telapak
+  rr(-40, -44, 80, 96, 28); g.fill(); g.stroke();
+  // telunjuk
+  rr(-14, -126, 28, 92, 13); g.fill(); g.stroke();
+  // ibu jari
+  g.beginPath(); g.ellipse(-40, 6, 17, 28, 0.45, 0, 7); g.fill(); g.stroke();
+  // jari terlipat
+  for (const [ox, oy] of [[30, -8], [34, 26], [30, 58]]) { g.beginPath(); g.ellipse(ox, oy, 16, 17, 0, 0, 7); g.fill(); g.stroke(); }
+  // manset
+  g.fillStyle = '#4d6b86'; rr(-42, 50, 84, 42, 10); g.fill(); g.stroke();
+  g.restore();
 });
 const BX = CX + 1.95, BZ = -0.55, BT = 0.86;
 box(0.52, 0.045, 0.42, paint({color: '#eef1ec', roughness: 0.45}), [BX, BT, BZ], 0.008);
 for (const [lx, lz] of [[-0.22, -0.17], [0.22, -0.17], [-0.22, 0.17], [0.22, 0.17]])
   box(0.030, BT, 0.030, paint({color: '#b8bfb6', roughness: 0.6}), [BX + lx, BT / 2, BZ + lz], 0.004);
-const boardW = 0.40, boardH = 0.267;
+const boardW = 0.26, boardH = 0.335;
 const earBoard = add(new THREE.PlaneGeometry(boardW, boardH), new THREE.MeshBasicMaterial({map: earBoardTex, toneMapped: false}),
-  [BX, BT + 0.20, BZ + 0.02], [-0.10, 0, 0], false);
-box(boardW, boardH, 0.016, paint({color: '#8a7a5e', roughness: 0.85}), [BX, BT + 0.196, BZ + 0.004], 0.006, [-0.10, 0, 0]);
-box(0.16, 0.020, 0.10, paint({color: '#b8a684', roughness: 0.9}), [BX, BT + 0.030, BZ + 0.02], 0.004);
-stage.E4b = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  shot([BX + 0.08, BT + 0.27, BZ + 0.86], [BX - 0.01, BT + 0.185, BZ + 0.02], t, k, 1.6); };
+  [BX, BT + 0.225, BZ + 0.040], [-0.13, 0, 0], false);
+const boardFrame = box(boardW, boardH, 0.016, paint({color: '#8a7a5e', roughness: 0.85}), [BX, BT + 0.222, BZ + 0.004], 0.006, [-0.13, 0, 0]);
+boardFrame.castShadow = false; boardFrame.receiveShadow = false;
+box(0.17, 0.020, 0.11, paint({color: '#b8a684', roughness: 0.9}), [BX, BT + 0.030, BZ + 0.02], 0.004);
+stage.E4b = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
+  shot([BX + 0.04, BT + 0.265, BZ + 0.80], [BX, BT + 0.215, BZ + 0.02], t, k, 1.6); };
 
 stage.E4 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
   shot([EX + 0.06, EY + 0.36, EZ + 0.98], [EX - 0.03, EY + 0.115, EZ + 0.01], t, k, 1.6); };
@@ -1285,7 +1334,7 @@ stage.E6 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('be
 stage.E7 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('break');
   shot([SX + 0.02, 0.20, 0.95], [SX - 0.02, 0.09, -0.40], t, k, 1.7); };
 stage.E8 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('gone');
-  shot([SX + 0.02, 0.26, 1.05], [SX - 0.02, 0.05, -0.35], t, k, 1.7); };
+  shot([SX + 0.02, 0.17, 0.80], [SX + 0.0, 0.07, -0.34], t, k, 1.7); };
 stage.E5 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('waves');
   shot([SX + 0.05, 0.26, 1.15], [SX - 0.02, 0.11, -0.45], t, k, 1.7); };
 
