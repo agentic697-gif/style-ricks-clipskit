@@ -1457,6 +1457,137 @@ const boardFrame = box(boardW, boardH, 0.016, paint({color: '#8a7a5e', roughness
 boardFrame.castShadow = false; boardFrame.receiveShadow = false;
 box(0.17, 0.020, 0.11, paint({color: '#b8a684', roughness: 0.9}), [BX, BT + 0.030, BZ + 0.02], 0.004);
 stage.J1 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
+  const kidA = kid('bagas', JX + 2.4, 2.2, 'smirk', 0.58); kidA.visible = true;
+  shot([JX + 3.6, 1.62, 8.4], [JX - 0.5, 0.88, -2.2], t, k, 1.75); };
+stage.E4b = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
+  shot([BX + 0.04, BT + 0.265, BZ + 0.80], [BX, BT + 0.215, BZ + 0.02], t, k, 1.6); };
+
+stage.E4 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  shot([EX + 0.06, EY + 0.36, EZ + 0.98], [EX - 0.03, EY + 0.115, EZ + 0.01], t, k, 1.6); };
+stage.E6 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('bend');
+  shot([SX + 0.05, 0.24, 1.10], [SX - 0.02, 0.10, -0.45], t, k, 1.7); };
+stage.E7 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('break');
+  shot([SX + 0.02, 0.20, 0.95], [SX - 0.02, 0.09, -0.40], t, k, 1.7); };
+stage.E8 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('gone');
+  shot([SX + 0.02, 0.17, 0.80], [SX + 0.0, 0.07, -0.34], t, k, 1.7); };
+stage.E5 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('waves');
+  shot([SX + 0.05, 0.26, 1.15], [SX - 0.02, 0.11, -0.45], t, k, 1.7); };
+
+stage.T1 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(STOOL.x, STOOL.z, 0.30, 0, STOOL.top + 0.024); pshow('hp');
+  person('sari', -0.36, -1.18, 'smirk', {lean: 3, tilt: 2});
+  shot([0.34, 1.44, 2.78], [0.02, 1.02, -1.10], t, k, 1.6); };
+stage.T2 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('bubbles'); setPhoneAt(STOOL.x, STOOL.z, 0.12, 0, STOOL.top + 0.024); pshow('hp');
+  shot([0.44, 1.14, 1.62], [0.42, 0.56, 0.94], t, k, 1.5); };
+stage.T3 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.14); pshow('hp');
+  sariW('down', {lean: 3, tilt: 5});
+  shot([0.26, 1.10, 2.22], [-0.24, 0.94, -0.35], t, k, 1.5); };
+stage.T4 = (t, k) => { useSet('warung'); clearStage(); showCard('kedip'); CAM.card(k, t); };
+stage.T5 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('game'); setPhoneAt(0.28, -0.56, -0.18); pshow('hp');
+  shot([0.36, 1.30, 0.12], [0.28, 0.96, -0.58], t, k, 1.5); };
+stage.T6 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('jam');
+  shot([0.62, 1.95, -0.95], [0.55, 2.30, -2.34], t, k, 1.6); };
+stage.T7 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.14); pshow('hp');
+  sariW('down', {lean: 2, tilt: 3});
+  shot([-0.18, 1.46, 2.30], [-0.34, 1.34, -0.30], t, k, 1.5); };
+stage.T8 = (t, k) => { useSet('warung'); clearStage(); showCard('permanen'); CAM.card(k, t); };
+stage.T9 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariW('smirk', {lean: 3, tilt: 6});
+  shot([-0.20, 1.56, 2.55], [-0.46, 1.36, -0.30], t, k, 1.7); };
+stage.T10 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('jurnal');
+  shot([0.74, 1.26, 0.34], [0.70, 0.95, -0.50], t, k, 1.5); };
+stage.T11 = (t, k) => { useSet('warung'); clearStage(); showCard('miopia'); CAM.card(k, t); };
+stage.T12 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.26, -0.50, 0.20); pshow('hp', 'buku');
+  shot([0.60, 1.24, 0.30], [0.44, 0.95, -0.50], t, k, 1.5); };
+stage.T13 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.02, -0.44, 0.20); pshow('hp', 'buku');
+  shot([0.38, 1.70, 0.40], [0.66, 0.97, -0.50], t, k, 1.5); };
+stage.T14 = (t, k) => { useSet('warung'); clearStage(); showCard('dekat'); CAM.card(k, t); };
+stage.T15 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariW('smirk', {lean: 2, tilt: 3});
+  shot([-0.16, 1.44, 2.40], [-0.40, 1.30, -0.30], t, k, 1.7); };
+stage.T16 = (t, k) => { useSet('halaman'); clearStage(); hideCard(); kid('yati', HX + 0.55, -0.95, 'smirk', 0.62);
+  shot([HX - 0.34, 1.48, 3.30], [HX + 0.14, 0.42, -1.30], t, k, 1.7); };
+stage.T17 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
+  kid('bagas', HX + 0.50, -1.05, 'smirk', 0.50); kid('ratna', HX + 1.05, -1.05, 'smirk', 0.46);
+  shot([HX + 0.10, 1.56, 3.25], [HX + 0.70, 0.88, -1.70], t, k, 1.7); };
+stage.T18 = (t, k) => { useSet('halaman'); clearStage(); showCard('guangzhou'); CAM.card(k, t); };
+stage.T19 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
+  person('sari', HX - 0.06, -0.62, 'smirk', {lean: 2, tilt: 3});
+  shot([HX + 0.26, 1.72, 4.30], [HX - 0.18, 0.98, -0.95], t, k, 1.7); };
+stage.T20 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
+  kid('bagas', HX - 0.95, -0.30, 'smirk', 0.50); kid('ratna', HX - 0.35, -0.34, 'smirk', 0.46);
+  shot([HX - 0.55, 1.34, 2.80], [HX - 0.62, 0.70, -0.60], t, k, 1.6); };
+stage.T21 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('chain'); setPhoneAt(0.34, -0.55, 0.22); pshow('hp');
+  person('sari', -0.55, -0.28, 'down', {lean: 3, tilt: 3});
+  shot([0.30, 1.50, 2.95], [-0.20, 1.28, -0.45], t, k, 1.7); };
+stage.T22 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.18, -0.56, 0.12); pshow('hp');
+  shot([0.62, 1.24, 0.62], [0.16, 0.96, -0.60], t, k, 1.5); };
+stage.T23 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('kutipan');
+  shot([0.70, 1.28, 0.36], [0.66, 0.95, -0.50], t, k, 1.5); };
+stage.T24 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
+  kid('bagas', HX + 0.28, 0.55, 'smirk', 0.52); kid('ratna', HX + 0.86, 0.48, 'smirk', 0.48);
+  shot([HX + 0.10, 1.52, 4.40], [HX + 0.30, 0.34, -1.00], t, k, 1.7); };
+stage.T25 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.24); pshow('hp');
+  shot([0.52, 1.30, 1.55], [0.22, 0.94, -0.74], t, k, 1.6); };
+
+
+// ---------------------------------------------------------------- ep20: earphone, headphone, kartu
+const budMat = paint({color: '#f4f2ea', roughness: 0.45});
+const budL = add(new THREE.SphereGeometry(0.040, 14, 12), budMat, [JX, 0.9, 2.4]);
+const budR = add(new THREE.SphereGeometry(0.040, 14, 12), budMat, [JX, 0.9, 2.4]);
+const budCable = add(new THREE.CylinderGeometry(0.006, 0.006, 0.22, 6), paint({color: '#e6e4dc', roughness: 0.5}),
+  [JX, 0.75, 2.4], [0.1, 0, 0.12], false);
+const setBuds = (x, y, z, dx = 0.20) => {
+  budL.position.set(x - dx, y, z); budR.position.set(x + dx, y, z);
+  budCable.visible = false;
+  budL.visible = budR.visible = true;
+};
+const hideBuds = () => { budL.visible = budR.visible = budCable.visible = false; };
+
+const HP = {x: CX + 0.10, z: DESK.z + 0.10, y: DESK.top + 0.02};
+add(new THREE.TorusGeometry(0.115, 0.016, 10, 28, Math.PI), paint({color: '#2f3440', roughness: 0.6}),
+  [HP.x, HP.y + 0.02, HP.z], [0, 0, 0]);
+for (const sx of [-0.115, 0.115])
+  add(new THREE.CylinderGeometry(0.052, 0.052, 0.030, 18), paint({color: '#3a4150', roughness: 0.7}),
+    [HP.x + sx, HP.y - 0.055, HP.z], [0, 0, Math.PI / 2]);
+
+const CARD20 = {
+  lima: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 34px ${F}`; g.fillText('CDC', 256, 58);
+    g.fillStyle = '#f2ece0'; g.font = `900 104px ${F}`; g.fillText('5 dari 10', 256, 200);
+    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('anak muda mendengar', 256, 300);
+    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('musik terlalu keras', 256, 344);
+    g.fillStyle = '#e0a83e'; g.font = `900 28px ${F}`; g.fillText('separuh dari mereka', 256, 470);
+  })),
+  desibel: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 34px ${F}`; g.fillText('WAKTU AMAN PER MINGGU', 256, 56);
+    g.fillStyle = '#f2ece0'; g.font = `900 74px ${F}`; g.fillText('80 dB', 256, 158);
+    g.fillStyle = '#8d93b0'; g.font = `900 40px ${F}`; g.fillText('40 jam', 256, 218);
+    g.fillStyle = '#f2ece0'; g.font = `900 74px ${F}`; g.fillText('90 dB', 256, 340);
+    g.fillStyle = '#e0a83e'; g.font = `900 40px ${F}`; g.fillText('4 jam', 256, 400);
+    g.fillStyle = '#8d93b0'; g.font = `900 28px ${F}`; g.fillText('10 dB lebih keras', 256, 490);
+    g.fillStyle = '#8d93b0'; g.font = `900 28px ${F}`; g.fillText('sepersepuluh waktunya', 256, 530);
+  })),
+  enam: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 34px ${F}`; g.fillText('ATURAN WHO', 256, 58);
+    g.fillStyle = '#f2ece0'; g.font = `900 132px ${F}`; g.fillText('60/60', 256, 230);
+    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('enam puluh menit sehari', 256, 340);
+    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('enam puluh persen volume', 256, 384);
+    g.fillStyle = '#e0a83e'; g.font = `900 28px ${F}`; g.fillText('bukan larangan, tapi batas', 256, 500);
+  })),
+};
+const showCard20 = (key) => { cardMesh.material.map = CARD20[key]; cardMesh.material.needsUpdate = true;
+  cardMesh.visible = cardBack.visible = true; cardLegs.forEach(l => { l.visible = true; }); };
+
+
+// ---------------------------------------------------------------- ep20: 26 stage
+const sariTalk = (face = 'talk') => { const s = sariW(face); s.visible = true; return s; };
+const kidOn = (x, z, face = 'smirk', s = 0.58, who = 'bagas') => { const m = kid(who, x, z, face, s); m.visible = true; return m; };
+const camAt = (p, l, a = 1.8) => (t, k) => shot(p, l, t, k, a);
+CAM.selBend = camAt([SX + 0.05, 0.24, 1.10], [SX - 0.02, 0.10, -0.45], 1.7);
+CAM.selWave = camAt([SX + 0.05, 0.26, 1.15], [SX - 0.02, 0.11, -0.45], 1.7);
+CAM.selBreak = camAt([SX + 0.02, 0.20, 0.95], [SX - 0.02, 0.09, -0.40], 1.7);
+CAM.selGone = camAt([SX + 0.02, 0.17, 0.80], [SX + 0.0, 0.07, -0.34], 1.7);
+CAM.selClose = camAt([SX + 0.02, 0.21, 0.92], [SX - 0.01, 0.09, -0.38], 1.75);
+
+stage.J1 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
   kidOn(JX + 1.4, 1.8, 'smirk', 0.58);
   setBuds(JX + 4.20, 0.556, 4.02, 0.055);
   budCable.visible = true; budCable.position.set(JX + 4.28, 0.545, 4.10);

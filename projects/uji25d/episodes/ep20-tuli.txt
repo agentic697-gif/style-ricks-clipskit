@@ -1,5 +1,5 @@
 EP20 - MUSIK KERAS LEWAT EARPHONE BIKIN TULI
-26 kalimat, VO belum masuk, suara Leda
+26 kalimat, VO 133,800 detik (Puck), 24 kHz mono
 
 1. Musik keras lewat earphone bikin tuli permanen, dan tuli tidak bisa kembali. Bener, nggak?
 2. Katanya generasi sekarang bakal tuli semua sebelum umur empat puluh, gara-gara earphone.
@@ -10,9 +10,9 @@ EP20 - MUSIK KERAS LEWAT EARPHONE BIKIN TULI
 7. Kalau sekali saja, rambutnya bisa tegak lagi, dan pendengaran pulih.
 8. Tapi kalau diulang terus, rambutnya patah. Dan di telinga manusia, rambut yang patah tidak tumbuh lagi.
 9. Tidak ada obat, tidak ada operasi, tidak ada alat yang menumbuhkannya.
-10. WHO dan ITU menghitung hampir separuh orang umur dua belas sampai tiga puluh lima tahun, satu koma satu miliar orang, berisiko.
+10. Badan Kesehatan Dunia menghitung hampir separuh orang umur dua belas sampai tiga puluh lima tahun, satu koma satu miliar orang, berisiko.
 11. Bukan karena earphone-nya. Karena suara keras yang didengar terlalu lama.
-12. CDC menulis lima dari sepuluh anak muda mendengarkan musik mereka terlalu keras.
+12. Di Amerika, lima dari sepuluh anak muda mendengarkan musik mereka terlalu keras.
 13. Delapan puluh desibel masih aman sampai empat puluh jam seminggu.
 14. Naikkan sepuluh desibel, jadi sembilan puluh, waktu amannya tinggal empat jam seminggu. Sepersepuluhnya.
 15. Earphone di volume penuh bisa jauh di atas itu, dan kita memakainya di jalan yang ramai.
@@ -24,6 +24,6 @@ EP20 - MUSIK KERAS LEWAT EARPHONE BIKIN TULI
 21. Denging yang hilang bukan berarti aman. Itu tandanya sel rambut baru saja kelelahan.
 22. Yang menolong dua hal: berhenti sebentar tiap satu jam, dan jangan pernah di volume penuh.
 23. Pakai headphone yang menutup telinga, supaya di tempat ramai tidak perlu dikencangkan.
-24. Aturan WHO: enam puluh menit sehari, volume paling tinggi enam puluh persen. Namanya 60/60.
+24. Aturannya: enam puluh menit sehari, volume paling tinggi enam puluh persen. Namanya enam puluh per enam puluh.
 25. Earphone bukan penyebabnya. Tapi juga bukan pelindungnya. Yang menentukan cuma dua: seberapa keras, dan seberapa lama.
 26. Eh, kok bisa? Bisa. Telinga tidak punya tombol pulih.
