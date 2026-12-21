@@ -933,7 +933,8 @@ const person = (who, x, z, face = 'smirk', pose = null) => {
   FEET[who].position.set(x, 0.008, z); FEET[who].visible = true;
   return m;
 };
-const clearStage = () => { for (const k of Object.keys(WHO)) { WHO[k].visible = false; FEET[k].visible = false; } };
+let hideRings = () => {};
+const clearStage = () => { for (const k of Object.keys(WHO)) { WHO[k].visible = false; FEET[k].visible = false; } hideRings(); };
 
 // ---------------------------------------------------------------- cameras
 const drift = (t, a) => Math.sin(t * a) * 0.005;
@@ -1652,6 +1653,11 @@ stage.J3 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
   setBuds(JX + 2.20, 0.930, 2.42, 0.185);
   shot([JX + 2.44, 1.06, 3.52], [JX + 2.18, 0.930, 2.44], t, k, 1.15); };
 stage.C1 = (t, k) => { useSet('warung'); clearStage(); showCard20('lima'); CAM.card(k, t); };
+stage.A1 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
+  JTREES.forEach(m => { m.visible = false; }); JBENCH.forEach(m => { m.visible = false; });
+  kidOn(JX + 2.20, 2.40, 'smirk', 0.58, 'bagas');
+  setBuds(JX + 2.20, 0.952, 2.40, 0.170);
+  shot([JX + 2.10, 1.16, 4.15], [JX + 2.18, 0.880, 2.40], t, k, 1.38); };
 stage.W3 = (t, k) => { useSet('warung'); clearStage(); showCard20('desibel1'); CAM.card(k, t); };
 stage.C2 = (t, k) => { useSet('warung'); clearStage(); showCard20('desibel2'); CAM.card(k, t); };
 stage.J4 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
@@ -1667,6 +1673,7 @@ stage.J5 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
   kidOn(JX + 2.2, 2.4);
   shot([JX + 4.6, 1.10, 4.6], [JX - 0.8, 0.90, -1.2], t, k, 1.7); };
 const RING = [];
+hideRings = () => RING.forEach(r => { r.visible = false; });
 for (let i = 0; i < 3; i++) RING.push(add(new THREE.TorusGeometry(0.10 + i * 0.055, 0.006, 8, 30),
   paint({color: '#ffd27a', roughness: 0.5}), [JX + 2.20, 0.955, 2.20]));
 stage.J6 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
@@ -1720,7 +1727,13 @@ const CAPTIONS = [
   [124.04, 130.41, "Earphone bukan penyebabnya. Tapi juga bukan pelindungnya. Yang menentukan cuma dua: seberapa keras, dan seberapa lama."],
   [130.41, 133.80, "Eh, kok bisa? Bisa. Telinga tidak punya tombol pulih."],
 ];
-const SHOT_AT = KEYS.map((k, i) => [k, CAPTIONS[i][0], CAPTIONS[i][1]]);
+const SHOT_AT = [];
+KEYS.forEach((k, i) => {
+  const [a, b] = CAPTIONS[i];
+  if (k === 'C1') { SHOT_AT.push([k, a, b]); SHOT_AT.push(['A1', b, 63.40]); }
+  else if (k === 'W3') { SHOT_AT.push([k, 63.40, b]); }
+  else { SHOT_AT.push([k, a, b]); }
+});
 const SHOTS = SHOT_AT.map(([key, from, to]) => ({
   from, to,
   zoom: {start: 1.03, punches: [[from, 0.05]]},
