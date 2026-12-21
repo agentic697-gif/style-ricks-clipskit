@@ -1303,7 +1303,7 @@ box(1.1, 0.06, 0.32, paint({color: '#b9a98a', roughness: 0.9}), [JX + 4.2, 0.48,
 for (const lx of [-0.42, 0.42]) box(0.06, 0.42, 0.26, paint({color: '#a8977a', roughness: 0.9}), [JX + 4.2 + lx, 0.24, 4.0], 0.02);
 
 // --- stage definitions
-const SECONDS = 13.40;
+const SECONDS = 133.800;
 const shot = (pos, look, t, k, a = 1.9) => cam(mix(pos, [pos[0], pos[1] - 0.02, pos[2] - 0.12], smooth(k)), look, t, a);
 const THD = [DX + 0.32, 0.55], THC = [CX + 0.52, 0.55];
 const stage = {};
@@ -1457,100 +1457,89 @@ const boardFrame = box(boardW, boardH, 0.016, paint({color: '#8a7a5e', roughness
 boardFrame.castShadow = false; boardFrame.receiveShadow = false;
 box(0.17, 0.020, 0.11, paint({color: '#b8a684', roughness: 0.9}), [BX, BT + 0.030, BZ + 0.02], 0.004);
 stage.J1 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
-  const kidA = kid('bagas', JX + 2.4, 2.2, 'smirk', 0.58); kidA.visible = true;
-  shot([JX + 3.6, 1.62, 8.4], [JX - 0.5, 0.88, -2.2], t, k, 1.75); };
-stage.E4b = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
+  kidOn(JX + 1.4, 1.8, 'smirk', 0.58);
+  setBuds(JX + 4.20, 0.556, 4.02, 0.055);
+  budCable.visible = true; budCable.position.set(JX + 4.28, 0.545, 4.10);
+  budCable.rotation.set(Math.PI / 2, 0, 0.4); budCable.scale.set(1, 1.5, 1);
+  shot([JX + 4.55, 0.62, 4.78], [JX + 1.40, 0.92, 1.60], t, k, 1.55); };
+stage.J2 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
+  kidOn(JX + 0.55, 3.6, 'talk', 0.56, 'bagas'); kidOn(JX + 1.70, 3.9, 'smirk', 0.60, 'hasan'); kidOn(JX + 2.85, 3.5, 'talk', 0.54, 'ratna');
+  setBuds(JX + 0.55, 0.900, 3.62, 0.192); setBuds(JX + 1.70, 0.964, 3.92, 0.206); setBuds(JX + 2.85, 0.868, 3.52, 0.185);
+  shot([JX + 1.70, 1.08, 7.4], [JX + 1.70, 0.88, 3.6], t, k, 1.72); };
+stage.W1 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.counter(k, t); };
+stage.P1 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
   shot([BX + 0.04, BT + 0.265, BZ + 0.80], [BX, BT + 0.215, BZ + 0.02], t, k, 1.6); };
+stage.P2 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
+  shot([BX + 0.055, BT + 0.195, BZ + 0.36], [BX + 0.018, BT + 0.148, BZ + 0.03], t, k, 1.7); };
+stage.S1 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('bend'); CAM.selBend(t, k); };
+stage.S2 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('waves'); CAM.selWave(t, k); };
+stage.S3 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('break'); CAM.selBreak(t, k); };
+stage.S4 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('gone'); CAM.selGone(t, k); };
+stage.W2 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.wide(t, k); };
+stage.J3 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
+  kidOn(JX + 2.2, 2.4);
+  shot([JX + 2.30, 0.94, 3.35], [JX + 2.20, 0.86, 2.40], t, k, 1.9); };
+stage.C1 = (t, k) => { useSet('warung'); clearStage(); showCard20('lima'); CAM.card(k, t); };
+stage.W3 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.handover(k, t); };
+stage.C2 = (t, k) => { useSet('warung'); clearStage(); showCard20('desibel'); CAM.card(k, t); };
+stage.J4 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
+  shot([JX - 2.05, 1.16, 3.9], [JX - 2.60, 0.72, 1.90], t, k, 1.9); };
+stage.W4 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.counter(k, t); };
+stage.P3 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
+  shot([BX - 0.055, BT + 0.185, BZ + 0.40], [BX - 0.056, BT + 0.142, BZ + 0.03], t, k, 1.75); };
+stage.W5 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.handover(k, t); };
+stage.J5 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
+  kidOn(JX + 2.2, 2.4);
+  shot([JX + 4.6, 1.10, 4.6], [JX - 0.8, 0.90, -1.2], t, k, 1.7); };
+stage.J6 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
+  kidOn(JX + 2.2, 2.4, 'talk');
+  shot([JX + 2.6, 1.16, 3.7], [JX + 2.2, 0.92, 2.35], t, k, 1.9); };
+stage.S5 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('bend'); CAM.selClose(t, k); };
+stage.W6 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.14); pshow('hp'); CAM.counter(k, t); };
+stage.K1 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
+  shot([HP.x + 0.02, HP.y + 0.28, HP.z + 0.62], [HP.x, HP.y, HP.z], t, k, 1.9); };
+stage.C3 = (t, k) => { useSet('warung'); clearStage(); showCard20('enam'); CAM.card(k, t); };
+stage.W7 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.handover(k, t); };
+stage.J7 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
+  kidOn(JX + 2.2, 2.4);
+  shot([JX + 4.2, 1.30, 6.4], [JX - 0.6, 0.95, -1.8], t, k, 1.7); };
 
-stage.E4 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  shot([EX + 0.06, EY + 0.36, EZ + 0.98], [EX - 0.03, EY + 0.115, EZ + 0.01], t, k, 1.6); };
-stage.E6 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('bend');
-  shot([SX + 0.05, 0.24, 1.10], [SX - 0.02, 0.10, -0.45], t, k, 1.7); };
-stage.E7 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('break');
-  shot([SX + 0.02, 0.20, 0.95], [SX - 0.02, 0.09, -0.40], t, k, 1.7); };
-stage.E8 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('gone');
-  shot([SX + 0.02, 0.17, 0.80], [SX + 0.0, 0.07, -0.34], t, k, 1.7); };
-stage.E5 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('waves');
-  shot([SX + 0.05, 0.26, 1.15], [SX - 0.02, 0.11, -0.45], t, k, 1.7); };
-
-stage.T1 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(STOOL.x, STOOL.z, 0.30, 0, STOOL.top + 0.024); pshow('hp');
-  person('sari', -0.36, -1.18, 'smirk', {lean: 3, tilt: 2});
-  shot([0.34, 1.44, 2.78], [0.02, 1.02, -1.10], t, k, 1.6); };
-stage.T2 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('bubbles'); setPhoneAt(STOOL.x, STOOL.z, 0.12, 0, STOOL.top + 0.024); pshow('hp');
-  shot([0.44, 1.14, 1.62], [0.42, 0.56, 0.94], t, k, 1.5); };
-stage.T3 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.14); pshow('hp');
-  sariW('down', {lean: 3, tilt: 5});
-  shot([0.26, 1.10, 2.22], [-0.24, 0.94, -0.35], t, k, 1.5); };
-stage.T4 = (t, k) => { useSet('warung'); clearStage(); showCard('kedip'); CAM.card(k, t); };
-stage.T5 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('game'); setPhoneAt(0.28, -0.56, -0.18); pshow('hp');
-  shot([0.36, 1.30, 0.12], [0.28, 0.96, -0.58], t, k, 1.5); };
-stage.T6 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('jam');
-  shot([0.62, 1.95, -0.95], [0.55, 2.30, -2.34], t, k, 1.6); };
-stage.T7 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.14); pshow('hp');
-  sariW('down', {lean: 2, tilt: 3});
-  shot([-0.18, 1.46, 2.30], [-0.34, 1.34, -0.30], t, k, 1.5); };
-stage.T8 = (t, k) => { useSet('warung'); clearStage(); showCard('permanen'); CAM.card(k, t); };
-stage.T9 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariW('smirk', {lean: 3, tilt: 6});
-  shot([-0.20, 1.56, 2.55], [-0.46, 1.36, -0.30], t, k, 1.7); };
-stage.T10 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('jurnal');
-  shot([0.74, 1.26, 0.34], [0.70, 0.95, -0.50], t, k, 1.5); };
-stage.T11 = (t, k) => { useSet('warung'); clearStage(); showCard('miopia'); CAM.card(k, t); };
-stage.T12 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.26, -0.50, 0.20); pshow('hp', 'buku');
-  shot([0.60, 1.24, 0.30], [0.44, 0.95, -0.50], t, k, 1.5); };
-stage.T13 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.02, -0.44, 0.20); pshow('hp', 'buku');
-  shot([0.38, 1.70, 0.40], [0.66, 0.97, -0.50], t, k, 1.5); };
-stage.T14 = (t, k) => { useSet('warung'); clearStage(); showCard('dekat'); CAM.card(k, t); };
-stage.T15 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariW('smirk', {lean: 2, tilt: 3});
-  shot([-0.16, 1.44, 2.40], [-0.40, 1.30, -0.30], t, k, 1.7); };
-stage.T16 = (t, k) => { useSet('halaman'); clearStage(); hideCard(); kid('yati', HX + 0.55, -0.95, 'smirk', 0.62);
-  shot([HX - 0.34, 1.48, 3.30], [HX + 0.14, 0.42, -1.30], t, k, 1.7); };
-stage.T17 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
-  kid('bagas', HX + 0.50, -1.05, 'smirk', 0.50); kid('ratna', HX + 1.05, -1.05, 'smirk', 0.46);
-  shot([HX + 0.10, 1.56, 3.25], [HX + 0.70, 0.88, -1.70], t, k, 1.7); };
-stage.T18 = (t, k) => { useSet('halaman'); clearStage(); showCard('guangzhou'); CAM.card(k, t); };
-stage.T19 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
-  person('sari', HX - 0.06, -0.62, 'smirk', {lean: 2, tilt: 3});
-  shot([HX + 0.26, 1.72, 4.30], [HX - 0.18, 0.98, -0.95], t, k, 1.7); };
-stage.T20 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
-  kid('bagas', HX - 0.95, -0.30, 'smirk', 0.50); kid('ratna', HX - 0.35, -0.34, 'smirk', 0.46);
-  shot([HX - 0.55, 1.34, 2.80], [HX - 0.62, 0.70, -0.60], t, k, 1.6); };
-stage.T21 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('chain'); setPhoneAt(0.34, -0.55, 0.22); pshow('hp');
-  person('sari', -0.55, -0.28, 'down', {lean: 3, tilt: 3});
-  shot([0.30, 1.50, 2.95], [-0.20, 1.28, -0.45], t, k, 1.7); };
-stage.T22 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.18, -0.56, 0.12); pshow('hp');
-  shot([0.62, 1.24, 0.62], [0.16, 0.96, -0.60], t, k, 1.5); };
-stage.T23 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('kutipan');
-  shot([0.70, 1.28, 0.36], [0.66, 0.95, -0.50], t, k, 1.5); };
-stage.T24 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
-  kid('bagas', HX + 0.28, 0.55, 'smirk', 0.52); kid('ratna', HX + 0.86, 0.48, 'smirk', 0.48);
-  shot([HX + 0.10, 1.52, 4.40], [HX + 0.30, 0.34, -1.00], t, k, 1.7); };
-stage.T25 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.24); pshow('hp');
-  shot([0.52, 1.30, 1.55], [0.22, 0.94, -0.74], t, k, 1.6); };
-
+const KEYS = ['J1', 'J2', 'W1', 'P1', 'P2', 'S1', 'S2', 'S3', 'S4', 'W2', 'J3', 'C1', 'W3', 'C2', 'J4', 'W4', 'P3', 'W5', 'J5', 'J6', 'S5', 'W6', 'K1', 'C3', 'W7', 'J7'];
 const CAPTIONS = [
-  [0.000, 2.400, ""],
-  [2.400, 4.800, ""],
-  [4.800, 7.400, ""],
-  [7.400, 9.400, ""],
-  [9.400, 11.400, ""],
-  [11.400, 13.400, ""],
+  [0.00, 5.90, "Musik keras lewat earphone bikin tuli permanen, dan tuli tidak bisa kembali. Bener, nggak?"],
+  [5.90, 11.02, "Katanya generasi sekarang bakal tuli semua sebelum umur empat puluh, gara-gara earphone."],
+  [11.02, 14.93, "Yang pertama harus jelas: suara keras memang bisa merusak pendengaran, dan kerusakannya menetap."],
+  [14.93, 21.11, "Di dalam telinga, di bagian yang bentuknya seperti rumah siput, ada sel rambut."],
+  [21.11, 25.89, "Rambutnya halus, dan tugasnya menangkap getaran suara lalu mengirimnya ke otak."],
+  [25.89, 29.09, "Suara yang terlalu keras membuat rambut itu lelah dan bengkok."],
+  [29.09, 33.06, "Kalau sekali saja, rambutnya bisa tegak lagi, dan pendengaran pulih."],
+  [33.06, 39.68, "Tapi kalau diulang terus, rambutnya patah. Dan di telinga manusia, rambut yang patah tidak tumbuh lagi."],
+  [39.68, 43.93, "Tidak ada obat, tidak ada operasi, tidak ada alat yang menumbuhkannya."],
+  [43.93, 53.19, "Badan Kesehatan Dunia menghitung hampir separuh orang umur dua belas sampai tiga puluh lima tahun, satu koma satu miliar orang, berisiko."],
+  [53.19, 56.90, "Bukan karena earphone-nya. Karena suara keras yang didengar terlalu lama."],
+  [56.90, 60.78, "Di Amerika, lima dari sepuluh anak muda mendengarkan musik mereka terlalu keras."],
+  [60.78, 66.37, "Delapan puluh desibel masih aman sampai empat puluh jam seminggu."],
+  [66.37, 70.48, "Naikkan sepuluh desibel, jadi sembilan puluh, waktu amannya tinggal empat jam seminggu. Sepersepuluhnya."],
+  [70.48, 76.66, "Earphone di volume penuh bisa jauh di atas itu, dan kita memakainya di jalan yang ramai."],
+  [76.66, 77.96, "Sekarang yang kedua."],
+  [77.96, 82.68, "Di volume aman, tidak ada bukti earphone merusak pendengaran. Yang merusak suaranya, bukan kabelnya."],
+  [82.68, 88.43, "Jadi kalimatnya bukan jangan pakai earphone. Kalimatnya: di volume berapa, dan berapa lama."],
+  [88.43, 94.10, "Masalahnya di jalan. Kita menaikkan volume karena ingin menang dari motor, angkot, dan klakson."],
+  [94.10, 100.93, "Tanda awalnya tiga: kuping berdenging setelah keluar, suara terdengar tertutup, dan volume makin lama makin tinggi."],
+  [100.93, 106.76, "Denging yang hilang bukan berarti aman. Itu tandanya sel rambut baru saja kelelahan."],
+  [106.76, 112.22, "Yang menolong dua hal: berhenti sebentar tiap satu jam, dan jangan pernah di volume penuh."],
+  [112.22, 117.50, "Pakai headphone yang menutup telinga, supaya di tempat ramai tidak perlu dikencangkan."],
+  [117.50, 124.04, "Aturannya: enam puluh menit sehari, volume paling tinggi enam puluh persen. Namanya enam puluh per enam puluh."],
+  [124.04, 130.41, "Earphone bukan penyebabnya. Tapi juga bukan pelindungnya. Yang menentukan cuma dua: seberapa keras, dan seberapa lama."],
+  [130.41, 133.80, "Eh, kok bisa? Bisa. Telinga tidak punya tombol pulih."],
 ];
-
-const SHOT_AT = [
-  ['E4', 0.000, 2.400],
-  ['E4b', 2.400, 4.800],
-  ['E5', 4.800, 7.400],
-  ['E6', 7.400, 9.400],
-  ['E7', 9.400, 11.400],
-  ['E8', 11.400, 13.400],
-];
+const SHOT_AT = KEYS.map((k, i) => [k, CAPTIONS[i][0], CAPTIONS[i][1]]);
 const SHOTS = SHOT_AT.map(([key, from, to]) => ({
   from, to,
-  zoom: {start: 1.03, punches: [[from, 0.06]]},
+  zoom: {start: 1.03, punches: [[from, 0.05]]},
   camera(t, k) { run(key, t, k); },
   focusOn() { return lastLook; },
 }));
-
-const CAPFIT = CAPTIONS.map(([a, b, tx]) => [a, b, tx, tx.length <= 36 ? 92 : Math.max(54, Math.round(92 * 36 / tx.length))]);
+const CAPFIT = CAPTIONS.map(([a, b, tx]) => [a, b, tx, tx.length <= 36 ? 92 : Math.max(46, Math.round(92 * 36 / tx.length))]);
 L.play({fade: 0, seconds: SECONDS, fps: 24, shots: SHOTS, captions: CAPFIT, world: () => {}});
-console.log('scene-mata19: ' + SHOTS.length + ' shots, ' + SECONDS.toFixed(2) + ' s');
+console.log('scene-tuli20: ' + SHOTS.length + ' shots, ' + SECONDS.toFixed(2) + ' s');
