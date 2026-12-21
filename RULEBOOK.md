@@ -147,3 +147,19 @@ Never reuse a music track from a previous video. Keep a music log (video → tra
 ## 51. Every camera key stays inside the set
 A camera fitted to "include everyone" can fly backwards through a wall or above a ceiling. Clamp every camera key inside the set's
 walls and ceiling, and scan every frame for it before rendering.
+
+## 52. Camera presets are (k, t), never (t, k)
+Every preset in the `CAM` object is declared `(k, t)`: `k` is the 0..1 progress through the shot, `t` is seconds.
+Calling one as `CAM.counter(t, k)` feeds seconds into `smooth()`, which extrapolates the camera thousands of units
+out of the set and renders a black frame with only the caption. This already cost a whole QA round on ep20.
+- Call them as `CAM.name(k, t)`; `shot(pos, look, t, k, a)` keeps its own `(t, k)` order - do not mix the two up.
+- Before a render, sample one frame per shot and check the mean brightness: a frame that is only the fog colour is a
+  camera bug, not a lighting bug. Raycast from the camera and print the first hit to prove it.
+
+## 53. Never edit a scene file by index slicing
+`stage.J1` and the set builders appear more than once in the big scene files (older copies survive earlier rewrites).
+Slicing `s[index('stage.J1'):index('stage.J2')]` grabs the first match and deletes everything between - definitions of
+`kidOn`, `setBuds`, cards, and whole stage sets. This already destroyed an uncommitted hour of ep20 work.
+- Edit with exact named markers and assert the marker is unique (`s.count(marker) == 1`) before replacing.
+- After any scripted edit: `node --check`, then grep that the expected definitions still exist, then commit before
+  running anything that takes minutes.
