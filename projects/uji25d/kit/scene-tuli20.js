@@ -1588,11 +1588,12 @@ CAM.selGone = camAt([SX + 0.02, 0.17, 0.80], [SX + 0.0, 0.07, -0.34], 1.7);
 CAM.selClose = camAt([SX + 0.02, 0.21, 0.92], [SX - 0.01, 0.09, -0.38], 1.75);
 
 stage.J1 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
-  kidOn(JX + 1.4, 1.8, 'smirk', 0.58);
-  setBuds(JX + 4.20, 0.556, 4.02, 0.055);
-  budCable.visible = true; budCable.position.set(JX + 4.28, 0.545, 4.10);
-  budCable.rotation.set(Math.PI / 2, 0, 0.4); budCable.scale.set(1, 1.5, 1);
-  shot([JX + 4.55, 0.62, 4.78], [JX + 1.40, 0.92, 1.60], t, k, 1.55); };
+  kidOn(JX + 1.4, 1.9, 'smirk', 0.58);
+  budL.scale.set(1.6, 1.6, 1.6); budR.scale.set(1.6, 1.6, 1.6);
+  setBuds(JX + 4.18, 0.575, 3.98, 0.085);
+  budCable.visible = true; budCable.position.set(JX + 4.24, 0.560, 4.06);
+  budCable.rotation.set(Math.PI / 2, 0, 0.5); budCable.scale.set(1, 1.9, 1);
+  shot([JX + 4.92, 0.88, 5.10], [JX + 1.30, 0.95, 1.60], t, k, 1.5); };
 stage.J2 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
   kidOn(JX + 0.55, 3.6, 'talk', 0.56, 'bagas'); kidOn(JX + 1.70, 3.9, 'smirk', 0.60, 'hasan'); kidOn(JX + 2.85, 3.5, 'talk', 0.54, 'ratna');
   setBuds(JX + 0.55, 0.900, 3.62, 0.192); setBuds(JX + 1.70, 0.964, 3.92, 0.206); setBuds(JX + 2.85, 0.868, 3.52, 0.185);
