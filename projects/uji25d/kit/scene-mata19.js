@@ -693,9 +693,9 @@ const CARD = {
     g.fillStyle = '#f2ece0'; g.font = `900 28px ${F}`; g.fillText('selisih 9 persen', 256, 560);
   })),
 };
-const cardMesh = add(new THREE.PlaneGeometry(0.66, 0.83), new THREE.MeshBasicMaterial({map: CARD.lemak, toneMapped: false}),
-  [0.10, 1.72, -1.05], [0, 0, 0], false);
-const cardBack = box(0.70, 0.87, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [0.10, 1.72, -1.08], 0.008);
+const cardMesh = add(new THREE.PlaneGeometry(0.60, 0.75), new THREE.MeshBasicMaterial({map: CARD.kedip, toneMapped: false}),
+  [0.10, 1.86, -1.05], [0, 0, 0], false);
+const cardBack = box(0.64, 0.79, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [0.10, 1.86, -1.08], 0.008);
 const cardLegs = [];
 for (const lx of [-0.26, 0.26]) cardLegs.push(box(0.032, 1.30, 0.032, paint({color: '#2a2f4e', roughness: 0.9}), [0.10 + lx, 0.65, -1.06], 0.004));
 const showCard = (key) => { cardMesh.material.map = CARD[key]; cardMesh.material.needsUpdate = true;
@@ -896,7 +896,7 @@ const CAM = {
   desk(k, t) { cam(mix([CX + 0.30, 1.52, 2.45], [CX + 0.28, 1.51, 2.18], smooth(k)), [CX - 0.52, 1.06, -0.78], t, 1.8); },
   micro(k, t) { cam(mix([MICRO.x + 0.28, 1.02, MICRO.z + 0.62], [MICRO.x + 0.26, 1.01, MICRO.z + 0.50], smooth(k)), [MICRO.x + 0.02, 0.90, MICRO.z], t, 2.0); },
   thSari(k, t) { cam(mix([CX + 0.48, 1.58, 3.95], [CX + 0.50, 1.57, 3.68], smooth(k)), [CX + 0.52, 1.34, 0.55], t, 1.9); },
-  card(k, t) { cam(mix([0.10, 1.50, 0.70], [0.10, 1.50, 0.63], smooth(k)), [0.10, 1.50, -1.05], t, 1.9); },
+  card(k, t) { cam(mix([0.10, 1.62, 0.74], [0.10, 1.62, 0.66], smooth(k)), [0.10, 1.62, -1.05], t, 1.9); },
   sariCard(k, t) { cam(mix([CX + 0.46, 1.44, 2.70], [CX + 0.46, 1.43, 2.48], smooth(k)), [CX + 0.46, 1.30, -0.70], t, 1.8); },
   folder(k, t) { cam(mix([CX - 0.16, 1.50, 2.55], [CX - 0.16, 1.49, 2.34], smooth(k)), [CX - 0.16, 1.10, -0.76], t, 1.8); },
   examHand(k, t) { cam(mix([CX - 0.36, 1.36, 2.60], [CX - 0.36, 1.35, 2.38], smooth(k)), [CX - 0.36, 1.04, -0.73], t, 1.9); },
@@ -905,6 +905,34 @@ const CAM = {
 };
 
 // --- stage definitions (before SHOT_AT so run() finds them)
+
+
+// trees at the edge of the yard, with their shadows on the ground
+const crownGeo = new THREE.SphereGeometry(0.5, 14, 10);
+for (const [tx, tz, s] of [[HX - 0.92, -2.05, 1.0], [HX + 1.80, -2.05, 0.9]]) {
+  add(new THREE.CylinderGeometry(0.10 * s, 0.15 * s, 2.2 * s, 12), paint({color: '#6b5334', roughness: 0.95}), [tx, 1.10 * s, tz]);
+  add(new THREE.CylinderGeometry(0.06 * s, 0.08 * s, 0.9 * s, 10), paint({color: '#6b5334', roughness: 0.95}), [tx + 0.22 * s, 1.95 * s, tz + 0.04 * s], [0, 0, -0.45]);
+  const crown = [[0, 0, 0, 1.18], [0.44, 0.20, 0.10, 0.94], [-0.42, 0.16, -0.08, 0.90], [0.10, 0.52, -0.06, 0.86], [-0.16, -0.30, 0.20, 0.88], [0.34, -0.28, -0.14, 0.82], [-0.05, 0.06, 0.40, 0.84]];
+  crown.forEach(([cx, cy, cz, cs], i) => {
+    const m = add(crownGeo, i % 2 ? M.leafA : M.leafB, [tx + cx * s, 2.34 * s + cy * s, tz + cz * s], [0.1, i * 0.9, 0.05]);
+    m.scale.set(cs * s, cs * 0.92 * s, cs * s);
+  });
+  for (let i = 0; i < 4; i++) {
+    const m = add(leafGeo, i % 2 ? M.leafB : M.leafA, [tx + (i % 2 ? 0.72 : -0.66) * s, (2.18 + i * 0.14) * s, tz + (i - 1.5) * 0.16 * s], [0.1, 0.7 + i, 0.05]);
+    m.scale.set(0.5 * s, 0.5 * s, 0.5 * s);
+  }
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(1.15 * s, 26), contactMat(0.26));
+  sh.rotation.x = -Math.PI / 2;
+  sh.position.set(tx + 0.75 * s, 0.006, tz + 0.95 * s);
+  scene.add(sh);
+}
+// things that give the yard a scale
+add(new THREE.CylinderGeometry(0.105, 0.085, 0.17, 16), paint({color: '#8fa8b8', roughness: 0.7}), [HX + 0.95, 0.085, 0.55]);
+add(new THREE.TorusGeometry(0.105, 0.012, 8, 18), paint({color: '#6f8898', roughness: 0.7}), [HX + 0.95, 0.17, 0.55], [Math.PI / 2, 0, 0]);
+add(new THREE.SphereGeometry(0.095, 16, 12), paint({color: '#e0a83e', roughness: 0.6}), [HX + 0.30, 0.095, 1.05]);
+contact(HX + 0.30, 0.004, 1.05, 0.13, 0.13, 0.4);
+box(1.30, 0.30, 0.20, paint({color: '#d9d2bf', roughness: 0.95}), [HX - 1.30, 0.15, -2.10], 0.012);
+box(1.36, 0.06, 0.24, paint({color: '#c9bfa8', roughness: 0.95}), [HX - 1.30, 0.32, -2.10], 0.010);
 
 // ---------------------------------------------------------------- ep19 props: HP, jam dinding, buku, pensil, kertas
 const PH = {x: 0.35, z: -0.53};
@@ -925,6 +953,19 @@ const phoneScreen = (kind) => tex(256, 512, (g, w, h) => {
     g.fillStyle = '#e0a83e'; g.font = `900 30px ${F}`;
     g.fillText('MINUS NAIK', 22, 292); g.fillText('LAMA-LAMA', 22, 332); g.fillText('BUTA', 22, 372);
     g.fillStyle = '#6f8ba6'; g.font = `900 20px ${F}`; g.fillText('sebarkan ke 10 grup', 18, 466);
+  } else if (kind === 'bubbles') {
+    g.fillStyle = '#0a1522'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#16324a'; g.fillRect(0, 0, w, 70);
+    g.fillStyle = '#7fc4ef'; g.font = `900 34px ${F}`; g.textAlign = 'center'; g.fillText('DITERUSKAN', w / 2, 46);
+    g.fillStyle = '#e9f2fb';
+    g.beginPath(); g.roundRect ? g.roundRect(22, 110, 212, 120, 18) : g.rect(22, 110, 212, 120); g.fill();
+    g.fillStyle = '#0a1522'; g.font = `900 64px ${F}`; g.fillText('!', 128, 190);
+    g.fillStyle = '#e9f2fb';
+    g.beginPath(); g.roundRect ? g.roundRect(22, 262, 212, 96, 18) : g.rect(22, 262, 212, 96); g.fill();
+    g.fillStyle = '#0a1522'; g.font = `900 52px ${F}`; g.fillText('!!', 128, 326);
+    g.fillStyle = '#e0a83e';
+    g.beginPath(); g.roundRect ? g.roundRect(22, 392, 212, 74, 16) : g.rect(22, 392, 212, 74); g.fill();
+    g.fillStyle = '#0a1522'; g.font = `900 34px ${F}`; g.fillText('SEBARKAN', 128, 440);
   } else {
     g.fillStyle = '#132a3d'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 7; i++) for (let j = 0; j < 9; j++) {
@@ -944,7 +985,7 @@ const phScreenMat = new THREE.MeshBasicMaterial({map: phoneScreen('glow'), toneM
 const phScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.112, 0.230), phScreenMat);
 phScreen.rotation.x = -Math.PI / 2;
 phScreen.position.y = 0.0130;
-const phShadow = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42), contactMat(0.42));
+const phShadow = new THREE.Mesh(new THREE.PlaneGeometry(0.20, 0.30), contactMat(0.30));
 phShadow.rotation.x = -Math.PI / 2;
 phShadow.position.y = -0.0075;
 phoneG.add(phFrame, phBody, phScreen, phShadow);
@@ -952,8 +993,8 @@ phoneG.position.set(PH.x, COUNT.top + 0.051, PH.z);
 phoneG.rotation.y = 0.35;
 pgrp('hp', phoneG);
 const setPhone = (kind) => { phScreenMat.map = phoneScreen(kind); phScreenMat.needsUpdate = true; };
-const setPhoneAt = (x, z, rot = 0.35, tilt = 0) => {
-  phoneG.position.set(x, COUNT.top + 0.051, z);
+const setPhoneAt = (x, z, rot = 0.35, tilt = 0, y = null) => {
+  phoneG.position.set(x, y == null ? COUNT.top + 0.051 : y, z);
   phoneG.rotation.set(tilt, rot, 0);
 };
 
@@ -1006,18 +1047,40 @@ const quoteTex2 = tex(560, 380, (g, w, h) => {
 });
 pgrp('kutipan', box(0.34, 0.005, 0.23, paint({map: quoteTex2, roughness: 0.9}), [0.66, COUNT.top + 0.050, -0.50], 0.002, [0, -0.05, 0]));
 
+// small stool in front of the counter, so the phone can sit close to the camera
+const STOOL = {x: 0.42, z: 0.95, top: 0.74};
+add(new THREE.CylinderGeometry(0.17, 0.17, 0.035, 20), M.wood, [STOOL.x, STOOL.top, STOOL.z]);
+for (const [dx, dz] of [[-0.11, -0.11], [0.11, -0.11], [0.0, 0.12]])
+  box(0.035, STOOL.top, 0.035, M.wood, [STOOL.x + dx, STOOL.top / 2, STOOL.z + dz], 0.006);
+contact(STOOL.x, 0.008, STOOL.z, 0.14, 0.14, 0.22);
+
 // ---------------------------------------------------------------- SET 3: halaman (siang)
 add(new THREE.PlaneGeometry(13, 13), paint({color: '#8fa86a', roughness: 1.0}), [HX, 0, 0], [-Math.PI / 2, 0, 0], false);
 add(new THREE.PlaneGeometry(2.6, 13), paint({color: '#b9ae95', roughness: 0.95}), [HX, 0.004, 2.2], [-Math.PI / 2, 0, 0], false);
 // house wall + porch on the left
 box(0.2, 2.9, 5.0, paint({color: '#e6dcc6', roughness: 0.95}), [HX - 2.6, 1.45, -0.6], 0.01);
+for (let i = 0; i < 8; i++) box(0.045, 0.055, 4.96, paint({color: '#d3c6ab', roughness: 0.95}), [HX - 2.482, 0.42 + i * 0.33, -0.6], 0.004);
+// pintu
+box(0.06, 1.06, 0.54, paint({color: '#8a6a45', roughness: 0.85}), [HX - 2.485, 0.53, 0.42], 0.008);
+box(0.05, 1.14, 0.10, paint({color: '#6d5334', roughness: 0.9}), [HX - 2.470, 0.57, 0.13], 0.006);
+box(0.05, 1.14, 0.10, paint({color: '#6d5334', roughness: 0.9}), [HX - 2.470, 0.57, 0.71], 0.006);
+box(0.05, 0.10, 0.68, paint({color: '#6d5334', roughness: 0.9}), [HX - 2.470, 1.11, 0.42], 0.006);
+add(new THREE.SphereGeometry(0.035, 10, 8), paint({color: '#d9c07a', roughness: 0.5, metalness: 0.4}), [HX - 2.455, 0.60, 0.66]);
+// jendela
+box(0.05, 0.60, 0.80, paint({color: '#7d94a6', roughness: 0.35}), [HX - 2.487, 1.52, -1.35], 0.006);
+box(0.06, 0.08, 0.92, paint({color: '#6d5334', roughness: 0.9}), [HX - 2.480, 1.20, -1.35], 0.006);
+box(0.06, 0.08, 0.92, paint({color: '#6d5334', roughness: 0.9}), [HX - 2.480, 1.84, -1.35], 0.006);
+box(0.06, 0.70, 0.08, paint({color: '#6d5334', roughness: 0.9}), [HX - 2.480, 1.52, -1.75], 0.006);
+box(0.06, 0.70, 0.08, paint({color: '#6d5334', roughness: 0.9}), [HX - 2.480, 1.52, -0.95], 0.006);
+box(0.05, 0.56, 0.06, paint({color: '#6d5334', roughness: 0.9}), [HX - 2.478, 1.52, -1.35], 0.006);
+box(0.05, 0.06, 0.76, paint({color: '#6d5334', roughness: 0.9}), [HX - 2.478, 1.52, -1.35], 0.006);
 box(1.6, 0.24, 4.6, paint({color: '#c9bfa8', roughness: 0.95}), [HX - 1.75, 0.12, -0.6], 0.012);
 box(1.6, 0.10, 4.6, paint({color: '#a8977a', roughness: 0.9}), [HX - 1.75, 0.05, -0.6], 0.012);
 // fence with a gate at the back
-for (let i = 0; i < 13; i++) {
-  const fx = HX - 2.4 + i * 0.42;
+for (let i = 0; i < 19; i++) {
+  const fx = HX - 2.4 + i * 0.28;
   if (fx > HX + 0.30 && fx < HX + 1.05) continue;
-  box(0.055, 0.62, 0.055, paint({color: '#cfc3a4', roughness: 0.9}), [fx, 0.31, -1.85], 0.004);
+  box(0.050, 0.66, 0.050, paint({color: '#cfc3a4', roughness: 0.9}), [fx, 0.33, -1.85], 0.004);
 }
 box(1.05, 0.05, 0.05, paint({color: '#cfc3a4', roughness: 0.9}), [HX - 1.9, 0.50, -1.85], 0.004);
 box(1.30, 0.05, 0.05, paint({color: '#cfc3a4', roughness: 0.9}), [HX + 1.55, 0.50, -1.85], 0.004);
@@ -1054,14 +1117,14 @@ const kid = (who, x, z, face = 'smirk', s = 0.60) => {
   return m;
 };
 
-stage.T1 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.55, 0.30); pshow('hp');
-  person('sari', -0.22, -0.30, 'smirk', {lean: 3, tilt: 2});
-  shot([0.96, 1.56, 2.60], [-0.10, 1.02, -1.05], t, k, 1.6); };
-stage.T2 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('chain'); setPhoneAt(0.30, -0.56, 0.14); pshow('hp');
-  shot([0.44, 1.34, 0.30], [0.30, 0.95, -0.58], t, k, 1.5); };
+stage.T1 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(STOOL.x, STOOL.z, 0.30, 0, STOOL.top + 0.024); pshow('hp');
+  person('sari', -0.36, -1.18, 'smirk', {lean: 3, tilt: 2});
+  shot([0.34, 1.44, 2.78], [0.02, 1.02, -1.10], t, k, 1.6); };
+stage.T2 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('bubbles'); setPhoneAt(STOOL.x, STOOL.z, 0.12, 0, STOOL.top + 0.024); pshow('hp');
+  shot([0.44, 1.14, 1.62], [0.42, 0.56, 0.94], t, k, 1.5); };
 stage.T3 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.14); pshow('hp');
   sariW('down', {lean: 3, tilt: 5});
-  shot([-0.16, 1.48, 2.62], [-0.34, 1.36, -0.30], t, k, 1.5); };
+  shot([0.26, 1.10, 2.22], [-0.24, 0.94, -0.35], t, k, 1.5); };
 stage.T4 = (t, k) => { useSet('warung'); clearStage(); showCard('kedip'); CAM.card(k, t); };
 stage.T5 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('game'); setPhoneAt(0.28, -0.56, -0.18); pshow('hp');
   shot([0.36, 1.30, 0.12], [0.28, 0.96, -0.58], t, k, 1.5); };
@@ -1084,17 +1147,17 @@ stage.T14 = (t, k) => { useSet('warung'); clearStage(); showCard('dekat'); CAM.c
 stage.T15 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariW('smirk', {lean: 2, tilt: 3});
   shot([-0.16, 1.44, 2.40], [-0.40, 1.30, -0.30], t, k, 1.7); };
 stage.T16 = (t, k) => { useSet('halaman'); clearStage(); hideCard(); kid('yati', HX + 0.55, -0.95, 'smirk', 0.62);
-  shot([HX - 0.30, 1.55, 2.60], [HX + 0.30, 1.05, -1.60], t, k, 1.7); };
+  shot([HX - 0.42, 1.56, 3.58], [HX + 0.16, 0.90, -1.50], t, k, 1.7); };
 stage.T17 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
   kid('bagas', HX + 0.50, -1.05, 'smirk', 0.50); kid('ratna', HX + 1.05, -1.05, 'smirk', 0.46);
-  shot([HX + 0.10, 1.58, 1.90], [HX + 0.72, 1.00, -1.85], t, k, 1.7); };
+  shot([HX + 0.10, 1.56, 3.25], [HX + 0.70, 0.88, -1.70], t, k, 1.7); };
 stage.T18 = (t, k) => { useSet('halaman'); clearStage(); showCard('guangzhou'); CAM.card(k, t); };
 stage.T19 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
-  person('sari', HX - 1.35, -0.55, 'smirk', {lean: 2, tilt: 3});
-  shot([HX - 0.30, 1.62, 2.30], [HX - 1.20, 1.36, -0.60], t, k, 1.7); };
+  person('sari', HX - 0.06, -0.62, 'smirk', {lean: 2, tilt: 3});
+  shot([HX + 0.26, 1.72, 4.30], [HX - 0.18, 0.98, -0.95], t, k, 1.7); };
 stage.T20 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
   kid('bagas', HX - 0.95, -0.30, 'smirk', 0.50); kid('ratna', HX - 0.35, -0.34, 'smirk', 0.46);
-  shot([HX - 0.60, 1.22, 1.45], [HX - 0.62, 0.72, -0.40], t, k, 1.6); };
+  shot([HX - 0.55, 1.34, 2.80], [HX - 0.62, 0.70, -0.60], t, k, 1.6); };
 stage.T21 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('chain'); setPhoneAt(0.34, -0.55, 0.22); pshow('hp');
   person('sari', -0.55, -0.28, 'down', {lean: 3, tilt: 3});
   shot([0.30, 1.50, 2.95], [-0.20, 1.28, -0.45], t, k, 1.7); };
@@ -1103,11 +1166,12 @@ stage.T22 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('gl
 stage.T23 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('kutipan');
   shot([0.70, 1.28, 0.36], [0.66, 0.95, -0.50], t, k, 1.5); };
 stage.T24 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
-  person('sari', HX - 1.20, 0.60, 'smirk', {lean: 2, tilt: 2});
-  kid('bagas', HX - 0.45, 0.75, 'smirk', 0.50); kid('ratna', HX + 0.05, 0.66, 'smirk', 0.46);
-  shot([HX - 0.30, 1.80, 4.30], [HX - 0.85, 1.00, -0.60], t, k, 1.7); };
+  person('sari', HX - 0.55, 0.45, 'smirk', {lean: 2, tilt: 2});
+  kid('bagas', HX + 0.35, 0.50, 'smirk', 0.50); kid('ratna', HX + 0.85, 0.44, 'smirk', 0.46);
+  shot([HX + 0.30, 2.00, 6.40], [HX - 0.10, 0.92, -0.70], t, k, 1.7); };
 stage.T25 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.24); pshow('hp');
-  shot([1.05, 1.58, 3.10], [-0.05, 1.02, -1.05], t, k, 1.6); };
+  sariW('smirk', {lean: 2, tilt: 2});
+  shot([0.62, 1.58, 3.30], [-0.20, 1.06, -0.95], t, k, 1.6); };
 
 const CAPTIONS = [
   [0.000, 2.130, "Main HP bikin mata rusak?"],
