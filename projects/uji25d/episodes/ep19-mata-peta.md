@@ -52,3 +52,33 @@ Kartu yang dipakai, lima saja:
 
 ## Catatan
 Angka di kartu ditulis sebagai angka besar, bukan kalimat, supaya terbaca dalam satu kali lihat. Caption tetap membawa kalimat penuh.
+
+## Timing (VO 149,560 detik, 26 kalimat)
+
+| shot | mulai | kalimat |
+|---|---|---|
+| 1 | 0.00 | 1 |
+| 2 | 6.63 | |
+| 3 | 8.65 | |
+| 4 | 12.76 | 4-5 |
+| 5 | 22.82 | |
+| 6 | 30.54 | |
+| 7 | 34.95 | |
+| 8 | 40.25 | |
+| 9 | 51.01 | |
+| 10 | 52.66 | |
+| 11 | 58.38 | |
+| 12 | 66.68 | |
+| 13 | 70.83 | |
+| 14 | 75.68 | |
+| 15 | 82.65 | |
+| 16 | 85.83 | |
+| 17 | 90.08 | |
+| 18 | 96.65 | |
+| 19 | 104.23 | |
+| 20 | 107.86 | |
+| 21 | 115.79 | |
+| 22 | 121.69 | |
+| 23 | 129.31 | |
+| 24 | 138.22 | |
+| 25 | 146.04 | |
