@@ -1077,6 +1077,16 @@ box(1.36, 0.06, 0.24, paint({color: '#c9bfa8', roughness: 0.95}), [HX - 1.30, 0.
 const PH = {x: 0.35, z: -0.53};
 const phoneScreen = (kind) => tex(256, 512, (g, w, h) => {
   g.fillStyle = '#0b1018'; g.fillRect(0, 0, w, h);
+  if (kind === 'volume') {
+    g.fillStyle = '#0b1018'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#7ee0ff'; g.font = '900 30px sans-serif'; g.fillText('VOLUME', 24, 60);
+    g.fillStyle = '#2a3446'; g.fillRect(40, 120, 44, 320);
+    g.fillStyle = '#e0a83e'; g.fillRect(40, 356, 44, 84);
+    g.fillStyle = '#f2ece0'; g.beginPath(); g.arc(62, 356, 30, 0, 7); g.fill();
+    g.fillStyle = '#8d93b0'; g.font = '900 24px sans-serif'; g.fillText('25%', 110, 372);
+    g.fillStyle = '#7ee0ff'; g.fillRect(40, 470, 176, 6);
+    return g.canvas;
+  }
   if (kind === 'glow') {
     const r = g.createRadialGradient(w / 2, h * 0.42, 8, w / 2, h * 0.42, w * 0.95);
     r.addColorStop(0, '#dff1ff'); r.addColorStop(0.45, '#79b6e6'); r.addColorStop(1, '#0e1a2a');
@@ -1545,11 +1555,11 @@ const setBuds = (x, y, z, dx = 0.20) => {
 const hideBuds = () => { budL.visible = budR.visible = budCable.visible = false; };
 
 const HP = {x: CX + 0.10, z: DESK.z + 0.10, y: DESK.top + 0.02};
-add(new THREE.TorusGeometry(0.115, 0.016, 10, 28, Math.PI), paint({color: '#2f3440', roughness: 0.6}),
-  [HP.x, HP.y + 0.02, HP.z], [0, 0, 0]);
+add(new THREE.TorusGeometry(0.150, 0.026, 12, 30, Math.PI), paint({color: '#232936', roughness: 0.5}),
+  [HP.x, HP.y + 0.035, HP.z], [0, 0, 0]);
 for (const sx of [-0.115, 0.115])
-  add(new THREE.CylinderGeometry(0.052, 0.052, 0.030, 18), paint({color: '#3a4150', roughness: 0.7}),
-    [HP.x + sx, HP.y - 0.055, HP.z], [0, 0, Math.PI / 2]);
+  add(new THREE.CylinderGeometry(0.085, 0.085, 0.050, 20), paint({color: '#3a4150', roughness: 0.65}),
+    [HP.x + sx * 1.35, HP.y - 0.075, HP.z], [0, 0, Math.PI / 2]);
 
 const CARD20 = {
   lima: L.texture(cardCanvas(g => {
@@ -1558,6 +1568,20 @@ const CARD20 = {
     g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('anak muda mendengar', 256, 300);
     g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('musik terlalu keras', 256, 344);
     g.fillStyle = '#e0a83e'; g.font = `900 28px ${F}`; g.fillText('separuh dari mereka', 256, 470);
+  })),
+  desibel1: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 34px ${F}`; g.fillText('TINGKAT PERTAMA', 256, 58);
+    g.fillStyle = '#f2ece0'; g.font = `900 96px ${F}`; g.fillText('80 dB', 256, 200);
+    g.fillStyle = '#e0a83e'; g.font = `900 64px ${F}`; g.fillText('40 jam', 256, 300);
+    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('per minggu masih aman', 256, 390);
+    g.fillStyle = '#8d93b0'; g.font = `900 28px ${F}`; g.fillText('seperti jalan yang ramai', 256, 470);
+  })),
+  desibel2: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 34px ${F}`; g.fillText('TINGKAT KEDUA', 256, 58);
+    g.fillStyle = '#f2ece0'; g.font = `900 96px ${F}`; g.fillText('90 dB', 256, 200);
+    g.fillStyle = '#e0a83e'; g.font = `900 64px ${F}`; g.fillText('4 jam', 256, 300);
+    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('tinggal sepersepuluhnya', 256, 390);
+    g.fillStyle = '#8d93b0'; g.font = `900 28px ${F}`; g.fillText('sepuluh desibel lebih keras', 256, 470);
   })),
   desibel: L.texture(cardCanvas(g => {
     g.fillStyle = '#7ee0ff'; g.font = `900 34px ${F}`; g.fillText('WAKTU AMAN PER MINGGU', 256, 56);
@@ -1608,7 +1632,10 @@ stage.J2 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
   kidOn(JX + 0.55, 3.6, 'talk', 0.56, 'bagas'); kidOn(JX + 1.70, 3.9, 'smirk', 0.60, 'hasan'); kidOn(JX + 2.85, 3.5, 'talk', 0.54, 'ratna');
   setBuds(JX + 0.55, 0.900, 3.62, 0.192); setBuds(JX + 1.70, 0.964, 3.92, 0.206); setBuds(JX + 2.85, 0.868, 3.52, 0.185);
   shot([JX + 1.70, 1.08, 7.4], [JX + 1.70, 0.88, 3.6], t, k, 1.72); };
-stage.W1 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.counter(k, t); };
+stage.W1 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
+  JTREES.forEach(m => { m.visible = false; }); JBENCH.forEach(m => { m.visible = false; });
+  person('sari', JX + 2.15, 2.70, 'talk');
+  shot([JX + 2.85, 1.42, 4.75], [JX + 2.15, 1.18, 2.70], t, k, 1.75); };
 stage.P1 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
   shot([BX + 0.04, BT + 0.265, BZ + 0.80], [BX, BT + 0.215, BZ + 0.02], t, k, 1.6); };
 stage.P2 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
@@ -1618,28 +1645,42 @@ stage.S2 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('wa
 stage.S3 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('break'); CAM.selBreak(t, k); };
 stage.S4 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('gone'); CAM.selGone(t, k); };
 stage.W2 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.wide(k, t); };
-stage.J3 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
-  kidOn(JX + 2.2, 2.4);
-  shot([JX + 2.30, 0.94, 3.35], [JX + 2.20, 0.86, 2.40], t, k, 1.9); };
+stage.J3 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
+  JTREES.forEach(m => { m.visible = false; }); JBENCH.forEach(m => { m.visible = false; });
+  backKid(JX + 2.20, 2.40, 0.58);
+  budL.scale.set(1.5, 1.5, 1.5); budR.scale.set(1.5, 1.5, 1.5);
+  setBuds(JX + 2.20, 0.930, 2.42, 0.185);
+  shot([JX + 2.46, 0.97, 3.05], [JX + 2.20, 0.905, 2.42], t, k, 1.85); };
 stage.C1 = (t, k) => { useSet('warung'); clearStage(); showCard20('lima'); CAM.card(k, t); };
-stage.W3 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.handover(k, t); };
-stage.C2 = (t, k) => { useSet('warung'); clearStage(); showCard20('desibel'); CAM.card(k, t); };
-stage.J4 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
-  shot([JX - 2.05, 1.16, 3.9], [JX - 2.60, 0.72, 1.90], t, k, 1.9); };
-stage.W4 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.counter(k, t); };
+stage.W3 = (t, k) => { useSet('warung'); clearStage(); showCard20('desibel1'); CAM.card(k, t); };
+stage.C2 = (t, k) => { useSet('warung'); clearStage(); showCard20('desibel2'); CAM.card(k, t); };
+stage.J4 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
+  JTREES.forEach(m => { m.visible = false; }); JBENCH.forEach(m => { m.visible = false; });
+  shot([JX + 1.30, 1.52, 6.40], [JX + 1.42, 1.02, 0.90], t, k, 1.5); };
+stage.W4 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
+  setPhone('volume'); setPhoneAt(HP.x - 0.34, HP.z + 0.06, 0.18, 0, DESK.top + 0.02); pshow('hp');
+  shot([HP.x - 0.28, DESK.top + 0.40, HP.z + 0.34], [HP.x - 0.34, DESK.top + 0.10, HP.z + 0.04], t, k, 1.9); };
 stage.P3 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
-  shot([BX - 0.055, BT + 0.185, BZ + 0.40], [BX - 0.056, BT + 0.142, BZ + 0.03], t, k, 1.75); };
+  setPhone('volume'); setPhoneAt(HP.x - 0.34, HP.z + 0.06, 0.18, 0, DESK.top + 0.02); pshow('hp');
+  shot([HP.x - 0.24, DESK.top + 0.38, HP.z + 0.30], [HP.x - 0.34, DESK.top + 0.09, HP.z + 0.04], t, k, 1.85); };
 stage.W5 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.handover(k, t); };
 stage.J5 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
   kidOn(JX + 2.2, 2.4);
   shot([JX + 4.6, 1.10, 4.6], [JX - 0.8, 0.90, -1.2], t, k, 1.7); };
-stage.J6 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
-  kidOn(JX + 2.2, 2.4, 'talk');
-  shot([JX + 2.6, 1.16, 3.7], [JX + 2.2, 0.92, 2.35], t, k, 1.9); };
-stage.S5 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('bend'); CAM.selClose(t, k); };
+const RING = [];
+for (let i = 0; i < 3; i++) RING.push(add(new THREE.TorusGeometry(0.10 + i * 0.055, 0.006, 8, 30),
+  paint({color: '#ffd27a', roughness: 0.5}), [JX + 2.20, 0.955, 2.20]));
+stage.J6 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
+  JTREES.forEach(m => { m.visible = false; }); JBENCH.forEach(m => { m.visible = false; });
+  backKid(JX + 2.20, 2.40, 0.58);
+  budL.scale.set(1.5, 1.5, 1.5); budR.scale.set(1.5, 1.5, 1.5);
+  setBuds(JX + 2.20, 0.930, 2.42, 0.185);
+  RING.forEach((r, i) => { r.visible = true; r.position.set(JX + 2.20 - 0.26 - i * 0.09, 0.955 + i * 0.03, 2.30); r.rotation.set(0, 1.35, 0); });
+  shot([JX + 1.62, 1.00, 3.10], [JX + 1.94, 0.94, 2.35], t, k, 1.9); };
+stage.S5 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('quiet'); CAM.selClose(t, k); };
 stage.W6 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.14); pshow('hp'); CAM.counter(k, t); };
 stage.K1 = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
-  shot([HP.x + 0.02, HP.y + 0.28, HP.z + 0.62], [HP.x, HP.y, HP.z], t, k, 1.9); };
+  shot([HP.x + 0.34, HP.y + 0.26, HP.z + 0.50], [HP.x, HP.y + 0.02, HP.z], t, k, 1.9); };
 stage.C3 = (t, k) => { useSet('warung'); clearStage(); showCard20('enam'); CAM.card(k, t); };
 stage.W7 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.handover(k, t); };
 stage.J7 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
