@@ -1600,13 +1600,10 @@ const backTex = (who) => {
   return L.texture(cv);
 };
 const backKid = (x, z, sc = 0.58) => { const m = kid('bagas', x, z, 'smirk', sc); setTex(m, backTex('bagas')); m.visible = true; return m; };
-stage.J1 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); JTREES.forEach(m => { m.visible = false; }); JBENCH.forEach(m => { m.visible = false; });
-  backKid(JX + 1.95, 2.55, 0.50);
-  budL.scale.set(1.5, 1.5, 1.5); budR.scale.set(1.5, 1.5, 1.5);
-  setBuds(JX + 5.02, 0.200, 4.28, 0.095);
-  budCable.visible = true; budCable.position.set(JX + 4.60, 0.185, 4.28);
-  budCable.rotation.set(0.10, 0, 1.20); budCable.scale.set(1, 2.4, 1);
-  shot([JX + 4.80, 0.34, 5.30], [JX + 1.30, 0.96, 1.35], t, k, 1.5); };
+stage.J1 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
+  JTREES.forEach(m => { m.visible = false; }); JBENCH.forEach(m => { m.visible = false; });
+  backKid(JX + 3.16, 3.55, 0.56);
+  shot([JX + 3.34, 0.98, 5.95], [JX + 2.35, 0.50, 0.20], t, k, 1.72); };
 stage.J2 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
   kidOn(JX + 0.55, 3.6, 'talk', 0.56, 'bagas'); kidOn(JX + 1.70, 3.9, 'smirk', 0.60, 'hasan'); kidOn(JX + 2.85, 3.5, 'talk', 0.54, 'ratna');
   setBuds(JX + 0.55, 0.900, 3.62, 0.192); setBuds(JX + 1.70, 0.964, 3.92, 0.206); setBuds(JX + 2.85, 0.868, 3.52, 0.185);
