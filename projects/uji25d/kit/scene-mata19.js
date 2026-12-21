@@ -1141,13 +1141,13 @@ stage.T10 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('jurna
 stage.T11 = (t, k) => { useSet('warung'); clearStage(); showCard('miopia'); CAM.card(k, t); };
 stage.T12 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.26, -0.50, 0.20); pshow('hp', 'buku');
   shot([0.60, 1.24, 0.30], [0.44, 0.95, -0.50], t, k, 1.5); };
-stage.T13 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.26, -0.50, 0.20); pshow('hp', 'buku');
-  shot([0.52, 1.52, 0.56], [0.44, 0.95, -0.50], t, k, 1.5); };
+stage.T13 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.02, -0.44, 0.20); pshow('hp', 'buku');
+  shot([0.38, 1.70, 0.40], [0.66, 0.97, -0.50], t, k, 1.5); };
 stage.T14 = (t, k) => { useSet('warung'); clearStage(); showCard('dekat'); CAM.card(k, t); };
 stage.T15 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariW('smirk', {lean: 2, tilt: 3});
   shot([-0.16, 1.44, 2.40], [-0.40, 1.30, -0.30], t, k, 1.7); };
 stage.T16 = (t, k) => { useSet('halaman'); clearStage(); hideCard(); kid('yati', HX + 0.55, -0.95, 'smirk', 0.62);
-  shot([HX - 0.42, 1.56, 3.58], [HX + 0.16, 0.90, -1.50], t, k, 1.7); };
+  shot([HX - 0.34, 1.48, 3.30], [HX + 0.14, 0.42, -1.30], t, k, 1.7); };
 stage.T17 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
   kid('bagas', HX + 0.50, -1.05, 'smirk', 0.50); kid('ratna', HX + 1.05, -1.05, 'smirk', 0.46);
   shot([HX + 0.10, 1.56, 3.25], [HX + 0.70, 0.88, -1.70], t, k, 1.7); };
@@ -1166,12 +1166,10 @@ stage.T22 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('gl
 stage.T23 = (t, k) => { useSet('warung'); clearStage(); hideCard(); pshow('kutipan');
   shot([0.70, 1.28, 0.36], [0.66, 0.95, -0.50], t, k, 1.5); };
 stage.T24 = (t, k) => { useSet('halaman'); clearStage(); hideCard();
-  person('sari', HX - 0.55, 0.45, 'smirk', {lean: 2, tilt: 2});
-  kid('bagas', HX + 0.35, 0.50, 'smirk', 0.50); kid('ratna', HX + 0.85, 0.44, 'smirk', 0.46);
-  shot([HX + 0.30, 2.00, 6.40], [HX - 0.10, 0.92, -0.70], t, k, 1.7); };
+  kid('bagas', HX + 0.28, 0.55, 'smirk', 0.52); kid('ratna', HX + 0.86, 0.48, 'smirk', 0.48);
+  shot([HX + 0.10, 1.52, 4.40], [HX + 0.30, 0.34, -1.00], t, k, 1.7); };
 stage.T25 = (t, k) => { useSet('warung'); clearStage(); hideCard(); setPhone('glow'); setPhoneAt(0.30, -0.56, 0.24); pshow('hp');
-  sariW('smirk', {lean: 2, tilt: 2});
-  shot([0.62, 1.58, 3.30], [-0.20, 1.06, -0.95], t, k, 1.6); };
+  shot([0.52, 1.30, 1.55], [0.22, 0.94, -0.74], t, k, 1.6); };
 
 const CAPTIONS = [
   [0.000, 2.130, "Main HP bikin mata rusak?"],
