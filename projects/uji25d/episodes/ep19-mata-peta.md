@@ -8,6 +8,12 @@ Aturan yang berlaku:
 - Lengan tidak menembus badan, wajah tidak terpotong, latar tidak kosong.
 - HP sebagai prop: kotak tipis dengan layar menyala, tanpa merek, tanpa logo, tanpa notifikasi yang menyerupai aplikasi nyata.
 
+Aturan pembuka (dari pemilik channel, 21 Desember 2026, menggantikan aturan close-up wajah):
+1. Frame nol adalah adegan: ada kedalaman, ada benda, ada ruang. Bukan close-up wajah.
+2. Caption frame nol adalah pertanyaan, bukan pernyataan.
+3. Tidak boleh dua episode dengan shot pembuka yang sama. Ep18 buka dengan bungkus di meja dapur, jadi ep19 tidak boleh buka dengan benda di meja.
+4. Klaimnya tetap ada, di detik dua sampai tiga, setelah pertanyaannya.
+
 Kartu yang dipakai, lima saja:
 1. KEDIP DI DEPAN LAYAR (15 jadi separuh)
 2. BUKAN KERUSAKAN PERMANEN
@@ -17,34 +23,34 @@ Kartu yang dipakai, lima saja:
 
 | shot | baris | mulai (detik) | gambar |
 |---|---|---|---|
-| 1 | 1 | 0.00 | HP di meja warung, layar menyala, close-up dari samping |
-| 2 | 2 | 6.63 | Sari di warung, setengah badan, alis naik |
-| 3 | 3 | 8.65 | Tangan Sari mengambil HP dari meja, close-up |
-| 4 | 4-5 | 12.76 | Kartu 1: KEDIP DI DEPAN LAYAR |
-| 5 | 6 | 22.82 | HP di tangan, layar game sederhana tanpa merek, close-up |
-| 6 | 7 | 30.54 | Jam dinding warung, jarum terlihat, dari bawah |
-| 7 | 8 | 34.95 | Sari mengucek sudut mata, close-up |
-| 8 | 9 | 40.25 | Kartu 2: BUKAN KERUSAKAN PERMANEN |
-| 9 | 10 | 51.01 | Sari medium, kepala miring |
-| 10 | 11 | 52.66 | Kertas jurnal di meja warung, dari atas, ada tabel kecil |
-| 11 | 12 | 58.38 | Kartu 3: LAYAR DAN MIOPIA |
-| 12 | 13 | 66.68 | Buku dan HP berdampingan di meja, close-up |
-| 13 | 14 | 70.83 | Buku, pensil, dan HP berjajar di meja, dari atas |
-| 14 | 15 | 75.68 | Kartu 4: KERJA DEKAT |
-| 15 | 16 | 82.65 | Sari medium, mengangkat bahu sedikit |
-| 16 | 17 | 85.83 | Pintu warung terbuka, cahaya siang masuk ke lantai |
-| 17 | 18 | 90.08 | Halaman: gerbang dan halaman sekolah, anak-anak berbaris, siang |
-| 18 | 19 | 96.65 | Kartu 5: GUANGZHOU |
-| 19 | 20 | 104.23 | Halaman: Sari berdiri di teras, matahari di belakang |
-| 20 | 21 | 107.86 | Halaman: dua anak duduk di bangku halaman, satu melihat jauh |
-| 21 | 22 | 115.79 | Sari di warung, medium, tangan menunjuk HP di meja |
-| 22 | 23 | 121.69 | HP di meja dengan jarak sepanjang lengan, tangan Sari di tepi meja |
-| 23 | 24 | 129.31 | Kertas kutipan di meja, dari atas: dosis penelitian sel jauh di atas layar |
-| 24 | 25 | 138.22 | Halaman: Sari dan dua anak keluar rumah, siang terang, langit terbuka |
-| 25 | 26 | 146.04 | Warung: HP tertinggal di meja, kursi kosong, pintu masih terbuka |
+| 1 | 1 | 0.00 | Wide warung malam: HP menyala di meja, Sari duduk di belakang meja, rak dan lampu memberi kedalaman. Adegan, bukan wajah. Caption: pertanyaan. |
+| 2 | 2 | 3.32 | Close-up HP di tangan Sari, layar menampilkan pesan berantai pendek bertulisan besar (tanpa merek aplikasi) |
+| 3 | 3 | 6.46 | Tangan Sari menggosok sudut mata, HP tergeletak di meja |
+| 4 | 4-5 | 10.22 | Kartu 1: KEDIP DI DEPAN LAYAR |
+| 5 | 6 | 20.47 | HP di tangan, layar game sederhana tanpa merek, dari atas, tangan saja |
+| 6 | 7 | 27.21 | Jam dinding warung, jarum terlihat, dari bawah |
+| 7 | 8 | 31.44 | Sari menatap layar dari jarak dekat, wajah setengah frame, lelah |
+| 8 | 9 | 36.43 | Kartu 2: BUKAN KERUSAKAN PERMANEN |
+| 9 | 10 | 47.43 | Sari medium, kepala miring |
+| 10 | 11 | 48.88 | Kertas jurnal di meja warung, dari atas, ada tabel kecil |
+| 11 | 12 | 54.43 | Kartu 3: LAYAR DAN MIOPIA |
+| 12 | 13 | 62.11 | Buku dan HP berdampingan di meja, close-up |
+| 13 | 14 | 66.03 | Buku, pensil, dan HP berjajar di meja, dari atas |
+| 14 | 15 | 70.25 | Kartu 4: KERJA DEKAT |
+| 15 | 16 | 77.32 | Sari medium, mengangkat bahu sedikit |
+| 16 | 17 | 80.22 | Pintu warung terbuka, cahaya siang masuk ke lantai |
+| 17 | 18 | 84.76 | Halaman: gerbang dan halaman sekolah, anak-anak berbaris, siang |
+| 18 | 19 | 90.80 | Kartu 5: GUANGZHOU |
+| 19 | 20 | 98.11 | Halaman: Sari berdiri di teras, matahari di belakang |
+| 20 | 21 | 102.30 | Halaman: dua anak duduk di bangku halaman, satu melihat jauh |
+| 21 | 22 | 110.51 | Sari di warung, medium, tangan menunjuk HP di meja |
+| 22 | 23 | 117.22 | HP di meja dengan jarak sepanjang lengan, tangan Sari di tepi meja |
+| 23 | 24 | 125.75 | Kertas kutipan di meja, dari atas: dosis penelitian sel jauh di atas layar |
+| 24 | 25 | 135.28 | Halaman: Sari dan dua anak keluar rumah, siang terang, langit terbuka |
+| 25 | 26 | 142.91 | Warung: HP tertinggal di meja, kursi kosong, pintu masih terbuka |
 
 ## Yang perlu dibangun di scene
-- Prop HP (kotak tipis, layar menyala, tanpa merek).
+- Prop HP (kotak tipis, layar menyala, tanpa merek), termasuk satu layar dengan pesan berantai pendek.
 - Prop jam dinding di warung.
 - Prop buku, pensil, kertas jurnal, penggaris.
 - Set halaman: tanah, pagar rendah, gerbang, tanaman, langit siang, sinar matahari. Ini set baru, belum ada di kit.

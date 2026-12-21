@@ -87,6 +87,8 @@ Every video must pass the **PRE-DELIVERY CHECKLIST** at the bottom before anythi
 
 ## H. STRUCTURE BEATS ON SCREEN
 39. **Hook frame 0 = the hook happening**, the camera already moving fast, and a second visual beat (reveal, impact, glow, follow) by 2.5 s. Never an establishing shot.
+39a. **Opening frame (owner's rule, 21 December 2026, replaces the close-up-face opening).** Retention data on the channel: wide-warung opening with an "Eh, kok bisa?" caption held 71,4% and 56,0%; close-up-face openings with a statement caption held 58,0% and 33,3%. So: frame 0 is a SCENE with depth, objects and space, never a face close-up; the frame-0 caption is a QUESTION, not a statement; the claim lands at 2-3 s after the question; and no two episodes may open on the same kind of shot (if the last episode opened on an object on a table, the next one must not).
+
 40. **"You see," explanations stay physical**: a mechanism tour, the hero demonstrating, metaphor props, a flashback reenactment in a new set, or the camera diving into what's described. Never a talking head.
 41. **Ending = the biggest spectacle of the video**, then reaction faces or an ironic sign, then cut ~0.3 s after the last word.
 
