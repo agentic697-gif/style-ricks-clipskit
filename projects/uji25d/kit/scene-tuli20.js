@@ -1012,12 +1012,14 @@ for (const [x0, x1, y, sag] of [[-5.2, 0.6, 3.9, 0.28], [0.6, 5.6, 3.9, 0.26], [
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
   }
 }
+const JTREES = [];
 // pohon
 for (const [ox, s] of [[-6.6, 1.0], [7.0, 1.15]]) {
-  add(new THREE.CylinderGeometry(0.11, 0.15, 2.4, 10), paint({color: '#6b5334', roughness: 0.95}), [JX + ox, 1.2, -2.6]);
+  JTREES.push(add(new THREE.CylinderGeometry(0.11, 0.15, 2.4, 10), paint({color: '#6b5334', roughness: 0.95}), [JX + ox, 1.2, -2.6]));
   for (let i = 0; i < 4; i++) {
     const m = add(leafGeo, i % 2 ? M.leafA : M.leafB, [JX + ox + (i - 1.5) * 0.55, 2.7 + (i % 2) * 0.35, -2.6 + (i % 2) * 0.3], [0.2, i * 1.1, 0.1]);
     m.scale.set(1.5 * s, 1.5 * s, 1.5 * s);
+    JTREES.push(m);
   }
 }
 // angkot
@@ -1275,10 +1277,11 @@ for (const [x0, x1, y, sag] of [[-5.2, 0.6, 3.9, 0.28], [0.6, 5.6, 3.9, 0.26], [
 }
 // pohon
 for (const [ox, s] of [[-6.6, 1.0], [7.0, 1.15]]) {
-  add(new THREE.CylinderGeometry(0.11, 0.15, 2.4, 10), paint({color: '#6b5334', roughness: 0.95}), [JX + ox, 1.2, -2.6]);
+  JTREES.push(add(new THREE.CylinderGeometry(0.11, 0.15, 2.4, 10), paint({color: '#6b5334', roughness: 0.95}), [JX + ox, 1.2, -2.6]));
   for (let i = 0; i < 4; i++) {
     const m = add(leafGeo, i % 2 ? M.leafA : M.leafB, [JX + ox + (i - 1.5) * 0.55, 2.7 + (i % 2) * 0.35, -2.6 + (i % 2) * 0.3], [0.2, i * 1.1, 0.1]);
     m.scale.set(1.5 * s, 1.5 * s, 1.5 * s);
+    JTREES.push(m);
   }
 }
 // angkot
@@ -1587,13 +1590,25 @@ CAM.selBreak = camAt([SX + 0.02, 0.20, 0.95], [SX - 0.02, 0.09, -0.40], 1.7);
 CAM.selGone = camAt([SX + 0.02, 0.17, 0.80], [SX + 0.0, 0.07, -0.34], 1.7);
 CAM.selClose = camAt([SX + 0.02, 0.21, 0.92], [SX - 0.01, 0.09, -0.38], 1.75);
 
-stage.J1 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
-  kidOn(JX + 1.4, 1.9, 'smirk', 0.58);
-  budL.scale.set(1.6, 1.6, 1.6); budR.scale.set(1.6, 1.6, 1.6);
-  setBuds(JX + 4.18, 0.575, 3.98, 0.085);
-  budCable.visible = true; budCable.position.set(JX + 4.24, 0.560, 4.06);
-  budCable.rotation.set(Math.PI / 2, 0, 0.5); budCable.scale.set(1, 1.9, 1);
-  shot([JX + 4.92, 0.88, 5.10], [JX + 1.30, 0.95, 1.60], t, k, 1.5); };
+const JLEDGE = {x: JX + 3.16, y: 0.90, z: 3.92};
+box(0.10, 0.88, 0.26, paint({color: '#b8b0a0', roughness: 0.9}), [JLEDGE.x, 0.44, JLEDGE.z], 0.01);
+box(0.66, 0.05, 0.32, paint({color: '#cfc7b4', roughness: 0.88}), [JLEDGE.x, JLEDGE.y, JLEDGE.z], 0.01);
+const backTex = (who) => {
+  const cv = castCanvas(Object.assign({}, LOOK[who], {face: 'smirk'}), DECO[who]);
+  const g = cv.getContext('2d');
+  g.fillStyle = LOOK[who].hair; g.beginPath(); g.ellipse(700, 890, 248, 232, 0, 0, 7); g.fill();
+  g.fillStyle = DECO[who].cap; g.beginPath(); g.ellipse(700, 712, 252, 150, 0, Math.PI, 0); g.fill();
+  g.beginPath(); g.ellipse(700, 716, 252, 44, 0, Math.PI, 0); g.fill();
+  return L.texture(cv);
+};
+const backKid = (x, z, sc = 0.58) => { const m = kid('bagas', x, z, 'smirk', sc); setTex(m, backTex('bagas')); m.visible = true; return m; };
+stage.J1 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); JTREES.forEach(m => { m.visible = false; });
+  backKid(JX + 1.45, 2.25, 0.58);
+  budL.scale.set(1.35, 1.35, 1.35); budR.scale.set(1.35, 1.35, 1.35);
+  setBuds(JLEDGE.x, JLEDGE.y + 0.030, JLEDGE.z, 0.080);
+  budCable.visible = true; budCable.position.set(JLEDGE.x + 0.10, JLEDGE.y - 0.055, JLEDGE.z + 0.11);
+  budCable.rotation.set(0.35, 0, 0.15); budCable.scale.set(1, 2.4, 1);
+  shot([JX + 3.86, 0.99, 5.02], [JX + 1.50, 0.86, 1.15], t, k, 1.55); };
 stage.J2 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
   kidOn(JX + 0.55, 3.6, 'talk', 0.56, 'bagas'); kidOn(JX + 1.70, 3.9, 'smirk', 0.60, 'hasan'); kidOn(JX + 2.85, 3.5, 'talk', 0.54, 'ratna');
   setBuds(JX + 0.55, 0.900, 3.62, 0.192); setBuds(JX + 1.70, 0.964, 3.92, 0.206); setBuds(JX + 2.85, 0.868, 3.52, 0.185);
