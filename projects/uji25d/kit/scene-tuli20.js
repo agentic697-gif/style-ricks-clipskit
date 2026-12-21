@@ -1650,7 +1650,7 @@ stage.J3 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
   backKid(JX + 2.20, 2.40, 0.58);
   budL.scale.set(1.5, 1.5, 1.5); budR.scale.set(1.5, 1.5, 1.5);
   setBuds(JX + 2.20, 0.930, 2.42, 0.185);
-  shot([JX + 2.46, 0.97, 3.05], [JX + 2.20, 0.905, 2.42], t, k, 1.85); };
+  shot([JX + 2.44, 1.06, 3.52], [JX + 2.18, 0.930, 2.44], t, k, 1.15); };
 stage.C1 = (t, k) => { useSet('warung'); clearStage(); showCard20('lima'); CAM.card(k, t); };
 stage.W3 = (t, k) => { useSet('warung'); clearStage(); showCard20('desibel1'); CAM.card(k, t); };
 stage.C2 = (t, k) => { useSet('warung'); clearStage(); showCard20('desibel2'); CAM.card(k, t); };
