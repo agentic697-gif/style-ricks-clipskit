@@ -780,6 +780,7 @@ const setHairState = (mode) => {
   }
 };
 
+const JX = 140;
 const RIGS = {
   kamar: rig([KX + 2.4, 4.2, 2.8], [KX, 1.1, -1.0], '#ffdcae', '#ffeccd', '#5f5142', 0.8, 1.1,
     [['#ffcf94', 1.5, [KX - 1.6, 1.90, -1.20], 4.2], ['#ffd9a0', 0.9, [BED.x + 0.4, 1.60, BED.z - 0.2], 3.0]]),
@@ -791,6 +792,8 @@ const RIGS = {
     [['#ffd39a', 1.9, [-0.75, 2.05, -0.30], 4.2], ['#ffd39a', 1.9, [0.75, 2.05, -0.30], 4.2], ['#cfe0ff', 0.35, [0, 1.6, 2.4], 5.0]]),
   halaman: rig([HX + 3.2, 5.2, 3.6], [HX, 1.0, -1.2], '#fff4d8', '#dff0ff', '#8a9c6a', 1.25, 1.65,
     [['#fff0cc', 0.7, [HX - 1.2, 2.2, 1.4], 6.0]]),
+  jalan: rig([JX + 2.4, 7.0, 5.2], [JX, 0.4, -1.0], '#fff6e2', '#eaf4ff', '#8a8f78', 1.35, 1.85,
+    [['#ffffff', 0.55, [JX - 1.5, 2.6, 1.6], 8.0]]),
   sel: rig([SX + 0.9, 2.4, 1.8], [SX, 0.25, -0.5], '#ffe6d6', '#ffd0c4', '#6b3a34', 1.35, 1.7,
     [['#bfe4ff', 1.2, [SX - 1.0, 1.0, 0.4], 4.0], ['#ffd0b8', 0.8, [SX + 0.8, 0.7, 0.9], 3.5]]),
 };
@@ -800,6 +803,7 @@ const MOOD = {
   dapur: {sky: '#3a352c', fog: '#4a4438', density: 0.018},
   warung: {sky: '#2b2a26', fog: '#3a352c', density: 0.020},
   halaman: {sky: '#bfe0f2', fog: '#d8ecf6', density: 0.006},
+  jalan: {sky: '#cfe6f5', fog: '#dfeef7', density: 0.008},
   sel: {sky: '#6b3a3c', fog: '#7a4442', density: 0.075},
 };
 const useSet = (name) => {
@@ -972,6 +976,70 @@ const CAM = {
   note(k, t) { cam(mix([CX - 0.30, 1.50, 2.65], [CX - 0.30, 1.49, 2.44], smooth(k)), [CX - 0.30, 1.10, -0.77], t, 1.8); },
   exitWide(k, t) { cam(mix([0.50, 1.74, 5.40], [0.46, 1.72, 5.05], smooth(k)), [0.55, 1.10, -0.50], t, 1.6); },
 };
+
+
+// ---------------------------------------------------------------- ep20: set JALAN
+const JASPH = paint({color: '#4c5057', roughness: 0.95});
+const JKERB = paint({color: '#b9b6ae', roughness: 0.9});
+const JSHOP = paint({color: '#d9cdb6', roughness: 0.92});
+const JAWN = paint({color: '#c25a3a', roughness: 0.85});
+box(16, 0.02, 7.4, JASPH, [JX, 0.010, 0.4], 0.002);
+box(16, 0.16, 2.0, JKERB, [JX, 0.080, 4.1], 0.004);
+box(16, 0.16, 1.8, JKERB, [JX, 0.080, -3.4], 0.004);
+box(16, 0.03, 0.16, paint({color: '#e8e4d8', roughness: 0.9}), [JX, 0.026, 0.4], 0.002);
+for (let i = 0; i < 9; i++) box(0.9, 0.012, 0.10, paint({color: '#d8d4c4', roughness: 0.9}), [JX - 6.4 + i * 1.6, 0.022, 0.4], 0.001);
+// deretan warung di seberang
+for (const [ox, h, tint] of [[-3.6, 2.3, '#d9cdb6'], [0, 2.5, '#cfd6c8'], [3.6, 2.2, '#ded2c2']]) {
+  box(3.0, h, 2.4, paint({color: tint, roughness: 0.92}), [JX + ox, h / 2, -5.0], 0.02);
+  box(3.2, 0.10, 1.3, JAWN, [JX + ox, h - 0.06, -3.7], 0.01, [0.12, 0, 0]);
+  box(1.0, 1.7, 0.06, paint({color: '#3a3228', roughness: 0.9}), [JX + ox - 0.7, 0.85, -3.78], 0.01);
+  box(1.6, 0.42, 0.08, paint({color: '#f2ede0', roughness: 0.9}), [JX + ox + 0.3, h - 0.42, -3.76], 0.01);
+}
+// tiang dan kabel
+for (const ox of [-5.2, 0.6, 5.6]) {
+  add(new THREE.CylinderGeometry(0.075, 0.085, 4.2, 12), paint({color: '#8d8a80', roughness: 0.9}), [JX + ox, 2.1, -2.9]);
+}
+const JCABLE = paint({color: '#2c2a26', roughness: 0.9});
+for (const [x0, x1, y, sag] of [[-5.2, 0.6, 3.9, 0.28], [0.6, 5.6, 3.9, 0.26], [-5.2, 0.6, 3.6, 0.22], [0.6, 5.6, 3.6, 0.20]]) {
+  for (let s = 0; s < 6; s++) {
+    const t0 = s / 6, t1 = (s + 1) / 6;
+    const p0 = [JX + x0 + (x1 - x0) * t0, y - Math.sin(Math.PI * t0) * sag, -2.9];
+    const p1 = [JX + x0 + (x1 - x0) * t1, y - Math.sin(Math.PI * t1) * sag, -2.9];
+    const va = new THREE.Vector3(...p0), vb = new THREE.Vector3(...p1);
+    const d = vb.clone().sub(va);
+    const m = add(new THREE.CylinderGeometry(0.012, 0.012, d.length(), 6), JCABLE, [0, 0, 0], [0, 0, 0], false);
+    m.position.copy(va.clone().add(vb).multiplyScalar(0.5));
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  }
+}
+// pohon
+for (const [ox, s] of [[-6.6, 1.0], [7.0, 1.15]]) {
+  add(new THREE.CylinderGeometry(0.11, 0.15, 2.4, 10), paint({color: '#6b5334', roughness: 0.95}), [JX + ox, 1.2, -2.6]);
+  for (let i = 0; i < 4; i++) {
+    const m = add(leafGeo, i % 2 ? M.leafA : M.leafB, [JX + ox + (i - 1.5) * 0.55, 2.7 + (i % 2) * 0.35, -2.6 + (i % 2) * 0.3], [0.2, i * 1.1, 0.1]);
+    m.scale.set(1.5 * s, 1.5 * s, 1.5 * s);
+  }
+}
+// angkot
+const JANGKOT = {x: JX + 1.4, z: 0.9};
+box(2.5, 1.15, 1.15, paint({color: '#dce6ee', roughness: 0.55}), [JANGKOT.x, 0.95, JANGKOT.z], 0.05);
+box(2.5, 0.34, 1.15, paint({color: '#4f8fbf', roughness: 0.6}), [JANGKOT.x, 0.46, JANGKOT.z], 0.04);
+box(2.4, 0.10, 1.10, paint({color: '#eef4f8', roughness: 0.5}), [JANGKOT.x, 1.56, JANGKOT.z], 0.04);
+for (const [wx, wz] of [[-0.85, 0.60], [0.85, 0.60], [-0.85, -0.60], [0.85, -0.60]])
+  add(new THREE.CylinderGeometry(0.30, 0.30, 0.18, 14), paint({color: '#232323', roughness: 0.9}), [JANGKOT.x + wx, 0.30, JANGKOT.z + wz], [Math.PI / 2, 0, 0]);
+for (const wx of [-0.72, 0, 0.72]) box(0.56, 0.46, 0.04, paint({color: '#9fb4c4', roughness: 0.35}), [JANGKOT.x + wx, 1.12, JANGKOT.z + 0.59], 0.01);
+box(0.42, 0.16, 0.06, paint({color: '#f2c23e', roughness: 0.8}), [JANGKOT.x, 1.72, JANGKOT.z + 0.52], 0.01);
+// motor
+const JMOTOR = {x: JX - 2.6, z: 1.9};
+box(1.05, 0.30, 0.34, paint({color: '#3f4a52', roughness: 0.7}), [JMOTOR.x, 0.62, JMOTOR.z], 0.05);
+box(0.46, 0.16, 0.30, paint({color: '#2b2b2b', roughness: 0.9}), [JMOTOR.x + 0.12, 0.82, JMOTOR.z], 0.04);
+for (const wx of [-0.46, 0.46])
+  add(new THREE.CylinderGeometry(0.26, 0.26, 0.10, 14), paint({color: '#1f1f1f', roughness: 0.9}), [JMOTOR.x + wx, 0.26, JMOTOR.z], [Math.PI / 2, 0, 0]);
+add(new THREE.CylinderGeometry(0.02, 0.02, 0.60, 8), paint({color: '#8d8a80', metalness: 0.4, roughness: 0.5}), [JMOTOR.x - 0.42, 0.55, JMOTOR.z], [0, 0, 0.25]);
+// lubang jalan dan bangku
+add(new THREE.CircleGeometry(0.34, 18), paint({color: '#2e3136', roughness: 1.0}), [JX - 1.2, 0.023, 2.4], [-Math.PI / 2, 0, 0], false);
+box(1.1, 0.06, 0.32, paint({color: '#b9a98a', roughness: 0.9}), [JX + 4.2, 0.48, 4.0], 0.02);
+for (const lx of [-0.42, 0.42]) box(0.06, 0.42, 0.26, paint({color: '#a8977a', roughness: 0.9}), [JX + 4.2 + lx, 0.24, 4.0], 0.02);
 
 // --- stage definitions (before SHOT_AT so run() finds them)
 
@@ -1170,6 +1238,70 @@ for (let i = 0; i < 5; i++) {
   m.scale.set(0.55, 0.55, 0.55);
 }
 
+
+// ---------------------------------------------------------------- ep20: set JALAN
+const ASPHALT = paint({color: '#4c5057', roughness: 0.95});
+const KERB = paint({color: '#b9b6ae', roughness: 0.9});
+const SHOP = paint({color: '#d9cdb6', roughness: 0.92});
+const AWNING = paint({color: '#c25a3a', roughness: 0.85});
+box(16, 0.02, 7.4, ASPHALT, [JX, 0.010, 0.4], 0.002);
+box(16, 0.16, 2.0, KERB, [JX, 0.080, 4.1], 0.004);
+box(16, 0.16, 1.8, KERB, [JX, 0.080, -3.4], 0.004);
+box(16, 0.03, 0.16, paint({color: '#e8e4d8', roughness: 0.9}), [JX, 0.026, 0.4], 0.002);
+for (let i = 0; i < 9; i++) box(0.9, 0.012, 0.10, paint({color: '#d8d4c4', roughness: 0.9}), [JX - 6.4 + i * 1.6, 0.022, 0.4], 0.001);
+// deretan warung di seberang
+for (const [ox, h, tint] of [[-3.6, 2.3, '#d9cdb6'], [0, 2.5, '#cfd6c8'], [3.6, 2.2, '#ded2c2']]) {
+  box(3.0, h, 2.4, paint({color: tint, roughness: 0.92}), [JX + ox, h / 2, -5.0], 0.02);
+  box(3.2, 0.10, 1.3, AWNING, [JX + ox, h - 0.06, -3.7], 0.01, [0.12, 0, 0]);
+  box(1.0, 1.7, 0.06, paint({color: '#3a3228', roughness: 0.9}), [JX + ox - 0.7, 0.85, -3.78], 0.01);
+  box(1.6, 0.42, 0.08, paint({color: '#f2ede0', roughness: 0.9}), [JX + ox + 0.3, h - 0.42, -3.76], 0.01);
+}
+// tiang dan kabel
+for (const ox of [-5.2, 0.6, 5.6]) {
+  add(new THREE.CylinderGeometry(0.075, 0.085, 4.2, 12), paint({color: '#8d8a80', roughness: 0.9}), [JX + ox, 2.1, -2.9]);
+}
+const cableMat = paint({color: '#2c2a26', roughness: 0.9});
+for (const [x0, x1, y, sag] of [[-5.2, 0.6, 3.9, 0.28], [0.6, 5.6, 3.9, 0.26], [-5.2, 0.6, 3.6, 0.22], [0.6, 5.6, 3.6, 0.20]]) {
+  for (let s = 0; s < 6; s++) {
+    const t0 = s / 6, t1 = (s + 1) / 6;
+    const p0 = [JX + x0 + (x1 - x0) * t0, y - Math.sin(Math.PI * t0) * sag, -2.9];
+    const p1 = [JX + x0 + (x1 - x0) * t1, y - Math.sin(Math.PI * t1) * sag, -2.9];
+    const va = new THREE.Vector3(...p0), vb = new THREE.Vector3(...p1);
+    const d = vb.clone().sub(va);
+    const m = add(new THREE.CylinderGeometry(0.012, 0.012, d.length(), 6), cableMat, [0, 0, 0], [0, 0, 0], false);
+    m.position.copy(va.clone().add(vb).multiplyScalar(0.5));
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  }
+}
+// pohon
+for (const [ox, s] of [[-6.6, 1.0], [7.0, 1.15]]) {
+  add(new THREE.CylinderGeometry(0.11, 0.15, 2.4, 10), paint({color: '#6b5334', roughness: 0.95}), [JX + ox, 1.2, -2.6]);
+  for (let i = 0; i < 4; i++) {
+    const m = add(leafGeo, i % 2 ? M.leafA : M.leafB, [JX + ox + (i - 1.5) * 0.55, 2.7 + (i % 2) * 0.35, -2.6 + (i % 2) * 0.3], [0.2, i * 1.1, 0.1]);
+    m.scale.set(1.5 * s, 1.5 * s, 1.5 * s);
+  }
+}
+// angkot
+const ANGKOT = {x: JX + 1.4, z: 0.9};
+box(2.5, 1.15, 1.15, paint({color: '#dce6ee', roughness: 0.55}), [ANGKOT.x, 0.95, ANGKOT.z], 0.05);
+box(2.5, 0.34, 1.15, paint({color: '#4f8fbf', roughness: 0.6}), [ANGKOT.x, 0.46, ANGKOT.z], 0.04);
+box(2.4, 0.10, 1.10, paint({color: '#eef4f8', roughness: 0.5}), [ANGKOT.x, 1.56, ANGKOT.z], 0.04);
+for (const [wx, wz] of [[-0.85, 0.60], [0.85, 0.60], [-0.85, -0.60], [0.85, -0.60]])
+  add(new THREE.CylinderGeometry(0.30, 0.30, 0.18, 14), paint({color: '#232323', roughness: 0.9}), [ANGKOT.x + wx, 0.30, ANGKOT.z + wz], [Math.PI / 2, 0, 0]);
+for (const wx of [-0.72, 0, 0.72]) box(0.56, 0.46, 0.04, paint({color: '#9fb4c4', roughness: 0.35}), [ANGKOT.x + wx, 1.12, ANGKOT.z + 0.59], 0.01);
+box(0.42, 0.16, 0.06, paint({color: '#f2c23e', roughness: 0.8}), [ANGKOT.x, 1.72, ANGKOT.z + 0.52], 0.01);
+// motor
+const MOTOR = {x: JX - 2.6, z: 1.9};
+box(1.05, 0.30, 0.34, paint({color: '#3f4a52', roughness: 0.7}), [MOTOR.x, 0.62, MOTOR.z], 0.05);
+box(0.46, 0.16, 0.30, paint({color: '#2b2b2b', roughness: 0.9}), [MOTOR.x + 0.12, 0.82, MOTOR.z], 0.04);
+for (const wx of [-0.46, 0.46])
+  add(new THREE.CylinderGeometry(0.26, 0.26, 0.10, 14), paint({color: '#1f1f1f', roughness: 0.9}), [MOTOR.x + wx, 0.26, MOTOR.z], [Math.PI / 2, 0, 0]);
+add(new THREE.CylinderGeometry(0.02, 0.02, 0.60, 8), paint({color: '#8d8a80', metalness: 0.4, roughness: 0.5}), [MOTOR.x - 0.42, 0.55, MOTOR.z], [0, 0, 0.25]);
+// lubang jalan dan bangku
+add(new THREE.CircleGeometry(0.34, 18), paint({color: '#2e3136', roughness: 1.0}), [JX - 1.2, 0.023, 2.4], [-Math.PI / 2, 0, 0], false);
+box(1.1, 0.06, 0.32, paint({color: '#b9a98a', roughness: 0.9}), [JX + 4.2, 0.48, 4.0], 0.02);
+for (const lx of [-0.42, 0.42]) box(0.06, 0.42, 0.26, paint({color: '#a8977a', roughness: 0.9}), [JX + 4.2 + lx, 0.24, 4.0], 0.02);
+
 // --- stage definitions
 const SECONDS = 13.40;
 const shot = (pos, look, t, k, a = 1.9) => cam(mix(pos, [pos[0], pos[1] - 0.02, pos[2] - 0.12], smooth(k)), look, t, a);
@@ -1324,6 +1456,9 @@ const earBoard = add(new THREE.PlaneGeometry(boardW, boardH), new THREE.MeshBasi
 const boardFrame = box(boardW, boardH, 0.016, paint({color: '#8a7a5e', roughness: 0.85}), [BX, BT + 0.222, BZ + 0.004], 0.006, [-0.13, 0, 0]);
 boardFrame.castShadow = false; boardFrame.receiveShadow = false;
 box(0.17, 0.020, 0.11, paint({color: '#b8a684', roughness: 0.9}), [BX, BT + 0.030, BZ + 0.02], 0.004);
+stage.J1 = (t, k) => { useSet('jalan'); clearStage(); hideCard();
+  const kidA = kid('bagas', JX + 2.4, 2.2, 'smirk', 0.58); kidA.visible = true;
+  shot([JX + 3.6, 1.62, 8.4], [JX - 0.5, 0.88, -2.2], t, k, 1.75); };
 stage.E4b = (t, k) => { useSet('klinik'); clearStage(); hideCard(); posterWall.visible = false;
   shot([BX + 0.04, BT + 0.265, BZ + 0.80], [BX, BT + 0.215, BZ + 0.02], t, k, 1.6); };
 
