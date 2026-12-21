@@ -1617,7 +1617,7 @@ stage.S1 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('be
 stage.S2 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('waves'); CAM.selWave(t, k); };
 stage.S3 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('break'); CAM.selBreak(t, k); };
 stage.S4 = (t, k) => { useSet('sel'); clearStage(); hideCard(); setHairState('gone'); CAM.selGone(t, k); };
-stage.W2 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.wide(t, k); };
+stage.W2 = (t, k) => { useSet('warung'); clearStage(); hideCard(); sariTalk(); CAM.wide(k, t); };
 stage.J3 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
   kidOn(JX + 2.2, 2.4);
   shot([JX + 2.30, 0.94, 3.35], [JX + 2.20, 0.86, 2.40], t, k, 1.9); };
