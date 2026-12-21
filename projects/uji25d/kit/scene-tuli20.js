@@ -1012,7 +1012,7 @@ for (const [x0, x1, y, sag] of [[-5.2, 0.6, 3.9, 0.28], [0.6, 5.6, 3.9, 0.26], [
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
   }
 }
-const JTREES = [];
+const JTREES = []; const JBENCH = [];
 // pohon
 for (const [ox, s] of [[-6.6, 1.0], [7.0, 1.15]]) {
   JTREES.push(add(new THREE.CylinderGeometry(0.11, 0.15, 2.4, 10), paint({color: '#6b5334', roughness: 0.95}), [JX + ox, 1.2, -2.6]));
@@ -1040,8 +1040,8 @@ for (const wx of [-0.46, 0.46])
 add(new THREE.CylinderGeometry(0.02, 0.02, 0.60, 8), paint({color: '#8d8a80', metalness: 0.4, roughness: 0.5}), [JMOTOR.x - 0.42, 0.55, JMOTOR.z], [0, 0, 0.25]);
 // lubang jalan dan bangku
 add(new THREE.CircleGeometry(0.34, 18), paint({color: '#2e3136', roughness: 1.0}), [JX - 1.2, 0.023, 2.4], [-Math.PI / 2, 0, 0], false);
-box(1.1, 0.06, 0.32, paint({color: '#b9a98a', roughness: 0.9}), [JX + 4.2, 0.48, 4.0], 0.02);
-for (const lx of [-0.42, 0.42]) box(0.06, 0.42, 0.26, paint({color: '#a8977a', roughness: 0.9}), [JX + 4.2 + lx, 0.24, 4.0], 0.02);
+JBENCH.push(box(1.1, 0.06, 0.32, paint({color: '#b9a98a', roughness: 0.9}), [JX + 4.2, 0.48, 4.0], 0.02));
+for (const lx of [-0.42, 0.42]) JBENCH.push(box(0.06, 0.42, 0.26, paint({color: '#a8977a', roughness: 0.9}), [JX + 4.2 + lx, 0.24, 4.0], 0.02));
 
 // --- stage definitions (before SHOT_AT so run() finds them)
 
@@ -1302,8 +1302,8 @@ for (const wx of [-0.46, 0.46])
 add(new THREE.CylinderGeometry(0.02, 0.02, 0.60, 8), paint({color: '#8d8a80', metalness: 0.4, roughness: 0.5}), [MOTOR.x - 0.42, 0.55, MOTOR.z], [0, 0, 0.25]);
 // lubang jalan dan bangku
 add(new THREE.CircleGeometry(0.34, 18), paint({color: '#2e3136', roughness: 1.0}), [JX - 1.2, 0.023, 2.4], [-Math.PI / 2, 0, 0], false);
-box(1.1, 0.06, 0.32, paint({color: '#b9a98a', roughness: 0.9}), [JX + 4.2, 0.48, 4.0], 0.02);
-for (const lx of [-0.42, 0.42]) box(0.06, 0.42, 0.26, paint({color: '#a8977a', roughness: 0.9}), [JX + 4.2 + lx, 0.24, 4.0], 0.02);
+JBENCH.push(box(1.1, 0.06, 0.32, paint({color: '#b9a98a', roughness: 0.9}), [JX + 4.2, 0.48, 4.0], 0.02));
+for (const lx of [-0.42, 0.42]) JBENCH.push(box(0.06, 0.42, 0.26, paint({color: '#a8977a', roughness: 0.9}), [JX + 4.2 + lx, 0.24, 4.0], 0.02));
 
 // --- stage definitions
 const SECONDS = 133.800;
@@ -1591,8 +1591,6 @@ CAM.selGone = camAt([SX + 0.02, 0.17, 0.80], [SX + 0.0, 0.07, -0.34], 1.7);
 CAM.selClose = camAt([SX + 0.02, 0.21, 0.92], [SX - 0.01, 0.09, -0.38], 1.75);
 
 const JLEDGE = {x: JX + 3.16, y: 0.90, z: 3.92};
-box(0.10, 0.88, 0.26, paint({color: '#b8b0a0', roughness: 0.9}), [JLEDGE.x, 0.44, JLEDGE.z], 0.01);
-box(0.66, 0.05, 0.32, paint({color: '#cfc7b4', roughness: 0.88}), [JLEDGE.x, JLEDGE.y, JLEDGE.z], 0.01);
 const backTex = (who) => {
   const cv = castCanvas(Object.assign({}, LOOK[who], {face: 'smirk'}), DECO[who]);
   const g = cv.getContext('2d');
@@ -1602,13 +1600,13 @@ const backTex = (who) => {
   return L.texture(cv);
 };
 const backKid = (x, z, sc = 0.58) => { const m = kid('bagas', x, z, 'smirk', sc); setTex(m, backTex('bagas')); m.visible = true; return m; };
-stage.J1 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); JTREES.forEach(m => { m.visible = false; });
-  backKid(JX + 1.45, 2.25, 0.58);
-  budL.scale.set(1.35, 1.35, 1.35); budR.scale.set(1.35, 1.35, 1.35);
-  setBuds(JLEDGE.x, JLEDGE.y + 0.030, JLEDGE.z, 0.080);
-  budCable.visible = true; budCable.position.set(JLEDGE.x + 0.10, JLEDGE.y - 0.055, JLEDGE.z + 0.11);
-  budCable.rotation.set(0.35, 0, 0.15); budCable.scale.set(1, 2.4, 1);
-  shot([JX + 3.86, 0.99, 5.02], [JX + 1.50, 0.86, 1.15], t, k, 1.55); };
+stage.J1 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); JTREES.forEach(m => { m.visible = false; }); JBENCH.forEach(m => { m.visible = false; });
+  backKid(JX + 1.95, 2.55, 0.50);
+  budL.scale.set(1.5, 1.5, 1.5); budR.scale.set(1.5, 1.5, 1.5);
+  setBuds(JX + 5.02, 0.200, 4.28, 0.095);
+  budCable.visible = true; budCable.position.set(JX + 4.60, 0.185, 4.28);
+  budCable.rotation.set(0.10, 0, 1.20); budCable.scale.set(1, 2.4, 1);
+  shot([JX + 4.80, 0.34, 5.30], [JX + 1.30, 0.96, 1.35], t, k, 1.5); };
 stage.J2 = (t, k) => { useSet('jalan'); clearStage(); hideCard(); hideBuds();
   kidOn(JX + 0.55, 3.6, 'talk', 0.56, 'bagas'); kidOn(JX + 1.70, 3.9, 'smirk', 0.60, 'hasan'); kidOn(JX + 2.85, 3.5, 'talk', 0.54, 'ratna');
   setBuds(JX + 0.55, 0.900, 3.62, 0.192); setBuds(JX + 1.70, 0.964, 3.92, 0.206); setBuds(JX + 2.85, 0.868, 3.52, 0.185);
