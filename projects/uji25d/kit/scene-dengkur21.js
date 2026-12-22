@@ -212,8 +212,8 @@ const RIGS = {
     [['#fff0d0', 1.1, [RX - 1.3, 1.9, -1.9], 5.0]]),
   klinik: rig([CX + 2.6, 4.4, 3.0], [CX, 1.2, -0.8], '#f2f6ff', '#f4f8ff', '#7d8478', 1.15, 1.0,
     [['#eaf2ff', 0.5, [CX - 1.5, 2.45, 0.10], 7.0]]),
-  pagi: rig([KX + 2.4, 4.6, 2.6], [KX - 0.7, 0.9, -1.6], '#fff2d6', '#eaf1ff', '#948c7c', 2.30, 2.20,
-    [['#fff6e4', 1.45, [KX + 1.55, 2.30, -1.10], 6.5],
+  pagi: rig([KX + 2.4, 4.6, 2.6], [KX - 0.7, 0.9, -1.6], '#fff2d6', '#eaf1ff', '#948c7c', 1.95, 1.75,
+    [['#fff6e4', 1.00, [KX + 1.55, 2.30, -1.10], 6.5],
      ['#e8f0ff', 0.55, [KX - 1.40, 2.10, -2.20], 5.0]]),
 };
 const MOOD = {
@@ -589,6 +589,8 @@ const SW = {x: 0.62, z: -1.55};
 const wifeSit = (face = 'smirk') => { const m = person('yati', SW.x, SW.z, face); m.position.y = HEIGHT.yati / 2 - 0.30; return m; };
 const HX2 = BED.x + 0.40;
 const hubSit = (x, z, face = 'smirk') => { const m = person('hasan', x, z, face); m.position.y = HEIGHT.hasan / 2 - 0.42; faceCam(m); return m; };
+const sitBed = (x, z, face = 'tired') => { const m = person('hasan', x, z, face); m.scale.set(0.72, 0.72, 1);
+  m.position.y = 0.26 + (HEIGHT.hasan * 0.72) / 2; faceCam(m); return m; };
 const spin = (t) => { fanDisc.rotation.z = -t * 9.0; secondHand.rotation.z = -t * 0.30; };
 
 // 1 frame nol: kamar dengan kedalaman
@@ -620,9 +622,9 @@ stage.K8 = (t, k) => { clearStage(); hideCard();
   if (t < 33.65) { useSet('kamar'); spin(t);
     const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.92), hi = sideHead('yati', WIFEX, HEADZ + 0.10, 1.02);
     cam([-1.30, 1.20, -1.02], [-1.12, 0.92, -1.84], t, 1.4); faceCam(hb); faceCam(hi);
-  } else { useSet('pagi'); spin(t);
-    hubSit(BED.x + 0.30, BED.z + 0.55, 'tired');
-    cam([0.55, 1.35, 0.95], [-0.62, 0.95, -1.20], t, 1.5); } };
+  } else { useSet('pagi'); spin(t); mound.visible = chinBlanket.visible = true;
+    sitBed(BED.x + 0.26, BED.z + 0.02, 'tired');
+    cam([1.95, 1.60, 1.55], [-0.70, 1.00, -1.55], t, 1.5); } };
 // 9 wajah istri menatap langit-langit
 stage.K9 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const m = person('yati', SW.x, SW.z, 'tired'); m.position.y = HEIGHT.yati / 2 - 0.30;
@@ -644,16 +646,16 @@ stage.K15 = (t, k) => { useSet('klinik'); clearStage();
   showCard(t < 69.9 ? 't1' : t < 70.5 ? 't2' : 't3'); cardCam(t); };
 // 16 bapak tersentak duduk di kasur
 stage.K16 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
-  hubSit(BED.x - 0.10, BED.z + 0.05, 'shock');
-  cam([0.95, 1.20, 0.75], [-0.85, 0.85, -1.45], t, 1.5); };
+  mound.visible = chinBlanket.visible = true; sitBed(BED.x - 0.06, BED.z + 0.02, 'shock');
+  cam([0.90, 1.35, 0.60], [-0.80, 1.02, -1.42], t, 1.5); };
 // 17 ruang tamu siang, kepala terkulai, kopi
 stage.K17 = (t, k) => { useSet('ruang'); clearStage(); hideCard();
   const m = person('hasan', RS.x - 0.05, RS.z + 0.12, 'tired'); m.position.y = HEIGHT.hasan / 2 - 0.44;
   cam([RS.x - 1.55, 1.20, RS.z + 1.35], [RS.x - 0.05, 0.85, RS.z + 0.10], t, 1.5); faceCam(m); };
 // 18 bapak bangun, memegang kepala
 stage.K18 = (t, k) => { useSet('pagi'); clearStage(); hideCard(); spin(t);
-  hubSit(BED.x + 0.24, BED.z + 0.42, 'tired');
-  cam([0.62, 1.42, 0.72], [-0.58, 1.00, -1.30], t, 1.4); };
+  mound.visible = chinBlanket.visible = true; sitBed(BED.x + 0.24, BED.z + 0.02, 'tired');
+  cam([0.34, 1.14, -0.34], [-0.62, 0.94, -1.30], t, 1.4); };
 // 19 tidur miring, dua bantal
 stage.K19 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   cam([1.15, 1.35, 0.60], [-0.85, 0.60, -1.75], t, 1.45); };
