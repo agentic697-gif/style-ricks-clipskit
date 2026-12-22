@@ -667,7 +667,7 @@ stage.K7 = (t, k) => { useSet('klinik'); clearStage(); showCard('s7'); cardCam(t
 stage.K8 = (t, k) => { clearStage(); hideCard();
   if (t < 33.65) { useSet('kamar'); spin(t);
     const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.92), hi = sideHead('yati', WIFEX, HEADZ + 0.10, 1.02);
-    cam([-1.30, 1.20, -1.02], [-1.12, 0.92, -1.84], t, 1.4); faceCam(hb); faceCam(hi);
+    cam([-0.92, 1.32, -0.32], [-1.24, 0.94, -1.86], t, 1.4); faceCam(hb); faceCam(hi);
   } else { useSet('pagi'); spin(t); mound.visible = chinBlanket.visible = true;
     sitBed(BED.x + 0.26, HEADZ + 0.44, 'tired');
     cam([1.95, 1.60, 1.55], [-0.70, 1.00, -1.55], t, 1.5); } };
