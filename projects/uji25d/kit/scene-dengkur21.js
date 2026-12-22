@@ -649,7 +649,9 @@ stage.K2 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   cam([-1.48, 1.55, -0.05], [-1.03, 0.94, -1.86], t, 1.0); faceCam(hb); faceCam(hi); };
 // 3 istri di sofa memeluk bantal
 stage.K3 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); setWallClock(21, 40); nightFill.visible = true;
-  cam([2.62, 1.72, 1.86], [-0.92, 0.98, -1.92], t, 1.35); };
+  const w = person('yati', SOFA.x - 0.04, SOFA.z - 0.06, 'tired'); w.scale.set(0.74, 0.74, 1);
+  w.position.y = 0.34 + (HEIGHT.yati * 0.74) / 2; faceCam(w);
+  cam([3.10, 1.78, 2.85], [-0.60, 1.02, -1.85], t, 1.35); };
 // 4 wide malam, kipas berputar, dengkur berhenti
 stage.K4 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); manIn('tired'); wifeIn('down'); hugPillow.visible = true;
   cam([1.95, 1.62, 1.60], [-0.90, 0.80, -1.95], t, 1.35); };
