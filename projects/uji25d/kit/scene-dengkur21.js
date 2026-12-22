@@ -368,7 +368,9 @@ const person = (who, x, z, face = 'smirk', pose = null) => {
   return m;
 };
 
-const clearStage = () => { for (const k of Object.keys(WHO)) { WHO[k].visible = false; FEET[k].visible = false; } };
+const clearStage = () => { for (const k of Object.keys(WHO)) { WHO[k].visible = false; FEET[k].visible = false; }
+  for (const k of Object.keys(SLEEP_HEADS)) SLEEP_HEADS[k].visible = false;
+  if (typeof NUM !== 'undefined') NUM.forEach(m => { m.visible = false; }); };
 
 // ---------------------------------------------------------------- the sleepers: two billboards lowered behind the blanket, heads on pillows
 const HEADZ = -1.95;
@@ -379,7 +381,7 @@ const pillowWife = box(0.80, 0.26, 0.50, paint({color: '#f8f5ea', roughness: 0.9
 const chinBlanket = box(1.54, 0.32, 0.34, M.blanket, [BED.x, 0.50, HEADZ + 0.62], 0.12);
 const mound = box(1.46, 0.22, 1.62, M.blanket, [BED.x, 0.58, -1.05], 0.10);
 const moundFoot = box(1.42, 0.24, 0.44, M.blanket, [BED.x, 0.58, -0.30], 0.08);
-const sideMound = box(1.06, 0.34, 1.50, M.blanket, [BED.x + 0.16, 0.72, -1.06], 0.10);
+const sideMound = box(1.06, 0.30, 1.50, M.blanket, [BED.x + 0.16, 0.66, -1.06], 0.10);
 sideMound.visible = false;
 const lapBlanket = box(1.34, 0.56, 0.52, M.blanket, [BED.x, 0.62, HEADZ + 0.70], 0.10);
 lapBlanket.visible = false;
@@ -513,9 +515,13 @@ const sideHeadCanvas = (who) => {
 };
 const sideHeadTex = (who) => { const k = 'side-' + who; if (!sideCache.has(k)) sideCache.set(k, sideHeadCanvas(who)); return sideCache.get(k); };
 const sideCache = new Map();
+const SLEEP_HEADS = {};
 const sideHead = (who, x, z, cy) => {
   const c = sideHeadTex(who), H = 1.75;
-  const m = L.person(c, [x, cy - (H * c.height / 2000) / 2, z], H, 0.20);
+  let m = SLEEP_HEADS[who];
+  if (!m) { m = L.person(c, [x, cy - (H * c.height / 2000) / 2, z], H, 0.20); SLEEP_HEADS[who] = m; }
+  m.visible = true;
+  m.position.set(x, cy - (H * c.height / 2000) / 2, z);
   return m;
 };
 const faceCam = (m) => { m.rotation.y = Math.atan2(camera.position.x - m.position.x, camera.position.z - m.position.z); };
@@ -565,7 +571,7 @@ const CARD = {
     g.fillStyle = '#f2ece0'; g.font = `900 58px ${F}`; g.fillText('DI DARAH', 256, 200);
     g.fillStyle = '#e0a83e'; g.fillRect(226, 250, 60, 130);
     g.beginPath(); g.moveTo(256, 450); g.lineTo(170, 350); g.lineTo(342, 350); g.closePath(); g.fill();
-    g.fillStyle = '#8d93b0'; g.font = `900 26px ${F}`; g.fillText('NHLBI', 256, 560);
+    g.fillStyle = '#8d93b0'; g.font = '900 26px sans-serif'; g.fillText('NHLBI', 256, 560);
   })),
   s10: L.texture(cardCanvas(g => {
     g.fillStyle = '#f2ece0'; g.font = `900 48px ${F}`; g.fillText('BERTAHUN-TAHUN', 256, 170);
@@ -605,6 +611,15 @@ const prog = (a, b, t) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 const CARD_D = {near: 1.50, far: 1.66, camY: 1.86, lookY: 1.58};
 const cardPush = (t, a, b) => cardCam(t, CARD_D.far - (CARD_D.far - CARD_D.near) * prog(a, b, t));
 const cardCam = (t, d = CARD_D.near) => cam([CX + 1.10, CARD_D.camY, -0.70 + d], [CX + 1.10, CARD_D.lookY, -0.70], t, 1.1);
+const numTex = (n) => tex(256, 256, (g, w, h) => {
+  g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#f6efe0'; g.font = '900 210px ' + F; g.fillText(n, 128, 138);
+});
+const NUM = [1, 2, 3].map(n => add(new THREE.PlaneGeometry(0.34, 0.34),
+  new THREE.MeshBasicMaterial({map: numTex(n), transparent: true, toneMapped: false}),
+  [BED.x - 0.62 + 0.62 * (n - 1), 1.62 + (n === 2 ? 0.10 : 0), -1.62 - 0.08 * (n - 1)], [0, 0, 0], false));
+NUM.forEach(m => { m.visible = false; });
+const showNums = (n) => { NUM.forEach((m, i) => { m.visible = i < n; }); };
 const showCard = (key) => { cardMesh.material.map = CARD[key]; cardMesh.material.needsUpdate = true;
   cardMesh.visible = cardBack.visible = true; cardLegs.forEach(l => { l.visible = true; }); };
 const hideCard = () => { cardMesh.visible = cardBack.visible = false; cardLegs.forEach(l => { l.visible = false; }); };
@@ -659,7 +674,10 @@ stage.K9 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); nightFill.visi
   wallMin.rotation.z = -t * 2.6; wallHour.rotation.z = -t * 0.22;
   cam([BED.x + 0.03, 2.09, -2.03], [BED.x, 2.12, -2.575], t, 1.2); };
 // 10 pagi, bapak duduk di tepi kasur
-stage.K10 = (t, k) => { useSet('klinik'); clearStage(); showCard('s10'); cardCam(t); };
+stage.K10 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); nightFill.visible = true; nightFill.intensity = 0.95;
+  wallMin.rotation.z = -t * 1.55; wallHour.rotation.z = -t * 0.13;
+  const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.90), hi = sideHead('yati', WIFEX, HEADZ + 0.10, 1.06);
+  cam([1.62, 1.34, 0.78], [-0.92, 0.96, -1.86], t, 1.4); faceCam(hb); faceCam(hi); };
 // 11 Sari klinik medium close
 stage.K11 = (t, k) => { useSet('klinik'); clearStage(); showCard('s11'); cardCam(t); };
 // 12 kartu AHA
@@ -672,8 +690,9 @@ stage.K13 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); nigh
 // 14 kartu Lancet
 stage.K14 = (t, k) => { useSet('klinik'); clearStage(); showCard('lancet'); cardPush(t, 61.659, 69.096); };
 // 15 Sari close, tandanya tiga
-stage.K15 = (t, k) => { useSet('klinik'); clearStage();
-  showCard(t < 69.9 ? 't1' : t < 70.5 ? 't2' : 't3'); cardCam(t); };
+stage.K15 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); nightFill.visible = true; nightFill.intensity = 0.85;
+  showNums(t < 69.9 ? 1 : t < 70.5 ? 2 : 3);
+  cam([1.85, 1.46, 0.95], [-0.90, 1.10, -1.80], t, 1.4); };
 // 16 bapak tersentak duduk di kasur
 stage.K16 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   mound.visible = chinBlanket.visible = true; nightFill.visible = true; nightFill.intensity = 0.55; sitBed(BED.x - 0.06, HEADZ + 0.44, 'shock');
@@ -689,8 +708,8 @@ stage.K18 = (t, k) => { useSet('pagi'); clearStage(); hideCard(); spin(t);
 // 19 tidur miring, dua bantal
 stage.K19 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); nightFill.visible = true; nightFill.intensity = 0.75;
   sideMound.visible = true; mound.visible = chinBlanket.visible = true;
-  const hb = sideHead('hasan', MANX + 0.10, HEADZ + 0.10, 0.92);
-  cam([1.35, 1.42, 0.55], [-0.80, 0.78, -1.72], t, 1.45); faceCam(hb); };
+  const hb = sideHead('hasan', MANX + 0.10, HEADZ + 0.10, 1.14);
+  cam([-0.66, 1.34, -0.52], [-1.24, 1.02, -1.85], t, 1.45); faceCam(hb); };
 // 20 timbangan kamar mandi
 stage.K20 = (t, k) => { useSet('mandi'); clearStage(); hideCard();
   cam([SCALE.x + 0.30, 0.46, SCALE.z + 0.40], [SCALE.x, 0.07, SCALE.z], t, 1.35); };
@@ -704,10 +723,10 @@ stage.K22 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
 stage.K23 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   person('yati', KX + 0.55, -0.55, 'smirk');
   hubSit(KX + 1.30, -0.55, 'smirk');
-  nightFill.visible = true; nightFill.intensity = 1.85;
-  cam([2.10, 1.38, 0.55], [-0.35, 0.98, -1.05], t, 1.5); };
+  nightFill.visible = true; nightFill.intensity = 2.30;
+  cam([0.95, 1.82, 2.55], [0.95, 1.10, -0.60], t, 1.5); };
 // 24 bantal, jam, kasur kosong
-stage.K24 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+stage.K24 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); nightFill.visible = true; nightFill.intensity = 1.75;
   cam([0.35, 1.05, -0.30], [-1.00, 0.62, -2.05], t, 1.35); };
 
 // ---------------------------------------------------------------- lines
