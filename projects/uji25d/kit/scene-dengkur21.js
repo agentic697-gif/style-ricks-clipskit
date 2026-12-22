@@ -101,8 +101,8 @@ const STAND = {x: -1.78, z: -0.52, top: 0.56};
 box(0.46, STAND.top, 0.42, M.wood, [STAND.x, STAND.top / 2, STAND.z], 0.012);
 box(0.50, 0.04, 0.46, M.wood, [STAND.x, STAND.top, STAND.z], 0.01);
 add(new THREE.CylinderGeometry(0.042, 0.036, 0.12, 16), M.glass, [STAND.x + 0.15, STAND.top + 0.08, STAND.z - 0.12]);
-add(new THREE.CylinderGeometry(0.012, 0.026, 0.10, 14), paint({color: '#3a4150', roughness: 0.6}), [STAND.x + 0.04, STAND.top + 0.05, STAND.z + 0.04]);
-add(new THREE.CylinderGeometry(0.032, 0.048, 0.058, 20, 1, true), new THREE.MeshBasicMaterial({color: '#ffe0b0', toneMapped: false, side: THREE.DoubleSide}), [STAND.x + 0.04, STAND.top + 0.135, STAND.z + 0.04]);
+
+
 // the alarm clock (hands drawn; the second hand moves with t)
 const clockFace = tex(256, 256, (g, w, h) => {
   g.fillStyle = '#20242c'; g.fillRect(0, 0, w, h);
@@ -114,7 +114,7 @@ const clockFace = tex(256, 256, (g, w, h) => {
   g.strokeStyle = '#20242c'; g.lineWidth = 9; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 68); g.stroke();
   g.lineWidth = 7; g.beginPath(); g.moveTo(128, 128); g.lineTo(168, 150); g.stroke();
 });
-const CLOCK = {x: STAND.x - 0.40, y: STAND.top + 0.11, z: STAND.z - 0.05};
+const CLOCK = {x: STAND.x + 0.02, y: STAND.top + 0.11, z: STAND.z - 0.02};
 box(0.30, 0.20, 0.12, paint({color: '#20242c', roughness: 0.6}), [CLOCK.x, CLOCK.y, CLOCK.z], 0.02);
 const clockFaceMesh = add(new THREE.PlaneGeometry(0.22, 0.22), new THREE.MeshLambertMaterial({map: clockFace}),
   [CLOCK.x, CLOCK.y, CLOCK.z + 0.065], [0, 0, 0], false);
