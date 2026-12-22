@@ -362,6 +362,8 @@ const pillowWife = box(0.80, 0.26, 0.50, paint({color: '#f8f5ea', roughness: 0.9
 const chinBlanket = box(1.54, 0.32, 0.34, M.blanket, [BED.x, 0.50, HEADZ + 0.62], 0.12);
 const mound = box(1.46, 0.22, 1.62, M.blanket, [BED.x, 0.58, -1.05], 0.10);
 const moundFoot = box(1.42, 0.24, 0.44, M.blanket, [BED.x, 0.58, -0.30], 0.08);
+const lapBlanket = box(1.34, 0.56, 0.52, M.blanket, [BED.x, 0.54, HEADZ + 0.70], 0.10);
+lapBlanket.visible = false;
 // a drawn hand (skin, fingers) for the wife's arm on his shoulder
 const handTex = tex(320, 320, (g, w, h) => {
   g.clearRect(0, 0, w, h);
@@ -576,8 +578,9 @@ const cardBack = box(0.66, 0.82, 0.04, paint({color: '#1b1f3a', roughness: 0.95}
 const cardLegs = [];
 for (const lx of [-0.26, 0.26]) cardLegs.push(box(0.032, 1.30, 0.032, paint({color: '#2a2f4e', roughness: 0.9}), [CX + 1.10 + lx, 0.65, -0.71], 0.004));
 const prog = (a, b, t) => Math.min(1, Math.max(0, (t - a) / (b - a)));
-const cardPush = (t, a, b) => cardCam(t, 1.66 - 0.16 * prog(a, b, t));
-const cardCam = (t, d = 1.50) => cam([CX + 1.10, 1.86, -0.70 + d], [CX + 1.10, 1.58, -0.70], t, 1.1);
+const CARD_D = {near: 1.50, far: 1.66, camY: 1.86, lookY: 1.58};
+const cardPush = (t, a, b) => cardCam(t, CARD_D.far - (CARD_D.far - CARD_D.near) * prog(a, b, t));
+const cardCam = (t, d = CARD_D.near) => cam([CX + 1.10, CARD_D.camY, -0.70 + d], [CX + 1.10, CARD_D.lookY, -0.70], t, 1.1);
 const showCard = (key) => { cardMesh.material.map = CARD[key]; cardMesh.material.needsUpdate = true;
   cardMesh.visible = cardBack.visible = true; cardLegs.forEach(l => { l.visible = true; }); };
 const hideCard = () => { cardMesh.visible = cardBack.visible = false; cardLegs.forEach(l => { l.visible = false; }); };
@@ -589,8 +592,8 @@ const SW = {x: 0.62, z: -1.55};
 const wifeSit = (face = 'smirk') => { const m = person('yati', SW.x, SW.z, face); m.position.y = HEIGHT.yati / 2 - 0.30; return m; };
 const HX2 = BED.x + 0.40;
 const hubSit = (x, z, face = 'smirk') => { const m = person('hasan', x, z, face); m.position.y = HEIGHT.hasan / 2 - 0.42; faceCam(m); return m; };
-const sitBed = (x, z, face = 'tired') => { const m = person('hasan', x, z, face); m.scale.set(0.72, 0.72, 1);
-  m.position.y = 0.26 + (HEIGHT.hasan * 0.72) / 2; faceCam(m); return m; };
+const sitBed = (x, z = HEADZ + 0.42, face = 'tired') => { const m = person('hasan', x, z, face); m.scale.set(0.72, 0.72, 1);
+  m.position.y = 0.34 + (HEIGHT.hasan * 0.72) / 2; lapBlanket.visible = true; faceCam(m); return m; };
 const spin = (t) => { fanDisc.rotation.z = -t * 9.0; secondHand.rotation.z = -t * 0.30; };
 
 // 1 frame nol: kamar dengan kedalaman
@@ -623,7 +626,7 @@ stage.K8 = (t, k) => { clearStage(); hideCard();
     const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.92), hi = sideHead('yati', WIFEX, HEADZ + 0.10, 1.02);
     cam([-1.30, 1.20, -1.02], [-1.12, 0.92, -1.84], t, 1.4); faceCam(hb); faceCam(hi);
   } else { useSet('pagi'); spin(t); mound.visible = chinBlanket.visible = true;
-    sitBed(BED.x + 0.26, BED.z + 0.02, 'tired');
+    sitBed(BED.x + 0.26, HEADZ + 0.44, 'tired');
     cam([1.95, 1.60, 1.55], [-0.70, 1.00, -1.55], t, 1.5); } };
 // 9 wajah istri menatap langit-langit
 stage.K9 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
@@ -646,7 +649,7 @@ stage.K15 = (t, k) => { useSet('klinik'); clearStage();
   showCard(t < 69.9 ? 't1' : t < 70.5 ? 't2' : 't3'); cardCam(t); };
 // 16 bapak tersentak duduk di kasur
 stage.K16 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
-  mound.visible = chinBlanket.visible = true; sitBed(BED.x - 0.06, BED.z + 0.02, 'shock');
+  mound.visible = chinBlanket.visible = true; sitBed(BED.x - 0.06, HEADZ + 0.44, 'shock');
   cam([0.90, 1.35, 0.60], [-0.80, 1.02, -1.42], t, 1.5); };
 // 17 ruang tamu siang, kepala terkulai, kopi
 stage.K17 = (t, k) => { useSet('ruang'); clearStage(); hideCard();
@@ -654,8 +657,8 @@ stage.K17 = (t, k) => { useSet('ruang'); clearStage(); hideCard();
   cam([RS.x - 1.55, 1.20, RS.z + 1.35], [RS.x - 0.05, 0.85, RS.z + 0.10], t, 1.5); faceCam(m); };
 // 18 bapak bangun, memegang kepala
 stage.K18 = (t, k) => { useSet('pagi'); clearStage(); hideCard(); spin(t);
-  mound.visible = chinBlanket.visible = true; sitBed(BED.x + 0.24, BED.z + 0.02, 'tired');
-  cam([0.34, 1.14, -0.34], [-0.62, 0.94, -1.30], t, 1.4); };
+  mound.visible = chinBlanket.visible = true; sitBed(BED.x + 0.24, HEADZ + 0.44, 'tired');
+  cam([0.62, 1.30, -0.12], [-0.62, 1.00, -1.34], t, 1.4); };
 // 19 tidur miring, dua bantal
 stage.K19 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   cam([1.15, 1.35, 0.60], [-0.85, 0.60, -1.75], t, 1.45); };
