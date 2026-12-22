@@ -97,7 +97,7 @@ const setWallClock = (hh, mm) => { wallHour.rotation.z = -((hh % 12) + mm / 60) 
 setWallClock(21, 40);
 
 // nightstand with the clock and a glass
-const STAND = {x: -1.88, z: -0.52, top: 0.56};
+const STAND = {x: -1.78, z: -0.52, top: 0.56};
 box(0.46, STAND.top, 0.42, M.wood, [STAND.x, STAND.top / 2, STAND.z], 0.012);
 box(0.50, 0.04, 0.46, M.wood, [STAND.x, STAND.top, STAND.z], 0.01);
 add(new THREE.CylinderGeometry(0.042, 0.036, 0.12, 16), M.glass, [STAND.x + 0.18, STAND.top + 0.08, STAND.z + 0.04]);
@@ -411,11 +411,17 @@ const sideHeadCanvas = (who) => {
   g.fillStyle = skin; g.fill(); ink(15); g.stroke();
 
   // the head in profile, nose to the right
-  const head = loop([
+  const head = loop(man ? [
     P(-0.98, 0.34), P(-1.01, -0.16), P(-0.86, -0.62), P(-0.44, -0.92), P(0.02, -1.00), P(0.44, -0.86),
     P(0.64, -0.58), P(0.70, -0.28), P(0.68, -0.10), P(0.84, 0.02), P(0.93, 0.13), P(0.85, 0.21),
     P(0.79, 0.25), P(0.84, 0.30), P(0.77, 0.34), P(0.85, 0.41), P(0.78, 0.56), P(0.62, 0.74),
     P(0.32, 0.89), P(-0.10, 0.94), P(-0.56, 0.82), P(-0.88, 0.62)
+  ] : [
+    // three-quarter toward the camera: rounded brow, a small nose, a soft chin. No beak.
+    P(-0.98, 0.34), P(-1.01, -0.16), P(-0.86, -0.62), P(-0.44, -0.92), P(0.02, -1.00), P(0.44, -0.86),
+    P(0.62, -0.62), P(0.70, -0.34), P(0.71, -0.16), P(0.79, -0.05), P(0.81, 0.05), P(0.74, 0.12),
+    P(0.70, 0.18), P(0.73, 0.26), P(0.70, 0.40), P(0.60, 0.60), P(0.34, 0.80), P(-0.10, 0.92),
+    P(-0.56, 0.82), P(-0.88, 0.62)
   ], 10);
   trace(head); g.fillStyle = '#f4f3f4'; g.fill();
   g.save(); trace(head); g.clip();
@@ -448,9 +454,9 @@ const sideHeadCanvas = (who) => {
   }
 
   // brow
-  g.beginPath(); g.moveTo(cx + rx * 0.26, cy - ry * 0.28);
-  g.quadraticCurveTo(cx + rx * 0.44, cy - ry * 0.36, cx + rx * 0.64, cy - ry * 0.28); ink(17); g.stroke();
   if (man) {
+    g.beginPath(); g.moveTo(cx + rx * 0.26, cy - ry * 0.28);
+    g.quadraticCurveTo(cx + rx * 0.44, cy - ry * 0.36, cx + rx * 0.64, cy - ry * 0.28); ink(17); g.stroke();
     g.beginPath(); g.moveTo(cx + rx * 0.32, cy + ry * 0.00);
     g.quadraticCurveTo(cx + rx * 0.48, cy + ry * 0.10, cx + rx * 0.64, cy - ry * 0.01); ink(16); g.stroke();
     g.beginPath(); g.moveTo(cx + rx * 0.64, cy - ry * 0.01); g.lineTo(cx + rx * 0.70, cy + ry * 0.04); ink(11); g.stroke();
@@ -458,15 +464,25 @@ const sideHeadCanvas = (who) => {
     g.fillStyle = '#3a2420'; g.fill(); ink(10); g.stroke();
     g.beginPath(); g.arc(cx + rx * 0.88, cy + ry * 0.215, rx * 0.026, 0, 7); g.fillStyle = '#3a2420'; g.fill();
   } else {
-    g.save(); g.beginPath(); g.ellipse(cx + rx * 0.50, cy + ry * 0.01, rx * 0.135, ry * 0.088, -0.06, 0, 7);
-    g.fillStyle = '#ffffff'; g.fill(); ink(13); g.stroke(); g.clip();
-    g.beginPath(); g.arc(cx + rx * 0.555, cy + ry * 0.02, rx * 0.055, 0, 7); g.fillStyle = '#2b2118'; g.fill();
-    g.restore();
-    g.beginPath(); g.moveTo(cx + rx * 0.38, cy - ry * 0.01);
-    g.quadraticCurveTo(cx + rx * 0.50, cy - ry * 0.10, cx + rx * 0.63, cy - ry * 0.02); ink(14); g.stroke();
-    g.beginPath(); g.moveTo(cx + rx * 0.63, cy - ry * 0.02); g.lineTo(cx + rx * 0.70, cy - ry * 0.07); ink(11); g.stroke();
-    g.beginPath(); g.moveTo(cx + rx * 0.78, cy + ry * 0.33);
-    g.quadraticCurveTo(cx + rx * 0.84, cy + ry * 0.355, cx + rx * 0.89, cy + ry * 0.32); ink(13); g.stroke();
+    // two eyes on a face turned three-quarters to the camera: near eye larger, far eye smaller
+    for (const [ex, ey, rx2, ry2, px, pr] of [[0.15, 0.01, 0.170, 0.120, 0.160, 0.105], [0.525, 0.03, 0.128, 0.092, 0.535, 0.082]]) {
+      g.save(); g.beginPath(); g.ellipse(cx + rx * ex, cy + ry * ey, rx * rx2, ry * ry2, -0.05, 0, 7);
+      g.fillStyle = '#ffffff'; g.fill(); ink(14); g.stroke(); g.clip();
+      g.beginPath(); g.arc(cx + rx * px, cy + ry * (ey + 0.015), rx * pr, 0, 7); g.fillStyle = '#2b2118'; g.fill();
+      g.beginPath(); g.arc(cx + rx * (px - pr * 0.45), cy + ry * (ey - 0.01), rx * pr * 0.30, 0, 7); g.fillStyle = '#ffffff'; g.fill();
+      g.restore();
+    }
+    // brows over both eyes
+    g.beginPath(); g.moveTo(cx + rx * 0.06, cy - ry * 0.20);
+    g.quadraticCurveTo(cx + rx * 0.20, cy - ry * 0.27, cx + rx * 0.34, cy - ry * 0.19); ink(14); g.stroke();
+    g.beginPath(); g.moveTo(cx + rx * 0.45, cy - ry * 0.16);
+    g.quadraticCurveTo(cx + rx * 0.55, cy - ry * 0.22, cx + rx * 0.64, cy - ry * 0.15); ink(13); g.stroke();
+    // nose: a short soft line, not a silhouette
+    g.beginPath(); g.moveTo(cx + rx * 0.47, cy + ry * 0.05);
+    g.quadraticCurveTo(cx + rx * 0.54, cy + ry * 0.16, cx + rx * 0.43, cy + ry * 0.20); ink(14); g.stroke();
+    // mouth closed
+    g.beginPath(); g.moveTo(cx + rx * 0.16, cy + ry * 0.37);
+    g.quadraticCurveTo(cx + rx * 0.32, cy + ry * 0.42, cx + rx * 0.48, cy + ry * 0.35); ink(14); g.stroke();
   }
   return c;
 };
@@ -550,7 +566,7 @@ stage.K1 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
 // 2 close mulut terbuka
 stage.K2 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.90), hi = sideHead('yati', WIFEX, HEADZ + 0.10, 1.06);
-  cam([-1.84, 0.92, 0.70], [-0.92, 1.02, -1.94], t, 1.15); faceCam(hb); faceCam(hi); };
+  cam([-1.62, 1.86, 0.34], [-1.00, 0.82, -1.84], t, 1.0); faceCam(hb); faceCam(hi); };
 // 3 istri di sofa memeluk bantal
 stage.K3 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const m = person('yati', SW.x, SW.z, 'angry'); m.position.y = HEIGHT.yati / 2 - 0.30;
