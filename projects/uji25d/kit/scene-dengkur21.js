@@ -100,9 +100,9 @@ setWallClock(21, 40);
 const STAND = {x: -1.78, z: -0.52, top: 0.56};
 box(0.46, STAND.top, 0.42, M.wood, [STAND.x, STAND.top / 2, STAND.z], 0.012);
 box(0.50, 0.04, 0.46, M.wood, [STAND.x, STAND.top, STAND.z], 0.01);
-add(new THREE.CylinderGeometry(0.042, 0.036, 0.12, 16), M.glass, [STAND.x + 0.18, STAND.top + 0.08, STAND.z + 0.04]);
-add(new THREE.CylinderGeometry(0.022, 0.038, 0.10, 14), paint({color: '#3a4150', roughness: 0.6}), [STAND.x + 0.02, STAND.top + 0.05, STAND.z + 0.02]);
-add(new THREE.CylinderGeometry(0.062, 0.092, 0.11, 20, 1, true), new THREE.MeshBasicMaterial({color: '#ffcf8a', toneMapped: false, side: THREE.DoubleSide}), [STAND.x + 0.02, STAND.top + 0.16, STAND.z + 0.02]);
+add(new THREE.CylinderGeometry(0.042, 0.036, 0.12, 16), M.glass, [STAND.x + 0.15, STAND.top + 0.08, STAND.z - 0.12]);
+add(new THREE.CylinderGeometry(0.012, 0.026, 0.10, 14), paint({color: '#3a4150', roughness: 0.6}), [STAND.x + 0.04, STAND.top + 0.05, STAND.z + 0.04]);
+add(new THREE.CylinderGeometry(0.032, 0.048, 0.058, 20, 1, true), new THREE.MeshBasicMaterial({color: '#ffe0b0', toneMapped: false, side: THREE.DoubleSide}), [STAND.x + 0.04, STAND.top + 0.135, STAND.z + 0.04]);
 // the alarm clock (hands drawn; the second hand moves with t)
 const clockFace = tex(256, 256, (g, w, h) => {
   g.fillStyle = '#20242c'; g.fillRect(0, 0, w, h);
@@ -114,11 +114,11 @@ const clockFace = tex(256, 256, (g, w, h) => {
   g.strokeStyle = '#20242c'; g.lineWidth = 9; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 68); g.stroke();
   g.lineWidth = 7; g.beginPath(); g.moveTo(128, 128); g.lineTo(168, 150); g.stroke();
 });
-const CLOCK = {x: STAND.x - 0.02, y: STAND.top + 0.11, z: STAND.z - 0.05};
+const CLOCK = {x: STAND.x - 0.40, y: STAND.top + 0.11, z: STAND.z - 0.05};
 box(0.30, 0.20, 0.12, paint({color: '#20242c', roughness: 0.6}), [CLOCK.x, CLOCK.y, CLOCK.z], 0.02);
-const clockFaceMesh = add(new THREE.PlaneGeometry(0.22, 0.22), new THREE.MeshBasicMaterial({map: clockFace, toneMapped: false}),
+const clockFaceMesh = add(new THREE.PlaneGeometry(0.22, 0.22), new THREE.MeshLambertMaterial({map: clockFace}),
   [CLOCK.x, CLOCK.y, CLOCK.z + 0.065], [0, 0, 0], false);
-const secondHand = add(new THREE.PlaneGeometry(0.014, 0.09), new THREE.MeshBasicMaterial({color: '#c0392b', toneMapped: false}),
+const secondHand = add(new THREE.PlaneGeometry(0.014, 0.09), new THREE.MeshLambertMaterial({color: '#c0392b'}),
   [CLOCK.x, CLOCK.y + 0.03, CLOCK.z + 0.070], [0, 0, 0], false);
 // standing fan, upper corner (head drawn on a disc so it reads as a fan)
 const fanTex = tex(256, 256, (g, w, h) => {
@@ -203,9 +203,9 @@ const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra 
   scene.add(g); return {group: g, hemi, sun, fills};
 };
 const RIGS = {
-  kamar: rig([KX + 1.2, 3.6, 1.6], [KX - 0.8, 0.8, -1.6], '#8fa8d8', '#4e6086', '#2f374a', 1.20, 0.72,
-    [['#ffc07a', 2.5, [STAND.x + 0.14, STAND.top + 0.40, STAND.z + 0.42], 5.2],
-     ['#5f7bb8', 0.55, [KX + 1.75, 1.80, -2.30], 3.4]]),
+  kamar: rig([KX + 1.2, 3.6, 1.6], [KX - 0.8, 0.8, -1.6], '#9db4de', '#56688f', '#333c52', 3.05, 1.10,
+    [['#5f7bb8', 0.85, [KX + 1.75, 1.80, -2.30], 3.6],
+     ['#ffe2b8', 1.05, [KX + 0.55, 2.45, -0.90], 5.2]]),
   mandi: rig([MX + 1.0, 3.4, 1.2], [MX - 0.3, 0.3, -0.6], '#eaf2ff', '#dfe8f2', '#7f8a90', 1.25, 0.9,
     [['#ffffff', 0.9, [MX - 0.4, 2.3, -0.4], 4.0]]),
   ruang: rig([RX + 2.4, 4.2, 2.8], [RX, 1.1, -1.2], '#ffe9c4', '#fff6e6', '#6f6455', 1.05, 1.45,
@@ -465,18 +465,18 @@ const sideHeadCanvas = (who) => {
     g.beginPath(); g.arc(cx + rx * 0.88, cy + ry * 0.215, rx * 0.026, 0, 7); g.fillStyle = '#3a2420'; g.fill();
   } else {
     // two eyes on a face turned three-quarters to the camera: near eye larger, far eye smaller
-    for (const [ex, ey, rx2, ry2, px, pr] of [[0.15, 0.01, 0.170, 0.120, 0.160, 0.105], [0.525, 0.03, 0.128, 0.092, 0.535, 0.082]]) {
-      g.save(); g.beginPath(); g.ellipse(cx + rx * ex, cy + ry * ey, rx * rx2, ry * ry2, -0.05, 0, 7);
-      g.fillStyle = '#ffffff'; g.fill(); ink(14); g.stroke(); g.clip();
-      g.beginPath(); g.arc(cx + rx * px, cy + ry * (ey + 0.015), rx * pr, 0, 7); g.fillStyle = '#2b2118'; g.fill();
-      g.beginPath(); g.arc(cx + rx * (px - pr * 0.45), cy + ry * (ey - 0.01), rx * pr * 0.30, 0, 7); g.fillStyle = '#ffffff'; g.fill();
-      g.restore();
+    for (const [ex, ey, ex2, ey2] of [[0.16, 0.03, 0.072, 0.100], [0.500, 0.05, 0.052, 0.072]]) {
+      g.beginPath(); g.ellipse(cx + rx * ex, cy + ry * ey, rx * ex2, ry * ey2, -0.06, 0, 7);
+      g.fillStyle = '#2b2118'; g.fill();
+      g.beginPath(); g.moveTo(cx + rx * (ex - ex2 * 1.7), cy + ry * (ey - ey2 * 0.70));
+      g.quadraticCurveTo(cx + rx * ex, cy + ry * (ey - ey2 * 1.55), cx + rx * (ex + ex2 * 1.7), cy + ry * (ey - ey2 * 0.60));
+      ink(13); g.stroke();
     }
     // brows over both eyes
-    g.beginPath(); g.moveTo(cx + rx * 0.06, cy - ry * 0.20);
-    g.quadraticCurveTo(cx + rx * 0.20, cy - ry * 0.27, cx + rx * 0.34, cy - ry * 0.19); ink(14); g.stroke();
-    g.beginPath(); g.moveTo(cx + rx * 0.45, cy - ry * 0.16);
-    g.quadraticCurveTo(cx + rx * 0.55, cy - ry * 0.22, cx + rx * 0.64, cy - ry * 0.15); ink(13); g.stroke();
+    g.beginPath(); g.moveTo(cx + rx * 0.07, cy - ry * 0.23);
+    g.quadraticCurveTo(cx + rx * 0.20, cy - ry * 0.30, cx + rx * 0.34, cy - ry * 0.22); ink(14); g.stroke();
+    g.beginPath(); g.moveTo(cx + rx * 0.43, cy - ry * 0.15);
+    g.quadraticCurveTo(cx + rx * 0.53, cy - ry * 0.21, cx + rx * 0.62, cy - ry * 0.14); ink(13); g.stroke();
     // nose: a short soft line, not a silhouette
     g.beginPath(); g.moveTo(cx + rx * 0.47, cy + ry * 0.05);
     g.quadraticCurveTo(cx + rx * 0.54, cy + ry * 0.16, cx + rx * 0.43, cy + ry * 0.20); ink(14); g.stroke();
@@ -566,7 +566,7 @@ stage.K1 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
 // 2 close mulut terbuka
 stage.K2 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.90), hi = sideHead('yati', WIFEX, HEADZ + 0.10, 1.06);
-  cam([-1.62, 1.86, 0.34], [-1.00, 0.82, -1.84], t, 1.0); faceCam(hb); faceCam(hi); };
+  cam([-1.48, 1.55, -0.05], [-1.03, 0.94, -1.86], t, 1.0); faceCam(hb); faceCam(hi); };
 // 3 istri di sofa memeluk bantal
 stage.K3 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const m = person('yati', SW.x, SW.z, 'angry'); m.position.y = HEIGHT.yati / 2 - 0.30;
