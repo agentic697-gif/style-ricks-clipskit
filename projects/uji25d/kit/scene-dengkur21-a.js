@@ -1,0 +1,526 @@
+// ep21 "Dengkur: yang berbahaya saat suaranya berhenti" — kamar malam, kamar mandi, ruang tamu, klinik.
+// Tidak ada merek, tidak ada logo. Jam, timbangan, HP, bantal tanpa tulisan.
+import {makeLook} from '/cartoon/look.js';
+import {drawPerson} from '/cartoon/person.js';
+
+const L = makeLook({W: 1080, H: 1920, fov: 52, bg: '#0d111c', fog: '#121a2a', fogDensity: 0.020,
+                    focus: 2.4, blur: 6.0, bloom: [0.5, 0.5, 0.8], lineWidth: 2.6, seed: 31});
+const {THREE, scene, camera, add, box, tex, paint, rnd, dust, mix, smooth, at} = L;
+const F = '"Arial Rounded MT Bold", "Nunito", "Arial Black", sans-serif';
+
+// ---------------------------------------------------------------- textures
+const woodTex = tex(1024, 512, (g, w, h) => {
+  g.fillStyle = '#9a6a3f'; g.fillRect(0, 0, w, h);
+  L.brush(g, w, h, '#b07c4c', 60, 90, 0.25); L.brush(g, w, h, '#84582f', 40, 70, 0.2);
+  for (let i = 0; i <= 4; i++) L.line(g, 0, i * h / 4, w, i * h / 4 + (rnd() - 0.5) * 8, 5);
+}, [3, 1]);
+const wallTex = tex(512, 512, (g, w, h) => {
+  g.fillStyle = '#cfd6d8'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 420; i++) { g.fillStyle = ['#c4cccf', '#dbe1e3', '#b9c2c6'][i % 3]; g.globalAlpha = 0.5;
+    g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 8 + rnd() * 24, 6 + rnd() * 16, rnd() * 3, 0, 7); g.fill(); }
+  g.globalAlpha = 1;
+}, [2, 1]);
+const tileTex = tex(512, 512, (g, w, h) => {
+  g.fillStyle = '#e6e2d6'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#c9c3b4'; g.lineWidth = 4;
+  for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * w / 4, 0); g.lineTo(i * w / 4, h); g.stroke();
+    g.beginPath(); g.moveTo(0, i * h / 4); g.lineTo(w, i * h / 4); g.stroke(); }
+}, [4, 4]);
+const blanketTex = tex(512, 512, (g, w, h) => {
+  g.fillStyle = '#4f7f92'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#3d6879';
+  for (let i = 0; i < 8; i++) g.fillRect(i * w / 8, 0, w / 16, h);
+  L.brush(g, w, h, 'rgba(255,255,255,0.06)', 50, 50, 0.3);
+}, [2, 2]);
+const contactTex = tex(256, 128, (g, w, h) => {
+  const rg = g.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
+  rg.addColorStop(0, 'rgba(0,0,0,0.55)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, w, h);
+});
+const contactMat = (op) => new THREE.MeshBasicMaterial({map: contactTex, transparent: true, opacity: op, depthWrite: false});
+const contact = (x, y, z, rx, rz = rx, op = 0.5) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(rx * 2, rz * 2), contactMat(op));
+  m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = 2; scene.add(m); return m;
+};
+const M = {
+  wood: paint({map: woodTex, roughness: 0.72}),
+  wall: paint({map: wallTex, roughness: 0.95}),
+  tile: paint({map: tileTex, roughness: 0.55, clearcoat: 0.25}),
+  blanket: paint({map: blanketTex, roughness: 0.95}),
+  cream: paint({color: '#efe8d8', roughness: 0.9}),
+  dark: paint({color: '#2a2f3a', roughness: 0.7}),
+  skin: paint({color: '#e2b391', roughness: 0.85}),
+  glass: paint({color: '#dfeef2', roughness: 0.1, transparent: true, opacity: 0.35}),
+  metal: paint({color: '#8d949c', roughness: 0.45}),
+};
+
+// ---------------------------------------------------------------- SET KAMAR (x = 0)
+const KX = 0;
+const BED = {x: -0.95, z: -1.45, top: 0.58, w: 1.52, l: 2.02};
+add(new THREE.PlaneGeometry(7, 7), paint({map: tileTex, roughness: 0.6, clearcoat: 0.2}), [KX, 0, -0.4], [-Math.PI / 2, 0, 0], false);
+box(6.2, 2.9, 0.2, M.wall, [KX, 1.45, -2.70], 0.01);
+box(0.2, 2.9, 5.2, M.wall, [KX - 3.05, 1.45, -0.3], 0.01);
+box(0.2, 2.9, 5.2, M.wall, [KX + 3.05, 1.45, -0.3], 0.01);
+box(6.4, 0.14, 5.4, paint({color: '#d8d2c2', roughness: 0.95}), [KX, 2.95, -0.3], 0.01);
+// window with curtain on the back wall, night outside
+box(1.20, 1.05, 0.06, new THREE.MeshBasicMaterial({color: '#243a5c', toneMapped: false}), [KX + 1.75, 1.80, -2.58], 0.01);
+box(1.34, 1.19, 0.09, M.cream, [KX + 1.75, 1.80, -2.62], 0.01);
+box(0.42, 1.30, 0.10, paint({color: '#a8543f', roughness: 0.95}), [KX + 1.02, 1.80, -2.50], 0.02);
+box(0.42, 1.30, 0.10, paint({color: '#a8543f', roughness: 0.95}), [KX + 2.48, 1.80, -2.50], 0.02);
+// the bed
+box(BED.w + 0.08, 0.34, BED.l + 0.06, M.wood, [BED.x, 0.17, BED.z], 0.02);
+box(BED.w, 0.16, BED.l, paint({color: '#f4f0e4', roughness: 0.95}), [BED.x, 0.42, BED.z], 0.05);
+box(BED.w + 0.12, 0.74, 0.09, M.wood, [BED.x, 0.64, BED.z - BED.l / 2 - 0.02], 0.02);
+box(BED.w + 0.04, 0.11, 1.30, M.blanket, [BED.x, 0.55, BED.z + 0.30], 0.06);
+const pillowL = box(0.58, 0.13, 0.34, paint({color: '#f8f5ea', roughness: 0.95}), [BED.x - 0.36, 0.56, BED.z - 0.80], 0.07);
+const pillowR = box(0.58, 0.13, 0.34, paint({color: '#f8f5ea', roughness: 0.95}), [BED.x + 0.36, 0.56, BED.z - 0.80], 0.07);
+contact(BED.x, 0.008, BED.z, 0.75, 1.15, 0.4);
+// nightstand with the clock and a glass
+const STAND = {x: BED.x - 1.12, z: BED.z - 0.80, top: 0.52};
+box(0.46, STAND.top, 0.42, M.wood, [STAND.x, STAND.top / 2, STAND.z], 0.012);
+box(0.50, 0.04, 0.46, M.wood, [STAND.x, STAND.top, STAND.z], 0.01);
+add(new THREE.CylinderGeometry(0.042, 0.036, 0.12, 16), M.glass, [STAND.x + 0.12, STAND.top + 0.08, STAND.z + 0.06]);
+// the alarm clock (hands drawn; the second hand moves with t)
+const clockFace = tex(256, 256, (g, w, h) => {
+  g.fillStyle = '#20242c'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#f4efe2'; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.fill();
+  g.strokeStyle = '#20242c'; g.lineWidth = 8; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.stroke();
+  g.fillStyle = '#20242c';
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g.beginPath();
+    g.arc(128 + Math.sin(a) * 86, 128 - Math.cos(a) * 86, i % 3 === 0 ? 7 : 4, 0, 7); g.fill(); }
+  g.strokeStyle = '#20242c'; g.lineWidth = 9; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 68); g.stroke();
+  g.lineWidth = 7; g.beginPath(); g.moveTo(128, 128); g.lineTo(168, 150); g.stroke();
+});
+const CLOCK = {x: STAND.x - 0.10, y: STAND.top + 0.13, z: STAND.z - 0.04};
+box(0.30, 0.20, 0.12, paint({color: '#20242c', roughness: 0.6}), [CLOCK.x, CLOCK.y, CLOCK.z], 0.02);
+const clockFaceMesh = add(new THREE.PlaneGeometry(0.22, 0.22), new THREE.MeshBasicMaterial({map: clockFace, toneMapped: false}),
+  [CLOCK.x, CLOCK.y, CLOCK.z + 0.065], [0, 0, 0], false);
+const secondHand = add(new THREE.PlaneGeometry(0.014, 0.09), new THREE.MeshBasicMaterial({color: '#c0392b', toneMapped: false}),
+  [CLOCK.x, CLOCK.y + 0.03, CLOCK.z + 0.070], [0, 0, 0], false);
+// standing fan (blades spin)
+const FAN = {x: KX + 2.05, z: -2.15};
+box(0.34, 0.05, 0.34, M.dark, [FAN.x, 0.03, FAN.z], 0.02);
+add(new THREE.CylinderGeometry(0.032, 0.032, 1.06, 14), M.dark, [FAN.x, 0.55, FAN.z]);
+const fanHead = new THREE.Group(); fanHead.position.set(FAN.x, 1.16, FAN.z); scene.add(fanHead);
+const fanBlades = new THREE.Group(); fanHead.add(fanBlades);
+for (let i = 0; i < 4; i++) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.10, 0.012), paint({color: '#cfd6dc', roughness: 0.5}));
+  b.position.set(Math.cos(i * Math.PI / 2) * 0.11, Math.sin(i * Math.PI / 2) * 0.11, 0);
+  b.rotation.z = i * Math.PI / 2; fanBlades.add(b);
+}
+const fanGuard = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.008, 8, 26), paint({color: '#8d949c', roughness: 0.5}));
+fanHead.add(fanGuard);
+fanHead.rotation.y = -0.5;
+// a small sofa for the wife
+const SOFA = {x: KX + 1.55, z: 0.15, top: 0.44};
+box(1.20, 0.20, 0.58, paint({color: '#6b5f7a', roughness: 0.95}), [SOFA.x, SOFA.top - 0.10, SOFA.z], 0.03);
+box(1.20, 0.46, 0.14, paint({color: '#6b5f7a', roughness: 0.95}), [SOFA.x, SOFA.top + 0.23, SOFA.z - 0.28], 0.03);
+for (const sx of [-1, 1]) box(0.14, 0.30, 0.58, paint({color: '#6b5f7a', roughness: 0.95}), [SOFA.x + sx * 0.58, SOFA.top + 0.06, SOFA.z], 0.03);
+contact(SOFA.x, 0.008, SOFA.z, 0.70, 0.40, 0.35);
+// door frame on the right wall
+box(0.10, 2.10, 0.10, M.wood, [KX + 3.00, 1.05, -1.20], 0.01);
+box(0.10, 2.10, 0.10, M.wood, [KX + 3.00, 1.05, 0.20], 0.01);
+box(0.10, 0.12, 1.50, M.wood, [KX + 3.00, 2.10, -0.50], 0.01);
+
+// ---------------------------------------------------------------- the sleeper (built from primitives: he is lying down)
+const SLEEP = {x: BED.x - 0.30, headZ: BED.z - 0.72};
+const headBall = add(new THREE.SphereGeometry(0.118, 22, 18), M.skin, [SLEEP.x, 0.735, SLEEP.headZ]);
+headBall.scale.set(1.0, 1.0, 1.05);
+const HAIRM = paint({color: '#241a14', roughness: 0.9});
+const hairCap = add(new THREE.SphereGeometry(0.121, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), HAIRM, [SLEEP.x, 0.742, SLEEP.headZ + 0.014]);
+hairCap.rotation.x = -0.5;
+const mouth = add(new THREE.SphereGeometry(0.042, 14, 10), paint({color: '#3a1c1c', roughness: 0.9}), [SLEEP.x, 0.700, SLEEP.headZ + 0.104]);
+mouth.scale.set(1.0, 0.62, 0.5);
+for (const ex of [-0.042, 0.042])
+  add(new THREE.BoxGeometry(0.050, 0.009, 0.006), paint({color: '#2b2118', roughness: 0.9}), [SLEEP.x + ex, 0.768, SLEEP.headZ + 0.110]);
+// body under the blanket
+const torso = add(new THREE.SphereGeometry(0.24, 18, 14), M.blanket, [SLEEP.x + 0.02, 0.66, SLEEP.headZ + 0.66]);
+torso.scale.set(0.92, 0.52, 1.55);
+const feetBump = add(new THREE.SphereGeometry(0.18, 16, 12), M.blanket, [SLEEP.x + 0.02, 0.64, SLEEP.headZ + 1.46]);
+feetBump.scale.set(0.9, 0.45, 0.7);
+
+// ---------------------------------------------------------------- SET KAMAR MANDI (x = 30)
+const MX = 30;
+add(new THREE.PlaneGeometry(4, 4), paint({map: tileTex, roughness: 0.4, clearcoat: 0.35}), [MX, 0, -0.2], [-Math.PI / 2, 0, 0], false);
+box(4.2, 2.6, 0.16, M.tile, [MX, 1.30, -2.20], 0.01);
+box(0.16, 2.6, 3.6, M.tile, [MX - 2.05, 1.30, -0.4], 0.01);
+box(0.16, 2.6, 3.6, M.tile, [MX + 2.05, 1.30, -0.4], 0.01);
+const SCALE = {x: MX - 0.30, z: -0.55};
+box(0.42, 0.06, 0.36, paint({color: '#e8eaec', roughness: 0.5}), [SCALE.x, 0.03, SCALE.z], 0.02);
+add(new THREE.PlaneGeometry(0.20, 0.12), new THREE.MeshBasicMaterial({color: '#1d2833', toneMapped: false}), [SCALE.x, 0.065, SCALE.z + 0.06], [-Math.PI / 2, 0, 0], false);
+
+// ---------------------------------------------------------------- SET RUANG (x = 60) — siang
+const RX = 60;
+add(new THREE.PlaneGeometry(5.4, 5.4), paint({map: tileTex, roughness: 0.55}), [RX, 0, -0.4], [-Math.PI / 2, 0, 0], false);
+box(5.4, 2.9, 0.2, M.wall, [RX, 1.45, -2.40], 0.01);
+box(0.2, 2.9, 4.6, M.wall, [RX - 2.7, 1.45, -0.3], 0.01);
+box(0.2, 2.9, 4.6, M.wall, [RX + 2.7, 1.45, -0.3], 0.01);
+box(1.30, 0.70, 0.06, new THREE.MeshBasicMaterial({color: '#dfeaf2', toneMapped: false}), [RX - 1.40, 1.75, -2.28], 0.01);
+const RS = {x: RX + 0.20, z: -1.10, top: 0.44};
+box(1.40, 0.22, 0.62, paint({color: '#7a6a5a', roughness: 0.95}), [RS.x, RS.top - 0.11, RS.z], 0.03);
+box(1.40, 0.50, 0.16, paint({color: '#7a6a5a', roughness: 0.95}), [RS.x, RS.top + 0.25, RS.z - 0.30], 0.03);
+const RT = {x: RX + 0.20, z: -0.30, top: 0.40};
+box(0.80, 0.05, 0.44, M.wood, [RT.x, RT.top, RT.z], 0.02);
+for (const dx of [-0.32, 0.32]) box(0.06, RT.top, 0.06, M.wood, [RT.x + dx, RT.top / 2, RT.z], 0.006);
+const CUP = {x: RT.x + 0.16, z: RT.z + 0.02};
+add(new THREE.CylinderGeometry(0.040, 0.034, 0.085, 16), paint({color: '#f2ece0', roughness: 0.7}), [CUP.x, RT.top + 0.045, CUP.z]);
+box(0.60, 0.34, 0.05, paint({color: '#20242c', roughness: 0.5}), [RX - 0.60, 1.30, -2.30], 0.01);
+
+// ---------------------------------------------------------------- SET KLINIK (x = 90)
+const CX = 90;
+const DESK = {x: CX - 0.20, z: -0.60, top: 0.76};
+add(new THREE.PlaneGeometry(6, 6), paint({map: tileTex, roughness: 0.5}), [CX, 0, -0.3], [-Math.PI / 2, 0, 0], false);
+box(6.0, 2.9, 0.2, paint({color: '#eef0ea', roughness: 0.9}), [CX, 1.45, -2.30], 0.01);
+box(0.2, 2.9, 4.6, paint({color: '#eef0ea', roughness: 0.9}), [CX - 3.0, 1.45, -0.10], 0.01);
+box(0.2, 2.9, 4.6, paint({color: '#eef0ea', roughness: 0.9}), [CX + 3.0, 1.45, -0.10], 0.01);
+box(1.60, 0.06, 0.80, paint({color: '#f4f2ea', roughness: 0.6}), [DESK.x, DESK.top, DESK.z], 0.02);
+for (const dx of [-0.70, 0.70]) box(0.07, DESK.top, 0.07, M.metal, [DESK.x + dx, DESK.top / 2, DESK.z - 0.30], 0.006);
+for (const dx of [-0.70, 0.70]) box(0.07, DESK.top, 0.07, M.metal, [DESK.x + dx, DESK.top / 2, DESK.z + 0.30], 0.006);
+
+// ---------------------------------------------------------------- lights
+const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra = []) => {
+  const g = new THREE.Group();
+  const hemi = new THREE.HemisphereLight(hemiSky, hemiGround, hemiI); g.add(hemi);
+  const sun = new THREE.DirectionalLight(sunCol, sunI);
+  sun.position.set(...sunPos); sun.target.position.set(...sunTarget); g.add(sun); g.add(sun.target);
+  const fills = extra.map(([col, inten, pos, dist]) => {
+    const l = new THREE.PointLight(col, inten, dist); l.position.set(...pos); g.add(l); return l;
+  });
+  scene.add(g); return {group: g, hemi, sun, fills};
+};
+const RIGS = {
+  kamar: rig([KX + 1.2, 3.6, 1.6], [KX - 0.8, 0.8, -1.6], '#8fa8d8', '#33405e', '#1f2534', 0.62, 0.42,
+    [['#ffb469', 3.0, [STAND.x - 0.10, STAND.top + 0.40, STAND.z + 0.26], 4.2],
+     ['#5f7bb8', 0.55, [KX + 1.75, 1.80, -2.30], 3.4]]),
+  mandi: rig([MX + 1.0, 3.4, 1.2], [MX - 0.3, 0.3, -0.6], '#eaf2ff', '#dfe8f2', '#7f8a90', 1.25, 0.9,
+    [['#ffffff', 0.9, [MX - 0.4, 2.3, -0.4], 4.0]]),
+  ruang: rig([RX + 2.4, 4.2, 2.8], [RX, 1.1, -1.2], '#ffe9c4', '#fff6e6', '#6f6455', 1.05, 1.45,
+    [['#fff0d0', 1.1, [RX - 1.3, 1.9, -1.9], 5.0]]),
+  klinik: rig([CX + 2.6, 4.4, 3.0], [CX, 1.2, -0.8], '#f2f6ff', '#f4f8ff', '#7d8478', 1.15, 1.0,
+    [['#eaf2ff', 0.5, [CX - 1.5, 2.45, 0.10], 7.0]]),
+};
+const MOOD = {
+  kamar: {sky: '#141a26', fog: '#1a2230', density: 0.022},
+  mandi: {sky: '#dfe6ea', fog: '#e6ecef', density: 0.014},
+  ruang: {sky: '#c8d4d0', fog: '#d6ded9', density: 0.012},
+  klinik: {sky: '#c9d2cc', fog: '#d3dad4', density: 0.012},
+};
+const useSet = (name) => {
+  for (const k of Object.keys(RIGS)) {
+    const on = k === name;
+    RIGS[k].hemi.visible = on; RIGS[k].sun.visible = on; RIGS[k].fills.forEach(f => { f.visible = on; });
+  }
+  const m = MOOD[name] || MOOD.kamar;
+  scene.fog.color.set(m.fog); scene.fog.density = m.density; scene.background.set(m.sky);
+};
+
+// ---------------------------------------------------------------- cast
+const decorate = (canvas, o = {}) => {
+  const g = canvas.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (o.skin) {
+    g.save(); g.beginPath(); g.ellipse(700, 860, 252, 224, 0, 0, 7); g.clip();
+    g.globalCompositeOperation = 'multiply'; g.globalAlpha = o.skinA ?? 0.42; g.fillStyle = o.skin;
+    g.fillRect(440, 620, 520, 480); g.restore();
+  }
+  if (o.cap) {
+    g.fillStyle = o.cap;
+    g.beginPath(); g.ellipse(700, 712, 252, 150, 0, Math.PI, 0); g.fill();
+    g.beginPath(); g.ellipse(700, 716, 252, 44, 0, Math.PI, 0); g.fill();
+    g.strokeStyle = '#43291c'; g.lineWidth = 8;
+    g.beginPath(); g.ellipse(700, 712, 252, 150, 0, Math.PI, 0); g.stroke();
+    g.beginPath(); g.moveTo(448, 712); g.lineTo(952, 712); g.stroke();
+    g.beginPath(); g.ellipse(760, 706, 196, 34, -0.06, 0, Math.PI); g.fillStyle = '#1f4f8c'; g.fill(); g.stroke();
+  }
+  if (o.bun) { g.fillStyle = o.bun; g.beginPath(); g.arc(700, 618, 76, 0, 7); g.fill(); g.strokeStyle = '#43291c'; g.lineWidth = 9; g.stroke(); }
+  if (o.scarf) {
+    const t = document.createElement('canvas'); t.width = 1400; t.height = 2100;
+    const q = t.getContext('2d');
+    q.fillStyle = o.scarf;
+    q.beginPath(); q.ellipse(700, 860, 288, 264, 0, 0, 7); q.fill();
+    q.beginPath(); q.moveTo(508, 1042); q.quadraticCurveTo(700, 1000, 892, 1042);
+    q.quadraticCurveTo(930, 1200, 908, 1330); q.quadraticCurveTo(700, 1372, 492, 1330);
+    q.quadraticCurveTo(470, 1200, 508, 1042); q.closePath(); q.fill();
+    q.globalCompositeOperation = 'destination-out';
+    q.beginPath(); q.ellipse(700, 878, 240, 214, 0, 0, 7); q.fill();
+    g.drawImage(t, 0, 0);
+    g.strokeStyle = 'rgba(67,41,28,0.45)'; g.lineWidth = 9;
+    g.beginPath(); g.ellipse(700, 878, 240, 214, 0, 0, 7); g.stroke();
+  }
+  // arms in the kit's own style: a thin dark line from the shoulder, a bend at the elbow, a small hand
+  if (o.arms !== false) {
+    g.save(); g.translate(200, 100);
+    if (o.lean) { g.translate(500, 1965); g.rotate(o.lean * Math.PI / 180); g.translate(-500, -1965); }
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const sd of [-1, 1]) {
+      if (sd === 1 && o.pose && o.pose.reach) continue;      // that arm is already drawn reaching
+      if (sd === -1 && o.pose && o.pose.reachL) continue;
+      const sx = 500 + sd * 100, sy = 1190, ex = 500 + sd * 152, ey = 1330, wx = 500 + sd * 138, wy = 1442;
+      g.strokeStyle = '#43291c'; g.lineWidth = 17;
+      g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(ex, ey, wx, wy); g.stroke();
+      g.beginPath(); g.arc(wx, wy, 13, 0, 7); g.fillStyle = '#43291c'; g.fill();
+    }
+    g.restore();
+  }
+  if (o.glasses && !canvas.__g) {
+    canvas.__g = 1;
+    const S2 = canvas.width / 1400, cx = 700 * S2, cy = 890 * S2, rx = 56 * S2, ry = 48 * S2, sep = 64 * S2;
+    g.strokeStyle = '#2b2118'; g.lineWidth = 11 * S2; g.lineCap = 'round';
+    for (const sd of [-1, 1]) {
+      g.beginPath(); g.ellipse(cx + sd * sep, cy, rx, ry, 0, 0, 7); g.fillStyle = '#efc9a4'; g.fill(); g.stroke();
+      g.beginPath(); g.arc(cx + sd * sep, cy, 10 * S2, 0, 7); g.fillStyle = '#2b2118'; g.fill();
+    }
+    g.beginPath(); g.moveTo(cx - sep + rx, cy); g.lineTo(cx + sep - rx, cy); g.stroke();
+    for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(cx + sd * (sep + rx), cy - 4 * S2); g.lineTo(cx + sd * (sep + rx + 46 * S2), cy - 12 * S2); g.stroke(); }
+  }
+  return canvas;
+};
+const castCanvas = (looks, deco, pose) => decorate(drawPerson(Object.assign({}, looks, {into: document.createElement('canvas')})), Object.assign({pose: pose || {}}, deco));
+
+const LOOK = {
+  sari:  {seed: 71, hat: false, hair: '#3a2a20', top: '#8e3b5a', topShade: '#6d2c45', apron: null, buttons: false, zip: false, collar: null, holding: 'none'},
+  yati:  {seed: 83, hat: false, hair: '#33251c', top: '#4a6f7a', topShade: '#365560', apron: null, buttons: false, zip: false, collar: null, holding: 'none'},
+  hasan: {seed: 97, hat: false, hair: '#5b5b5b', top: '#7d6f8f', topShade: '#5d5270', apron: null, buttons: true, zip: false, collar: null, holding: 'none'},
+  bagas: {seed: 109, hat: false, hair: '#241a14', top: '#3a5a8c', topShade: '#2a4269', apron: '#e6d3ad', buttons: false, zip: false, collar: null, holding: 'none'},
+  ratna: {seed: 131, hat: false, hair: '#4a3a2c', top: '#f2efe6', topShade: '#d9d4c6', apron: null, buttons: false, zip: false, collar: null, holding: 'none'},
+};
+const DECO = {
+  sari:  {skin: '#e8b98c', bun: '#3a2a20', glasses: true},
+  yati:  {skin: '#d9a878', bun: '#33251c'},
+  hasan: {skin: '#c99a6e'},
+  bagas: {skin: '#d9a878', cap: '#2f6fb0'},
+  ratna: {skin: '#e0b48c'},
+};
+const HEIGHT = {sari: 2.92, yati: 2.74, hasan: 2.84, bagas: 2.76, ratna: 2.64};   // every one a different height, one pair of glasses in the cast
+const WHO = {}, FEET = {};
+const faceCache = new Map();
+const faceTex = (who, face) => {
+  const key = `${who}-${face}`;
+  if (!faceCache.has(key)) faceCache.set(key, L.texture(castCanvas(Object.assign({}, LOOK[who], {face}), DECO[who])));
+  return faceCache.get(key);
+};
+const canvasPt = (mesh, h, w) => {
+  const meshH = h * 2100 / 2000, meshW = h * 1400 / 2000;
+  const gy = mesh.position.y - meshH / 2;
+  return [((w[0] - mesh.position.x) / meshW + 0.5) * 1400, (1 - (w[1] - gy) / meshH) * 2100];
+};
+const poseCache = new Map();
+const poseTex = (who, face, pose) => {
+  const key = `${who}-${face}-${JSON.stringify(pose)}`;
+  if (!poseCache.has(key)) poseCache.set(key, L.texture(castCanvas(Object.assign({}, LOOK[who], {face}, pose), DECO[who], pose)));
+  return poseCache.get(key);
+};
+const setTex = (mesh, t) => { mesh.material.map = t; mesh.material.emissiveMap = t; mesh.material.needsUpdate = true;
+  mesh.userData.tex = t; if (mesh.userData.depthMat) mesh.userData.depthMat.uniforms.map.value = t; };
+const person = (who, x, z, face = 'smirk', pose = null) => {
+  if (!WHO[who]) {
+    WHO[who] = L.person(Object.assign({}, LOOK[who]), [x, 0, z], HEIGHT[who], 0.18);
+    setTex(WHO[who], faceTex(who, face));
+    FEET[who] = contact(x, 0.008, z, 0.30, 0.18, 0.42);
+  }
+  const m = WHO[who];
+  m.visible = true;
+  m.position.set(x, HEIGHT[who] / 2, z);
+  if (pose) {
+    const pt = (world) => canvasPt(m, HEIGHT[who], world);
+    const cv = {};
+    if (pose.reachWorld) cv.reach = pt(pose.reachWorld);
+    if (pose.reachLWorld) cv.reachL = pt(pose.reachLWorld);
+    for (const k of ['lean', 'tilt', 'bob', 'walk', 'wave', 'armL']) if (pose[k] != null) cv[k] = pose[k];
+    setTex(m, poseTex(who, face, cv));
+  } else setTex(m, faceTex(who, face));
+  FEET[who].position.set(x, 0.008, z); FEET[who].visible = true;
+  return m;
+};
+
+const clearStage = () => { for (const k of Object.keys(WHO)) { WHO[k].visible = false; FEET[k].visible = false; } };
+
+// ---------------------------------------------------------------- cameras
+const drift = (t, a) => Math.sin(t * a) * 0.005;
+let lastLook = [0, 1, 0];
+const cam = (pos, look, t = 0, a = 1.8) => {
+  camera.position.set(pos[0], pos[1] + drift(t, a), pos[2]);
+  camera.lookAt(look[0], look[1], look[2]);
+  lastLook = look;
+};
+const shot = (pos, look, t, k, a = 1.9) => cam(mix(pos, [pos[0], pos[1] - 0.02, pos[2] - 0.12], smooth(k)), look, t, a);
+
+// ---------------------------------------------------------------- cards
+const cardCanvas = (draw) => { const c = document.createElement('canvas'); c.width = 512; c.height = 640;
+  const g = c.getContext('2d');
+  g.fillStyle = '#1f2340'; g.fillRect(0, 0, 512, 640);
+  L.brush(g, 512, 640, '#2a3055', 26, 80, 0.35);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.save(); g.scale(1, 0.76); draw(g); g.restore();
+  return c;
+};
+const CARD = {
+  aha: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 32px ${F}`; g.fillText('AMERICAN HEART ASSOCIATION', 256, 46);
+    g.fillStyle = '#f2ece0'; g.font = `900 116px ${F}`; g.fillText('34%', 150, 190);
+    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('pria', 150, 258);
+    g.fillStyle = '#2ec4b6'; g.font = `900 116px ${F}`; g.fillText('17%', 366, 190);
+    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('wanita', 366, 258);
+    g.fillStyle = '#f2ece0'; g.font = `900 40px ${F}`; g.fillText('umur paruh baya', 256, 350);
+    g.fillStyle = '#8d93b0'; g.font = `900 28px ${F}`; g.fillText('memenuhi kriteria', 256, 402);
+    g.fillStyle = '#e0a83e'; g.font = `900 34px ${F}`; g.fillText('napas berhenti saat tidur', 256, 470);
+    g.fillStyle = '#8d93b0'; g.font = `900 24px ${F}`; g.fillText('2021', 256, 520);
+  })),
+  lancet: L.texture(cardCanvas(g => {
+    g.fillStyle = '#7ee0ff'; g.font = `900 32px ${F}`; g.fillText('THE LANCET, 2019', 256, 46);
+    g.fillStyle = '#f2ece0'; g.font = `900 108px ${F}`; g.fillText('936', 256, 168);
+    g.fillStyle = '#2ec4b6'; g.font = `900 46px ${F}`; g.fillText('juta orang', 256, 238);
+    g.fillStyle = '#f2ece0'; g.font = `900 32px ${F}`; g.fillText('dewasa umur 30 sampai 69', 256, 306);
+    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('napasnya berhenti saat tidur', 256, 366);
+    g.fillStyle = '#e0a83e'; g.font = `900 34px ${F}`; g.fillText('sebagian besar belum diperiksa', 256, 450);
+    g.fillStyle = '#8d93b0'; g.font = `900 24px ${F}`; g.fillText('seluruh dunia', 256, 506);
+  })),
+};
+const cardMesh = add(new THREE.PlaneGeometry(0.62, 0.775), new THREE.MeshBasicMaterial({map: CARD.aha, toneMapped: false}),
+  [CX + 1.10, 1.62, -0.70], [0, 0, 0], false);
+const cardBack = box(0.66, 0.82, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [CX + 1.10, 1.62, -0.73], 0.008);
+const cardLegs = [];
+for (const lx of [-0.26, 0.26]) cardLegs.push(box(0.032, 1.30, 0.032, paint({color: '#2a2f4e', roughness: 0.9}), [CX + 1.10 + lx, 0.65, -0.71], 0.004));
+const showCard = (key) => { cardMesh.material.map = CARD[key]; cardMesh.material.needsUpdate = true;
+  cardMesh.visible = cardBack.visible = true; cardLegs.forEach(l => { l.visible = true; }); };
+const hideCard = () => { cardMesh.visible = cardBack.visible = false; cardLegs.forEach(l => { l.visible = false; }); };
+
+// ---------------------------------------------------------------- stages
+const stage = {};
+const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet('kamar'); clearStage(); cam([1.6, 1.3, 1.6], [-0.6, 0.7, -1.5], t, 1.7); } };
+const SW = {x: 0.10, z: -1.30};
+const wifeSit = (face = 'smirk') => { const m = person('yati', SW.x - 0.06, SW.z + 0.02, face); m.position.y = HEIGHT.yati / 2 - 0.10; return m; };
+const HX2 = BED.x + 0.40;
+const hubSit = (x, z, face = 'smirk') => person('hasan', x, z, face);
+const spin = (t) => { fanBlades.rotation.z = -t * 9.0; secondHand.rotation.z = -t * 0.30; };
+
+// 1 frame nol: kamar dengan kedalaman
+stage.K1 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  const w = wifeSit('sad'); w.position.y = HEIGHT.yati / 2 - 0.42;
+  cam([0.95, 1.06, -0.30], [-1.30, 0.74, -2.10], t, 1.45); };
+// 2 close mulut terbuka
+stage.K2 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  cam([SLEEP.x + 0.62, 0.95, SLEEP.headZ + 0.92], [SLEEP.x, 0.74, SLEEP.headZ + 0.10], t, 1.45); };
+// 3 istri di sofa memeluk bantal
+stage.K3 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  const m = person('yati', SW.x - 0.10, SW.z + 0.10, 'angry'); m.position.y = HEIGHT.yati / 2 - 0.10;
+  cam([SW.x - 1.15, 1.20, SW.z + 0.95], [SW.x - 0.10, 0.85, SW.z + 0.10], t, 1.5); };
+// 4 wide malam, kipas berputar, dengkur berhenti
+stage.K4 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  cam([1.55, 1.40, 0.95], [-0.85, 0.80, -1.95], t, 1.35); };
+// 5 tangan istri di dada suami, jari menghitung
+stage.K5 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  cam([SLEEP.x + 0.62, 0.98, SLEEP.headZ + 0.86], [SLEEP.x + 0.10, 0.62, SLEEP.headZ + 0.52], t, 1.35); };
+// 6 jam weker
+stage.K6 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  cam([CLOCK.x + 0.10, CLOCK.y + 0.10, CLOCK.z + 0.52], [CLOCK.x, CLOCK.y, CLOCK.z], t, 1.2); };
+// 7 wajah bapak, megap
+stage.K7 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  cam([SLEEP.x + 0.50, 0.96, SLEEP.headZ + 0.86], [SLEEP.x, 0.74, SLEEP.headZ + 0.06], t, 1.5); };
+// 8 istri terjaga di kasur
+stage.K8 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  cam([1.35, 1.15, 0.35], [-0.30, 0.70, -1.35], t, 1.5); };
+// 9 wajah istri menatap langit-langit
+stage.K9 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  const m = person('yati', SW.x - 0.10, SW.z + 0.10, 'tired'); m.position.y = HEIGHT.yati / 2 - 0.10;
+  cam([SW.x - 0.55, 1.28, SW.z + 0.72], [SW.x - 0.10, 1.02, SW.z + 0.10], t, 1.35); };
+// 10 pagi, bapak duduk di tepi kasur
+stage.K10 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  hubSit(BED.x + 0.30, BED.z + 0.55, 'tired');
+  cam([1.45, 1.25, 1.30], [-0.55, 0.85, -1.10], t, 1.5); };
+// 11 Sari klinik medium close
+stage.K11 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('sari', DESK.x + 0.34, DESK.z + 0.30, 'talk');
+  cam([DESK.x + 0.30, 1.35, DESK.z + 1.55], [DESK.x + 0.30, 1.20, DESK.z + 0.30], t, 1.45); };
+// 12 kartu AHA
+stage.K12 = (t, k) => { useSet('klinik'); clearStage(); showCard('aha');
+  cam([CX + 1.10, 1.60, -0.05], [CX + 1.10, 1.60, -0.70], t, 1.25); };
+// 13 pagi, istri di sofa, bapak masih dengkur
+stage.K13 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  const m = person('yati', SW.x - 0.10, SW.z + 0.10, 'tired'); m.position.y = HEIGHT.yati / 2 - 0.10;
+  cam([1.95, 1.30, 1.45], [-0.60, 0.72, -1.55], t, 1.45); };
+// 14 kartu Lancet
+stage.K14 = (t, k) => { useSet('klinik'); clearStage(); showCard('lancet');
+  cam([CX + 1.10, 1.60, -0.05], [CX + 1.10, 1.60, -0.70], t, 1.25); };
+// 15 Sari close, tandanya tiga
+stage.K15 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('sari', DESK.x + 0.34, DESK.z + 0.30, 'talk');
+  cam([DESK.x + 0.34, 1.42, DESK.z + 0.95], [DESK.x + 0.34, 1.35, DESK.z + 0.30], t, 1.30); };
+// 16 bapak tersentak duduk di kasur
+stage.K16 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  hubSit(BED.x - 0.10, BED.z + 0.05, 'shock');
+  cam([0.95, 1.20, 0.75], [-0.85, 0.85, -1.45], t, 1.5); };
+// 17 ruang tamu siang, kepala terkulai, kopi
+stage.K17 = (t, k) => { useSet('ruang'); clearStage(); hideCard();
+  const m = person('hasan', RS.x - 0.05, RS.z + 0.12, 'tired'); m.position.y = HEIGHT.hasan / 2 - 0.12;
+  cam([RS.x - 1.55, 1.20, RS.z + 1.35], [RS.x - 0.05, 0.85, RS.z + 0.10], t, 1.5); };
+// 18 bapak bangun, memegang kepala
+stage.K18 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  hubSit(BED.x + 0.24, BED.z + 0.42, 'tired');
+  cam([1.05, 1.05, 0.85], [-0.55, 0.90, -1.35], t, 1.4); };
+// 19 tidur miring, dua bantal
+stage.K19 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  cam([1.15, 1.35, 0.60], [-0.85, 0.60, -1.75], t, 1.45); };
+// 20 timbangan kamar mandi
+stage.K20 = (t, k) => { useSet('mandi'); clearStage(); hideCard();
+  cam([SCALE.x + 0.42, 0.52, SCALE.z + 0.58], [SCALE.x, 0.10, SCALE.z], t, 1.35); };
+// 21 Sari dengan oksimeter
+stage.K21 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
+  person('sari', DESK.x + 0.34, DESK.z + 0.30, 'talk');
+  cam([DESK.x + 0.34, 1.38, DESK.z + 1.20], [DESK.x + 0.34, 1.30, DESK.z + 0.30], t, 1.35); };
+// 22 istri merekam dengkur pakai HP
+stage.K22 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  const m = person('yati', SW.x - 0.10, SW.z + 0.10, 'smirk'); m.position.y = HEIGHT.yati / 2 - 0.10;
+  cam([SW.x - 0.95, 1.22, SW.z + 1.05], [SW.x - 0.10, 0.95, SW.z + 0.10], t, 1.45); };
+// 23 pagi, siap keluar
+stage.K23 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  person('yati', KX + 0.55, -0.55, 'smirk');
+  hubSit(KX + 1.30, -0.55, 'smirk');
+  cam([2.85, 1.35, 1.30], [-0.30, 0.95, -1.10], t, 1.5); };
+// 24 bantal, jam, kasur kosong
+stage.K24 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  cam([0.35, 1.05, -0.30], [-1.00, 0.62, -2.05], t, 1.35); };
+
+// ---------------------------------------------------------------- lines
+const LINES = [
+  "Dengkur itu biasa. Bapak-bapak ada yang dengkur, ibu-ibu juga ada. Bener, nggak?",
+  "Paling sering dengkur cuma suara. Udara lewat di saluran yang menyempit, dan jaringan di belakang mulut ikut bergetar.",
+  "Kalau cuma berisik, yang repot tetangga, bukan yang dengkur.",
+  "Tapi ada dengkur yang tengah malam berhenti. Suaranya hilang lima detik, sepuluh detik, kadang setengah menit.",
+  "Yang tidur di sebelah biasanya tahu lebih dulu, karena dia yang menunggu napas berikutnya.",
+  "Dengkur yang berhenti bukan dengkur yang selesai. Itu napas yang berhenti.",
+  "Setiap kali napas berhenti, oksigen di darah turun.",
+  "Tubuh panik. Jantung dipacu, tekanan darah naik, otak terbangun sebentar. Paginya kamu tidak ingat apa-apa.",
+  "Dalam satu malam, itu bisa terjadi ratusan kali.",
+  "Kalau bertahun-tahun begitu, jantung dan pembuluh darah yang bayar.",
+  "Bukan cuma capek. Ini berhubungan dengan tekanan darah tinggi, gagal jantung, dan stroke.",
+  "American Heart Association menghitung sekitar tiga puluh empat persen pria dan tujuh belas persen wanita umur paruh baya memenuhi kriteria ini.",
+  "Sebagian besar belum pernah diperiksa, karena tidak ada yang bilang ke mereka.",
+  "Lancet dua ribu sembilan belas: sembilan ratus tiga puluh enam juta orang dewasa umur tiga puluh sampai enam puluh sembilan tahun di dunia.",
+  "Tandanya tiga.",
+  "Satu: dengkurnya berhenti, lalu tersedak atau megap seperti kehabisan udara.",
+  "Dua: ngantuk berat di siang hari, walaupun jam tidurnya cukup.",
+  "Tiga: kepala pusing atau badan tidak segar saat bangun.",
+  "Yang bisa menolong tergantung sebabnya. Tidur miring kadang mengurangi, kalau dengkurnya memang tergantung posisi.",
+  "Kalau berat badannya berlebih, menurunkan berat badan membantu.",
+  "Tapi yang paling menentukan satu hal: napasnya benar-benar berhenti atau tidak. Itu diukur, bukan ditebak.",
+  "Karena itu, ini bukan diagnosis dari video.",
+  "Kalau dengkurnya berhenti-berhenti, atau kamu ngantuk berat tiap siang, periksa ke dokter.",
+  "Eh, kok bisa? Bisa. Yang berbahaya bukan suaranya, tapi saat suaranya berhenti.",
+];
+const KEYS = ['K1','K2','K3','K4','K5','K6','K7','K8','K9','K10','K11','K12','K13','K14','K15','K16','K17','K18','K19','K20','K21','K22','K23','K24'];
+// provisional timing from word count; replaced by the real VO timings once the voice is recorded
+const RATE = 2.45;
+const CAPTIONS = []; let acc = 0;
+LINES.forEach((txt) => { const w = txt.split(/\s+/).length; const d = Math.max(1.2, w / RATE); CAPTIONS.push([acc, acc + d, txt]); acc += d; });
+const SECONDS = acc;
+const SHOT_AT = KEYS.map((k, i) => [k, CAPTIONS[i][0], CAPTIONS[i][1]]);
+const SHOTS = SHOT_AT.map(([key, from, to]) => ({
+  from, to,
+  zoom: {start: 1.03, punches: [[from, 0.05]]},
+  camera(t, k) { run(key, t, k); },
+  focusOn() { return lastLook; },
+}));
+const CAPFIT = CAPTIONS.map(([a, b, tx]) => [a, b, tx, tx.length <= 36 ? 92 : Math.max(46, Math.round(92 * 36 / tx.length))]);
+L.play({fade: 0, seconds: SECONDS, fps: 24, shots: SHOTS, captions: CAPFIT, world: () => {}});
+console.log('scene-dengkur21: ' + SHOTS.length + ' shots, ' + SECONDS.toFixed(2) + ' s');

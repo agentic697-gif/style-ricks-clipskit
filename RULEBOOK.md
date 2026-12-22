@@ -163,3 +163,14 @@ Slicing `s[index('stage.J1'):index('stage.J2')]` grabs the first match and delet
 - Edit with exact named markers and assert the marker is unique (`s.count(marker) == 1`) before replacing.
 - After any scripted edit: `node --check`, then grep that the expected definitions still exist, then commit before
   running anything that takes minutes.
+
+## 54. The critical second is 5, not 0
+Studio retention for ep14, ep15 and ep16: at second 3 the curve is still 123-126%, then it drops at second 5
+(8,7 points on ep14 and ep16; 18,2 points on ep15). The first three seconds work - people even rewatch them.
+What kills a Short is the moment the hook ends and the second sentence starts.
+- Every episode needs a **promise in seconds 4-8**: one line that opens a question and does not answer it.
+  "Paling sering dengkur cuma suara, udara lewat di saluran yang menyempit" is an explanation, and explanations
+  are what the audience leaves on. State what is at stake or what is being hidden, not how it works.
+- The **second shot must be stronger than the first**: something moves, or something new is revealed.
+  A static close-up after a wide is a step down and belongs at shot three at the earliest.
+- Check both before building: read line 1-4 aloud with the shot list beside them and ask which shot is the drop.
