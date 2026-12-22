@@ -112,6 +112,9 @@ Every video must pass the **PRE-DELIVERY CHECKLIST** at the bottom before anythi
 - [ ] ≥ 4 hue families, bright, 3–6 in-world signs (G34–G37)
 - [ ] Mid-shot stills of EVERY shot checked: no empty, cropped, hat-only or over-zoomed frames (I43)
 - [ ] `python3 tools/study/qa_motion.py preview.mp4` → **PASS** (≥ 95% moving, ≤ 4.5% dead, longest dead ≤ 0.7 s, moving area ≥ 30%, composition change ≤ 2.2 s, ≤ 2 hard cuts)
+- [ ] Contact sheet built from the FINAL mp4 (mid-shot of every shot at its real timestamp), never from per-shot renders (56)
+- [ ] No card or document in two consecutive shots, and never three anywhere in the episode (57)
+- [ ] Captions checked on full-resolution mp4 frames: 84% max width, 8% margins, nothing covered (58)
 - [ ] Audio: one voice take, compressed, music ~20 dB under, ~8 SFX per 10 s at ~-12 dB, -14 LUFS, no clipped words
 - [ ] Ending = spectacle + reaction/sign, cut ~0.3 s after the last word
 - [ ] Output named so nothing old is overwritten
@@ -174,3 +177,50 @@ What kills a Short is the moment the hook ends and the second sentence starts.
 - The **second shot must be stronger than the first**: something moves, or something new is revealed.
   A static close-up after a wide is a step down and belongs at shot three at the earliest.
 - Check both before building: read line 1-4 aloud with the shot list beside them and ask which shot is the drop.
+
+## 55. A sprite's `cy` is the centre of the drawn head, not the top of the sprite
+Kit characters are camera-facing billboards on a 760x760 canvas, and the head is drawn at 0.532 of the sprite height.
+Setting `cy` to the height you want the head at puts the TOP of the canvas there, so the head floats above the pillow,
+above the chair, above whatever it was supposed to rest on. ep21 S8 rendered the sleeper's head off the pillow and half
+out of frame because of this.
+- `headCentreY = spriteTop + 0.532 * spriteHeight`. Solve for `spriteTop` from the height you want the head centre at.
+- Lying down: a lowered billboard behind a blanket mound, head on the pillow, `faceCam` so it does not render edge-on.
+- Sitting up: scale the sprite down, sink it below the mattress line, cut it with a blanket at the chest, and `faceCam`.
+  Without `faceCam` a sitting character renders as a thin vertical pole.
+- Prove it from a rendered frame, not from the numbers: the head must sit whole on the pillow with the face visible.
+
+## 56. The QA grid comes from the master mp4, never from per-shot renders
+A per-shot render proves that shot compiles. It does not prove the episode, because the master is a splice: shots get
+re-rendered from a later run and swapped into the frame set. In ep21 three shots came from three different runs
+(S8 night, S3, S24), so a sheet built from per-shot renders can show a shot that is not the one in the file you ship.
+- Build the contact sheet by extracting the mid-shot frame of every shot from the FINAL mp4 with ffmpeg, using the shot's
+  real timestamp in that file, and label it with the shot number, the duration and the mean brightness.
+- Read every caption, card and overlay claim on a FULL-RESOLUTION frame from the same mp4. A squeezed thumbnail strip once
+  made a correct caption look cut and cost a whole round of "fix the caption" that had nothing to fix.
+- After any splice, re-extract and rebuild the sheet. A sheet older than the last splice is not evidence.
+
+## 57. Cards never run three in a row
+Three card or document shots back to back is a repeat offence from ep20: the video turns into slides and retention drops.
+- No card or document in two consecutive shots, and never three anywhere in an episode. Every card is followed by a face
+  or a physical action.
+- A card exists to prove the line above it. If the line is a claim, the card carries the number and the source; if the line
+  is action, it should not be a card at all.
+- Source names and years are copied from the source and must be identical on every card in the episode. Check them against
+  the live source at build time, not from memory, and read them back off the rendered frame before shipping.
+- A card that names an organisation must not imply a claim that organisation never made. Never let a prop resemble a real
+  brand.
+
+## 58. Captions are a 2D overlay with 8% margins
+Captions are drawn after the 3D render as a 2D overlay, fixed to the frame: maxW = 84% of frame width, 8% margin each side,
+and they do not scale with a camera push-in. Two things follow.
+- A caption cannot be cut by a push-in. If one looks cut, it is the thumbnail or the reading, so check the mp4 at full
+  resolution before changing anything.
+- The band must not cover a face, a body or the key object. Move the subject or the caption; never shrink the margin to fit.
+- Long lines wrap inside the 84% box and can reach three or four lines. Check the tallest line in the episode, not an average.
+
+## 59. The master keeps its quality; the size cap applies to the kecil
+The 25 MiB ceiling is for the file that gets uploaded, not for the master. Lowering the master's bitrate to hit the ceiling
+throws away quality that the kecil is then encoded from, and it cost a re-encode round on ep21.
+- Master: full quality, ~1955k video / 113k audio (ep19 and ep20 masters), kept in the release as the archive.
+- Kecil: encoded FROM the approved master, 1600-1700k video, and it should use most of the room (ep20 ~16 MB, ep21 23,9 MB).
+  Measure the byte size after encoding and report it; do not assume the target was hit.
