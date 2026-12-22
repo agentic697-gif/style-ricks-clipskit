@@ -522,24 +522,48 @@ const cardCanvas = (draw) => { const c = document.createElement('canvas'); c.wid
 };
 const CARD = {
   aha: L.texture(cardCanvas(g => {
-    g.fillStyle = '#7ee0ff'; g.font = `900 32px ${F}`; g.fillText('AMERICAN HEART ASSOCIATION', 256, 46);
-    g.fillStyle = '#f2ece0'; g.font = `900 116px ${F}`; g.fillText('34%', 150, 190);
-    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('pria', 150, 258);
-    g.fillStyle = '#2ec4b6'; g.font = `900 116px ${F}`; g.fillText('17%', 366, 190);
-    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('wanita', 366, 258);
-    g.fillStyle = '#f2ece0'; g.font = `900 40px ${F}`; g.fillText('umur paruh baya', 256, 350);
-    g.fillStyle = '#8d93b0'; g.font = `900 28px ${F}`; g.fillText('memenuhi kriteria', 256, 402);
-    g.fillStyle = '#e0a83e'; g.font = `900 34px ${F}`; g.fillText('napas berhenti saat tidur', 256, 470);
-    g.fillStyle = '#8d93b0'; g.font = `900 24px ${F}`; g.fillText('2021', 256, 520);
+    g.fillStyle = '#f2ece0'; g.font = `900 104px ${F}`; g.fillText('34%', 124, 152);
+    g.fillStyle = '#2ec4b6'; g.font = `900 104px ${F}`; g.fillText('17%', 388, 152);
+    g.fillStyle = '#8d93b0'; g.font = `900 34px ${F}`; g.fillText('pria', 124, 234);
+    g.fillStyle = '#8d93b0'; g.font = `900 34px ${F}`; g.fillText('wanita', 388, 234);
+    g.fillStyle = '#f2ece0'; g.font = `900 40px ${F}`; g.fillText('umur paruh baya', 256, 330);
+    g.fillStyle = '#8d93b0'; g.font = `900 26px ${F}`; g.fillText('AMERICAN HEART ASSOCIATION, 2021', 256, 560);
   })),
   lancet: L.texture(cardCanvas(g => {
-    g.fillStyle = '#7ee0ff'; g.font = `900 32px ${F}`; g.fillText('THE LANCET, 2019', 256, 46);
-    g.fillStyle = '#f2ece0'; g.font = `900 108px ${F}`; g.fillText('936', 256, 168);
-    g.fillStyle = '#2ec4b6'; g.font = `900 46px ${F}`; g.fillText('juta orang', 256, 238);
-    g.fillStyle = '#f2ece0'; g.font = `900 32px ${F}`; g.fillText('dewasa umur 30 sampai 69', 256, 306);
-    g.fillStyle = '#8d93b0'; g.font = `900 30px ${F}`; g.fillText('napasnya berhenti saat tidur', 256, 366);
-    g.fillStyle = '#e0a83e'; g.font = `900 34px ${F}`; g.fillText('sebagian besar belum diperiksa', 256, 450);
-    g.fillStyle = '#8d93b0'; g.font = `900 24px ${F}`; g.fillText('seluruh dunia', 256, 506);
+    g.fillStyle = '#f2ece0'; g.font = `900 150px ${F}`; g.fillText('936', 256, 150);
+    g.fillStyle = '#2ec4b6'; g.font = `900 52px ${F}`; g.fillText('juta orang', 256, 246);
+    g.fillStyle = '#f2ece0'; g.font = `900 36px ${F}`; g.fillText('dewasa 30 sampai 69', 256, 340);
+    g.fillStyle = '#8d93b0'; g.font = `900 26px ${F}`; g.fillText('THE LANCET, 2019', 256, 560);
+  })),
+  s7: L.texture(cardCanvas(g => {
+    g.fillStyle = '#f2ece0'; g.font = `900 58px ${F}`; g.fillText('OKSIGEN', 256, 128);
+    g.fillStyle = '#f2ece0'; g.font = `900 58px ${F}`; g.fillText('DI DARAH', 256, 200);
+    g.fillStyle = '#e0a83e'; g.fillRect(226, 250, 60, 130);
+    g.beginPath(); g.moveTo(256, 450); g.lineTo(170, 350); g.lineTo(342, 350); g.closePath(); g.fill();
+    g.fillStyle = '#8d93b0'; g.font = `900 26px ${F}`; g.fillText('NHLBI', 256, 560);
+  })),
+  s10: L.texture(cardCanvas(g => {
+    g.fillStyle = '#f2ece0'; g.font = `900 62px ${F}`; g.fillText('BERTAHUN-TAHUN', 256, 170);
+    g.fillStyle = '#2ec4b6'; g.font = `900 54px ${F}`; g.fillText('SETIAP MALAM', 256, 262);
+    g.fillStyle = '#8d93b0'; g.font = `900 26px ${F}`; g.fillText('NHLBI', 256, 560);
+  })),
+  s11: L.texture(cardCanvas(g => {
+    g.fillStyle = '#f2ece0'; g.font = `900 52px ${F}`; g.fillText('TEKANAN DARAH TINGGI', 256, 140);
+    g.fillStyle = '#f2ece0'; g.font = `900 52px ${F}`; g.fillText('GAGAL JANTUNG', 256, 226);
+    g.fillStyle = '#f2ece0'; g.font = `900 52px ${F}`; g.fillText('STROKE', 256, 312);
+    g.fillStyle = '#8d93b0'; g.font = `900 26px ${F}`; g.fillText('AHA 2021', 256, 560);
+  })),
+  t1: L.texture(cardCanvas(g => {
+    g.fillStyle = '#8d93b0'; g.font = `900 44px ${F}`; g.fillText('TANDANYA', 256, 120);
+    g.fillStyle = '#f2ece0'; g.font = `900 220px ${F}`; g.fillText('1', 256, 330);
+  })),
+  t2: L.texture(cardCanvas(g => {
+    g.fillStyle = '#8d93b0'; g.font = `900 44px ${F}`; g.fillText('TANDANYA', 256, 120);
+    g.fillStyle = '#f2ece0'; g.font = `900 190px ${F}`; g.fillText('1  2', 256, 330);
+  })),
+  t3: L.texture(cardCanvas(g => {
+    g.fillStyle = '#8d93b0'; g.font = `900 44px ${F}`; g.fillText('TANDANYA', 256, 120);
+    g.fillStyle = '#f2ece0'; g.font = `900 160px ${F}`; g.fillText('1  2  3', 256, 330);
   })),
 };
 const cardMesh = add(new THREE.PlaneGeometry(0.62, 0.775), new THREE.MeshBasicMaterial({map: CARD.aha, toneMapped: false}),
@@ -547,6 +571,7 @@ const cardMesh = add(new THREE.PlaneGeometry(0.62, 0.775), new THREE.MeshBasicMa
 const cardBack = box(0.66, 0.82, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [CX + 1.10, 1.62, -0.73], 0.008);
 const cardLegs = [];
 for (const lx of [-0.26, 0.26]) cardLegs.push(box(0.032, 1.30, 0.032, paint({color: '#2a2f4e', roughness: 0.9}), [CX + 1.10 + lx, 0.65, -0.71], 0.004));
+const cardCam = (t, d = 1.50) => cam([CX + 1.10, 1.72, -0.70 + d], [CX + 1.10, 1.36, -0.70], t, 1.1);
 const showCard = (key) => { cardMesh.material.map = CARD[key]; cardMesh.material.needsUpdate = true;
   cardMesh.visible = cardBack.visible = true; cardLegs.forEach(l => { l.visible = true; }); };
 const hideCard = () => { cardMesh.visible = cardBack.visible = false; cardLegs.forEach(l => { l.visible = false; }); };
@@ -576,14 +601,14 @@ stage.K3 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
 stage.K4 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); manIn('tired'); wifeIn('down'); hugPillow.visible = true;
   cam([1.95, 1.62, 1.60], [-0.90, 0.80, -1.95], t, 1.35); };
 // 5 tangan istri di dada suami, jari menghitung
-stage.K5 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); manIn('tired'); handMesh.visible = true;
-  cam([SLEEP.x + 0.62, 0.98, SLEEP.headZ + 0.86], [SLEEP.x + 0.10, 0.62, SLEEP.headZ + 0.52], t, 1.35); };
+stage.K5 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.90), hi = sideHead('yati', WIFEX, HEADZ + 0.10, 1.02);
+  cam([-0.94, 1.38, -0.52], [-0.94, 0.94, -1.80], t, 1.50); faceCam(hb); faceCam(hi); };
 // 6 jam weker
 stage.K6 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   cam([CLOCK.x + 0.02, CLOCK.y + 0.05, CLOCK.z + 0.40], [CLOCK.x, CLOCK.y - 0.01, CLOCK.z], t, 1.2); };
 // 7 wajah bapak, megap
-stage.K7 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); manIn('shock');
-  cam([SLEEP.x + 0.80, 1.10, -0.70], [SLEEP.x, 0.70, -2.00], t, 1.5); };
+stage.K7 = (t, k) => { useSet('klinik'); clearStage(); showCard('s7'); cardCam(t); };
 // 8 istri terjaga di kasur
 stage.K8 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); manIn('tired'); wifeIn('down');
   cam([1.35, 1.15, 0.35], [-0.30, 0.70, -1.35], t, 1.5); };
@@ -592,27 +617,20 @@ stage.K9 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const m = person('yati', SW.x, SW.z, 'tired'); m.position.y = HEIGHT.yati / 2 - 0.30;
   cam([SW.x + 0.55, 1.28, SW.z + 0.72], [SW.x, 1.02, SW.z + 0.10], t, 1.35); };
 // 10 pagi, bapak duduk di tepi kasur
-stage.K10 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
-  hubSit(BED.x + 0.30, BED.z + 0.55, 'tired');
-  cam([1.45, 1.25, 1.30], [-0.55, 0.85, -1.10], t, 1.5); };
+stage.K10 = (t, k) => { useSet('klinik'); clearStage(); showCard('s10'); cardCam(t); };
 // 11 Sari klinik medium close
-stage.K11 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  person('sari', DESK.x + 0.34, DESK.z + 0.30, 'talk');
-  cam([DESK.x + 0.30, 1.35, DESK.z + 1.55], [DESK.x + 0.30, 1.20, DESK.z + 0.30], t, 1.45); };
+stage.K11 = (t, k) => { useSet('klinik'); clearStage(); showCard('s11'); cardCam(t); };
 // 12 kartu AHA
-stage.K12 = (t, k) => { useSet('klinik'); clearStage(); showCard('aha');
-  cam([CX + 1.10, 1.60, -0.05], [CX + 1.10, 1.60, -0.70], t, 1.25); };
+stage.K12 = (t, k) => { useSet('klinik'); clearStage(); showCard('aha'); cardCam(t); };
 // 13 pagi, istri di sofa, bapak masih dengkur
 stage.K13 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const m = person('yati', SW.x, SW.z, 'tired'); m.position.y = HEIGHT.yati / 2 - 0.30;
   cam([1.95, 1.30, 1.45], [-0.60, 0.72, -1.55], t, 1.45); };
 // 14 kartu Lancet
-stage.K14 = (t, k) => { useSet('klinik'); clearStage(); showCard('lancet');
-  cam([CX + 1.10, 1.60, -0.05], [CX + 1.10, 1.60, -0.70], t, 1.25); };
+stage.K14 = (t, k) => { useSet('klinik'); clearStage(); showCard('lancet'); cardCam(t); };
 // 15 Sari close, tandanya tiga
-stage.K15 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  person('sari', DESK.x + 0.34, DESK.z + 0.30, 'talk');
-  cam([DESK.x + 0.34, 1.42, DESK.z + 0.95], [DESK.x + 0.34, 1.35, DESK.z + 0.30], t, 1.30); };
+stage.K15 = (t, k) => { useSet('klinik'); clearStage();
+  showCard(t < 69.9 ? 't1' : t < 70.5 ? 't2' : 't3'); cardCam(t); };
 // 16 bapak tersentak duduk di kasur
 stage.K16 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   hubSit(BED.x - 0.10, BED.z + 0.05, 'shock');
@@ -692,8 +710,8 @@ const TIMING = [
   [43.518, 48.32],
   [48.32, 56.857],
   [56.857, 61.659],
-  [61.659, 70.196],
-  [70.196, 71.085],
+  [61.659, 69.096],
+  [69.096, 71.085],
   [71.085, 75.887],
   [75.887, 79.088],
   [79.088, 82.289],
