@@ -161,7 +161,18 @@ box(0.16, 2.6, 3.6, M.tile, [MX - 2.05, 1.30, -0.4], 0.01);
 box(0.16, 2.6, 3.6, M.tile, [MX + 2.05, 1.30, -0.4], 0.01);
 const SCALE = {x: MX - 0.30, z: -0.55};
 box(0.42, 0.06, 0.36, paint({color: '#e8eaec', roughness: 0.5}), [SCALE.x, 0.03, SCALE.z], 0.02);
-add(new THREE.PlaneGeometry(0.20, 0.12), new THREE.MeshBasicMaterial({color: '#1d2833', toneMapped: false}), [SCALE.x, 0.065, SCALE.z + 0.06], [-Math.PI / 2, 0, 0], false);
+const scaleTex = tex(256, 256, (g, w, h) => {
+  g.fillStyle = '#dfe4e8'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#b9c2c9'; g.fillRect(0, 0, w, 10); g.fillRect(0, h - 10, w, 10);
+  g.fillStyle = '#222a33'; g.beginPath(); g.roundRect(40, 138, 176, 84, 12); g.fill();
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#8ef0c8'; g.font = '900 62px ' + F; g.fillText('82,4', 128, 182);
+  g.strokeStyle = '#c94a3a'; g.lineWidth = 9; g.beginPath(); g.moveTo(128, 182); g.lineTo(176, 158); g.stroke();
+  g.fillStyle = '#8a949c'; g.font = '900 26px ' + F; g.fillText('kg', 128, 106);
+});
+add(new THREE.PlaneGeometry(0.86, 0.62), paint({color: '#4a5a60', roughness: 0.95}), [SCALE.x, 0.004, SCALE.z], [-Math.PI / 2, 0, 0], false);
+add(new THREE.PlaneGeometry(0.34, 0.28), new THREE.MeshBasicMaterial({map: scaleTex, toneMapped: false}),
+  [SCALE.x, 0.062, SCALE.z], [-Math.PI / 2, 0, 0], false);
 
 // ---------------------------------------------------------------- SET RUANG (x = 60) — siang
 const RX = 60;
@@ -171,6 +182,12 @@ box(0.2, 2.9, 4.6, M.wall, [RX - 2.7, 1.45, -0.3], 0.01);
 box(0.2, 2.9, 4.6, M.wall, [RX + 2.7, 1.45, -0.3], 0.01);
 box(1.30, 0.70, 0.06, new THREE.MeshBasicMaterial({color: '#dfeaf2', toneMapped: false}), [RX - 1.40, 1.75, -2.28], 0.01);
 const RS = {x: RX + 0.20, z: -1.10, top: 0.44};
+const TT = 0.74;
+box(1.12, 0.06, 0.64, M.wood, [RS.x - 0.05, TT, RS.z + 0.64], 0.02);
+for (const [dx, dz] of [[-0.48, -0.26], [0.48, -0.26], [-0.48, 0.26], [0.48, 0.26]])
+  box(0.06, TT, 0.06, M.wood, [RS.x - 0.05 + dx, TT / 2, RS.z + 0.64 + dz], 0.006);
+add(new THREE.CylinderGeometry(0.045, 0.038, 0.10, 16), paint({color: '#f0efe8', roughness: 0.6}),
+  [RS.x + 0.24, TT + 0.08, RS.z + 0.66], [0, 0, 0], false);
 box(1.40, 0.22, 0.62, paint({color: '#7a6a5a', roughness: 0.95}), [RS.x, RS.top - 0.11, RS.z], 0.03);
 box(1.40, 0.50, 0.16, paint({color: '#7a6a5a', roughness: 0.95}), [RS.x, RS.top + 0.25, RS.z - 0.30], 0.03);
 const RT = {x: RX + 0.20, z: -0.30, top: 0.40};
@@ -206,13 +223,13 @@ const RIGS = {
   kamar: rig([KX + 1.2, 3.6, 1.6], [KX - 0.8, 0.8, -1.6], '#9db4de', '#56688f', '#333c52', 3.05, 1.10,
     [['#5f7bb8', 0.85, [KX + 1.75, 1.80, -2.30], 3.6],
      ['#ffe2b8', 1.05, [KX + 0.55, 2.45, -0.90], 5.2]]),
-  mandi: rig([MX + 1.0, 3.4, 1.2], [MX - 0.3, 0.3, -0.6], '#eaf2ff', '#dfe8f2', '#7f8a90', 1.25, 0.9,
-    [['#ffffff', 0.9, [MX - 0.4, 2.3, -0.4], 4.0]]),
+  mandi: rig([MX + 1.0, 3.4, 1.2], [MX - 0.3, 0.3, -0.6], '#eaf2ff', '#dfe8f2', '#7f8a90', 0.48, 0.34,
+    [['#ffffff', 0.34, [MX - 0.4, 2.3, -0.4], 4.0]]),
   ruang: rig([RX + 2.4, 4.2, 2.8], [RX, 1.1, -1.2], '#ffe9c4', '#fff6e6', '#6f6455', 1.05, 1.45,
     [['#fff0d0', 1.1, [RX - 1.3, 1.9, -1.9], 5.0]]),
-  klinik: rig([CX + 2.6, 4.4, 3.0], [CX, 1.2, -0.8], '#f2f6ff', '#f4f8ff', '#7d8478', 1.15, 1.0,
-    [['#eaf2ff', 0.5, [CX - 1.5, 2.45, 0.10], 7.0]]),
-  pagi: rig([KX + 2.4, 4.6, 2.6], [KX - 0.7, 0.9, -1.6], '#fff2d6', '#eaf1ff', '#948c7c', 1.05, 0.95,
+  klinik: rig([CX + 2.6, 4.4, 3.0], [CX, 1.2, -0.8], '#f2f6ff', '#f4f8ff', '#7d8478', 0.90, 0.78,
+    [['#eaf2ff', 0.38, [CX - 1.5, 2.45, 0.10], 7.0]]),
+  pagi: rig([KX + 2.4, 4.6, 2.6], [KX - 0.7, 0.9, -1.6], '#fff2d6', '#eaf1ff', '#948c7c', 0.86, 0.80,
     [['#fff6e4', 0.55, [KX + 1.55, 2.30, -1.10], 6.5],
      ['#e8f0ff', 0.55, [KX - 1.40, 2.10, -2.20], 5.0]]),
 };
@@ -362,7 +379,9 @@ const pillowWife = box(0.80, 0.26, 0.50, paint({color: '#f8f5ea', roughness: 0.9
 const chinBlanket = box(1.54, 0.32, 0.34, M.blanket, [BED.x, 0.50, HEADZ + 0.62], 0.12);
 const mound = box(1.46, 0.22, 1.62, M.blanket, [BED.x, 0.58, -1.05], 0.10);
 const moundFoot = box(1.42, 0.24, 0.44, M.blanket, [BED.x, 0.58, -0.30], 0.08);
-const lapBlanket = box(1.34, 0.56, 0.52, M.blanket, [BED.x, 0.54, HEADZ + 0.70], 0.10);
+const sideMound = box(1.06, 0.34, 1.50, M.blanket, [BED.x + 0.16, 0.72, -1.06], 0.10);
+sideMound.visible = false;
+const lapBlanket = box(1.34, 0.56, 0.52, M.blanket, [BED.x, 0.62, HEADZ + 0.70], 0.10);
 lapBlanket.visible = false;
 // a drawn hand (skin, fingers) for the wife's arm on his shoulder
 const handTex = tex(320, 320, (g, w, h) => {
@@ -549,15 +568,20 @@ const CARD = {
     g.fillStyle = '#8d93b0'; g.font = `900 26px ${F}`; g.fillText('NHLBI', 256, 560);
   })),
   s10: L.texture(cardCanvas(g => {
-    g.fillStyle = '#f2ece0'; g.font = `900 62px ${F}`; g.fillText('BERTAHUN-TAHUN', 256, 170);
+    g.fillStyle = '#f2ece0'; g.font = `900 48px ${F}`; g.fillText('BERTAHUN-TAHUN', 256, 170);
     g.fillStyle = '#2ec4b6'; g.font = `900 54px ${F}`; g.fillText('SETIAP MALAM', 256, 262);
     g.fillStyle = '#8d93b0'; g.font = `900 26px ${F}`; g.fillText('NHLBI', 256, 560);
   })),
   s11: L.texture(cardCanvas(g => {
-    g.fillStyle = '#f2ece0'; g.font = `900 52px ${F}`; g.fillText('TEKANAN DARAH TINGGI', 256, 140);
-    g.fillStyle = '#f2ece0'; g.font = `900 52px ${F}`; g.fillText('GAGAL JANTUNG', 256, 226);
-    g.fillStyle = '#f2ece0'; g.font = `900 52px ${F}`; g.fillText('STROKE', 256, 312);
+    g.fillStyle = '#f2ece0'; g.font = `900 40px ${F}`; g.fillText('TEKANAN DARAH TINGGI', 256, 140);
+    g.fillStyle = '#f2ece0'; g.font = `900 44px ${F}`; g.fillText('GAGAL JANTUNG', 256, 226);
+    g.fillStyle = '#f2ece0'; g.font = `900 44px ${F}`; g.fillText('STROKE', 256, 312);
     g.fillStyle = '#8d93b0'; g.font = `900 26px ${F}`; g.fillText('AHA 2021', 256, 560);
+  })),
+  ukur: L.texture(cardCanvas(g => {
+    g.fillStyle = '#f2ece0'; g.font = `900 66px ${F}`; g.fillText('DIUKUR', 256, 170);
+    g.fillStyle = '#2ec4b6'; g.font = `900 58px ${F}`; g.fillText('BUKAN DITEBAK', 256, 262);
+    g.fillStyle = '#8d93b0'; g.font = `900 26px ${F}`; g.fillText('TES TIDUR', 256, 560);
   })),
   t1: L.texture(cardCanvas(g => {
     g.fillStyle = '#8d93b0'; g.font = `900 44px ${F}`; g.fillText('TANDANYA', 256, 120);
@@ -587,13 +611,15 @@ const hideCard = () => { cardMesh.visible = cardBack.visible = false; cardLegs.f
 
 // ---------------------------------------------------------------- stages
 const stage = {};
-const run = (key, t, k) => { const f = stage[key]; if (f) f(t, k); else { useSet('kamar'); clearStage(); cam([1.6, 1.3, 1.6], [-0.6, 0.7, -1.5], t, 1.7); } };
+const run = (key, t, k) => { nightFill.visible = false; const f = stage[key]; if (f) f(t, k); else { useSet('kamar'); clearStage(); cam([1.6, 1.3, 1.6], [-0.6, 0.7, -1.5], t, 1.7); } };
 const SW = {x: 0.62, z: -1.55};
 const wifeSit = (face = 'smirk') => { const m = person('yati', SW.x, SW.z, face); m.position.y = HEIGHT.yati / 2 - 0.30; return m; };
 const HX2 = BED.x + 0.40;
 const hubSit = (x, z, face = 'smirk') => { const m = person('hasan', x, z, face); m.position.y = HEIGHT.hasan / 2 - 0.42; faceCam(m); return m; };
 const sitBed = (x, z = HEADZ + 0.42, face = 'tired') => { const m = person('hasan', x, z, face); m.scale.set(0.72, 0.72, 1);
   m.position.y = 0.34 + (HEIGHT.hasan * 0.72) / 2; lapBlanket.visible = true; faceCam(m); return m; };
+const nightFill = new THREE.PointLight('#ffd6a2', 1.25, 4.2);
+nightFill.position.set(KX + 0.30, 1.95, -1.10); nightFill.visible = false; scene.add(nightFill);
 const spin = (t) => { fanDisc.rotation.z = -t * 9.0; secondHand.rotation.z = -t * 0.30; };
 
 // 1 frame nol: kamar dengan kedalaman
@@ -605,19 +631,19 @@ stage.K2 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.90), hi = sideHead('yati', WIFEX, HEADZ + 0.10, 1.06);
   cam([-1.48, 1.55, -0.05], [-1.03, 0.94, -1.86], t, 1.0); faceCam(hb); faceCam(hi); };
 // 3 istri di sofa memeluk bantal
-stage.K3 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
-  const m = person('yati', SW.x, SW.z, 'angry'); m.position.y = HEIGHT.yati / 2 - 0.30;
-  cam([SW.x + 1.15, 1.20, SW.z + 0.95], [SW.x - 0.10, 0.85, SW.z + 0.10], t, 1.5); };
+stage.K3 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); setWallClock(21, 40); nightFill.visible = true;
+  cam([2.62, 1.72, 1.86], [-0.92, 0.98, -1.92], t, 1.35); };
 // 4 wide malam, kipas berputar, dengkur berhenti
 stage.K4 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); manIn('tired'); wifeIn('down'); hugPillow.visible = true;
   cam([1.95, 1.62, 1.60], [-0.90, 0.80, -1.95], t, 1.35); };
 // 5 tangan istri di dada suami, jari menghitung
-stage.K5 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+stage.K5 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); nightFill.visible = true; nightFill.intensity = 0.65;
   const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.90), hi = sideHead('yati', WIFEX, HEADZ + 0.10, 1.02);
-  cam([-0.94, 1.38, -0.52], [-0.94, 0.94, -1.80], t, 1.50); faceCam(hb); faceCam(hi); };
+  cam([-0.10, 1.42, -0.02], [-0.60, 1.08, -1.86], t, 1.4); faceCam(hb); faceCam(hi); };
 // 6 jam weker
-stage.K6 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
-  cam([CLOCK.x + 0.02, CLOCK.y + 0.05, CLOCK.z + 0.40], [CLOCK.x, CLOCK.y - 0.01, CLOCK.z], t, 1.2); };
+stage.K6 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); nightFill.visible = true; nightFill.intensity = 1.05;
+  const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.92);
+  cam([-0.88, 1.36, -0.02], [-1.30, 1.06, -1.86], t, 1.25); faceCam(hb); };
 // 7 wajah bapak, megap
 stage.K7 = (t, k) => { useSet('klinik'); clearStage(); showCard('s7'); cardCam(t); };
 // 8 istri terjaga di kasur
@@ -629,9 +655,9 @@ stage.K8 = (t, k) => { clearStage(); hideCard();
     sitBed(BED.x + 0.26, HEADZ + 0.44, 'tired');
     cam([1.95, 1.60, 1.55], [-0.70, 1.00, -1.55], t, 1.5); } };
 // 9 wajah istri menatap langit-langit
-stage.K9 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
-  const m = person('yati', SW.x, SW.z, 'tired'); m.position.y = HEIGHT.yati / 2 - 0.30;
-  cam([SW.x + 0.55, 1.28, SW.z + 0.72], [SW.x, 1.02, SW.z + 0.10], t, 1.35); };
+stage.K9 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); nightFill.visible = true; nightFill.intensity = 0.45;
+  wallMin.rotation.z = -t * 2.6; wallHour.rotation.z = -t * 0.22;
+  cam([BED.x + 0.03, 2.09, -2.03], [BED.x, 2.12, -2.575], t, 1.2); };
 // 10 pagi, bapak duduk di tepi kasur
 stage.K10 = (t, k) => { useSet('klinik'); clearStage(); showCard('s10'); cardCam(t); };
 // 11 Sari klinik medium close
@@ -639,9 +665,10 @@ stage.K11 = (t, k) => { useSet('klinik'); clearStage(); showCard('s11'); cardCam
 // 12 kartu AHA
 stage.K12 = (t, k) => { useSet('klinik'); clearStage(); showCard('aha'); cardPush(t, 48.32, 56.857); };
 // 13 pagi, istri di sofa, bapak masih dengkur
-stage.K13 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
-  const m = person('yati', SW.x, SW.z, 'tired'); m.position.y = HEIGHT.yati / 2 - 0.30;
-  cam([1.95, 1.30, 1.45], [-0.60, 0.72, -1.55], t, 1.45); };
+stage.K13 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); nightFill.visible = true; nightFill.intensity = 0.95;
+  const m = person('yati', WIFEX, HEADZ + 0.44, 'tired'); m.scale.set(0.72, 0.72, 1);
+  m.position.y = 0.34 + (HEIGHT.yati * 0.72) / 2; lapBlanket.visible = true; faceCam(m);
+  cam([0.16, 1.42, 0.20], [-0.55, 1.10, -1.35], t, 1.45); };
 // 14 kartu Lancet
 stage.K14 = (t, k) => { useSet('klinik'); clearStage(); showCard('lancet'); cardPush(t, 61.659, 69.096); };
 // 15 Sari close, tandanya tiga
@@ -649,35 +676,36 @@ stage.K15 = (t, k) => { useSet('klinik'); clearStage();
   showCard(t < 69.9 ? 't1' : t < 70.5 ? 't2' : 't3'); cardCam(t); };
 // 16 bapak tersentak duduk di kasur
 stage.K16 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
-  mound.visible = chinBlanket.visible = true; sitBed(BED.x - 0.06, HEADZ + 0.44, 'shock');
-  cam([0.90, 1.35, 0.60], [-0.80, 1.02, -1.42], t, 1.5); };
+  mound.visible = chinBlanket.visible = true; nightFill.visible = true; nightFill.intensity = 0.55; sitBed(BED.x - 0.06, HEADZ + 0.44, 'shock');
+  cam([0.30, 1.40, 0.35], [-0.72, 1.16, -1.44], t, 1.5); };
 // 17 ruang tamu siang, kepala terkulai, kopi
 stage.K17 = (t, k) => { useSet('ruang'); clearStage(); hideCard();
-  const m = person('hasan', RS.x - 0.05, RS.z + 0.12, 'tired'); m.position.y = HEIGHT.hasan / 2 - 0.44;
-  cam([RS.x - 1.55, 1.20, RS.z + 1.35], [RS.x - 0.05, 0.85, RS.z + 0.10], t, 1.5); faceCam(m); };
+  const m = person('hasan', RS.x - 0.05, RS.z - 0.10, 'tired'); m.position.y = HEIGHT.hasan / 2 - 0.30;
+  cam([RS.x - 1.30, 1.32, RS.z + 1.32], [RS.x - 0.05, 1.02, RS.z + 0.05], t, 1.5); faceCam(m); };
 // 18 bapak bangun, memegang kepala
 stage.K18 = (t, k) => { useSet('pagi'); clearStage(); hideCard(); spin(t);
   mound.visible = chinBlanket.visible = true; sitBed(BED.x + 0.24, HEADZ + 0.44, 'tired');
-  cam([0.62, 1.30, -0.12], [-0.62, 1.00, -1.34], t, 1.4); };
+  cam([0.24, 1.36, 0.28], [-0.70, 1.12, -1.44], t, 1.4); };
 // 19 tidur miring, dua bantal
-stage.K19 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
-  cam([1.15, 1.35, 0.60], [-0.85, 0.60, -1.75], t, 1.45); };
+stage.K19 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); nightFill.visible = true; nightFill.intensity = 0.75;
+  sideMound.visible = true; mound.visible = chinBlanket.visible = true;
+  const hb = sideHead('hasan', MANX + 0.10, HEADZ + 0.10, 0.92);
+  cam([1.35, 1.42, 0.55], [-0.80, 0.78, -1.72], t, 1.45); faceCam(hb); };
 // 20 timbangan kamar mandi
 stage.K20 = (t, k) => { useSet('mandi'); clearStage(); hideCard();
-  cam([SCALE.x + 0.42, 0.52, SCALE.z + 0.58], [SCALE.x, 0.10, SCALE.z], t, 1.35); };
+  cam([SCALE.x + 0.30, 0.46, SCALE.z + 0.40], [SCALE.x, 0.07, SCALE.z], t, 1.35); };
 // 21 Sari dengan oksimeter
-stage.K21 = (t, k) => { useSet('klinik'); clearStage(); hideCard();
-  person('sari', DESK.x + 0.34, DESK.z + 0.30, 'talk');
-  cam([DESK.x + 0.34, 1.38, DESK.z + 1.20], [DESK.x + 0.34, 1.30, DESK.z + 0.30], t, 1.35); };
+stage.K21 = (t, k) => { useSet('klinik'); clearStage(); showCard('ukur'); cardCam(t); };
 // 22 istri merekam dengkur pakai HP
 stage.K22 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const m = person('yati', SW.x, SW.z, 'smirk'); m.position.y = HEIGHT.yati / 2 - 0.30;
-  cam([SW.x + 0.95, 1.22, SW.z + 1.05], [SW.x, 0.95, SW.z + 0.10], t, 1.45); };
+  cam([SW.x + 1.40, 1.34, SW.z + 1.55], [SW.x, 1.02, SW.z + 0.10], t, 1.45); };
 // 23 pagi, siap keluar
 stage.K23 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   person('yati', KX + 0.55, -0.55, 'smirk');
   hubSit(KX + 1.30, -0.55, 'smirk');
-  cam([2.85, 1.35, 1.30], [-0.30, 0.95, -1.10], t, 1.5); };
+  nightFill.visible = true; nightFill.intensity = 1.85;
+  cam([2.10, 1.38, 0.55], [-0.35, 0.98, -1.05], t, 1.5); };
 // 24 bantal, jam, kasur kosong
 stage.K24 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   cam([0.35, 1.05, -0.30], [-1.00, 0.62, -2.05], t, 1.35); };
