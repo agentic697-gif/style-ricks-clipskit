@@ -76,7 +76,7 @@ const pillowL = box(0.58, 0.13, 0.34, paint({color: '#f8f5ea', roughness: 0.95})
 const pillowR = box(0.58, 0.13, 0.34, paint({color: '#f8f5ea', roughness: 0.95}), [BED.x + 0.36, 0.56, BED.z - 0.80], 0.07);
 contact(BED.x, 0.008, BED.z, 0.75, 1.15, 0.4);
 // nightstand with the clock and a glass
-const STAND = {x: BED.x - 1.30, z: -1.62, top: 0.52};
+const STAND = {x: BED.x - 1.34, z: -0.52, top: 0.58};
 box(0.46, STAND.top, 0.42, M.wood, [STAND.x, STAND.top / 2, STAND.z], 0.012);
 box(0.50, 0.04, 0.46, M.wood, [STAND.x, STAND.top, STAND.z], 0.01);
 add(new THREE.CylinderGeometry(0.042, 0.036, 0.12, 16), M.glass, [STAND.x + 0.12, STAND.top + 0.08, STAND.z + 0.06]);
@@ -175,7 +175,7 @@ const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra 
 };
 const RIGS = {
   kamar: rig([KX + 1.2, 3.6, 1.6], [KX - 0.8, 0.8, -1.6], '#8fa8d8', '#4e6086', '#2f374a', 1.20, 0.72,
-    [['#ffc07a', 5.6, [STAND.x + 0.10, STAND.top + 0.44, STAND.z + 0.42], 6.4],
+    [['#ffc07a', 4.4, [STAND.x + 0.10, STAND.top + 0.44, STAND.z + 0.42], 5.6],
      ['#5f7bb8', 0.55, [KX + 1.75, 1.80, -2.30], 3.4]]),
   mandi: rig([MX + 1.0, 3.4, 1.2], [MX - 0.3, 0.3, -0.6], '#eaf2ff', '#dfe8f2', '#7f8a90', 1.25, 0.9,
     [['#ffffff', 0.9, [MX - 0.4, 2.3, -0.4], 4.0]]),
@@ -323,11 +323,11 @@ const clearStage = () => { for (const k of Object.keys(WHO)) { WHO[k].visible = 
 // ---------------------------------------------------------------- the sleepers: two billboards lowered behind the blanket, heads on pillows
 const HEADZ = -1.95;
 const MANX = BED.x - 0.34, WIFEX = BED.x + 0.36;
-const pillowMan = box(0.60, 0.18, 0.40, paint({color: '#f8f5ea', roughness: 0.95}), [MANX, 0.700, HEADZ + 0.20], 0.07);
-const pillowWife = box(0.60, 0.18, 0.40, paint({color: '#f8f5ea', roughness: 0.95}), [WIFEX, 0.700, HEADZ + 0.20], 0.07);
+const pillowMan = box(0.80, 0.24, 0.50, paint({color: '#f8f5ea', roughness: 0.95}), [MANX, 0.655, HEADZ + 0.30], 0.09);
+const pillowWife = box(0.80, 0.26, 0.50, paint({color: '#f8f5ea', roughness: 0.95}), [WIFEX, 0.700, HEADZ + 0.34], 0.09);
 // blanket edge at the chins so the two sleepers read as lying under it, not sitting behind the bed
-const chinBlanket = box(1.52, 0.34, 0.36, M.blanket, [BED.x, 0.82, HEADZ + 0.50], 0.12);
-const mound = box(1.46, 0.34, 1.62, M.blanket, [BED.x, 0.68, -1.05], 0.10);
+const chinBlanket = box(1.54, 0.32, 0.34, M.blanket, [BED.x, 0.50, HEADZ + 0.62], 0.12);
+const mound = box(1.46, 0.22, 1.62, M.blanket, [BED.x, 0.58, -1.05], 0.10);
 const moundFoot = box(1.42, 0.24, 0.44, M.blanket, [BED.x, 0.58, -0.30], 0.08);
 // a drawn hand (skin, fingers) for the wife's arm on his shoulder
 const handTex = tex(320, 320, (g, w, h) => {
@@ -343,6 +343,114 @@ const handTex = tex(320, 320, (g, w, h) => {
 const handMesh = add(new THREE.PlaneGeometry(0.30, 0.30), new THREE.MeshBasicMaterial({map: handTex, transparent: true, toneMapped: false}),
   [MANX + 0.46, 0.98, HEADZ + 0.62], [0, 0, -0.55], false);
 handMesh.visible = false;
+
+// ---------------------------------------------------------------- two side-profile heads drawn for this episode (the kit's figures only stand)
+// The parent asked for these by name: a head lying on a pillow is what says "tidur" without a word.
+const INKC = '#43291c';
+const sideHeadCanvas = (who) => {
+  const c = document.createElement('canvas'); c.width = 760; c.height = 760;
+  const g = c.getContext('2d');
+  const man = who === 'hasan';
+  const hair = man ? '#5b5b5b' : '#33251c';
+  const skin = man ? '#c99a6e' : '#d9a878';
+  const cloth = man ? '#7d6f8f' : '#4a6f7a';
+  const cx = 330, cy = 356, rx = 226, ry = 218;
+  const P = (dx, dy) => [cx + rx * dx, cy + ry * dy];
+  const ink = (wd) => { g.strokeStyle = INKC; g.lineWidth = wd; g.lineCap = 'round'; g.lineJoin = 'round'; };
+  // a closed Catmull-Rom loop through the key points, so the head is round instead of faceted
+  const loop = (key, n = 12) => {
+    const out = [], K = key.length;
+    for (let i = 0; i < K; i++) {
+      const p0 = key[(i - 1 + K) % K], p1 = key[i], p2 = key[(i + 1) % K], p3 = key[(i + 2) % K];
+      for (let j = 0; j < n; j++) {
+        const t = j / n, t2 = t * t, t3 = t2 * t;
+        out.push([0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+                  0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)]);
+      }
+    }
+    return out;
+  };
+  const trace = (pts) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.closePath(); };
+
+  // shoulder and clothes under the jaw
+  g.beginPath(); g.moveTo(cx - 128, cy + ry * 0.60); g.quadraticCurveTo(cx - 196, 760, cx - 216, 760);
+  g.lineTo(cx + 300, 760); g.quadraticCurveTo(cx + 236, cy + ry * 0.94, cx + 84, cy + ry * 0.76); g.closePath();
+  g.fillStyle = cloth; g.fill(); ink(15); g.stroke();
+  // neck
+  g.beginPath(); g.moveTo(cx - 40, cy + ry * 0.72); g.lineTo(cx + 92, cy + ry * 0.64);
+  g.lineTo(cx + 100, cy + ry * 1.04); g.lineTo(cx - 36, cy + ry * 1.04); g.closePath();
+  g.fillStyle = skin; g.fill(); ink(15); g.stroke();
+
+  // the head in profile, nose to the right
+  const head = loop([
+    P(-0.98, 0.34), P(-1.01, -0.16), P(-0.86, -0.62), P(-0.44, -0.92), P(0.02, -1.00), P(0.44, -0.86),
+    P(0.64, -0.58), P(0.70, -0.28), P(0.66, -0.10), P(0.86, 0.00), P(0.99, 0.13), P(0.86, 0.20),
+    P(0.79, 0.25), P(0.84, 0.30), P(0.77, 0.34), P(0.85, 0.41), P(0.78, 0.56), P(0.62, 0.74),
+    P(0.32, 0.89), P(-0.10, 0.94), P(-0.56, 0.82), P(-0.88, 0.62)
+  ], 10);
+  trace(head); g.fillStyle = '#f4f3f4'; g.fill();
+  g.save(); trace(head); g.clip();
+  const shade = g.createRadialGradient(cx - rx * 0.20, cy - ry * 0.36, rx * 0.22, cx, cy, rx * 1.10);
+  shade.addColorStop(0, 'rgba(255,255,255,0)'); shade.addColorStop(0.60, 'rgba(206,198,222,0.14)'); shade.addColorStop(1, 'rgba(156,146,182,0.70)');
+  g.fillStyle = shade; g.fillRect(0, 0, 760, 760);
+  g.restore();
+  trace(head); ink(15); g.stroke();
+
+  // hair: a cap over the crown, a hairline that dips at the temple
+  const cap = loop([
+    P(-1.02, 0.10), P(-1.02, -0.34), P(-0.72, -0.80), P(-0.20, -1.00), P(0.28, -0.94), P(0.56, -0.72),
+    P(0.40, -0.54), P(0.10, -0.60), P(-0.30, -0.56), P(-0.66, -0.26)
+  ], 10);
+  trace(cap); g.fillStyle = hair; g.fill(); ink(15); g.stroke();
+  g.save(); trace(cap); g.clip();
+  for (const [a0, a1, wd] of [[-0.92, -0.28, 14], [-0.62, -0.10, 9]]) {
+    g.beginPath(); g.moveTo(cx + rx * a0, cy - ry * 0.58);
+    g.quadraticCurveTo(cx + rx * (a0 + 0.42), cy - ry * 0.98, cx + rx * a1, cy - ry * 0.76);
+    g.strokeStyle = 'rgba(255,232,205,0.20)'; g.lineWidth = wd; g.lineCap = 'round'; g.stroke();
+  }
+  g.restore();
+  if (man) {
+
+  } else {
+    g.beginPath(); g.arc(cx - rx * 0.42, cy - ry * 1.04, rx * 0.32, 0, 7); g.fillStyle = hair; g.fill(); ink(15); g.stroke();
+    g.beginPath(); g.moveTo(cx - rx * 0.70, cy - ry * 0.84);
+    g.quadraticCurveTo(cx - rx * 0.42, cy - ry * 1.14, cx - rx * 0.14, cy - ry * 0.88);
+    g.strokeStyle = 'rgba(255,232,205,0.22)'; g.lineWidth = 10; g.stroke();
+    g.beginPath(); g.arc(cx - rx * 0.62, cy + ry * 0.08, rx * 0.09, -1.2, 1.5); ink(11); g.stroke();
+  }
+
+  // brow
+  g.beginPath(); g.moveTo(cx + rx * 0.26, cy - ry * 0.28);
+  g.quadraticCurveTo(cx + rx * 0.44, cy - ry * 0.36, cx + rx * 0.64, cy - ry * 0.28); ink(17); g.stroke();
+  if (man) {
+    g.beginPath(); g.moveTo(cx + rx * 0.32, cy + ry * 0.00);
+    g.quadraticCurveTo(cx + rx * 0.48, cy + ry * 0.10, cx + rx * 0.64, cy - ry * 0.01); ink(16); g.stroke();
+    g.beginPath(); g.moveTo(cx + rx * 0.64, cy - ry * 0.01); g.lineTo(cx + rx * 0.70, cy + ry * 0.04); ink(11); g.stroke();
+    g.beginPath(); g.ellipse(cx + rx * 0.805, cy + ry * 0.325, rx * 0.062, ry * 0.052, 0.2, 0, 7);
+    g.fillStyle = '#3a2420'; g.fill(); ink(10); g.stroke();
+    g.beginPath(); g.arc(cx + rx * 0.88, cy + ry * 0.215, rx * 0.026, 0, 7); g.fillStyle = '#3a2420'; g.fill();
+  } else {
+    g.save(); g.beginPath(); g.ellipse(cx + rx * 0.50, cy + ry * 0.01, rx * 0.135, ry * 0.088, -0.06, 0, 7);
+    g.fillStyle = '#ffffff'; g.fill(); ink(13); g.stroke(); g.clip();
+    g.beginPath(); g.arc(cx + rx * 0.555, cy + ry * 0.02, rx * 0.055, 0, 7); g.fillStyle = '#2b2118'; g.fill();
+    g.restore();
+    g.beginPath(); g.moveTo(cx + rx * 0.38, cy - ry * 0.01);
+    g.quadraticCurveTo(cx + rx * 0.50, cy - ry * 0.10, cx + rx * 0.63, cy - ry * 0.02); ink(14); g.stroke();
+    g.beginPath(); g.moveTo(cx + rx * 0.63, cy - ry * 0.02); g.lineTo(cx + rx * 0.70, cy - ry * 0.07); ink(11); g.stroke();
+    g.beginPath(); g.moveTo(cx + rx * 0.78, cy + ry * 0.33);
+    g.quadraticCurveTo(cx + rx * 0.84, cy + ry * 0.355, cx + rx * 0.89, cy + ry * 0.32); ink(13); g.stroke();
+  }
+  return c;
+};
+const sideHeadTex = (who) => { const k = 'side-' + who; if (!sideCache.has(k)) sideCache.set(k, sideHeadCanvas(who)); return sideCache.get(k); };
+const sideCache = new Map();
+const sideHead = (who, x, z, cy) => {
+  const c = sideHeadTex(who), H = 1.75;
+  const m = L.person(c, [x, cy - (H * c.height / 2000) / 2, z], H, 0.20);
+  return m;
+};
+const faceCam = (m) => { m.rotation.y = Math.atan2(camera.position.x - m.position.x, camera.position.z - m.position.z); };
+
 const manIn = (face = 'tired') => { const m = person('hasan', MANX, HEADZ - 0.16, face); m.position.y = HEIGHT.hasan / 2 - 0.30; return m; };
 const wifeIn = (face = 'down') => { const m = person('yati', WIFEX, HEADZ - 0.16, face); m.position.y = HEIGHT.yati / 2 - 0.30; return m; };
 const hugPillow = box(0.46, 0.14, 0.30, paint({color: '#f8f5ea', roughness: 0.95}), [WIFEX + 0.10, 1.02, HEADZ + 0.30], 0.06);
@@ -408,11 +516,13 @@ const hubSit = (x, z, face = 'smirk') => person('hasan', x, z, face);
 const spin = (t) => { fanBlades.rotation.z = -t * 9.0; secondHand.rotation.z = -t * 0.30; };
 
 // 1 frame nol: kamar dengan kedalaman
-stage.K1 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); manIn('tired'); wifeIn('down');
-  cam([-2.85, 0.58, 1.20], [-0.95, 1.05, -1.85], t, 1.00); };
+stage.K1 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.90), hi = sideHead('yati', WIFEX, HEADZ + 0.10, 1.06);
+  cam([-2.06, 0.74, 0.94], [-0.96, 0.98, -1.88], t, 1.10); faceCam(hb); faceCam(hi); };
 // 2 close mulut terbuka
-stage.K2 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); manIn('tired'); wifeIn('down');
-  cam([-2.55, 0.74, 0.30], [-1.28, 0.98, -1.96], t, 1.00); };
+stage.K2 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+  const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.90), hi = sideHead('yati', WIFEX, HEADZ + 0.10, 1.06);
+  cam([-2.06, 0.80, 0.62], [-1.04, 0.98, -1.92], t, 1.14); faceCam(hb); faceCam(hi); };
 // 3 istri di sofa memeluk bantal
 stage.K3 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const m = person('yati', SW.x, SW.z, 'angry'); m.position.y = HEIGHT.yati / 2 - 0.30;
