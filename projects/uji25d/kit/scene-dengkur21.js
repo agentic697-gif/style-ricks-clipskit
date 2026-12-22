@@ -114,12 +114,12 @@ const clockFace = tex(256, 256, (g, w, h) => {
   g.strokeStyle = '#20242c'; g.lineWidth = 9; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 68); g.stroke();
   g.lineWidth = 7; g.beginPath(); g.moveTo(128, 128); g.lineTo(168, 150); g.stroke();
 });
-const CLOCK = {x: STAND.x + 0.02, y: STAND.top + 0.11, z: STAND.z - 0.02};
-box(0.30, 0.20, 0.12, paint({color: '#20242c', roughness: 0.6}), [CLOCK.x, CLOCK.y, CLOCK.z], 0.02);
-const clockFaceMesh = add(new THREE.PlaneGeometry(0.22, 0.22), new THREE.MeshLambertMaterial({map: clockFace}),
-  [CLOCK.x, CLOCK.y, CLOCK.z + 0.065], [0, 0, 0], false);
-const secondHand = add(new THREE.PlaneGeometry(0.014, 0.09), new THREE.MeshLambertMaterial({color: '#c0392b'}),
-  [CLOCK.x, CLOCK.y + 0.03, CLOCK.z + 0.070], [0, 0, 0], false);
+const CLOCK = {x: STAND.x + 0.02, y: STAND.top + 0.09, z: STAND.z - 0.02};
+box(0.105, 0.070, 0.048, paint({color: '#20242c', roughness: 0.6}), [CLOCK.x, CLOCK.y - 0.055, CLOCK.z], 0.008);
+const clockFaceMesh = add(new THREE.PlaneGeometry(0.076, 0.076), new THREE.MeshLambertMaterial({map: clockFace, color: '#b9b2a2'}),
+  [CLOCK.x, CLOCK.y - 0.055, CLOCK.z + 0.026], [0, 0, 0], false);
+const secondHand = add(new THREE.PlaneGeometry(0.005, 0.031), new THREE.MeshLambertMaterial({color: '#8c2f24'}),
+  [CLOCK.x, CLOCK.y - 0.045, CLOCK.z + 0.029], [0, 0, 0], false);
 // standing fan, upper corner (head drawn on a disc so it reads as a fan)
 const fanTex = tex(256, 256, (g, w, h) => {
   g.clearRect(0, 0, w, h);
@@ -495,6 +495,7 @@ const sideHead = (who, x, z, cy) => {
 };
 const faceCam = (m) => { m.rotation.y = Math.atan2(camera.position.x - m.position.x, camera.position.z - m.position.z); };
 
+const SLEEP = {x: BED.x, headZ: HEADZ};
 const manIn = (face = 'tired') => { const m = person('hasan', MANX, HEADZ - 0.16, face); m.position.y = HEIGHT.hasan / 2 - 0.30; return m; };
 const wifeIn = (face = 'down') => { const m = person('yati', WIFEX, HEADZ - 0.16, face); m.position.y = HEIGHT.yati / 2 - 0.30; return m; };
 const hugPillow = box(0.46, 0.14, 0.30, paint({color: '#f8f5ea', roughness: 0.95}), [WIFEX + 0.10, 1.02, HEADZ + 0.30], 0.06);
@@ -677,9 +678,34 @@ const LINES = [
 const KEYS = ['K1','K2','K3','K4','K5','K6','K7','K8','K9','K10','K11','K12','K13','K14','K15','K16','K17','K18','K19','K20','K21','K22','K23','K24'];
 // provisional timing from word count; replaced by the real VO timings once the voice is recorded
 const RATE = 2.45;
-const CAPTIONS = []; let acc = 0;
-LINES.forEach((txt) => { const w = txt.split(/\s+/).length; const d = Math.max(1.2, w / RATE); CAPTIONS.push([acc, acc + d, txt]); acc += d; });
-const SECONDS = acc;
+const TIMING = [
+  [0.3, 4.213],
+  [4.213, 10.26],
+  [10.26, 12.75],
+  [12.75, 18.263],
+  [18.263, 23.599],
+  [23.599, 27.511],
+  [27.511, 30.535],
+  [30.535, 36.76],
+  [36.76, 39.961],
+  [39.961, 43.518],
+  [43.518, 48.32],
+  [48.32, 56.857],
+  [56.857, 61.659],
+  [61.659, 70.196],
+  [70.196, 71.085],
+  [71.085, 75.887],
+  [75.887, 79.088],
+  [79.088, 82.289],
+  [82.289, 88.514],
+  [88.514, 92.249],
+  [92.249, 98.474],
+  [98.474, 101.32],
+  [101.32, 106.122],
+  [106.122, 110.39]
+];
+const CAPTIONS = LINES.map((txt, i) => [TIMING[i][0], TIMING[i][1], txt]);
+const SECONDS = TIMING[TIMING.length - 1][1] + 0.30;
 const SHOT_AT = KEYS.map((k, i) => [k, CAPTIONS[i][0], CAPTIONS[i][1]]);
 const SHOTS = SHOT_AT.map(([key, from, to]) => ({
   from, to,
