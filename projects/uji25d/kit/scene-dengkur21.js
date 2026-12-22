@@ -16,8 +16,8 @@ const woodTex = tex(1024, 512, (g, w, h) => {
 }, [3, 1]);
 const wallTex = tex(512, 512, (g, w, h) => {
   g.fillStyle = '#cfd6d8'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 420; i++) { g.fillStyle = ['#c4cccf', '#dbe1e3', '#b9c2c6'][i % 3]; g.globalAlpha = 0.5;
-    g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 8 + rnd() * 24, 6 + rnd() * 16, rnd() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 150; i++) { g.fillStyle = ['#cbd2d5', '#d3dadd'][i % 2]; g.globalAlpha = 0.16;
+    g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 26 + rnd() * 60, 20 + rnd() * 44, rnd() * 3, 0, 7); g.fill(); }
   g.globalAlpha = 1;
 }, [2, 1]);
 const tileTex = tex(512, 512, (g, w, h) => {
@@ -75,13 +75,34 @@ box(BED.w + 0.04, 0.11, 1.30, M.blanket, [BED.x, 0.55, BED.z + 0.30], 0.06);
 const pillowL = box(0.58, 0.13, 0.34, paint({color: '#f8f5ea', roughness: 0.95}), [BED.x - 0.36, 0.56, BED.z - 0.80], 0.07);
 const pillowR = box(0.58, 0.13, 0.34, paint({color: '#f8f5ea', roughness: 0.95}), [BED.x + 0.36, 0.56, BED.z - 0.80], 0.07);
 contact(BED.x, 0.008, BED.z, 0.75, 1.15, 0.4);
+// a round wall clock over the bed: the time marker for the silent shots
+const wallClockTex = tex(512, 512, (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  g.beginPath(); g.arc(256, 256, 238, 0, 7); g.fillStyle = '#f4efe2'; g.fill();
+  g.lineWidth = 30; g.strokeStyle = '#2a2f3a'; g.stroke();
+  g.fillStyle = '#2a2f3a';
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6;
+    g.beginPath(); g.arc(256 + Math.sin(a) * 196, 256 - Math.cos(a) * 196, i % 3 === 0 ? 11 : 6, 0, 7); g.fill(); }
+});
+add(new THREE.PlaneGeometry(0.40, 0.40), new THREE.MeshLambertMaterial({map: wallClockTex, transparent: true}),
+  [BED.x, 2.12, -2.575], [0, 0, 0], false);
+const wallHour = add(new THREE.PlaneGeometry(0.020, 0.115), new THREE.MeshBasicMaterial({color: '#2a2f3a', toneMapped: false}),
+  [BED.x, 2.12, -2.565], [0, 0, 0], false);
+wallHour.geometry.translate(0, 0.052, 0);
+const wallMin = add(new THREE.PlaneGeometry(0.015, 0.150), new THREE.MeshBasicMaterial({color: '#2a2f3a', toneMapped: false}),
+  [BED.x, 2.12, -2.560], [0, 0, 0], false);
+wallMin.geometry.translate(0, 0.070, 0);
+const setWallClock = (hh, mm) => { wallHour.rotation.z = -((hh % 12) + mm / 60) / 12 * Math.PI * 2;
+  wallMin.rotation.z = -(mm / 60) * Math.PI * 2; };
+setWallClock(21, 40);
+
 // nightstand with the clock and a glass
-const STAND = {x: BED.x - 1.34, z: -0.52, top: 0.58};
+const STAND = {x: -1.88, z: -0.52, top: 0.56};
 box(0.46, STAND.top, 0.42, M.wood, [STAND.x, STAND.top / 2, STAND.z], 0.012);
 box(0.50, 0.04, 0.46, M.wood, [STAND.x, STAND.top, STAND.z], 0.01);
-add(new THREE.CylinderGeometry(0.042, 0.036, 0.12, 16), M.glass, [STAND.x + 0.12, STAND.top + 0.08, STAND.z + 0.06]);
-add(new THREE.CylinderGeometry(0.028, 0.045, 0.12, 14), paint({color: '#3a4150', roughness: 0.6}), [STAND.x - 0.14, STAND.top + 0.06, STAND.z + 0.02]);
-add(new THREE.CylinderGeometry(0.085, 0.115, 0.14, 20, 1, true), new THREE.MeshBasicMaterial({color: '#ffcf8a', toneMapped: false, side: THREE.DoubleSide}), [STAND.x - 0.14, STAND.top + 0.20, STAND.z + 0.02]);
+add(new THREE.CylinderGeometry(0.042, 0.036, 0.12, 16), M.glass, [STAND.x + 0.18, STAND.top + 0.08, STAND.z + 0.04]);
+add(new THREE.CylinderGeometry(0.022, 0.038, 0.10, 14), paint({color: '#3a4150', roughness: 0.6}), [STAND.x + 0.02, STAND.top + 0.05, STAND.z + 0.02]);
+add(new THREE.CylinderGeometry(0.062, 0.092, 0.11, 20, 1, true), new THREE.MeshBasicMaterial({color: '#ffcf8a', toneMapped: false, side: THREE.DoubleSide}), [STAND.x + 0.02, STAND.top + 0.16, STAND.z + 0.02]);
 // the alarm clock (hands drawn; the second hand moves with t)
 const clockFace = tex(256, 256, (g, w, h) => {
   g.fillStyle = '#20242c'; g.fillRect(0, 0, w, h);
@@ -93,26 +114,34 @@ const clockFace = tex(256, 256, (g, w, h) => {
   g.strokeStyle = '#20242c'; g.lineWidth = 9; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 68); g.stroke();
   g.lineWidth = 7; g.beginPath(); g.moveTo(128, 128); g.lineTo(168, 150); g.stroke();
 });
-const CLOCK = {x: STAND.x - 0.10, y: STAND.top + 0.13, z: STAND.z - 0.04};
+const CLOCK = {x: STAND.x - 0.02, y: STAND.top + 0.11, z: STAND.z - 0.05};
 box(0.30, 0.20, 0.12, paint({color: '#20242c', roughness: 0.6}), [CLOCK.x, CLOCK.y, CLOCK.z], 0.02);
 const clockFaceMesh = add(new THREE.PlaneGeometry(0.22, 0.22), new THREE.MeshBasicMaterial({map: clockFace, toneMapped: false}),
   [CLOCK.x, CLOCK.y, CLOCK.z + 0.065], [0, 0, 0], false);
 const secondHand = add(new THREE.PlaneGeometry(0.014, 0.09), new THREE.MeshBasicMaterial({color: '#c0392b', toneMapped: false}),
   [CLOCK.x, CLOCK.y + 0.03, CLOCK.z + 0.070], [0, 0, 0], false);
-// standing fan (blades spin)
-const FAN = {x: KX + 2.05, z: -2.15};
-box(0.34, 0.05, 0.34, M.dark, [FAN.x, 0.03, FAN.z], 0.02);
-add(new THREE.CylinderGeometry(0.032, 0.032, 1.06, 14), M.dark, [FAN.x, 0.55, FAN.z]);
-const fanHead = new THREE.Group(); fanHead.position.set(FAN.x, 1.16, FAN.z); scene.add(fanHead);
-const fanBlades = new THREE.Group(); fanHead.add(fanBlades);
-for (let i = 0; i < 4; i++) {
-  const b = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.10, 0.012), paint({color: '#cfd6dc', roughness: 0.5}));
-  b.position.set(Math.cos(i * Math.PI / 2) * 0.11, Math.sin(i * Math.PI / 2) * 0.11, 0);
-  b.rotation.z = i * Math.PI / 2; fanBlades.add(b);
-}
-const fanGuard = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.008, 8, 26), paint({color: '#8d949c', roughness: 0.5}));
-fanHead.add(fanGuard);
-fanHead.rotation.y = -0.5;
+// standing fan, upper corner (head drawn on a disc so it reads as a fan)
+const fanTex = tex(256, 256, (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  const cx = 128, cy = 128;
+  g.strokeStyle = '#aab3bd'; g.lineWidth = 5;
+  [118, 90, 58].forEach(r => { g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); });
+  for (let i = 0; i < 3; i++) {
+    g.save(); g.translate(cx, cy); g.rotate(i * Math.PI * 2 / 3);
+    g.fillStyle = '#c6cfd8'; g.beginPath(); g.ellipse(0, -60, 33, 56, 0, 0, 7); g.fill();
+    g.restore();
+  }
+  g.fillStyle = '#5d6672'; g.beginPath(); g.arc(cx, cy, 21, 0, 7); g.fill();
+});
+const FAN = {x: KX + 0.06, z: -2.34};
+box(0.36, 0.05, 0.36, M.dark, [FAN.x, 0.03, FAN.z], 0.02);
+add(new THREE.CylinderGeometry(0.030, 0.030, 1.85, 14), M.dark, [FAN.x, 0.96, FAN.z]);
+const fanHead = new THREE.Group(); fanHead.position.set(FAN.x, 1.92, FAN.z); fanHead.rotation.y = -0.55; scene.add(fanHead);
+const fanDisc = new THREE.Mesh(new THREE.CircleGeometry(0.22, 40),
+  new THREE.MeshLambertMaterial({map: fanTex, transparent: true, side: THREE.DoubleSide}));
+fanHead.add(fanDisc);
+const fanMotor = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.10, 14), M.dark);
+fanMotor.rotation.x = Math.PI / 2; fanMotor.position.z = -0.07; fanHead.add(fanMotor);
 // a small sofa for the wife
 const SOFA = {x: KX + 1.55, z: 0.15, top: 0.44};
 box(1.20, 0.20, 0.58, paint({color: '#6b5f7a', roughness: 0.95}), [SOFA.x, SOFA.top - 0.10, SOFA.z], 0.03);
@@ -175,7 +204,7 @@ const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra 
 };
 const RIGS = {
   kamar: rig([KX + 1.2, 3.6, 1.6], [KX - 0.8, 0.8, -1.6], '#8fa8d8', '#4e6086', '#2f374a', 1.20, 0.72,
-    [['#ffc07a', 4.4, [STAND.x + 0.10, STAND.top + 0.44, STAND.z + 0.42], 5.6],
+    [['#ffc07a', 2.5, [STAND.x + 0.14, STAND.top + 0.40, STAND.z + 0.42], 5.2],
      ['#5f7bb8', 0.55, [KX + 1.75, 1.80, -2.30], 3.4]]),
   mandi: rig([MX + 1.0, 3.4, 1.2], [MX - 0.3, 0.3, -0.6], '#eaf2ff', '#dfe8f2', '#7f8a90', 1.25, 0.9,
     [['#ffffff', 0.9, [MX - 0.4, 2.3, -0.4], 4.0]]),
@@ -384,7 +413,7 @@ const sideHeadCanvas = (who) => {
   // the head in profile, nose to the right
   const head = loop([
     P(-0.98, 0.34), P(-1.01, -0.16), P(-0.86, -0.62), P(-0.44, -0.92), P(0.02, -1.00), P(0.44, -0.86),
-    P(0.64, -0.58), P(0.70, -0.28), P(0.66, -0.10), P(0.86, 0.00), P(0.99, 0.13), P(0.86, 0.20),
+    P(0.64, -0.58), P(0.70, -0.28), P(0.68, -0.10), P(0.84, 0.02), P(0.93, 0.13), P(0.85, 0.21),
     P(0.79, 0.25), P(0.84, 0.30), P(0.77, 0.34), P(0.85, 0.41), P(0.78, 0.56), P(0.62, 0.74),
     P(0.32, 0.89), P(-0.10, 0.94), P(-0.56, 0.82), P(-0.88, 0.62)
   ], 10);
@@ -416,7 +445,6 @@ const sideHeadCanvas = (who) => {
     g.beginPath(); g.moveTo(cx - rx * 0.70, cy - ry * 0.84);
     g.quadraticCurveTo(cx - rx * 0.42, cy - ry * 1.14, cx - rx * 0.14, cy - ry * 0.88);
     g.strokeStyle = 'rgba(255,232,205,0.22)'; g.lineWidth = 10; g.stroke();
-    g.beginPath(); g.arc(cx - rx * 0.62, cy + ry * 0.08, rx * 0.09, -1.2, 1.5); ink(11); g.stroke();
   }
 
   // brow
@@ -513,7 +541,7 @@ const SW = {x: 0.62, z: -1.55};
 const wifeSit = (face = 'smirk') => { const m = person('yati', SW.x, SW.z, face); m.position.y = HEIGHT.yati / 2 - 0.30; return m; };
 const HX2 = BED.x + 0.40;
 const hubSit = (x, z, face = 'smirk') => person('hasan', x, z, face);
-const spin = (t) => { fanBlades.rotation.z = -t * 9.0; secondHand.rotation.z = -t * 0.30; };
+const spin = (t) => { fanDisc.rotation.z = -t * 9.0; secondHand.rotation.z = -t * 0.30; };
 
 // 1 frame nol: kamar dengan kedalaman
 stage.K1 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
@@ -522,7 +550,7 @@ stage.K1 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
 // 2 close mulut terbuka
 stage.K2 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const hb = sideHead('hasan', MANX, HEADZ + 0.10, 0.90), hi = sideHead('yati', WIFEX, HEADZ + 0.10, 1.06);
-  cam([-2.06, 0.80, 0.62], [-1.04, 0.98, -1.92], t, 1.14); faceCam(hb); faceCam(hi); };
+  cam([-1.84, 0.92, 0.70], [-0.92, 1.02, -1.94], t, 1.15); faceCam(hb); faceCam(hi); };
 // 3 istri di sofa memeluk bantal
 stage.K3 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const m = person('yati', SW.x, SW.z, 'angry'); m.position.y = HEIGHT.yati / 2 - 0.30;
