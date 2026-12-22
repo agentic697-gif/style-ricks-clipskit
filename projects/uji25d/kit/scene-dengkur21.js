@@ -633,8 +633,8 @@ const SW = {x: 0.62, z: -1.55};
 const wifeSit = (face = 'smirk') => { const m = person('yati', SW.x, SW.z, face); m.position.y = HEIGHT.yati / 2 - 0.30; return m; };
 const HX2 = BED.x + 0.40;
 const hubSit = (x, z, face = 'smirk') => { const m = person('hasan', x, z, face); m.position.y = HEIGHT.hasan / 2 - 0.42; faceCam(m); return m; };
-const sitBed = (x, z = HEADZ + 0.42, face = 'tired') => { const m = person('hasan', x, z, face); m.scale.set(0.72, 0.72, 1);
-  m.position.y = 0.34 + (HEIGHT.hasan * 0.72) / 2; lapBlanket.visible = true; faceCam(m); return m; };
+const sitBed = (x, z = HEADZ + 0.42, face = 'tired', who = 'hasan') => { const m = person(who, x, z, face); m.scale.set(0.72, 0.72, 1);
+  m.position.y = 0.34 + (HEIGHT[who] * 0.72) / 2; lapBlanket.visible = true; faceCam(m); return m; };
 const nightFill = new THREE.PointLight('#ffd6a2', 1.25, 4.2);
 nightFill.position.set(KX + 0.30, 1.95, -1.10); nightFill.visible = false; scene.add(nightFill);
 const spin = (t) => { fanDisc.rotation.z = -t * 9.0; secondHand.rotation.z = -t * 0.30; };
@@ -649,9 +649,8 @@ stage.K2 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   cam([-1.48, 1.55, -0.05], [-1.03, 0.94, -1.86], t, 1.0); faceCam(hb); faceCam(hi); };
 // 3 istri di sofa memeluk bantal
 stage.K3 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); setWallClock(21, 40); nightFill.visible = true;
-  const w = person('yati', SOFA.x - 0.04, SOFA.z - 0.06, 'tired'); w.scale.set(0.74, 0.74, 1);
-  w.position.y = 0.34 + (HEIGHT.yati * 0.74) / 2; faceCam(w);
-  cam([3.10, 1.78, 2.85], [-0.60, 1.02, -1.85], t, 1.35); };
+  mound.visible = chinBlanket.visible = true; sitBed(WIFEX, HEADZ + 0.44, 'tired', 'yati');
+  cam([1.95, 1.55, 0.95], [-0.35, 1.10, -1.45], t, 1.35); };
 // 4 wide malam, kipas berputar, dengkur berhenti
 stage.K4 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); manIn('tired'); wifeIn('down'); hugPillow.visible = true;
   cam([1.95, 1.62, 1.60], [-0.90, 0.80, -1.95], t, 1.35); };
@@ -730,8 +729,9 @@ stage.K23 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   nightFill.visible = true; nightFill.intensity = 2.30;
   cam([0.95, 1.82, 2.55], [0.95, 1.10, -0.60], t, 1.5); };
 // 24 bantal, jam, kasur kosong
-stage.K24 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); nightFill.visible = true; nightFill.intensity = 1.75;
-  cam([0.35, 1.05, -0.30], [-1.00, 0.62, -2.05], t, 1.35); };
+stage.K24 = (t, k) => { useSet('pagi'); clearStage(); hideCard(); spin(t);
+  const m = person('hasan', BED.x + 0.78, -0.05, 'tired'); faceCam(m);
+  cam([2.60, 1.60, 2.15], [-0.45, 1.02, -1.35], t, 1.4); };
 
 // ---------------------------------------------------------------- lines
 const LINES = [
