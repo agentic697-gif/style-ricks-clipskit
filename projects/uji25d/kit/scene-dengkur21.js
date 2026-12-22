@@ -76,7 +76,7 @@ const pillowL = box(0.58, 0.13, 0.34, paint({color: '#f8f5ea', roughness: 0.95})
 const pillowR = box(0.58, 0.13, 0.34, paint({color: '#f8f5ea', roughness: 0.95}), [BED.x + 0.36, 0.56, BED.z - 0.80], 0.07);
 contact(BED.x, 0.008, BED.z, 0.75, 1.15, 0.4);
 // nightstand with the clock and a glass
-const STAND = {x: BED.x + 1.20, z: BED.z - 0.80, top: 0.52};
+const STAND = {x: BED.x - 1.20, z: BED.z - 0.80, top: 0.52};
 box(0.46, STAND.top, 0.42, M.wood, [STAND.x, STAND.top / 2, STAND.z], 0.012);
 box(0.50, 0.04, 0.46, M.wood, [STAND.x, STAND.top, STAND.z], 0.01);
 add(new THREE.CylinderGeometry(0.042, 0.036, 0.12, 16), M.glass, [STAND.x + 0.12, STAND.top + 0.08, STAND.z + 0.06]);
@@ -121,19 +121,6 @@ contact(SOFA.x, 0.008, SOFA.z, 0.70, 0.40, 0.35);
 box(0.10, 2.10, 0.10, M.wood, [KX + 3.00, 1.05, -1.20], 0.01);
 box(0.10, 2.10, 0.10, M.wood, [KX + 3.00, 1.05, 0.20], 0.01);
 box(0.10, 0.12, 1.50, M.wood, [KX + 3.00, 2.10, -0.50], 0.01);
-
-// ---------------------------------------------------------------- the sleeper: a flat billboard lying on the bed (unlit, always readable)
-const SLEEP = {x: BED.x - 0.05, headZ: BED.z - 0.60};
-const lieMesh = L.person(Object.assign({}, LOOK.hasan, {face: 'tired'}), [SLEEP.x, 0, SLEEP.headZ], HEIGHT.hasan, 0.18);
-setTex(lieMesh, faceTex('hasan', 'tired'));
-lieMesh.rotation.x = -Math.PI / 2;
-lieMesh.scale.set(0.60, 0.60, 1);
-lieMesh.position.set(SLEEP.x, 0.60, SLEEP.headZ);
-const pillowLie = box(0.52, 0.13, 0.32, paint({color: '#f8f5ea', roughness: 0.95}), [SLEEP.x, 0.615, SLEEP.headZ - 0.62], 0.06);
-const mouthLie = add(new THREE.SphereGeometry(0.055, 14, 10), paint({color: '#3a1c1c', roughness: 0.9}), [SLEEP.x, 0.635, SLEEP.headZ - 0.40]);
-mouthLie.scale.set(1.0, 0.35, 0.6);
-// the pillow the wife holds
-const holdPillow = box(0.46, 0.12, 0.30, paint({color: '#f8f5ea', roughness: 0.95}), [-2.05, 1.02, -1.34], 0.06);
 
 // ---------------------------------------------------------------- SET KAMAR MANDI (x = 30)
 const MX = 30;
@@ -185,8 +172,8 @@ const rig = (sunPos, sunTarget, sunCol, hemiSky, hemiGround, hemiI, sunI, extra 
   scene.add(g); return {group: g, hemi, sun, fills};
 };
 const RIGS = {
-  kamar: rig([KX + 1.2, 3.6, 1.6], [KX - 0.8, 0.8, -1.6], '#8fa8d8', '#33405e', '#1f2534', 0.62, 0.42,
-    [['#ffb469', 3.0, [STAND.x - 0.10, STAND.top + 0.40, STAND.z + 0.26], 4.2],
+  kamar: rig([KX + 1.2, 3.6, 1.6], [KX - 0.8, 0.8, -1.6], '#8fa8d8', '#45567a', '#2a3142', 1.00, 0.60,
+    [['#ffc07a', 4.4, [STAND.x + 0.10, STAND.top + 0.44, STAND.z + 0.42], 5.6],
      ['#5f7bb8', 0.55, [KX + 1.75, 1.80, -2.30], 3.4]]),
   mandi: rig([MX + 1.0, 3.4, 1.2], [MX - 0.3, 0.3, -0.6], '#eaf2ff', '#dfe8f2', '#7f8a90', 1.25, 0.9,
     [['#ffffff', 0.9, [MX - 0.4, 2.3, -0.4], 4.0]]),
@@ -331,6 +318,15 @@ const person = (who, x, z, face = 'smirk', pose = null) => {
 
 const clearStage = () => { for (const k of Object.keys(WHO)) { WHO[k].visible = false; FEET[k].visible = false; } };
 
+// ---------------------------------------------------------------- the sleeper: a billboard figure lowered behind a blanket mound
+const SLEEP = {x: BED.x + 0.05, z: -1.72};
+const pillowLie = box(0.52, 0.13, 0.34, paint({color: '#f8f5ea', roughness: 0.95}), [SLEEP.x, 0.615, -2.02], 0.06);
+const mound = box(1.44, 0.44, 1.36, M.blanket, [BED.x, 0.72, -1.20], 0.10);
+const moundFoot = box(1.40, 0.30, 0.50, M.blanket, [BED.x, 0.60, -0.52], 0.08);
+const holdPillow = box(0.48, 0.14, 0.32, paint({color: '#f8f5ea', roughness: 0.95}), [0.55, 1.10, -0.92], 0.06);
+const handK2 = box(0.24, 0.13, 0.15, paint({color: '#d9a878', roughness: 0.85}), [-0.50, 1.18, -1.66], 0.05);
+const sleeperIn = (face = 'tired') => { const m = person('hasan', SLEEP.x, SLEEP.z, face); m.position.y = HEIGHT.hasan / 2 - 0.40; return m; };
+
 // ---------------------------------------------------------------- cameras
 const drift = (t, a) => Math.sin(t * a) * 0.005;
 let lastLook = [0, 1, 0];
@@ -391,30 +387,30 @@ const hubSit = (x, z, face = 'smirk') => person('hasan', x, z, face);
 const spin = (t) => { fanBlades.rotation.z = -t * 9.0; secondHand.rotation.z = -t * 0.30; };
 
 // 1 frame nol: kamar dengan kedalaman
-stage.K1 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+stage.K1 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); sleeperIn('tired');
   wifeSit('sad');
   cam([1.30, 1.32, 0.78], [-0.85, 0.80, -1.95], t, 1.5); };
 // 2 close mulut terbuka
-stage.K2 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
-  cam([SLEEP.x + 0.55, 1.35, SLEEP.headZ + 1.15], [SLEEP.x, 0.62, SLEEP.headZ - 0.25], t, 1.45); };
+stage.K2 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); sleeperIn('tired');
+  cam([0.95, 1.32, -0.60], [-0.85, 1.02, -1.95], t, 1.45); };
 // 3 istri di sofa memeluk bantal
 stage.K3 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const m = person('yati', SW.x, SW.z, 'angry'); m.position.y = HEIGHT.yati / 2 - 0.30;
   cam([SW.x + 1.15, 1.20, SW.z + 0.95], [SW.x - 0.10, 0.85, SW.z + 0.10], t, 1.5); };
 // 4 wide malam, kipas berputar, dengkur berhenti
-stage.K4 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
-  cam([1.85, 1.95, 1.20], [-0.90, 0.62, -2.10], t, 1.35); };
+stage.K4 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); sleeperIn('tired');
+  cam([1.95, 1.62, 1.60], [-0.90, 0.80, -1.95], t, 1.35); };
 // 5 tangan istri di dada suami, jari menghitung
-stage.K5 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+stage.K5 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); sleeperIn('tired');
   cam([SLEEP.x + 0.62, 0.98, SLEEP.headZ + 0.86], [SLEEP.x + 0.10, 0.62, SLEEP.headZ + 0.52], t, 1.35); };
 // 6 jam weker
-stage.K6 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+stage.K6 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); sleeperIn('tired');
   cam([CLOCK.x + 0.02, CLOCK.y + 0.05, CLOCK.z + 0.40], [CLOCK.x, CLOCK.y - 0.01, CLOCK.z], t, 1.2); };
 // 7 wajah bapak, megap
-stage.K7 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
-  cam([SLEEP.x + 0.50, 1.30, SLEEP.headZ + 1.00], [SLEEP.x, 0.62, SLEEP.headZ - 0.30], t, 1.5); };
+stage.K7 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); sleeperIn('shock');
+  cam([SLEEP.x + 0.80, 1.10, -0.70], [SLEEP.x, 0.70, -2.00], t, 1.5); };
 // 8 istri terjaga di kasur
-stage.K8 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
+stage.K8 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t); sleeperIn('tired');
   cam([1.35, 1.15, 0.35], [-0.30, 0.70, -1.35], t, 1.5); };
 // 9 wajah istri menatap langit-langit
 stage.K9 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
@@ -479,10 +475,10 @@ stage.K24 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
 
 // ---------------------------------------------------------------- lines
 const LINES = [
-  "Dengkur itu biasa. Bapak-bapak ada yang dengkur, ibu-ibu juga ada. Bener, nggak?",
-  "Paling sering dengkur cuma suara. Udara lewat di saluran yang menyempit, dan jaringan di belakang mulut ikut bergetar.",
-  "Kalau cuma berisik, yang repot tetangga, bukan yang dengkur.",
-  "Tapi ada dengkur yang tengah malam berhenti. Suaranya hilang lima detik, sepuluh detik, kadang setengah menit.",
+  "Dengkur itu biasa. Bapak-bapak ada, ibu-ibu juga ada. Bener, nggak?",
+  "Tapi ada satu jenis dengkur yang bikin jantung dan otak kerja lembur tiap malam, dan yang punya nggak pernah sadar.",
+  "Bukan yang paling keras. Malah yang paling sunyi.",
+  "Dengkur yang tengah malam berhenti. Suaranya hilang lima detik, sepuluh detik, kadang setengah menit.",
   "Yang tidur di sebelah biasanya tahu lebih dulu, karena dia yang menunggu napas berikutnya.",
   "Dengkur yang berhenti bukan dengkur yang selesai. Itu napas yang berhenti.",
   "Setiap kali napas berhenti, oksigen di darah turun.",
