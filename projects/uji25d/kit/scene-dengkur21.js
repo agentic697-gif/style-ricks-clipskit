@@ -518,10 +518,12 @@ const sideCache = new Map();
 const SLEEP_HEADS = {};
 const sideHead = (who, x, z, cy) => {
   const c = sideHeadTex(who), H = 1.75;
+  const hgt = H * c.height / 2000;                 // the sprite's real height in metres
+  const headOff = (0.532 - 0.5) * hgt;             // the drawn head's centre sits this far above the sprite's centre
   let m = SLEEP_HEADS[who];
-  if (!m) { m = L.person(c, [x, cy - (H * c.height / 2000) / 2, z], H, 0.20); SLEEP_HEADS[who] = m; }
+  if (!m) { m = L.person(c, [x, cy - headOff, z], H, 0.20); SLEEP_HEADS[who] = m; }
   m.visible = true;
-  m.position.set(x, cy - (H * c.height / 2000) / 2, z);
+  m.position.set(x, cy - headOff, z);              // cy is the height of the head's centre
   return m;
 };
 const faceCam = (m) => { m.rotation.y = Math.atan2(camera.position.x - m.position.x, camera.position.z - m.position.z); };
