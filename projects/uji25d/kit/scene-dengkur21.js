@@ -571,7 +571,9 @@ const cardMesh = add(new THREE.PlaneGeometry(0.62, 0.775), new THREE.MeshBasicMa
 const cardBack = box(0.66, 0.82, 0.04, paint({color: '#1b1f3a', roughness: 0.95}), [CX + 1.10, 1.62, -0.73], 0.008);
 const cardLegs = [];
 for (const lx of [-0.26, 0.26]) cardLegs.push(box(0.032, 1.30, 0.032, paint({color: '#2a2f4e', roughness: 0.9}), [CX + 1.10 + lx, 0.65, -0.71], 0.004));
-const cardCam = (t, d = 1.50) => cam([CX + 1.10, 1.72, -0.70 + d], [CX + 1.10, 1.36, -0.70], t, 1.1);
+const prog = (a, b, t) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const cardPush = (t, a, b) => cardCam(t, 1.66 - 0.16 * prog(a, b, t));
+const cardCam = (t, d = 1.50) => cam([CX + 1.10, 1.86, -0.70 + d], [CX + 1.10, 1.58, -0.70], t, 1.1);
 const showCard = (key) => { cardMesh.material.map = CARD[key]; cardMesh.material.needsUpdate = true;
   cardMesh.visible = cardBack.visible = true; cardLegs.forEach(l => { l.visible = true; }); };
 const hideCard = () => { cardMesh.visible = cardBack.visible = false; cardLegs.forEach(l => { l.visible = false; }); };
@@ -621,13 +623,13 @@ stage.K10 = (t, k) => { useSet('klinik'); clearStage(); showCard('s10'); cardCam
 // 11 Sari klinik medium close
 stage.K11 = (t, k) => { useSet('klinik'); clearStage(); showCard('s11'); cardCam(t); };
 // 12 kartu AHA
-stage.K12 = (t, k) => { useSet('klinik'); clearStage(); showCard('aha'); cardCam(t); };
+stage.K12 = (t, k) => { useSet('klinik'); clearStage(); showCard('aha'); cardPush(t, 48.32, 56.857); };
 // 13 pagi, istri di sofa, bapak masih dengkur
 stage.K13 = (t, k) => { useSet('kamar'); clearStage(); hideCard(); spin(t);
   const m = person('yati', SW.x, SW.z, 'tired'); m.position.y = HEIGHT.yati / 2 - 0.30;
   cam([1.95, 1.30, 1.45], [-0.60, 0.72, -1.55], t, 1.45); };
 // 14 kartu Lancet
-stage.K14 = (t, k) => { useSet('klinik'); clearStage(); showCard('lancet'); cardCam(t); };
+stage.K14 = (t, k) => { useSet('klinik'); clearStage(); showCard('lancet'); cardPush(t, 61.659, 69.096); };
 // 15 Sari close, tandanya tiga
 stage.K15 = (t, k) => { useSet('klinik'); clearStage();
   showCard(t < 69.9 ? 't1' : t < 70.5 ? 't2' : 't3'); cardCam(t); };
