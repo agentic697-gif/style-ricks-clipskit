@@ -115,6 +115,7 @@ Every video must pass the **PRE-DELIVERY CHECKLIST** at the bottom before anythi
 - [ ] Contact sheet built from the FINAL mp4 (mid-shot of every shot at its real timestamp), never from per-shot renders (56)
 - [ ] No card or document in two consecutive shots, and never three anywhere in the episode (57)
 - [ ] Captions checked on full-resolution mp4 frames: 84% max width, 8% margins, nothing covered (58)
+- [ ] A preview file under 19 MB is encoded from the master and included in the final report (60)
 - [ ] Audio: one voice take, compressed, music ~20 dB under, ~8 SFX per 10 s at ~-12 dB, -14 LUFS, no clipped words
 - [ ] Ending = spectacle + reaction/sign, cut ~0.3 s after the last word
 - [ ] Output named so nothing old is overwritten
@@ -224,3 +225,12 @@ throws away quality that the kecil is then encoded from, and it cost a re-encode
 - Master: full quality, ~1955k video / 113k audio (ep19 and ep20 masters), kept in the release as the archive.
 - Kecil: encoded FROM the approved master, 1600-1700k video, and it should use most of the room (ep20 ~16 MB, ep21 23,9 MB).
   Measure the byte size after encoding and report it; do not assume the target was hit.
+
+## 60. Every final report carries a preview file under 19 MB
+The file that gets uploaded is ~24 MB and the attachment limit for sending a video to the user is 20 MB, and a scheduled
+YouTube link cannot be played before the air date. So every time the user wants to watch before airing, we hit the same
+wall and a hand-off stalls.
+- Encode a preview from the approved master: 720x1280, video ~1180 kbps, audio 96 kbps aac 24 kHz mono, faststart.
+  ep21 came out at 18,05 MB in 110,7 s, and the card text and captions stay sharp at 720p.
+- Include its path with the master and kecil numbers in the final report, every episode, without being asked.
+- The preview is never uploaded to YouTube. It exists only so the user can watch before the air date.
